@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,10 +39,32 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import ir.tafsirrivai.app.QuranDb
+import ir.tafsirrivai.app.QuranMeta
 import ir.tafsirrivai.app.ui.components.AyahLine
-import ir.tafsirrivai.app.ui.components.SurahHeader
+import ir.tafsirrivai.app.ui.components.Hairline
+import ir.tafsirrivai.app.ui.components.Sarlowh
+import ir.tafsirrivai.app.ui.components.StarRule
+import ir.tafsirrivai.app.ui.components.SurahNumberBadge
+import ir.tafsirrivai.app.ui.components.paperBackground
 import ir.tafsirrivai.app.ui.components.ayahParagraph
 import ir.tafsirrivai.app.ui.components.toFaDigits
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
@@ -69,58 +90,75 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val ld = LocalLayoutDirection.current
 
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize().background(c.paper),
-        contentPadding = PaddingValues(
-            start = insets.calculateStartPadding(ld) + 20.dp,
-            end = insets.calculateEndPadding(ld) + 20.dp,
-            top = insets.calculateTopPadding() + 8.dp,
-            bottom = insets.calculateBottomPadding() + 48.dp,
-        ),
-    ) {
-        item(key = "back") {
-            // بازگشت به فهرست؛ پیکان به سمت راست چون در RTL «عقب» سمت راست است.
-            Text(
-                "→ فهرست",
-                style = MaterialTheme.typography.labelLarge,
-                color = c.inkSoft,
-                modifier = Modifier
-                    .clickable(onClick = onBack)
-                    .padding(vertical = 12.dp, horizontal = 4.dp),
-            )
-        }
-        item(key = "header") {
-            val rev = if (surah.meccan) "مکی" else "مدنی"
-            SurahHeader(
-                name = surah.nameAr,
-                meta = "سوره‌ی ${surah.id.toFaDigits()} · ${surah.nameFa} · $rev · ${surah.ayahCount.toFaDigits()} آیه",
-                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
-            )
-        }
-        val list = ayahs
-        if (list != null) {
-            if (surah.bismillahPrefixed && list.isNotEmpty()) {
-                item(key = "basmala") {
-                    Text(
-                        splitBasmala(list.first().text).first,
-                        style = TafsirTheme.type.ayah,
-                        color = c.ink,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                    )
-                }
+    // آیه‌ی بالای صفحه (برای نوار بالا و پیشرفت): اولین آیتم دیدنی که کلیدش شناسه‌ی آیه است.
+    val currentNumber by remember(surah.id) {
+        derivedStateOf {
+            val list = ayahs ?: return@derivedStateOf 1
+            val visible = listState.layoutInfo.visibleItemsInfo
+            val firstId = visible.firstOrNull { it.key is Int && it.offset + it.size / 2 > 0 }?.key as? Int
+            val lastFull = listState.layoutInfo.let { li ->
+                li.visibleItemsInfo.lastOrNull()?.let { it.index == li.totalItemsCount - 1 && it.offset + it.size <= li.viewportEndOffset } ?: false
             }
-            items(list, key = { it.id }) { a ->
-                val shown = if (surah.bismillahPrefixed && a.number == 1) splitBasmala(a.text).second else a.text
-                AyahItemRow(
-                    ayah = a,
-                    text = shown,
-                    selected = a.id == sheetAyahId,
-                    onLongPress = { sheetAyahId = a.id },
+            if (lastFull) surah.ayahCount
+            else list.firstOrNull { it.id == firstId }?.number ?: 1
+        }
+    }
+    val barHeight = 58.dp
+
+    Box(Modifier.fillMaxSize().paperBackground()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = insets.calculateStartPadding(ld) + 18.dp,
+                end = insets.calculateEndPadding(ld) + 18.dp,
+                top = insets.calculateTopPadding() + barHeight + 20.dp,
+                bottom = insets.calculateBottomPadding() + 56.dp,
+            ),
+        ) {
+            item(key = "header") {
+                Sarlowh(
+                    nameAr = surah.nameAr,
+                    number = surah.id,
+                    nameFa = surah.nameFa,
+                    meccan = surah.meccan,
+                    ayahCount = surah.ayahCount,
+                    juz = QuranMeta.juzOf(surah.id),
+                    modifier = Modifier.padding(bottom = 6.dp),
                 )
             }
+            val list = ayahs
+            if (list != null) {
+                if (surah.bismillahPrefixed && list.isNotEmpty()) {
+                    item(key = "basmala") {
+                        Text(
+                            splitBasmala(list.first().text).first,
+                            style = TafsirTheme.type.ayah,
+                            color = c.ink,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 14.dp),
+                        )
+                    }
+                }
+                items(list, key = { it.id }) { a ->
+                    val shown = if (surah.bismillahPrefixed && a.number == 1) splitBasmala(a.text).second else a.text
+                    AyahItemRow(
+                        ayah = a,
+                        text = shown,
+                        selected = a.id == sheetAyahId,
+                        onLongPress = { sheetAyahId = a.id },
+                    )
+                }
+                item(key = "end") { StarRule(Modifier.padding(top = 24.dp)) }
+            }
         }
+        ReadingTopBar(
+            surah = surah,
+            current = currentNumber,
+            topInset = insets.calculateTopPadding(),
+            height = barHeight,
+            onBack = onBack,
+        )
     }
 
     if (sheetAyahId != 0) {
@@ -191,6 +229,79 @@ private fun AyahItemRow(
     ) {
         Column {
             Text(annotated, inlineContent = inline, style = TafsirTheme.type.ayah, color = c.ink, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+/**
+ * نوار بالای صفحه خواندن: دکمه‌ی بازگشت (پیکان به راست در RTL)، نام سوره، «جزء · آیه x از y»
+ * و یک خط مویی پیشرفت شنگرفی در پایین که با خواندن پر می‌شود.
+ */
+@Composable
+private fun ReadingTopBar(
+    surah: QuranDb.SurahInfo,
+    current: Int,
+    topInset: Dp,
+    height: Dp,
+    onBack: () -> Unit,
+) {
+    val c = TafsirTheme.colors
+    val t = TafsirTheme.type
+    val juz = remember(surah.id, current) { QuranMeta.juzOf(surah.id, current) }
+    val progress by animateFloatAsState(
+        if (surah.ayahCount <= 1) 1f else current.toFloat() / surah.ayahCount,
+        animationSpec = tween(260),
+        label = "progress",
+    )
+    Column(Modifier.fillMaxWidth().paperBackground(vignette = false)) {
+        Row(
+            Modifier.fillMaxWidth().padding(top = topInset).height(height).padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = ripple(color = c.vermilion),
+                        role = Role.Button,
+                        onClickLabel = "بازگشت به فهرست",
+                        onClick = onBack,
+                    )
+                    .semantics { contentDescription = "بازگشت به فهرست" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Canvas(Modifier.size(20.dp)) {
+                    // پیکان رو به راست (بازگشت در RTL)
+                    val s = 1.6.dp.toPx()
+                    val y = size.height / 2
+                    val tip = size.width * 0.86f
+                    drawLine(c.ink, Offset(size.width * 0.12f, y), Offset(tip, y), s, cap = StrokeCap.Round)
+                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y - size.height * 0.32f), s, cap = StrokeCap.Round)
+                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
+                }
+            }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(surah.nameAr, style = t.barTitle, color = c.ink, maxLines = 1)
+                Text(
+                    "جزء ${juz.toFaDigits()} · آیه‌ی ${current.toFaDigits()} از ${surah.ayahCount.toFaDigits()}",
+                    style = t.sectionLabel,
+                    color = c.inkSoft,
+                    maxLines = 1,
+                )
+            }
+            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                SurahNumberBadge(surah.id, Modifier.size(34.dp))
+            }
+        }
+        Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+            val y = size.height - Hairline.toPx() / 2
+            drawLine(c.rule, Offset(0f, y), Offset(size.width, y), Hairline.toPx())
+            val w = size.width * progress.coerceIn(0f, 1f)
+            val rtl = layoutDirection == LayoutDirection.Rtl
+            val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
+            drawLine(c.vermilion, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
         }
     }
 }

@@ -5,9 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -24,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import ir.tafsirrivai.app.ui.components.paperBackground
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
 import ir.tafsirrivai.app.ui.screens.SurahListScreen
 import ir.tafsirrivai.app.ui.theme.TafsirRivaiTheme
@@ -71,7 +77,7 @@ private fun AppRoot() {
 
     BackHandler(enabled = openSurah != 0) { openSurah = 0 }
 
-    Box(Modifier.fillMaxSize().background(c.paper)) {
+    Box(Modifier.fillMaxSize().paperBackground()) {
         when (val s = state) {
             SurahsState.Loading -> Unit // کپی اولیه‌ی دیتابیس کوتاه است؛ کاغذ خالی کافی است.
             is SurahsState.Failed -> Text(
@@ -80,7 +86,16 @@ private fun AppRoot() {
                 color = c.vermilion,
                 modifier = Modifier.safeDrawingPadding().padding(24.dp),
             )
-            is SurahsState.Ready -> Crossfade(targetState = openSurah, animationSpec = tween(220), label = "nav") { id ->
+            is SurahsState.Ready -> AnimatedContent(
+                targetState = openSurah,
+                transitionSpec = {
+                    // RTL: صفحه‌ی جلوتر از چپ می‌آید؛ بازگشت از راست. حرکت کوتاه و آرام همراه محو شدن.
+                    val dir = if (targetState != 0) -1 else 1
+                    (fadeIn(tween(260, delayMillis = 60)) + slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { dir * it / 12 }) togetherWith
+                        (fadeOut(tween(180)) + slideOutHorizontally(tween(340, easing = FastOutSlowInEasing)) { -dir * it / 16 })
+                },
+                label = "nav",
+            ) { id ->
                 val surah = s.surahs.firstOrNull { it.id == id }
                 if (surah == null) {
                     SurahListScreen(s.surahs, listState, onOpen = { openSurah = it.id })

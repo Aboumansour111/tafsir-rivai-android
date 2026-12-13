@@ -1,9 +1,24 @@
 package ir.tafsirrivai.app.ui.screens
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.style.TextAlign
+import ir.tafsirrivai.app.ui.components.AyahNumberMarker
+import ir.tafsirrivai.app.ui.components.Hairline
+import ir.tafsirrivai.app.ui.components.StarRule
+import ir.tafsirrivai.app.ui.components.khatamPath
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,15 +48,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.ui.components.NarrationCard
-import ir.tafsirrivai.app.ui.components.SectionLabel
-import ir.tafsirrivai.app.ui.components.ThinRule
 import ir.tafsirrivai.app.ui.components.toFaDigits
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
 import kotlinx.coroutines.Dispatchers
@@ -75,7 +86,7 @@ fun NarrationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp),
+        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,
         tonalElevation = 0.dp,
@@ -93,11 +104,21 @@ fun NarrationSheet(
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "head") {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("${surah.nameFa} · آیه‌ی ${ayah.number.toFaDigits()}")
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        AyahNumberMarker(ayah.number, hasNarrations = true, modifier = Modifier.size(34.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("روایات آیه", style = TafsirTheme.type.sectionLabel, color = c.vermilion)
+                            Text(
+                                "سوره‌ی ${surah.nameFa} · آیه‌ی ${ayah.number.toFaDigits()}",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = c.ink,
+                            )
+                        }
+                    }
                     Text(
                         shorten(ayah.text),
-                        style = TafsirTheme.type.ayah.copy(fontSize = 20.sp, lineHeight = 40.sp),
+                        style = TafsirTheme.type.ayah.copy(fontSize = 21.sp, lineHeight = 42.sp),
                         color = c.ink,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -116,21 +137,12 @@ fun NarrationSheet(
                 return@LazyColumn
             }
             item(key = "chips") {
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    sources.forEach { s ->
-                        SourceChip(
-                            label = s.nameFa,
-                            count = s.count,
-                            selected = current?.sourceId == s.sourceId,
-                            enabled = s.blocks.isNotEmpty(),
-                            onClick = { picked = s.sourceId },
-                        )
-                    }
-                }
-                ThinRule()
+                SourceSegments(
+                    sources = sources,
+                    selectedId = current?.sourceId,
+                    onPick = { picked = it },
+                    modifier = Modifier.padding(top = 14.dp, bottom = 6.dp),
+                )
             }
             if (current == null) {
                 item(key = "empty") {
@@ -143,24 +155,22 @@ fun NarrationSheet(
                 }
                 return@LazyColumn
             }
+            var counter = 0
             current.blocks.forEach { block ->
                 if (block.ayahFrom != block.ayahTo) {
                     item(key = "range-${block.blockId}") {
-                        Text(
-                            "این روایات درباره آیات ${block.ayahFrom.toFaDigits()} تا ${block.ayahTo.toFaDigits()} است",
-                            style = TafsirTheme.type.sectionLabel,
-                            color = c.vermilion,
-                            modifier = Modifier.padding(top = 18.dp),
-                        )
+                        RangeNote(block.ayahFrom, block.ayahTo, Modifier.padding(top = 16.dp))
                     }
                 }
-                items(block.items, key = { "n-${it.id}" }) { n ->
+                val numbered = block.items.map { n -> n to (if (n.isHeading) null else ++counter) }
+                items(numbered, key = { "n-${it.first.id}" }) { (n, index) ->
                     if (n.isHeading) {
                         Text(
                             (n.isnad + " " + n.matn).trim(),
                             style = TafsirTheme.type.narrationSource,
                             color = c.inkSoft,
-                            modifier = Modifier.padding(top = 20.dp),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
                         )
                     } else {
                         NarrationCard(
@@ -168,11 +178,13 @@ fun NarrationSheet(
                             marker = n.marker,
                             isnad = n.isnad,
                             matn = n.matn,
-                            modifier = Modifier.padding(top = 20.dp),
+                            index = index,
+                            modifier = Modifier.padding(top = 22.dp),
                         )
                     }
                 }
             }
+            item(key = "end") { StarRule(Modifier.padding(top = 28.dp)) }
         }
     }
 }
@@ -193,28 +205,94 @@ private fun SheetHandle() {
     }
 }
 
-/** چیپ منبع: قاب نازک؛ انتخاب‌شده با شنگرفی و زمینه‌ی بسیار کم‌رنگ. */
+/**
+ * انتخاب منبع به‌شکل کنترل بخش‌بندی‌شده: یک نوار فرورفته با قاب مویی؛ بخش انتخاب‌شده برگه‌ای روشن
+ * با قاب مویی شنگرفی و تعداد روایت در یک نشان کوچک. منبع بدون روایت کم‌رنگ و غیرفعال است.
+ */
 @Composable
-private fun SourceChip(label: String, count: Int, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+private fun SourceSegments(
+    sources: List<QuranDb.SourceNarrations>,
+    selectedId: Int?,
+    onPick: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(50)
-    val fg = when {
-        selected -> c.vermilion
-        enabled -> c.ink
-        else -> c.inkFaint
-    }
+    val outer = RoundedCornerShape(12.dp)
+    val inner = RoundedCornerShape(9.dp)
     Row(
-        Modifier
-            .border(1.dp, if (selected) c.vermilion else c.rule, shape)
-            .background(if (selected) c.vermilionWash else c.paperRaised, shape)
-            .clip(shape)
-            .clickable(enabled = enabled, role = Role.Tab, onClick = onClick)
-            .semantics { this.selected = selected }
-            .padding(horizontal = 14.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .clip(outer)
+            .background(c.paperSunken)
+            .border(Hairline, c.rule, outer)
+            .padding(3.dp)
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Text(label, style = MaterialTheme.typography.labelLarge, color = fg)
-        Text(count.toFaDigits(), style = TafsirTheme.type.narrationMarker, color = if (selected) c.vermilion else c.inkFaint)
+        sources.forEach { s ->
+            val selected = s.sourceId == selectedId
+            val enabled = s.blocks.isNotEmpty()
+            val bg by animateColorAsState(if (selected) c.paperRaised else c.paperSunken, tween(200), label = "seg")
+            val edge by animateColorAsState(if (selected) c.vermilion.copy(alpha = 0.55f) else Color.Transparent, tween(200), label = "segEdge")
+            val fg = when {
+                selected -> c.vermilion
+                enabled -> c.ink
+                else -> c.inkFaint
+            }
+            Row(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(inner)
+                    .background(bg)
+                    .border(Hairline, edge, inner)
+                    .selectable(
+                        selected = selected,
+                        enabled = enabled,
+                        role = Role.Tab,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = ripple(color = c.vermilion),
+                        onClick = { onPick(s.sourceId) },
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Text(s.nameFa, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
+                Box(
+                    Modifier
+                        .padding(start = 8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(if (selected) c.vermilionWash else c.paper.copy(alpha = 0.6f))
+                        .padding(horizontal = 7.dp, vertical = 1.dp),
+                ) {
+                    Text(s.count.toFaDigits(), style = TafsirTheme.type.narrationMarker, color = if (selected) c.vermilion else c.inkFaint)
+                }
+            }
+        }
+    }
+}
+
+/** یادداشت بازه: «این روایات درباره آیات x تا y است» در نواری بسیار کم‌رنگ شنگرفی با ستاره‌ی کوچک. */
+@Composable
+private fun RangeNote(from: Int, to: Int, modifier: Modifier = Modifier) {
+    val c = TafsirTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(c.vermilionWash.copy(alpha = c.vermilionWash.alpha * 0.7f))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Canvas(Modifier.size(10.dp)) {
+            drawPath(khatamPath(size.width / 2, size.height / 2, size.minDimension / 2 - 1f), c.vermilion, style = Stroke(Hairline.toPx() * 1.2f))
+        }
+        Text(
+            "این روایات درباره آیات ${from.toFaDigits()} تا ${to.toFaDigits()} است",
+            style = TafsirTheme.type.sectionLabel,
+            color = c.vermilion,
+        )
     }
 }
