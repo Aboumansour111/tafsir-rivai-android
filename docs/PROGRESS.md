@@ -54,6 +54,9 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - **هشدار FTS5**: SQLite داخلی اندروید روی بسیاری از نسخه‌ها FTS5 ندارد (FTS3/4 دارد). در مرحله ۶ یا از کتابخانه `io.requery:sqlite-android` استفاده شود، یا دیتابیس با `--fts 4` ساخته شود (اسکریپت پشتیبانی می‌کند و تست با هر دو پاس می‌شود).
 - نام فارسی سوره‌ها در خود اسکریپت (`NAMES_FA`) است؛ نام عربی، تعداد آیات، مکی/مدنی از `quran-data.xml` Tanzil.
 
+- [ ] **مرحله ۲: اسکلت Compose + بیلد debug APK** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
+  - Gradle wrapper 8.11.1 (jar رسمی، sha256 بررسی‌شده) + تنظیمات ریشه Gradle (Kotlin DSL + version catalog `gradle/libs.versions.toml`) — کامیت COMMIT1
+
 ## کارهای بعدی
 - [ ] **مرحله ۲ (بعدی)**: اسکلت پروژه Compose (Kotlin، minSdk 24، targetSdk 35، RTL) + گسترش همین workflow (`build-db.yml` یا workflow جدید) که اول `tools/build_db.py` و `tools/test_build_db.py` را اجرا کند، `quran.db` را در `app/src/main/assets/` بگذارد، و debug APK را به‌عنوان artifact آپلود کند. پیشنهاد: کپی دیتابیس از assets به حافظه داخلی در اولین اجرا و باز کردن فقط‌خواندنی.
 - [ ] مرحله ۳: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md
