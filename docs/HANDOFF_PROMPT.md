@@ -45,3 +45,31 @@
 ۷. workflow نسخه release با امضا از Secrets.
 
 بعد از هر مرحله کوتاه گزارش بده چی انجام شد، لینک کامیت، و قدم بعدی.
+
+
+---
+
+## وضعیت فعلی / Current state (به‌روز: ۲۰۲۶-۱۲-۱۴، بعد از مرحله ۴٫۱)
+
+**انجام‌شده / Done:** مراحل ۱–۴ + بازطراحی بصری ۴٫۱. فهرست سوره‌ها (سرصفحه با عنوان و آمار، جزء، مکی/مدنی)، صفحه خواندن (نوار بالا با پیشرفت، سرلوح گره‌چینی مویی، گل هشت‌پر شماره آیه)، نگه داشتن روی آیه ← برگه روایات (کنترل بخش‌بندی منابع، روایت‌های شماره‌دار به سبک حاشیه‌نویسی)، حالت شب از سیستم، آیکون تطبیقی وکتوری. جزئیات و SHAها: `docs/PROGRESS.md`.
+
+**نقشه‌ی کد / Code map** (`app/src/main/java/ir/tafsirrivai/app/`):
+- `MainActivity.kt` — ناوبری state-based (`openSurah`)، `AnimatedContent` با لغزش RTL.
+- `QuranDb.kt` — SQLite از assets (`surahs()`, `ayahs()`, `narrations()`); `QuranMeta.kt` — `juzOf(surah, ayah)`.
+- `ui/theme/` — رنگ‌ها `TafsirTheme.colors.*`، سبک‌ها `TafsirTheme.type.*` (Vazirmatn رابط، Amiri Quran فقط قرآن، Noto Naskh Arabic روایات/نام سوره).
+- `ui/components/Ornament.kt` — `paperBackground()`, `khatamPath()`, `GirihBand`, `StarRule`, `RevelationGlyph`, `Hairline`; `Components.kt` — `AyahNumberMarker`, `ayahParagraph`, `Sarlowh`, `SurahNumberBadge`, `NarrationCard`, `toFaDigits/toFaGrouped`.
+- `ui/screens/` — `SurahListScreen`, `ReadingScreen` (+`ReadingTopBar`), `NarrationSheet` (+`SourceSegments`, `RangeNote`).
+- آیکون: `res/drawable/ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `drawable-v26/ic_launcher.xml` (adaptive), `drawable/ic_launcher.xml` (API 24–25).
+- اسکرین‌شات: Actions ← **screenshots** ← Run workflow؛ `tools/screenshots.sh` گره‌ها را با متن پیدا می‌کند (اگر برچسب‌ها عوض شد، selectorها را به‌روز کن).
+
+**قوانین زبان طراحی / Design rules (ثابت):** کاغذ `#F3ECDD`، جوهر `#1C2433`، فقط یک تأکید شنگرفی `#B4331F`؛ شب `#1B1A18` / `#E8DFCB` / `#E2735A`. بدون سبز/طلایی، بدون سایه‌ی سنگین، بدون قاب و تذهیب شلوغ؛ تزئین فقط خط مویی گره‌چینی/خاتم با Canvas. کنتراست متن ≥ ۴٫۵:۱. متن قرآن و روایات هرگز تغییر نکند. بدون کتابخانه‌ی سنگین جدید؛ APK زیر ۲۵ مگ (اکنون ≈۱۷٫۴ مگ). ساخت فقط با GitHub Actions؛ کامیت کوچک از طریق REST API؛ هیچ فایلی بدون اجازه پاک نشود؛ بعد از هر کامیت `docs/PROGRESS.md` به‌روز شود. هیچ‌چیز هنوز روی گوشی واقعی آزمایش نشده — ادعا نکن.
+
+**قدم‌های بعدی / Next steps:**
+1. **مرحله ۴٫۵ — ترجمه‌های فارسی با ذکر منبع:**
+   - «ترجمه تفسیر روایی البرهان» (ناظمیان، گنجیان، خورشا): https://www.ghaemiyeh.com/show-book/502511
+   - ترجمه تفسیر قمی (جابر رضوانی): https://ghaemiyeh.com/fa/library/front/507274
+   - اسکریپت جدا در `tools/` (هم‌ترازی روایت فارسی با روایت عربی + تست)، جدول جدید در دیتابیس (مثلاً `narration_translation(narration_id, source_id, text)`)، نمایش زیر متن عربی در `NarrationCard` با برچسب منبع ترجمه، و ذکر صریح مترجم/ناشر در صفحه‌ی منابع. چالش‌ها و حق نشر: `docs/DATA_SOURCES.md` و بخش «کارهای بعدی» در PROGRESS.
+2. **مرحله ۵:** صفحه «منابع» (Tanzil، altafsir/آل‌البیت، ThaqalaynTafsirData، مترجمان، مجوز فونت‌ها از `assets/licenses`)؛ تنظیمات: حالت شب (سیستم/روز/شب → پارامتر `darkTheme` در `TafsirRivaiTheme`) و اندازه قلم (`LocalTafsirType` مقیاس‌شده + مقیاس Placeholder در `ayahParagraph`)؛ نشانک آیه؛ ادامه از آخرین آیه (ذخیره در SharedPreferences، بدون DataStore سنگین).
+3. مرحله ۶ جستجو (FTS4)، مرحله ۷ release امضاشده با Secrets.
+
+**English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics). Steps 1–4 and the 4.1 visual redesign are done and verified only by CI builds and emulator screenshots (not on a physical phone). Next: step 4.5 Persian translations (Ghaemiyeh links above, with attribution), then step 5 (sources screen, night-mode/font-size settings, bookmarks, resume last ayah). Keep the "modern manuscript" design language and all rules above.
