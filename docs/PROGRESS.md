@@ -77,7 +77,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - [ ] **مرحله ۳: تم و تایپوگرافی** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
   - فونت‌ها در `res/font` + مجوزها در `assets/licenses` + `tools/subset_fonts.py` (جزئیات در DATA_SOURCES.md) — کامیت 06c35c1
   - `ui/theme/Color.kt`، `Type.kt`، `Theme.kt` + `res/values-night` (کاغذ زغالی هنگام شروع) — کامیت dfc85be
-  - `ui/components/Components.kt`: `AyahNumberMarker`، `ayahParagraph` (شماره inline)، `NarrationDot`، `ThinRule`، `SurahHeader`، `SectionLabel`، `NarrationCard`، `toFaDigits` — کامیت کامپوننت‌ها
+  - `ui/components/Components.kt`: `AyahNumberMarker`، `ayahParagraph` (شماره inline)، `NarrationDot`، `ThinRule`، `SurahHeader`، `SectionLabel`، `NarrationCard`، `toFaDigits` — کامیت ae3ba06
+  - صفحه‌ی موقت `StylePreviewScreen` در `MainActivity` (نام سوره فاتحه، آیات ۱–۷ از دیتابیس با شماره inline، یک روایت نمونه برای آیه ۲ با حاشیه شنگرفی، راهنمای نشانه‌ها، آمار دیتابیس) + `QuranDb.sample()` — کامیت پیش‌نمایش
 
 ## کارهای بعدی
 - [ ] **مرحله ۳ (بعدی)**: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md (فونت‌ها Vazirmatn / Amiri Quran / نسخ آزاد در `res/font`، تم کاغذی/شب، رنگ شنگرفی). رنگ‌های موقت `Paper/Ink/Vermilion` در `MainActivity.kt` فقط جای‌نگهدارند.

@@ -84,4 +84,54 @@ object QuranDb {
             ftsOk = fts,
         )
     }
+
+    /** داده‌ی نمونه برای صفحه‌ی پیش‌نمایش سبک‌ها (مرحله ۳). */
+    data class SampleAyah(val number: Int, val text: String, val narrationCount: Int)
+    data class SampleNarration(
+        val sourceFa: String, val sourceName: String?, val marker: String?, val isnad: String, val matn: String,
+    )
+    data class Sample(
+        val surahName: String, val surahNameFa: String, val revelation: String, val ayahCount: Int,
+        val ayahs: List<SampleAyah>, val narration: SampleNarration?,
+    )
+
+    fun sample(context: Context, surahId: Int = 1, narrationAyahId: Int = 2): Sample {
+        val d = get(context)
+        val (name, nameFa, rev, count) = d.rawQuery(
+            "SELECT name_ar, name_fa, revelation, ayah_count FROM surah WHERE id = ?", arrayOf(surahId.toString()),
+        ).use { c ->
+            c.moveToFirst()
+            listOf(c.getString(0), c.getString(1), c.getString(2), c.getInt(3).toString())
+        }
+        val ayahs = d.rawQuery(
+            "SELECT number, text, narration_count FROM ayah WHERE surah_id = ? ORDER BY number LIMIT 7",
+            arrayOf(surahId.toString()),
+        ).use { c ->
+            buildList { while (c.moveToNext()) add(SampleAyah(c.getInt(0), c.getString(1), c.getInt(2))) }
+        }
+        val narration = d.rawQuery(
+            """SELECT s.name_fa, n.source_name, n.marker, n.text, n.isnad_len
+               FROM narration n
+               JOIN tafsir_block b ON b.id = n.block_id
+               JOIN ayah_block ab ON ab.block_id = b.id
+               JOIN tafsir_source s ON s.id = b.source_id
+               WHERE ab.ayah_id = ? AND n.kind = 'narration' AND n.isnad_len > 0
+               ORDER BY b.source_id, n.seq LIMIT 1""",
+            arrayOf(narrationAyahId.toString()),
+        ).use { c ->
+            if (!c.moveToFirst()) null else {
+                val text = c.getString(3)
+                // isnad_len در پایتون بر حسب code point است؛ متن عربی در BMP است پس با UTF-16 برابر است.
+                val cut = c.getInt(4).coerceIn(0, text.length)
+                SampleNarration(
+                    sourceFa = c.getString(0),
+                    sourceName = c.getString(1),
+                    marker = c.getString(2),
+                    isnad = text.substring(0, cut).trim(),
+                    matn = text.substring(cut).trim(),
+                )
+            }
+        }
+        return Sample(name, nameFa, rev, count.toInt(), ayahs, narration)
+    }
 }
