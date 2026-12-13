@@ -74,15 +74,25 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - `android.yml` روی push به main (به‌جز تغییرات فقط docs/md)، PR و دستی اجرا می‌شود.
 - release: `isMinifyEnabled`/`isShrinkResources` در `app/build.gradle.kts` فعال است ولی هنوز بیلد نشده (مرحله ۷).
 
-- [ ] **مرحله ۳: تم و تایپوگرافی** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
+- [x] **مرحله ۳: تم و تایپوگرافی «نسخهٔ خطی مدرن»** (۲۰۲۶-۱۲-۱۴)
   - فونت‌ها در `res/font` + مجوزها در `assets/licenses` + `tools/subset_fonts.py` (جزئیات در DATA_SOURCES.md) — کامیت 06c35c1
   - `ui/theme/Color.kt`، `Type.kt`، `Theme.kt` + `res/values-night` (کاغذ زغالی هنگام شروع) — کامیت dfc85be
   - `ui/components/Components.kt`: `AyahNumberMarker`، `ayahParagraph` (شماره inline)، `NarrationDot`، `ThinRule`، `SurahHeader`، `SectionLabel`، `NarrationCard`، `toFaDigits` — کامیت ae3ba06
-  - صفحه‌ی موقت `StylePreviewScreen` در `MainActivity` (نام سوره فاتحه، آیات ۱–۷ از دیتابیس با شماره inline، یک روایت نمونه برای آیه ۲ با حاشیه شنگرفی، راهنمای نشانه‌ها، آمار دیتابیس) + `QuranDb.sample()` — کامیت پیش‌نمایش
+  - صفحه‌ی موقت `StylePreviewScreen` در `MainActivity` (نام سوره فاتحه، آیات ۱–۷ از دیتابیس با شماره inline، یک روایت نمونه برای آیه ۲ با حاشیه شنگرفی، راهنمای نشانه‌ها، آمار دیتابیس) + `QuranDb.sample()` — کامیت 7110e07
+
+### مرحله ۳ — جزئیات
+- اجرای موفق workflow `android` روی 7110e07: https://github.com/Aboumansour111/tafsir-rivai-android/actions/runs/49167156809 (همه‌ی اجراهای کامیت‌های مرحله ۳ موفق، بدون هشدار Kotlin).
+- حجم debug APK: ‏18,155,306 بایت (۱۷٫۳ مگ)؛ نسبت به مرحله ۲ (17,762,173) حدود **+۳۹۳ کیلوبایت**: فونت‌ها فشرده ≈ ۳۵۲ کیلوبایت (خام ۶۵۷)، بقیه کد. فونت‌ها: جدول DATA_SOURCES.md.
+- پکیج‌ها: `ir.tafsirrivai.app.ui.theme` (Color/Type/Theme) و `ir.tafsirrivai.app.ui.components`.
+- استفاده: همه‌ی صفحه‌ها داخل `TafsirRivaiTheme { … }` (RTL و رنگ محتوا را هم تنظیم می‌کند). رنگ‌ها: `TafsirTheme.colors.{paper, paperRaised, paperSunken, ink, inkSoft, inkFaint, rule, vermilion, vermilionWash}`؛ سبک‌ها: `TafsirTheme.type.{surahTitle, surahMeta, ayah, ayahNumber, isnad, matn, narrationSource, narrationMarker, sectionLabel}`؛ Typography متریال همه Vazirmatn. ColorScheme متریال از همین رنگ‌ها ساخته شده (primary=شنگرفی، surfaceTint شفاف ⇒ tonal elevation بی‌اثر؛ secondary/tertiary جوهری؛ بدون سبز/طلایی).
+- رنگ‌ها (روز): کاغذ `#F3ECDD`، جوهر `#1C2433`، شنگرفی `#B4331F`، خط `#D6CAB1`. (شب): کاغذ زغالی `#1B1A18`، جوهر کرم `#E8DFCB`، شنگرفی روشن‌تر `#E2735A`، خط `#3B3833`. کنتراست روی کاغذ: جوهر ۱۳٫۲، سند (inkSoft) ۶٫۲/۸٫۵، شنگرفی ۵٫۲/۵٫۷، inkFaint ۳٫۳/۴٫۸ (فقط برای برچسب‌های کوچک غیرضروری).
+- اندازه‌ها: نام سوره Noto Naskh 600 ‏56sp؛ آیه Amiri Quran ‏26sp با فاصله خط 58sp؛ سند Noto Naskh 400 ‏15sp (inkSoft)؛ متن حدیث Noto Naskh 600 ‏19sp (ink)؛ رابط Vazirmatn.
+- کامپوننت‌ها: `AyahNumberMarker(number, hasNarrations)` = دایره‌ی نازک شنگرفی با رقم فارسی و نقطه‌ی کوچک بالای آن اگر آیه روایت دارد (نشانگر «اینجا نگه دار»)؛ `ayahParagraph(List<AyahLine>)` متن پیوسته با شماره inline (برای صفحه خواندن مرحله ۴، با `Text(text, inlineContent=…)`)؛ `NarrationCard(source, marker, isnad, matn)` بدون زمینه و سایه، فقط حاشیه‌ی ۲dp شنگرفی سمت راست؛ `ThinRule` (حداقل ۱ پیکسل)؛ `NarrationDot`؛ `SurahHeader`؛ `SectionLabel`.
+- حالت شب فعلاً از سیستم پیروی می‌کند (`isSystemInDarkTheme`)؛ پارامتر `darkTheme` برای تنظیمات مرحله ۵ آماده است. `res/values-night` جلوی فلش سفید هنگام شروع را می‌گیرد.
+- **محدودیت‌ها / بررسی‌نشده‌ها**: اجرای واقعی روی دستگاه/شبیه‌ساز و اسکرین‌شات انجام نشده (فقط بیلد CI و بررسی محتوای APK). جای‌گیری شماره inline (`Placeholder` با اندازه‌ی ثابت sp) و فاصله خط Amiri Quran باید روی دستگاه دیده و در صورت نیاز تنظیم شود. اندازه قلم کاربر (مرحله ۵) هنوز به `TafsirType` وصل نیست (باید `LocalTafsirType` را با نسخه‌ی مقیاس‌شده فراهم کرد و اندازه‌ی Placeholder را هم مقیاس داد). `isnad_len` بر حسب code point پایتون است و در Kotlin با UTF-16 بریده می‌شود (برای متن عربی BMP یکسان است؛ `coerceIn` برای ایمنی). آیکون اپ هنوز پیش‌فرض است.
 
 ## کارهای بعدی
-- [ ] **مرحله ۳ (بعدی)**: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md (فونت‌ها Vazirmatn / Amiri Quran / نسخ آزاد در `res/font`، تم کاغذی/شب، رنگ شنگرفی). رنگ‌های موقت `Paper/Ink/Vermilion` در `MainActivity.kt` فقط جای‌نگهدارند.
-- [ ] مرحله ۴: فهرست سوره‌ها، صفحه خواندن سوره، نگه داشتن انگشت روی آیه ← برگه روایات
+- [ ] **مرحله ۴ (بعدی)**: فهرست سوره‌ها، صفحه خواندن سوره، نگه داشتن انگشت روی آیه ← برگه روایات. از کامپوننت‌های مرحله ۳ استفاده شود و `StylePreviewScreen` جایگزین شود (فایل پاک نشود؛ فقط محتوا عوض شود). آیکون اختصاصی هم می‌تواند اینجا یا مرحله ۵ بیاید.
 - [ ] مرحله ۵: صفحه منابع و مجوزها، حالت شب، اندازه قلم، نشانک، ادامه از آخرین آیه
 - [ ] مرحله ۶: جستجو در آیات و روایات (به هشدار FTS5 بالا توجه شود)
 - [ ] مرحله ۷: نسخه release و امضا (keystore فقط در Secrets)
