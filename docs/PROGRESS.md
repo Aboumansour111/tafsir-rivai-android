@@ -12,6 +12,7 @@
 ## انجام شده
 - [x] ساخت مخزن و مستندات اولیه
 - [~] مرحله ۱ (در حال انجام): `tools/build_db.py` نوشته شد (فقط کتابخانه استاندارد پایتون، SQLite + FTS5). `.gitignore` برای `tools/.cache/` و `quran.db` اضافه شد.
+- [~] تست `tools/test_build_db.py` اضافه شد (۱۱۴ سوره، ۶۲۳۶ آیه، اتصال همه‌ی blockها، شمار روایات هر منبع، حجم دیتابیس).
 
 ## کارهای بعدی
 - [ ] اسکریپت `tools/build_db.py`: دانلود Tanzil + JSONهای تفسیر، پاک‌سازی HTML، ساخت `quran.db` (جدول‌های surah, ayah, tafsir_source, tafsir_block, ayah_block) با FTS برای جستجو

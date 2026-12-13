@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Check a quran.db built by tools/build_db.py (stdlib only).
+
+Usage: python3 tools/test_build_db.py [DB] [--cache DIR]
+Exit code 0 = all checks passed. Prints stats (sizes, counts).
+"""
+import argparse
+import gzip
+import json
+import os
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_db  # noqa: E402
+
+failures = []
+
+
+def check(cond, msg):
+    print(("  ok   " if cond else "  FAIL ") + msg)
+    if not cond:
+        failures.append(msg)
+
+
+def one(db, sql, *args):
+    return db.execute(sql, args).fetchone()[0]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("db", nargs="?", default=build_db.DEFAULT_OUT)
+    ap.add_argument("--cache", default=build_db.DEFAULT_CACHE)
+    a = ap.parse_args(argv)
+    db = sqlite3.connect(a.db)
+
+    print("structure:")
+    # contentless FTS4 tables cannot be validated by integrity_check (SQLite limitation)
+    ic = [r[0] for r in db.execute("PRAGMA integrity_check")
+          if not r[0].startswith("unable to validate the inverted index for FTS4")]
+    check(ic in (["ok"], []), "integrity_check")
+    check(one(db, "SELECT COUNT(*) FROM surah") == 114, "exactly 114 surahs")
+    check(one(db, "SELECT COUNT(*) FROM ayah") == 6236, "exactly 6236 ayahs")
+    check(one(db, "SELECT SUM(ayah_count) FROM surah") == 6236, "sum(surah.ayah_count) = 6236")
+    check(one(db, """SELECT COUNT(*) FROM surah s WHERE ayah_count !=
+                     (SELECT COUNT(*) FROM ayah a WHERE a.surah_id=s.id)""") == 0,
+          "ayah rows per surah match metadata")
+    check(one(db, """SELECT COUNT(*) FROM surah s JOIN ayah a ON a.id=s.first_ayah_id
+                     WHERE a.surah_id!=s.id OR a.number!=1""") == 0, "surah.first_ayah_id correct")
+    check(one(db, "SELECT COUNT(*) FROM surah WHERE revelation NOT IN ('meccan','medinan')") == 0,
+          "revelation is meccan/medinan")
+    check(one(db, "SELECT COUNT(*) FROM surah WHERE bismillah_prefixed=1") == 112,
+          "112 surahs with basmala in ayah 1 text (not 1, 9)")
+
+    print("ayah_block / tafsir_block:")
+    check(one(db, """SELECT COUNT(*) FROM ayah_block ab LEFT JOIN ayah a ON a.id=ab.ayah_id
+                     WHERE a.id IS NULL""") == 0, "every ayah_block.ayah_id is a valid ayah")
+    check(one(db, """SELECT COUNT(*) FROM ayah_block ab LEFT JOIN tafsir_block b ON b.id=ab.block_id
+                     WHERE b.id IS NULL""") == 0, "every ayah_block.block_id is a valid block")
+    check(one(db, """SELECT COUNT(*) FROM tafsir_block b WHERE NOT EXISTS
+                     (SELECT 1 FROM ayah_block ab WHERE ab.block_id=b.id)""") == 0,
+          "every tafsir_block is referenced by >=1 ayah")
+    check(one(db, """SELECT COUNT(*) FROM ayah_block ab JOIN ayah a ON a.id=ab.ayah_id
+                     JOIN tafsir_block b ON b.id=ab.block_id
+                     WHERE a.surah_id!=b.surah_id OR a.number<b.ayah_from OR a.number>b.ayah_to""") == 0,
+          "ayah_block rows lie inside block surah and ayah_from..ayah_to")
+    check(one(db, """SELECT COUNT(*) FROM tafsir_block b WHERE NOT EXISTS
+                     (SELECT 1 FROM narration n WHERE n.block_id=b.id)""") == 0,
+          "every block has >=1 narration row")
+    check(one(db, """SELECT COUNT(*) FROM narration n LEFT JOIN tafsir_block b ON b.id=n.block_id
+                     WHERE b.id IS NULL""") == 0, "every narration points to a valid block")
+    check(one(db, "SELECT COUNT(*) FROM narration WHERE TRIM(text)='' OR text LIKE '%<p%' OR text LIKE '%</%'") == 0,
+          "no empty narration / no leftover HTML")
+    check(one(db, "SELECT COUNT(*) FROM narration WHERE isnad_len<0 OR isnad_len>LENGTH(text)") == 0,
+          "isnad_len within text")
+
+    print("against source JSON (cache):")
+    blocks = {(r[0], r[1], r[2]): r[3] for r in db.execute(
+        "SELECT s.code,b.surah_id,b.block_index,b.id FROM tafsir_block b JOIN tafsir_source s ON s.id=b.source_id")}
+    links = set(db.execute("SELECT ayah_id, block_id FROM ayah_block"))
+    aid = {(r[0], r[1]): r[2] for r in db.execute("SELECT surah_id, number, id FROM ayah")}
+    missing_blocks = missing_links = empty = 0
+    for code, *_ in build_db.SOURCES:
+        for n in range(1, 115):
+            with open(os.path.join(a.cache, code, f"{n}.json"), encoding="utf-8") as f:
+                d = json.load(f)
+            for bi, h in enumerate(d["blocks"]):
+                if not build_db.block_paragraphs(h):
+                    empty += 1
+                elif (code, n, bi) not in blocks:
+                    missing_blocks += 1
+            for r in d["ayahs"]:
+                bid = blocks.get((code, n, r["block"]))
+                if bid is not None and (aid[(n, r["ayah"])], bid) not in links:
+                    missing_links += 1
+    check(missing_blocks == 0, f"every non-empty JSON block is in DB (empty skipped: {empty})")
+    check(missing_links == 0, "every JSON ayah->block reference is in ayah_block")
+
+    print("search (FTS):")
+    q = build_db.normalize_search("الحمد لله رب العالمين")
+    check(2 in [r[0] for r in db.execute(
+        "SELECT rowid FROM ayah_fts WHERE ayah_fts MATCH ?", (f'"{q}"',))], "ayah_fts finds 1:2")
+    check(one(db, "SELECT COUNT(*) FROM narration_fts WHERE narration_fts MATCH ?",
+              build_db.normalize_search("العياشي")) > 100, "narration_fts finds «العياشي»")
+
+    print("per source:")
+    for sid, code, cnt in db.execute("SELECT id, code, narration_count FROM tafsir_source ORDER BY id").fetchall():
+        nb = one(db, "SELECT COUNT(*) FROM tafsir_block WHERE source_id=?", sid)
+        rows = one(db, "SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id WHERE source_id=?", sid)
+        head = one(db, "SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id WHERE source_id=? AND kind='heading'", sid)
+        numd = one(db, "SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id WHERE source_id=? AND marker IS NOT NULL", sid)
+        srcn = one(db, "SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id WHERE source_id=? AND source_name IS NOT NULL", sid)
+        isn = one(db, "SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id WHERE source_id=? AND isnad_len>0", sid)
+        zero = one(db, "SELECT COUNT(*) FROM tafsir_block WHERE source_id=? AND narration_count=0", sid)
+        ayc = one(db, "SELECT COUNT(DISTINCT ab.ayah_id) FROM ayah_block ab JOIN tafsir_block b ON b.id=ab.block_id WHERE source_id=?", sid)
+        print(f"  {code}: blocks={nb} narrations={cnt} headings={head} numbered={numd} "
+              f"with_source={srcn} isnad_detected={isn} heading_only_blocks={zero} ayahs_covered={ayc}")
+        check(cnt > 0 and cnt == rows - head, f"{code}: narration_count consistent")
+    check(one(db, "SELECT SUM(narration_count) FROM surah") ==
+          one(db, "SELECT SUM(narration_count) FROM tafsir_source"), "surah.narration_count sums match")
+
+    db.close()
+    size = os.path.getsize(a.db)
+    with open(a.db, "rb") as f:
+        gz = len(gzip.compress(f.read(), 9))
+    print(f"stats: db_size={size} bytes ({size/1048576:.1f} MiB), gzip -9={gz} bytes ({gz/1048576:.1f} MiB)")
+    if failures:
+        print(f"FAILED: {len(failures)} check(s)")
+        return 1
+    print("ALL CHECKS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
