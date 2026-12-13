@@ -1,2 +1,12 @@
-# tafsir-rivai-android
-Persian Android app: Quran with per-ayah Shia narrative tafsir (al-Burhan, al-Qummi, ...). Non-commercial, no ads.
+# تفسیر روایی (نام موقت)
+
+اپ اندروید فارسی: متن کامل قرآن، و با نگه داشتن انگشت روی هر آیه، روایات اهل بیت (ع) درباره همان آیه از تفاسیر روایی.
+
+- کاملاً غیرتجاری، بدون تبلیغ، بدون پرداخت درون‌برنامه‌ای
+- آفلاین
+- نسخه اول: البرهان فی تفسیر القرآن (سید هاشم بحرانی) و تفسیر قمی
+- بعداً: نور الثقلین، عیاشی، فرات کوفی، کنز الدقائق و …
+
+وضعیت فعلی و برنامه: [docs/PROGRESS.md](docs/PROGRESS.md)
+منابع داده و مجوزها: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
+ادامه کار با هوش مصنوعی دیگر: [docs/HANDOFF_PROMPT.md](docs/HANDOFF_PROMPT.md)
