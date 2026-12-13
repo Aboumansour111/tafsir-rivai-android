@@ -2,6 +2,9 @@
 
 ## متن قرآن
 - Tanzil.net، رسم عثمانی (Uthmani). شرط مجوز: متن بدون تغییر، ذکر منبع و لینک tanzil.net داخل اپ.
+  - دریافت (استفاده‌شده در `tools/build_db.py`): `https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true` (قالب `سوره|آیه|متن`، خطوط `#` انتهای فایل متن مجوز است).
+  - برای ایندکس جستجو (نه نمایش): `quranType=simple-clean` از همان آدرس.
+  - اطلاعات سوره‌ها: `https://tanzil.net/res/text/metadata/quran-data.xml` (نام عربی، تعداد آیات، مکی/مدنی، ترتیب نزول).
 
 ## تفاسیر (نسخه اول)
 - مخزن narmafraz/ThaqalaynTafsirData، پوشه‌های `ar.burhan` و `ar.qummi`
