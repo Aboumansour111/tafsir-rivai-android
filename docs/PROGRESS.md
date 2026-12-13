@@ -55,7 +55,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - نام فارسی سوره‌ها در خود اسکریپت (`NAMES_FA`) است؛ نام عربی، تعداد آیات، مکی/مدنی از `quran-data.xml` Tanzil.
 
 - [ ] **مرحله ۲: اسکلت Compose + بیلد debug APK** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
-  - Gradle wrapper 8.11.1 (jar رسمی، sha256 بررسی‌شده) + تنظیمات ریشه Gradle (Kotlin DSL + version catalog `gradle/libs.versions.toml`) — کامیت COMMIT1
+  - Gradle wrapper 8.11.1 (jar رسمی، sha256 بررسی‌شده) + تنظیمات ریشه Gradle (Kotlin DSL + version catalog `gradle/libs.versions.toml`) — کامیت b866abb
+  - ماژول `app` (پکیج `ir.tafsirrivai.app`)، `MainActivity` با صفحه موقت فارسی RTL که `quran.db` را از assets باز می‌کند و تعداد سوره/آیه/روایت را نشان می‌دهد؛ `QuranDb.kt` — کامیت COMMIT2
 
 ## کارهای بعدی
 - [ ] **مرحله ۲ (بعدی)**: اسکلت پروژه Compose (Kotlin، minSdk 24، targetSdk 35، RTL) + گسترش همین workflow (`build-db.yml` یا workflow جدید) که اول `tools/build_db.py` و `tools/test_build_db.py` را اجرا کند، `quran.db` را در `app/src/main/assets/` بگذارد، و debug APK را به‌عنوان artifact آپلود کند. پیشنهاد: کپی دیتابیس از assets به حافظه داخلی در اولین اجرا و باز کردن فقط‌خواندنی.
