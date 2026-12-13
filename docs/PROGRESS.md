@@ -75,7 +75,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - release: `isMinifyEnabled`/`isShrinkResources` در `app/build.gradle.kts` فعال است ولی هنوز بیلد نشده (مرحله ۷).
 
 - [ ] **مرحله ۳: تم و تایپوگرافی** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
-  - فونت‌ها در `res/font` + مجوزها در `assets/licenses` + `tools/subset_fonts.py` (جزئیات در DATA_SOURCES.md) — کامیت فونت‌ها
+  - فونت‌ها در `res/font` + مجوزها در `assets/licenses` + `tools/subset_fonts.py` (جزئیات در DATA_SOURCES.md) — کامیت 06c35c1
+  - `ui/theme/Color.kt`، `Type.kt`، `Theme.kt` + `res/values-night` (کاغذ زغالی هنگام شروع) — کامیت تم
 
 ## کارهای بعدی
 - [ ] **مرحله ۳ (بعدی)**: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md (فونت‌ها Vazirmatn / Amiri Quran / نسخ آزاد در `res/font`، تم کاغذی/شب، رنگ شنگرفی). رنگ‌های موقت `Paper/Ink/Vermilion` در `MainActivity.kt` فقط جای‌نگهدارند.
