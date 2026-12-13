@@ -54,14 +54,28 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - **هشدار FTS5**: SQLite داخلی اندروید روی بسیاری از نسخه‌ها FTS5 ندارد (FTS3/4 دارد). در مرحله ۶ یا از کتابخانه `io.requery:sqlite-android` استفاده شود، یا دیتابیس با `--fts 4` ساخته شود (اسکریپت پشتیبانی می‌کند و تست با هر دو پاس می‌شود).
 - نام فارسی سوره‌ها در خود اسکریپت (`NAMES_FA`) است؛ نام عربی، تعداد آیات، مکی/مدنی از `quran-data.xml` Tanzil.
 
-- [ ] **مرحله ۲: اسکلت Compose + بیلد debug APK** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
+- [x] **مرحله ۲: اسکلت Compose + بیلد debug APK** (۲۰۲۶-۱۲-۱۴)
   - Gradle wrapper 8.11.1 (jar رسمی، sha256 بررسی‌شده) + تنظیمات ریشه Gradle (Kotlin DSL + version catalog `gradle/libs.versions.toml`) — کامیت b866abb
   - ماژول `app` (پکیج `ir.tafsirrivai.app`)، `MainActivity` با صفحه موقت فارسی RTL که `quran.db` را از assets باز می‌کند و تعداد سوره/آیه/روایت را نشان می‌دهد؛ `QuranDb.kt` — کامیت ca65f9b
-  - `.github/workflows/android.yml`: ساخت `quran.db` با `--fts 4` + تست، JDK 17، `gradle/actions/setup-gradle@v4`، `assembleDebug`، آپلود artifact `app-debug` — کامیت COMMIT3
+  - `.github/workflows/android.yml`: ساخت `quran.db` با `--fts 4` + تست، JDK 17، `gradle/actions/setup-gradle@v4`، `assembleDebug`، آپلود artifact `app-debug` — کامیت 6553c44
+
+### مرحله ۲ — جزئیات
+- اجرای موفق workflow `android`: https://github.com/Aboumansour111/tafsir-rivai-android/actions/runs/49165979259 (اولین تلاش موفق؛ artifact به نام `app-debug` شامل `app-debug.apk` و `build-stats.json`).
+- حجم debug APK: ‏17,762,173 بایت (۱۶٫۹ مگ). سهم‌ها (فشرده داخل APK): `assets/quran.db` ‏8,688,846 بایت (خام 22,888,448 با FTS4)، dexها حدود ۸٫۹ مگ (debug، بدون R8). انتظار release با R8/shrinkResources: حدود ۱۰–۱۱ مگ.
+- بررسی APK: `assets/quran.db` داخل APK است (Deflate)؛ استخراج و باز کردن آن: ۱۱۴ سوره، ۶۲۳۶ آیه، `ayah_fts` از نوع fts4. اجرای واقعی روی دستگاه/شبیه‌ساز هنوز انجام نشده.
+- نسخه‌ها (`gradle/libs.versions.toml`): AGP 8.7.3، Gradle 8.11.1، Kotlin 2.0.21 (+ پلاگین compose)، Compose BOM 2024.12.01، activity-compose 1.9.3. وابستگی‌ها فقط: activity-compose، compose ui/foundation/material3 (+ ui-tooling فقط debug). بدون AppCompat و core-ktx.
+- پکیج و applicationId: `ir.tafsirrivai.app`؛ versionCode=1، versionName=0.1.0؛ compileSdk/targetSdk 35، minSdk 24؛ JDK 17.
+- RTL: `android:supportsRtl="true"`، `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl)` در `MainActivity`، `res/xml/locales_config.xml` (fa) و `resourceConfigurations += "fa"` (منابع زبان‌های دیگر کتابخانه‌ها حذف می‌شود). رشته‌های فارسی در `res/values/` پیش‌فرض. اعداد با `NumberFormat` لوکال fa (ارقام فارسی).
+- تم XML: `android:Theme.Material.Light.NoActionBar` با پس‌زمینه کاغذی (`@color/paper`)؛ آیکون فعلاً آیکون پیش‌فرض سیستم (در مرحله ۳/۵ آیکون اختصاصی).
+- بدون مجوز INTERNET یا هر مجوز دیگر. `dependenciesInfo` خاموش (بلاک متادیتای گوگل‌پلی داخل APK نیست).
+- `QuranDb.kt`: کپی `assets/quran.db` به `databases/quran.db` در اولین اجرا یا هر بار که `PackageInfo.lastUpdateTime` عوض شود (هر نصب/آپدیت APK)؛ کپی اتمیک با فایل `.tmp`؛ باز کردن با `OPEN_READONLY | NO_LOCALIZED_COLLATORS` و `android.database.sqlite` معمولی. تابع `stats()` شمارش‌ها و یک MATCH آزمایشی روی `ayah_fts` را برمی‌گرداند (صفحه موقت نشان می‌دهد FTS در دسترس است یا نه).
+- **دیتابیس داخل APK با `--fts 4` ساخته می‌شود** (در `android.yml`)، چون SQLite داخلی اندروید FTS5 ندارد. `build-db.yml` (FTS5) دست نخورده باقی مانده؛ فقط artifact دیتابیس می‌سازد. در مرحله ۶ تصمیم نهایی FTS گرفته شود.
+- Gradle wrapper: jar رسمی 8.11.1 (sha256 `2db75c40…8448046` برابر با services.gradle.org)، `distributionSha256Sum` در `gradle-wrapper.properties`؛ `setup-gradle@v4` checksum wrapper را هم تأیید می‌کند. `gradlew` با mode 100755 کامیت شده.
+- `android.yml` روی push به main (به‌جز تغییرات فقط docs/md)، PR و دستی اجرا می‌شود.
+- release: `isMinifyEnabled`/`isShrinkResources` در `app/build.gradle.kts` فعال است ولی هنوز بیلد نشده (مرحله ۷).
 
 ## کارهای بعدی
-- [ ] **مرحله ۲ (بعدی)**: اسکلت پروژه Compose (Kotlin، minSdk 24، targetSdk 35، RTL) + گسترش همین workflow (`build-db.yml` یا workflow جدید) که اول `tools/build_db.py` و `tools/test_build_db.py` را اجرا کند، `quran.db` را در `app/src/main/assets/` بگذارد، و debug APK را به‌عنوان artifact آپلود کند. پیشنهاد: کپی دیتابیس از assets به حافظه داخلی در اولین اجرا و باز کردن فقط‌خواندنی.
-- [ ] مرحله ۳: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md
+- [ ] **مرحله ۳ (بعدی)**: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md (فونت‌ها Vazirmatn / Amiri Quran / نسخ آزاد در `res/font`، تم کاغذی/شب، رنگ شنگرفی). رنگ‌های موقت `Paper/Ink/Vermilion` در `MainActivity.kt` فقط جای‌نگهدارند.
 - [ ] مرحله ۴: فهرست سوره‌ها، صفحه خواندن سوره، نگه داشتن انگشت روی آیه ← برگه روایات
 - [ ] مرحله ۵: صفحه منابع و مجوزها، حالت شب، اندازه قلم، نشانک، ادامه از آخرین آیه
 - [ ] مرحله ۶: جستجو در آیات و روایات (به هشدار FTS5 بالا توجه شود)
