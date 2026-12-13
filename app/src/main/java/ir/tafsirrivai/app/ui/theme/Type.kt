@@ -44,6 +44,9 @@ data class TafsirType(
     val narrationSource: TextStyle, // نام منبع اولیه بالای کارت (العیاشی، …)
     val narrationMarker: TextStyle, // شماره اصلی روایت (۲۶۸/ [۱])
     val sectionLabel: TextStyle, // برچسب‌های کوچک بخش‌ها
+    val display: TextStyle,      // عنوان اپ در سرصفحه‌ی فهرست (حروف‌چینی خوشنویسانه با نسخ)
+    val barTitle: TextStyle,     // نام سوره در نوار بالا و ردیف فهرست
+    val statNumber: TextStyle,   // عددهای آمار سرصفحه
 )
 
 val DefaultTafsirType = TafsirType(
@@ -68,6 +71,15 @@ val DefaultTafsirType = TafsirType(
     narrationSource = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = 13.sp, lineHeight = 20.sp),
     narrationMarker = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 20.sp),
     sectionLabel = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
+    display = TextStyle(
+        fontFamily = NotoNaskhArabic, fontWeight = FontWeight.SemiBold,
+        fontSize = 50.sp, lineHeight = 78.sp, textDirection = TextDirection.Rtl, lineHeightStyle = Centered,
+    ),
+    barTitle = TextStyle(
+        fontFamily = NotoNaskhArabic, fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp, lineHeight = 30.sp, textDirection = TextDirection.Rtl, lineHeightStyle = Centered,
+    ),
+    statNumber = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = 17.sp, lineHeight = 24.sp),
 )
 
 /** Typography متریال: همه با Vazirmatn و فاصله‌ی خط بیشتر برای فارسی. */
