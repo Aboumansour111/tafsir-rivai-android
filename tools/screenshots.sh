@@ -33,7 +33,7 @@ adb shell input tap $X $Y
 sleep 4
 shot 02-reading
 # آیه‌ی ۲ بقره: «ذلك الكتاب لا ريب فيه…»
-read X Y < <(center_of "ذلك الكتب")
+read X Y < <(center_of "ذَٰلِكَ ٱلْكِتَٰبُ")
 adb shell input swipe $X $Y $X $Y 1200   # نگه داشتن انگشت
 sleep 4
 shot 03-narrations-sheet
