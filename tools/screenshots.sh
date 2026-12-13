@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # اسکرین‌شات واقعی از اپ روی شبیه‌ساز (فقط برای workflow «screenshots»). نیاز: adb، APK نصب‌شده.
-# خروجی: shots/01-surah-list.png، 02-reading.png، 03-narrations-sheet.png، 04-reading-night.png
+# خروجی: shots/01-surah-list.png، 02-reading.png، 03-narrations-sheet.png، 04-reading-night.png،
+#        05-narrations-sheet-night.png، 06-reading-scrolled-night.png، 07-surah-list-night.png
 set -euo pipefail
 PKG=ir.tafsirrivai.app
 OUT=${1:-shots}
@@ -42,3 +43,17 @@ sleep 3
 adb shell cmd uimode night yes
 sleep 6
 shot 04-reading-night
+read X Y < <(center_of "ذَٰلِكَ ٱلْكِتَٰبُ")
+adb shell input swipe $X $Y $X $Y 1200
+sleep 4
+shot 05-narrations-sheet-night
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell input swipe 540 1800 540 700 700  # اسکرول تا نوار بالا و پیشرفت دیده شود
+sleep 3
+shot 06-reading-scrolled-night
+adb shell input keyevent KEYCODE_BACK    # بازگشت به فهرست
+sleep 3
+adb shell input swipe 540 1800 540 900 700
+sleep 3
+shot 07-surah-list-night
