@@ -34,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -73,7 +74,11 @@ fun SurahListScreen(
     val totalNarrations = remember(surahs) { surahs.sumOf { it.narrationCount } }
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val ld = LocalLayoutDirection.current
-    val showBar by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    // نوار کوچک بالا وقتی عنوان سرصفحه از دید خارج شد (نه فقط بعد از کل سرصفحه).
+    val threshold = with(LocalDensity.current) { 210.dp.roundToPx() }
+    val showBar by remember(threshold) {
+        derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > threshold }
+    }
 
     Box(Modifier.fillMaxSize().paperBackground()) {
         LazyColumn(
@@ -97,6 +102,14 @@ fun SurahListScreen(
                 StarRule(Modifier.padding(top = 28.dp))
             }
         }
+        // محافظ نوار وضعیت: محتوا زیر ساعت و آیکون‌ها دیده نشود.
+        Box(
+            Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .height(insets.calculateTopPadding())
+                .paperBackground(vignette = false),
+        )
         AnimatedVisibility(
             visible = showBar,
             enter = fadeIn(tween(200)),
@@ -172,7 +185,7 @@ private fun Hero(surahCount: Int, ayahCount: Int, narrationCount: Int) {
             "فهرست سوره‌ها",
             style = t.sectionLabel,
             color = c.vermilion,
-            modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         )
     }
 }
