@@ -134,4 +134,98 @@ object QuranDb {
         }
         return Sample(name, nameFa, rev, count.toInt(), ayahs, narration)
     }
+    // ───────────── مرحله ۴: فهرست، صفحه خواندن، برگه روایات ─────────────
+    // همه‌ی این توابع کار دیسک انجام می‌دهند؛ فقط از Dispatchers.IO صدا زده شوند.
+
+    data class SurahInfo(
+        val id: Int,
+        val nameAr: String,
+        val nameFa: String,
+        val ayahCount: Int,
+        val meccan: Boolean,
+        val narrationCount: Int,
+        val bismillahPrefixed: Boolean,
+    )
+
+    fun surahs(context: Context): List<SurahInfo> =
+        get(context).rawQuery(
+            "SELECT id, name_ar, name_fa, ayah_count, revelation, narration_count, bismillah_prefixed FROM surah ORDER BY id",
+            null,
+        ).use { c ->
+            buildList(114) {
+                while (c.moveToNext()) add(
+                    SurahInfo(
+                        id = c.getInt(0), nameAr = c.getString(1), nameFa = c.getString(2), ayahCount = c.getInt(3),
+                        meccan = c.getString(4) == "meccan", narrationCount = c.getInt(5), bismillahPrefixed = c.getInt(6) == 1,
+                    ),
+                )
+            }
+        }
+
+    /** [id] شناسه‌ی سراسری آیه (۱..۶۲۳۶)، [number] شماره در سوره. */
+    data class AyahItem(val id: Int, val number: Int, val text: String, val narrationCount: Int)
+
+    fun ayahs(context: Context, surahId: Int): List<AyahItem> =
+        get(context).rawQuery(
+            "SELECT id, number, text, narration_count FROM ayah WHERE surah_id = ? ORDER BY number",
+            arrayOf(surahId.toString()),
+        ).use { c ->
+            buildList { while (c.moveToNext()) add(AyahItem(c.getInt(0), c.getInt(1), c.getString(2), c.getInt(3))) }
+        }
+
+    /** یک ردیف جدول narration؛ [isHeading] برای سرفصل‌های «قوله تعالی…» البرهان. */
+    data class NarrationItem(
+        val id: Long,
+        val isHeading: Boolean,
+        val marker: String?,
+        val sourceName: String?,
+        val isnad: String,
+        val matn: String,
+    )
+
+    /** روایات یک block؛ اگر [ayahFrom] != [ayahTo] روایات درباره‌ی بازه‌ای از آیات است (شماره‌ها در سوره). */
+    data class BlockNarrations(val blockId: Int, val ayahFrom: Int, val ayahTo: Int, val items: List<NarrationItem>)
+
+    /** روایات یک منبع برای یک آیه؛ [count] فقط روایت‌ها (بدون سرفصل). منبعِ بدون روایت هم با blocks خالی برمی‌گردد. */
+    data class SourceNarrations(val sourceId: Int, val nameFa: String, val count: Int, val blocks: List<BlockNarrations>)
+
+    fun narrations(context: Context, ayahId: Int): List<SourceNarrations> {
+        val d = get(context)
+        val sources = d.rawQuery("SELECT id, name_fa FROM tafsir_source ORDER BY id", null).use { c ->
+            buildList { while (c.moveToNext()) add(c.getInt(0) to c.getString(1)) }
+        }
+        // source_id → (block_id → block)
+        val bySource = LinkedHashMap<Int, LinkedHashMap<Int, Triple<Int, Int, MutableList<NarrationItem>>>>()
+        d.rawQuery(
+            """SELECT b.source_id, b.id, b.ayah_from, b.ayah_to, n.id, n.kind, n.marker, n.source_name, n.isnad_len, n.text
+               FROM ayah_block ab
+               JOIN tafsir_block b ON b.id = ab.block_id
+               JOIN narration n ON n.block_id = b.id
+               WHERE ab.ayah_id = ?
+               ORDER BY b.source_id, b.block_index, n.seq""",
+            arrayOf(ayahId.toString()),
+        ).use { c ->
+            while (c.moveToNext()) {
+                val blocks = bySource.getOrPut(c.getInt(0)) { LinkedHashMap() }
+                val block = blocks.getOrPut(c.getInt(1)) { Triple(c.getInt(2), c.getInt(3), ArrayList()) }
+                val text = c.getString(9) ?: ""
+                // isnad_len در پایتون بر حسب code point است؛ متن عربی در BMP است پس با UTF-16 برابر است.
+                val cut = c.getInt(8).coerceIn(0, text.length)
+                block.third.add(
+                    NarrationItem(
+                        id = c.getLong(4),
+                        isHeading = c.getString(5) == "heading",
+                        marker = c.getString(6),
+                        sourceName = c.getString(7),
+                        isnad = text.substring(0, cut).trim(),
+                        matn = text.substring(cut).trim(),
+                    ),
+                )
+            }
+        }
+        return sources.map { (id, name) ->
+            val blocks = bySource[id].orEmpty().map { (blockId, b) -> BlockNarrations(blockId, b.first, b.second, b.third) }
+            SourceNarrations(id, name, blocks.sumOf { b -> b.items.count { !it.isHeading } }, blocks)
+        }
+    }
 }
