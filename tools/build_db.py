@@ -1,0 +1,547 @@
+#!/usr/bin/env python3
+"""Build quran.db (SQLite) for the tafsir-rivai Android app.
+
+Python 3 standard library only.
+
+Sources (see docs/DATA_SOURCES.md):
+  * Quran text: Tanzil.net, Uthmani, unmodified (text is stored exactly as
+    downloaded; only the trailing '#' license comment lines are skipped).
+  * Surah metadata: Tanzil quran-data.xml.
+  * Tafsir: narmafraz/ThaqalaynTafsirData  ar.burhan / ar.qummi  (1..114).json
+
+Narration text is NOT edited or summarised: only HTML tags/entities are
+removed and whitespace is collapsed. Numbering markers such as «268/ [1]-»
+are moved from the text into their own column (`marker`) without loss.
+
+Usage:
+  python3 tools/build_db.py [OUTPUT] [--fts 5|4] [--cache DIR] [--offline]
+default OUTPUT = app/src/main/assets/quran.db
+"""
+import argparse
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "quran.db")
+DEFAULT_CACHE = os.path.join(ROOT, "tools", ".cache")
+
+TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
+                   "?quranType=uthmani&outType=txt-2&agree=true")
+TANZIL_CLEAN_URL = ("https://tanzil.net/pub/download/index.php"
+                    "?quranType=simple-clean&outType=txt-2&agree=true")
+TANZIL_META_URL = "https://tanzil.net/res/text/metadata/quran-data.xml"
+TAFSIR_URL = ("https://raw.githubusercontent.com/narmafraz/"
+              "ThaqalaynTafsirData/main/{edition}/{surah}.json")
+
+SOURCES = [
+    # code, name_ar, name_fa, author_fa, has_numbering
+    ("ar.burhan", "البرهان في تفسير القرآن", "البرهان",
+     "سید هاشم بحرانی", True),
+    ("ar.qummi", "تفسير القمي", "تفسیر قمی",
+     "علی بن ابراهیم قمی", False),
+]
+
+# Persian (common) surah names, index 1..114.
+NAMES_FA = (
+    "فاتحه بقره آل‌عمران نساء مائده انعام اعراف انفال توبه یونس هود یوسف رعد "
+    "ابراهیم حجر نحل اسراء کهف مریم طه انبیاء حج مؤمنون نور فرقان شعراء نمل "
+    "قصص عنکبوت روم لقمان سجده احزاب سبأ فاطر یس صافات ص زمر غافر فصلت شوری "
+    "زخرف دخان جاثیه احقاف محمد فتح حجرات ق ذاریات طور نجم قمر الرحمن واقعه "
+    "حدید مجادله حشر ممتحنه صف جمعه منافقون تغابن طلاق تحریم ملک قلم حاقه "
+    "معارج نوح جن مزمل مدثر قیامت انسان مرسلات نبأ نازعات عبس تکویر انفطار "
+    "مطففین انشقاق بروج طارق اعلی غاشیه فجر بلد شمس لیل ضحی شرح تین علق قدر "
+    "بینه زلزله عادیات قارعه تکاثر عصر همزه فیل قریش ماعون کوثر کافرون نصر "
+    "مسد اخلاص فلق ناس"
+).split()
+NAMES_FA = [n.replace("‌", "\u200c") for n in NAMES_FA]
+assert len(NAMES_FA) == 114, len(NAMES_FA)
+
+BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+
+# ---------------------------------------------------------------- download
+
+def fetch(url, path, offline=False, tries=3):
+    if os.path.exists(path) and os.path.getsize(path) > 0:
+        return path
+    if offline:
+        raise SystemExit("missing in cache (offline): " + path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "tafsir-rivai-build/1"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            if not data:
+                raise IOError("empty response")
+            tmp = path + ".part"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            os.replace(tmp, path)
+            return path
+        except Exception as e:  # noqa
+            last = e
+            time.sleep(2 * (i + 1))
+    raise SystemExit(f"download failed: {url}: {last}")
+
+
+def download_all(cache, offline):
+    fetch(TANZIL_TEXT_URL, os.path.join(cache, "quran-uthmani.txt"), offline)
+    fetch(TANZIL_CLEAN_URL, os.path.join(cache, "quran-simple-clean.txt"), offline)
+    fetch(TANZIL_META_URL, os.path.join(cache, "quran-data.xml"), offline)
+    jobs = [(TAFSIR_URL.format(edition=s[0], surah=n),
+             os.path.join(cache, s[0], f"{n}.json")) for s in SOURCES for n in range(1, 115)]
+    with ThreadPoolExecutor(16) as ex:
+        list(ex.map(lambda j: fetch(j[0], j[1], offline), jobs))
+
+# ---------------------------------------------------------------- text utils
+
+TAG_P = re.compile(r"<p\b[^>]*>(.*?)</p>", re.S | re.I)
+TAG_BR = re.compile(r"<br\s*/?>", re.I)
+TAG_ANY = re.compile(r"<[^>]+>")
+WS = re.compile(r"[ \t\r\f\v\u00a0]+")
+
+
+def clean_html_fragment(s):
+    s = TAG_BR.sub("\n", s)
+    s = TAG_ANY.sub("", s)
+    s = html.unescape(s)
+    lines = [WS.sub(" ", ln).strip() for ln in s.split("\n")]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def block_paragraphs(block_html):
+    ps = TAG_P.findall(block_html)
+    if not ps:
+        t = clean_html_fragment(block_html)
+        return [t] if t else []
+    out = []
+    for p in ps:
+        t = clean_html_fragment(p)
+        if t:
+            out.append(t)
+    return out
+
+
+_HARAKAT = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
+_NORM = str.maketrans({
+    "ٱ": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ٲ": "ا", "ٳ": "ا",
+    "ى": "ي", "ی": "ي", "ئ": "ي", "ک": "ك", "ؤ": "و", "ة": "ه", "ۀ": "ه",
+    "ء": "", "\u200c": " ",
+})
+
+
+def normalize_search(s):
+    """Normalisation used for the FTS index (search only, never displayed).
+    The app must apply the same function to the user's query."""
+    s = _HARAKAT.sub("", s)
+    s = s.translate(_NORM)
+    return WS.sub(" ", s).strip()
+
+# ---------------------------------------------------------------- narrations
+
+# optional ayah prefix «[243] » or «[27- 29] », then a numbering marker.
+_AYAH_PREFIX = r"(?:\[\s*\d+(?:\s*-\s*\d+)?\s*\]\s*)?"
+MARK_START = re.compile(
+    r"^" + _AYAH_PREFIX +
+    r"(?:(?P<g1>\d+)\s*/\s*\[\s*(?P<l1>\d+)\s*\]"      # 268/ [1]
+    r"|(?P<g2>\d+)\s*/\s*(?P<l2>\d*)\s*\]"            # 443/]   3/297]
+    r"|\[\s*(?P<l3>\d+)\s*\]"                          # [1]
+    r"|(?=-\s*\S))"                                     # «- محمد بن يعقوب:» (number missing)
+    r"\s*-\s*")
+# inside a paragraph only the canonical form is trusted
+MARK_MID = re.compile(
+    r"(?<=[\s\"”»}\].:])\s*" + _AYAH_PREFIX +
+    r"(?P<g1>\d+)\s*/\s*\[\s*(?P<l1>\d+)\s*\]\s*-\s*")
+
+_SRC_STRIP_PREFIX = re.compile(r"^(?:و\s*|ثم\s+)?(?:قال\s+)?")
+_INHERIT = re.compile(r"^(?:و\s*)?(?:عنه|عنهم)(?:\s+(?:أيضا|قال))?$")
+
+
+def _num(m):
+    g = m.groupdict()
+    gl = g.get("g1") or g.get("g2")
+    lc = g.get("l1") or g.get("l2") or g.get("l3")
+    return (int(gl) if gl else None, int(lc) if lc else None)
+
+
+def split_numbered(paragraphs):
+    """Return list of dicts {marker, num_global, num_local, text}."""
+    items = []
+    cur = None
+    for p in paragraphs:
+        pieces = []  # (marker_match or None, text)
+        m = MARK_START.match(p)
+        if m:
+            start_m, rest = m, p[m.end():]
+        else:
+            start_m, rest = None, p
+        # split further on canonical mid-paragraph markers
+        pos = 0
+        first_m = start_m
+        for mm in MARK_MID.finditer(rest):
+            pieces.append((first_m, rest[pos:mm.start()]))
+            first_m, pos = mm, mm.end()
+        pieces.append((first_m, rest[pos:]))
+        for k, (mk, txt) in enumerate(pieces):
+            txt = txt.strip()
+            if mk is not None:
+                g, l = _num(mk)
+                cur = {"marker": mk.group(0).strip(), "num_global": g,
+                       "num_local": l, "parts": [txt] if txt else []}
+                items.append(cur)
+            else:
+                if cur is None:
+                    cur = {"marker": None, "num_global": None,
+                           "num_local": None, "parts": []}
+                    items.append(cur)
+                if txt:
+                    if k == 0:
+                        cur["parts"].append(txt)       # new paragraph
+                    else:
+                        cur["parts"][-1:] = [cur["parts"][-1] + " " + txt] if cur["parts"] else [txt]
+    out = []
+    for it in items:
+        text = "\n".join(it["parts"]).strip()
+        if not text and it["marker"] is None:
+            continue
+        out.append({"marker": it["marker"], "num_global": it["num_global"],
+                    "num_local": it["num_local"], "text": text})
+    return out
+
+
+def extract_source(text):
+    """Initial source name (e.g. «العياشي», «محمد بن يعقوب») or None."""
+    head = text.split("\n", 1)[0]
+    m = re.match(r"^([^،:\"{«\n]{2,60}?)\s*[،:,]", head)
+    if not m:
+        return None, False
+    cand = m.group(1).strip().lstrip("-").strip()
+    if _INHERIT.match(cand):
+        return None, True
+    cand2 = _SRC_STRIP_PREFIX.sub("", cand).strip() if not cand.startswith("(") else cand
+    if not cand2 or cand2.startswith("عن ") or cand2 in ("قال", "عنه", "أيضا", "قوله تعالى"):
+        return None, False
+    if len(cand2.split()) > 8 or " عن " in cand2 or "السلام" in cand2 or "صلى الله" in cand2:
+        return None, False
+    return cand2, False
+
+
+_IMAM = re.compile(r"\((?:عليه|عليها|عليهما|عليهم)\s+السلام\)|\(صلى الله عليه[^)]*\)")
+_CHAIN_CONT = re.compile(r"[،,]?\s*(?:و\s*)?عن\s")
+_SAYS = re.compile(r"[،,]?\s*(?:(?:و\s*هو\s+|أنه\s+|ف)?(?:قال|قالت|قالا|قالوا|يقول))?\s*:\s*")
+_SEP = re.compile(r"[،,]?\s*")
+
+
+def isnad_split(text):
+    """Return char offset where matn starts (0 = not detected).
+    Heuristic: the chain (isnad) ends at the last Imam/Prophet honorific
+    of the «عن … عن …» chain, e.g. «… عن أبي عبد الله (عليه السلام)، قال:».
+    A following «قال:» / «يقول:» is kept in the isnad. Not detected when
+    there is no honorific or the cut would fall after 80% of the text."""
+    pos = 0
+    off = 0
+    while True:
+        im = _IMAM.search(text, pos)
+        if not im or re.search(r"[\"«“{]", text[pos:im.start()]):
+            break  # no honorific, or it is already inside quoted speech / verse
+        off = im.end()
+        if _CHAIN_CONT.match(text, off):   # chain continues: «… عن آبائه (عليهم السلام)، عن …»
+            pos = off
+            continue
+        break
+    if not off:
+        return 0
+    m = _SAYS.match(text, off)
+    off = m.end() if m else _SEP.match(text, off).end()
+    if off < 10 or off > 0.8 * len(text):
+        return 0
+    return off
+
+
+_HEAD_TAIL = re.compile(r"\]\s*-\s*(?=\S)")
+
+
+def split_inline_heading(items):
+    """«قوله تعالى: { … } [النساء: 104] - علي بن إبراهيم: …» → heading + narration."""
+    out = []
+    for it in items:
+        if it["marker"] is None and is_heading(it["text"]):
+            for m in _HEAD_TAIL.finditer(it["text"]):
+                rest = it["text"][m.end():]
+                src, inh = extract_source(rest)
+                if src or inh:
+                    out.append(dict(it, text=it["text"][:m.start() + 1].strip()))
+                    out.append({"marker": "-", "num_global": None, "num_local": None, "text": rest})
+                    break
+            else:
+                out.append(it)
+        else:
+            out.append(it)
+    return out
+
+
+def is_heading(text):
+    """Block heading in al-Burhan: the verse being explained («قوله تعالى: {…}»)."""
+    return text.startswith("قوله تعالى") or text.startswith("{") or text.startswith("قوله عز و جل")
+
+# ---------------------------------------------------------------- build
+
+SCHEMA = """
+CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID;
+CREATE TABLE surah(
+  id INTEGER PRIMARY KEY,           -- 1..114
+  name_ar TEXT NOT NULL,
+  name_fa TEXT NOT NULL,
+  name_translit TEXT NOT NULL,
+  ayah_count INTEGER NOT NULL,
+  revelation TEXT NOT NULL,         -- 'meccan' | 'medinan'
+  revelation_order INTEGER NOT NULL,
+  first_ayah_id INTEGER NOT NULL,
+  bismillah_prefixed INTEGER NOT NULL, -- 1: Tanzil text of ayah 1 starts with the basmala
+  narration_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE ayah(
+  id INTEGER PRIMARY KEY,           -- 1..6236 (mushaf order)
+  surah_id INTEGER NOT NULL REFERENCES surah(id),
+  number INTEGER NOT NULL,
+  text TEXT NOT NULL,               -- Tanzil Uthmani, unmodified
+  narration_count INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(surah_id, number)
+);
+CREATE TABLE tafsir_source(
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,        -- 'ar.burhan'
+  name_ar TEXT NOT NULL,
+  name_fa TEXT NOT NULL,
+  author_fa TEXT NOT NULL,
+  narration_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE tafsir_block(
+  id INTEGER PRIMARY KEY,
+  source_id INTEGER NOT NULL REFERENCES tafsir_source(id),
+  surah_id INTEGER NOT NULL REFERENCES surah(id),
+  block_index INTEGER NOT NULL,     -- index in the source JSON
+  ayah_from INTEGER NOT NULL,       -- «این روایات درباره آیات x تا y است»
+  ayah_to INTEGER NOT NULL,
+  narration_count INTEGER NOT NULL, -- kind='narration' rows only
+  UNIQUE(source_id, surah_id, block_index)
+);
+CREATE TABLE ayah_block(
+  ayah_id INTEGER NOT NULL REFERENCES ayah(id),
+  block_id INTEGER NOT NULL REFERENCES tafsir_block(id),
+  PRIMARY KEY(ayah_id, block_id)
+) WITHOUT ROWID;
+CREATE INDEX ayah_block_block ON ayah_block(block_id);
+CREATE TABLE narration(
+  id INTEGER PRIMARY KEY,
+  block_id INTEGER NOT NULL REFERENCES tafsir_block(id),
+  seq INTEGER NOT NULL,             -- order inside block, from 0
+  kind TEXT NOT NULL,               -- 'narration' | 'heading' (verse heading «قوله تعالى…»)
+  marker TEXT,                      -- original numbering, e.g. '268/ [1]-'
+  num_global INTEGER,
+  num_local INTEGER,
+  source_name TEXT,                 -- initial source, e.g. 'العياشي'
+  source_inherited INTEGER NOT NULL DEFAULT 0, -- starts with «و عنه»: same source as previous
+  isnad_len INTEGER NOT NULL DEFAULT 0, -- isnad = substr(text,1,isnad_len); 0 = not detected
+  text TEXT NOT NULL                -- cleaned narration text (paragraphs joined by \\n)
+);
+CREATE INDEX narration_block ON narration(block_id, seq);
+"""
+
+
+def fts_sql(version):
+    if version == 5:
+        return ("CREATE VIRTUAL TABLE ayah_fts USING fts5(text, content='', "
+                "tokenize='unicode61 remove_diacritics 0');\n"
+                "CREATE VIRTUAL TABLE narration_fts USING fts5(text, content='', "
+                "tokenize='unicode61 remove_diacritics 0');")
+    return ("CREATE VIRTUAL TABLE ayah_fts USING fts4(content='', text);\n"
+            "CREATE VIRTUAL TABLE narration_fts USING fts4(content='', text);")
+
+
+def load_quran(cache):
+    root = ET.parse(os.path.join(cache, "quran-data.xml")).getroot()
+    suras = []
+    for s in root.find("suras").findall("sura"):
+        suras.append({k: s.get(k) for k in ("index", "ayas", "start", "name", "tname", "type", "order")})
+    return suras, read_tanzil_txt(cache, "quran-uthmani.txt"), read_tanzil_txt(cache, "quran-simple-clean.txt")
+
+
+def read_tanzil_txt(cache, name):
+    ayahs = []
+    with open(os.path.join(cache, name), encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n").rstrip("\r")
+            if not line or line.startswith("#"):
+                continue
+            s, a, t = line.split("|", 2)
+            ayahs.append((int(s), int(a), t))
+    return ayahs
+
+
+def build(out, cache, fts):
+    suras, ayahs, clean = load_quran(cache)
+    if len(clean) != 6236 or any(c[:2] != u[:2] for c, u in zip(clean, ayahs)):
+        raise SystemExit("Tanzil simple-clean text does not align with Uthmani text")
+    if len(suras) != 114 or len(ayahs) != 6236:
+        raise SystemExit(f"unexpected Tanzil data: {len(suras)} suras, {len(ayahs)} ayahs")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    tmp = out + ".tmp"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    db = sqlite3.connect(tmp)
+    db.executescript("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA page_size=4096;")
+    db.executescript(SCHEMA)
+    db.executescript(fts_sql(fts))
+
+    ayah_id = {}
+    first_text = {}
+    for i, (s, a, t) in enumerate(ayahs, 1):
+        ayah_id[(s, a)] = i
+        if a == 1:
+            first_text[s] = t
+        db.execute("INSERT INTO ayah(id,surah_id,number,text) VALUES(?,?,?,?)", (i, s, a, t))
+        # search index uses Tanzil «simple-clean» (no diacritics, plain spelling);
+        # the displayed text stays the unmodified Uthmani text.
+        db.execute("INSERT INTO ayah_fts(rowid,text) VALUES(?,?)", (i, normalize_search(clean[i - 1][2])))
+    for s in suras:
+        idx = int(s["index"])
+        db.execute("INSERT INTO surah VALUES(?,?,?,?,?,?,?,?,?,0)", (
+            idx, s["name"], NAMES_FA[idx - 1], s["tname"], int(s["ayas"]),
+            s["type"].lower(), int(s["order"]), int(s["start"]) + 1,
+            1 if (idx not in (1, 9) and normalize_search(first_text[idx]).startswith(normalize_search(BISMILLAH))) else 0))
+
+    stats = {"anomalies": []}
+    block_id = 0
+    nar_id = 0
+    for sid, (code, name_ar, name_fa, author_fa, numbered) in enumerate(SOURCES, 1):
+        db.execute("INSERT INTO tafsir_source VALUES(?,?,?,?,?,0)", (sid, code, name_ar, name_fa, author_fa))
+        st = {"blocks_in_json": 0, "blocks": 0, "empty_blocks": 0, "rows": 0, "narrations": 0, "headings": 0,
+              "numbered": 0, "unnumbered": 0, "with_source": 0, "inherited_source": 0,
+              "isnad_detected": 0, "bad_refs": 0}
+        for n in range(1, 115):
+            with open(os.path.join(cache, code, f"{n}.json"), encoding="utf-8") as f:
+                d = json.load(f)
+            if d.get("surah") != n or d.get("edition") != code:
+                stats["anomalies"].append(f"{code}/{n}: header mismatch")
+            refs = {}
+            for r in d["ayahs"]:
+                b, a = r["block"], r["ayah"]
+                if not (0 <= b < len(d["blocks"])) or (n, a) not in ayah_id:
+                    st["bad_refs"] += 1
+                    stats["anomalies"].append(f"{code}/{n}: bad ref ayah={a} block={b}")
+                    continue
+                refs.setdefault(b, set()).add(a)
+            st["blocks_in_json"] += len(d["blocks"])
+            for bi, bhtml in enumerate(d["blocks"]):
+                paras = block_paragraphs(bhtml)
+                if not paras:
+                    st["empty_blocks"] += 1
+                    continue
+                if bi not in refs:
+                    stats["anomalies"].append(f"{code}/{n}: block {bi} not referenced by any ayah")
+                    continue
+                if numbered:
+                    items = split_inline_heading(split_numbered(paras))
+                else:
+                    items = [{"marker": None, "num_global": None, "num_local": None,
+                              "text": "\n".join(paras)}]
+                block_id += 1
+                ays = sorted(refs[bi])
+                db.execute("INSERT INTO tafsir_block VALUES(?,?,?,?,?,?,?)",
+                           (block_id, sid, n, bi, ays[0], ays[-1], len(items)))
+                db.executemany("INSERT INTO ayah_block VALUES(?,?)",
+                               [(ayah_id[(n, a)], block_id) for a in ays])
+                prev_src = None
+                for seq, it in enumerate(items):
+                    nar_id += 1
+                    kind = "heading" if (numbered and it["marker"] is None and is_heading(it["text"])) else "narration"
+                    src, inh = (extract_source(it["text"]) if numbered and kind == "narration" else (None, False))
+                    if inh:
+                        src = prev_src
+                    if src and not inh:
+                        prev_src = src
+                    il = isnad_split(it["text"]) if kind == "narration" else 0
+                    db.execute("INSERT INTO narration VALUES(?,?,?,?,?,?,?,?,?,?,?)", (
+                        nar_id, block_id, seq, kind, it["marker"], it["num_global"], it["num_local"],
+                        src, 1 if inh else 0, il, it["text"]))
+                    db.execute("INSERT INTO narration_fts(rowid,text) VALUES(?,?)",
+                               (nar_id, normalize_search(it["text"])))
+                    st["rows"] += 1
+                    st["narrations"] += 1 if kind == "narration" else 0
+                    st["headings"] += 1 if kind == "heading" else 0
+                    st["numbered" if it["marker"] else "unnumbered"] += 1
+                    st["with_source"] += 1 if src else 0
+                    st["inherited_source"] += 1 if inh else 0
+                    st["isnad_detected"] += 1 if il else 0
+                st["blocks"] += 1
+        stats[code] = st
+
+    # denormalised counters for UI (surah list bar, ayah marker)
+    db.executescript("""
+    UPDATE tafsir_block SET narration_count = (
+      SELECT COUNT(*) FROM narration n WHERE n.block_id=tafsir_block.id AND n.kind='narration');
+    UPDATE tafsir_source SET narration_count = (
+      SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id
+      WHERE b.source_id=tafsir_source.id AND n.kind='narration');
+    UPDATE ayah SET narration_count = (
+      SELECT COALESCE(SUM(b.narration_count),0) FROM ayah_block ab
+      JOIN tafsir_block b ON b.id=ab.block_id WHERE ab.ayah_id=ayah.id);
+    UPDATE surah SET narration_count = (
+      SELECT COALESCE(SUM(narration_count),0) FROM tafsir_block WHERE surah_id=surah.id);
+    """)
+    meta = {
+        "schema_version": "1",
+        "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "fts_version": str(fts),
+        "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
+                                "ٱأإآ->ا ىیئ->ي ک->ك ؤ->و ةۀ->ه ء->''",
+        "quran_source": "Tanzil Quran Text (Uthmani), tanzil.net, CC BY 3.0 - unmodified; "
+                        "ayah_fts indexed from Tanzil simple-clean",
+        "tafsir_source": "github.com/narmafraz/ThaqalaynTafsirData (from altafsir.com, Aal al-Bayt Institute)",
+        "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),
+    }
+    db.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
+    db.commit()
+    db.execute("INSERT INTO narration_fts(narration_fts) VALUES('optimize')")
+    db.execute("INSERT INTO ayah_fts(ayah_fts) VALUES('optimize')")
+    db.commit()
+    db.execute("VACUUM")
+    db.close()
+    os.replace(tmp, out)
+    return stats
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("output", nargs="?", default=DEFAULT_OUT)
+    ap.add_argument("--cache", default=DEFAULT_CACHE)
+    ap.add_argument("--fts", type=int, choices=(4, 5), default=5)
+    ap.add_argument("--offline", action="store_true", help="use cache only")
+    ap.add_argument("--stats-json", help="write build stats to this file")
+    a = ap.parse_args(argv)
+    download_all(a.cache, a.offline)
+    stats = build(a.output, a.cache, a.fts)
+    an = stats.pop("anomalies")
+    print(json.dumps(stats, ensure_ascii=False, indent=1))
+    print(f"anomalies: {len(an)}")
+    for x in an[:20]:
+        print("  ", x)
+    if a.stats_json:
+        with open(a.stats_json, "w", encoding="utf-8") as f:
+            json.dump(dict(stats, anomalies=an), f, ensure_ascii=False, indent=1)
+    print("wrote", a.output, os.path.getsize(a.output), "bytes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
