@@ -20,6 +20,16 @@
 - نور الثقلین: OpenITI (`1112IbnJumcaHuwayzi.TafsirNurThaqalayn`) — مجوز و نگاشت آیه‌ای هنوز بررسی نشده.
 - تفاسیر دیگر: کتابخانه مدرسه فقاهت lib.eshia.ir (صفحه‌ای، نه آیه‌ای؛ شرایط استفاده بررسی نشده).
 
-## فونت‌ها
-- Vazirmatn (OFL) برای رابط کاربری.
-- متن قرآن: یک فونت با مجوز آزاد (مثل Amiri Quran، OFL) یا فونت حفص مجمع ملک فهد با رعایت شرایطش.
+## فونت‌ها (همه SIL Open Font License 1.1، بدون Reserved Font Name)
+دریافت از مخزن رسمی google/fonts، کامیت `97b86ff6f36da243cc5de16185f9e82eebec2970` (۲۰۲۶-۱۲-۱۴). ساخت دوباره: `python3 tools/subset_fonts.py` (sha256 منبع‌ها داخل اسکریپت بررسی می‌شود). متن مجوزها: `app/src/main/assets/licenses/OFL-*.txt` (برای صفحه «منابع» در مرحله ۵).
+
+| کاربرد | فونت | نسخه | منبع | فایل‌های `res/font` |
+|---|---|---|---|---|
+| رابط کاربری | Vazirmatn (صابر راستی‌کردار) | 33.003 | `ofl/vazirmatn/Vazirmatn[wght].ttf` | `vazirmatn_regular/medium/bold.ttf` (وزن ۴۰۰/۵۰۰/۷۰۰) |
+| متن قرآن | Amiri Quran (خالد حسنی، aliftype) | 1.003 | `ofl/amiriquran/AmiriQuran-Regular.ttf` | `amiri_quran.ttf` (بدون تغییر) |
+| روایات و نام سوره | Noto Naskh Arabic (Noto Project) | 2.021 | `ofl/notonaskharabic/NotoNaskhArabic[wght].ttf` | `noto_naskh_arabic_regular/semibold.ttf` (۴۰۰/۶۰۰) |
+
+- Vazirmatn و Noto Naskh از فونت متغیر به وزن‌های ثابت تبدیل و به محدوده‌های عربی/فارسی/لاتین پایه و فرم‌های نمایشی محدود شده‌اند (همه‌ی ویژگی‌های GSUB/GPOS حفظ شده). OFL تغییر را با حفظ مجوز مجاز می‌داند؛ چون Reserved Font Name ندارند، نام فونت‌ها می‌ماند.
+- بررسی پوشش: همه‌ی نویسه‌های متن عثمانی Tanzil در Amiri Quran، و همه‌ی نویسه‌های روایات نمونه (البرهان/قمی سوره‌های ۱، ۲، ۳۶) در Noto Naskh موجودند.
+- چرا Noto Naskh Arabic برای روایات: نسخ ساده و خوانا در اندازه‌ی کوچک صفحه‌ی گوشی، دو وزن واقعی (برای سند کم‌رنگ‌تر و متن حدیث پررنگ‌تر)، و ظاهرش با Amiri Quran متفاوت است تا متن قرآن و حدیث از هم تمیز داده شوند. Amiri (معمولی) خیلی شبیه Amiri Quran و خوشنویسانه‌تر است؛ Scheherazade New درشت‌تر و پرفاصله‌تر است و برای متن‌های طولانی روایت فضای زیادی می‌گیرد.
+- حجم کل فونت‌ها: حدود ۶۵۷ کیلوبایت خام.

@@ -74,6 +74,9 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - `android.yml` روی push به main (به‌جز تغییرات فقط docs/md)، PR و دستی اجرا می‌شود.
 - release: `isMinifyEnabled`/`isShrinkResources` در `app/build.gradle.kts` فعال است ولی هنوز بیلد نشده (مرحله ۷).
 
+- [ ] **مرحله ۳: تم و تایپوگرافی** (در حال انجام، ۲۰۲۶-۱۲-۱۴)
+  - فونت‌ها در `res/font` + مجوزها در `assets/licenses` + `tools/subset_fonts.py` (جزئیات در DATA_SOURCES.md) — کامیت فونت‌ها
+
 ## کارهای بعدی
 - [ ] **مرحله ۳ (بعدی)**: تم و تایپوگرافی طبق بخش طراحی HANDOFF_PROMPT.md (فونت‌ها Vazirmatn / Amiri Quran / نسخ آزاد در `res/font`، تم کاغذی/شب، رنگ شنگرفی). رنگ‌های موقت `Paper/Ink/Vermilion` در `MainActivity.kt` فقط جای‌نگهدارند.
 - [ ] مرحله ۴: فهرست سوره‌ها، صفحه خواندن سوره، نگه داشتن انگشت روی آیه ← برگه روایات
