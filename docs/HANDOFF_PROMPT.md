@@ -53,7 +53,7 @@
 
 > **توجه: بخش «طراحی» بالای این فایل (نسخه‌ی خطی مدرن، بدون طلایی/قاب) لغو شده است.** قانون طراحی معتبر همان «قوانین زبان طراحی» در همین بخش است.
 
-**انجام‌شده / Done:** مراحل ۱–۴، بازطراحی ۴٫۱، **۴٫۲ فضایل سوره** (جدول `surah_virtue` از بخش «فضلها»ی البرهان؛ برگه‌ی `VirtuesSheet` با نگه داشتن روی نام سوره در فهرست یا سرلوح) و **۴٫۳ بازطراحی ترکیبی تذهیب + لوکس مدرن**. جزئیات، SHAها و نتیجه‌ی CI: `docs/PROGRESS.md`.
+**انجام‌شده / Done:** مراحل ۱–۴، بازطراحی ۴٫۱، **۴٫۲ فضایل سوره** (جدول `surah_virtue` از بخش «فضلها»ی البرهان؛ برگه‌ی `VirtuesSheet` با نگه داشتن روی نام سوره در فهرست یا سرلوح) و **۴٫۳ بازطراحی ترکیبی تذهیب + لوکس مدرن** و **۴٫۴ بازطراحی نئوپرشین مدرن فلت** (جایگزین ۴٫۳). جزئیات، SHAها و نتیجه‌ی CI: `docs/PROGRESS.md`.
 
 **نقشه‌ی کد / Code map** (`app/src/main/java/ir/tafsirrivai/app/`):
 - `MainActivity.kt` — ناوبری state-based: `tab` (۰ فهرست، ۱ نشانک، ۲ تنظیمات، ۳ منابع)، `openSurah`/`openAyah`، `virtueSurah`؛ `AnimatedContent` با لغزش RTL؛ نوار وضعیت با آیکون روشن.
@@ -64,11 +64,13 @@
 - داده‌ی فضایل: `tools/extract_burhan_virtues.py` ← `tools/data/burhan_virtues.json` (کامیت‌شده؛ CI به سایت منبع وابسته نیست).
 - اسکرین‌شات: Actions ← **screenshots** ← Run workflow؛ `tools/screenshots.sh` (۱۱ تصویر) گره‌ها را با متن روی صفحه پیدا می‌کند («البقرة»، «آل عمران»، آیه‌ی ۲ بقره، «فضیلت سوره»، «منابع»). اگر برچسب‌ها عوض شد، selectorها را به‌روز کن.
 
-**قوانین زبان طراحی / Design rules (جدید، از ۲۰۲۶-۱۲-۱۴؛ قانون قدیم «بدون طلایی / بدون قاب تزئینی» لغو شد):**
-- سبک ترکیبی: **تذهیب نسخه‌ی خطی** (سرلوح کامل طلایی/لاجوردی/شنگرفی، اسلیمی و گره، کتیبه‌ی نام سوره، شمسه‌ی طلایی شماره‌ی آیه، جدول ظریف دور صفحه‌ی خواندن، سرلوح بزرگ صفحه‌ی اول فهرست) + **اپ لوکس مدرن** (کارت‌های گرد با سایه‌ی نرم، گرادیان‌های عمیق لاجوردی→فیروزه‌ای و شنگرفی→طلایی/مفرغی، سرصفحه‌ی بزرگ با گره متحرک/پارالاکس، کارت «ادامهٔ خواندن»، انیمیشن‌های نرم، نوار پایین شیک: فهرست، نشانک، تنظیمات، منابع).
+**قوانین زبان طراحی / Design rules (از ۲۰۲۶-۱۲-۱۴، مرحله ۴٫۴؛ قانون «تذهیب + لوکس مدرن» ۴٫۳ لغو شد):**
+- سبک **«نئوپرشین مدرن فلت»** (شبیه Material You): بلوک‌های رنگی تخت و پررنگ فیروزه‌ای، لاجوردی و شنگرفی ملایم (الهام از کاشی اصفهان)؛ شکل‌های گره‌ی ساده‌شده و تخت (ستاره‌ی هشت‌پر، لوزی، نیم‌دایره، مثلث) به‌عنوان هنر سرصفحه؛ کارت‌های گرد کرم پاستلی؛ کاشی‌های رنگی هندسی برای شماره‌ی سوره؛ نوار پایین مدرن. بدون گرادیان سنگین، بدون طلایی/اسلیمی/شمسه/کادر صفحه.
+- رنگ‌های پررنگ فقط در فهرست، سرصفحه‌ها و سرلوح سوره. **صفحه‌ی خواندن آرام**: کاغذ کرم ساده، نشانگر آیه = ستاره‌ی هشت‌پر خطی آرام. برگه‌ی فضایل و کارت‌های حدیث تخت ولی آرام.
+- شب: همان پالت، تیره‌تر و کم‌اشباع روی لاجوردی تیره (`#121A33`)؛ کنتراست متن ≥ ۴٫۵:۱.
+- کد: `ui/components/NeoFlat.kt` (`drawGirihTiles`، `octagramPath`، `drawFlatStar`، `drawFlatAyahMarker`، `tileTone`، `flatBackground`، `FlatRule`، `FlatHandle`) و رنگ‌های `tile*`/`onTile` در `Color.kt`. نام‌های قدیمی `gold`/`goldBright`/`goldText` مانده‌اند ولی مقدارشان حالا فیروزه‌ای/کرم/فیروزه‌ای تیره است. `Illumination.kt` (تذهیب قدیم) بی‌استفاده مانده است.
 - همه‌ی تزئینات با Canvas/Path یا وکتور؛ **هیچ تصویر بیت‌مپی**؛ APK زیر ۲۵ مگ.
-- حالت شب به همان اندازه شکیل: لاجوردی تیره (`#0C1327`) با طلایی.
-- خوانایی متن قرآن و حدیث فدای تزئین نشود: متن روی کاغذ ساده، کنتراست متن ≥ ۴٫۵:۱ (طلایی روی کاغذ فقط با `goldText`)، تزئین هرگز زیر یا روی متن آیه/حدیث نیفتد.
+- تزئین هرگز زیر یا روی متن آیه/حدیث نیفتد. انیمیشن‌ها ظریف (چرخش آرام ستاره‌های کاشی).
 - فونت‌ها ثابت: Vazirmatn (رابط)، Amiri Quran (فقط قرآن)، Noto Naskh Arabic (روایات و نام سوره).
 - متن قرآن و روایات هرگز تغییر یا خلاصه نشود. بدون کتابخانه‌ی سنگین جدید. ساخت فقط با GitHub Actions؛ کامیت کوچک از طریق REST API؛ هیچ فایلی بدون اجازه پاک نشود؛ بعد از هر کامیت `docs/PROGRESS.md` به‌روز شود. هیچ‌چیز هنوز روی گوشی واقعی آزمایش نشده — ادعا نکن.
 
@@ -80,4 +82,4 @@
 2. **مرحله ۵** (هنوز شروع نشده): صفحه‌ی «منابع» واقعی به‌جای `PlaceholderTab(3)` (Tanzil، altafsir/آل‌البیت، ThaqalaynTafsirData، چاپ مؤسسة البعثة برای فضایل، مترجمان، مجوز فونت‌ها از `assets/licenses`)؛ تنظیمات به‌جای `PlaceholderTab(2)`: حالت شب (سیستم/روز/شب → `darkTheme` در `TafsirRivaiTheme`) و اندازه‌ی قلم (`LocalTafsirType` مقیاس‌شده + مقیاس Placeholder در `ayahParagraph`)؛ نشانک آیه به‌جای `PlaceholderTab(1)`. «ادامه از آخرین آیه» در ۴٫۳ پیاده شد (`ReadingPrefs`).
 3. مرحله ۶ جستجو (FTS4)، مرحله ۷ release امضاشده با Secrets.
 
-**English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics/payments, APK < 25 MB). Done: steps 1–4, 4.1, 4.2 (surah virtues «فضلها» from al-Burhan → `surah_virtue`, long-press surah name → VirtuesSheet; Qummi has no such section) and 4.3 (hybrid redesign: vector manuscript illumination — sarlowh, cartouche, gold shamseh ayah markers, eslimi/gereh, page border — plus modern luxury UI: rounded soft-shadow cards, lapis→turquoise / vermilion→bronze gradients, animated gereh hero with parallax, continue-reading card, floating bottom bar). The old "no gold / no decorative frames" rule is revoked. Verified only by CI builds and emulator screenshots, never on a physical phone. Next: step 4.5 Persian translations, then step 5 (real Sources/Settings/Bookmarks tabs, which are placeholders now).
+**English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics/payments, APK < 25 MB). Done: steps 1–4, 4.1, 4.2 (surah virtues «فضلها» from al-Burhan → `surah_virtue`, long-press surah name → VirtuesSheet; Qummi has no such section) and 4.3 (hybrid redesign: vector manuscript illumination — sarlowh, cartouche, gold shamseh ayah markers, eslimi/gereh, page border — plus modern luxury UI: rounded soft-shadow cards, lapis→turquoise / vermilion→bronze gradients, animated gereh hero with parallax, continue-reading card, floating bottom bar). Step 4.4 (2026-12-14) replaced the illumination look with a "neo-Persian modern flat" design: flat turquoise/lapis/soft-vermilion blocks, simplified flat girih tile header art (NeoFlat.kt), coloured geometric surah-number tiles, cream cards, Material-You-like bottom bar; calm cream reading page with quiet octagram ayah markers; night = dimmed dark-lapis palette. The 4.3 illumination rule is revoked. Verified only by CI builds and emulator screenshots, never on a physical phone. Next: step 4.5 Persian translations, then step 5 (real Sources/Settings/Bookmarks tabs, which are placeholders now).
