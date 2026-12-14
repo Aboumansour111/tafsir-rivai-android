@@ -605,7 +605,7 @@ def _sha16(s):
 
 def load_whitelist(path=WHITELIST_TSV):
     """{source: {id: (surah, seq, arabic_sha16, persian_sha16)}} from the explicit whitelist."""
-    wl = {"burhan": {}, "fadail": {}}
+    wl = {"burhan": {}, "fadail": {}, "qummi": {}}
     if not path or not os.path.exists(path):
         return wl
     with open(path, encoding="utf-8") as f:
@@ -705,7 +705,10 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
     dropped; every entry must be hit, otherwise the build stops.
     [manual_pairs] (fa.burhan only): verbatim rows added after the JSON rows, only when
     the narration has no translation yet and id, surah and both hashes match; any
-    mismatch stops the build."""
+    mismatch stops the build.
+    fa.qummi (owner's permission 2026-12-14 22:18): whitelist rows with source «qummi» and
+    manual pairs with source «qummi» work exactly the same way (id = the block's narration
+    row); the content check itself is unchanged."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     src = data["source"]
@@ -743,6 +746,7 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
     wl = whitelist or {}
     bl = blacklist or {}
     bl_hit = set()
+    wl_src = "qummi" if code == "fa.qummi" else "burhan"
     unmatched = []
     used = set()
     for r in data["rows"]:
@@ -781,7 +785,7 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
             continue
         if not content_ok(nid, text):
             i = pos[nid]
-            if not _whitelisted(wl, "burhan", nid, order[i][1], None, order[i][2], text):
+            if not _whitelisted(wl, wl_src, nid, order[i][1], None, order[i][2], text):
                 st["rejected_content"] += 1
                 continue
             st["whitelisted"] += 1
@@ -794,7 +798,7 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
         raise SystemExit(f"blacklist: entries not found {sorted(set(bl) - bl_hit)}")
     for m in manual_pairs or []:
         nid, text = m["narration_id"], m["text"]
-        if (m["source"] != "burhan" or nid not in pos or nid in used
+        if (m["source"] != wl_src or nid not in pos or nid in used
                 or order[pos[nid]][1] != m["surah"] or _sha16(order[pos[nid]][2]) != m["arabic_sha256_16"]
                 or _sha16(text) != m["persian_sha256_16"] or not text.strip() or text != text.strip()):
             raise SystemExit(f"manual_pairs: row {nid} does not match")
@@ -923,12 +927,14 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     stats["virtues"] = load_virtues(db, virtues_json)
     wl = load_whitelist()
     stats["whitelist_rows"] = {k: len(v) for k, v in wl.items()}
+    manual = load_manual_pairs()
     stats["translations"] = load_translations(db, translations_json, whitelist=wl, blacklist=load_blacklist(),
-                                              manual_pairs=load_manual_pairs())
+                                              manual_pairs=[m for m in manual if m["source"] == "burhan"])
     stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON, whitelist=wl)
     if qummi_json and os.path.exists(qummi_json):
         stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
-                                                        tr_id=2, whole_block=True)
+                                                        tr_id=2, whole_block=True, whitelist=wl,
+                                                        manual_pairs=[m for m in manual if m["source"] == "qummi"])
     stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
     # search index of the Persian translations (search only; texts stay verbatim)
