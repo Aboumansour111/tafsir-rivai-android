@@ -611,6 +611,78 @@ def _content_pairs(A, F):
     return sorted((i, j, how) for i, j, how in pairs if _pair_ok(A[i], F[j]))
 
 
+# --- V3 (additive): run groups with equal totals --------------------------
+# Between two runs that align() accepted, the book and the data sometimes cut the same
+# narrations into runs differently: one Arabic run (a block numbered by position) is
+# several Persian runs under consecutive verse headings (surah 28: Arabic 1..12 = Persian
+# 3 + 5 + 4), or one Persian run spans several Arabic blocks (27: Persian 16 = Arabic
+# 15 + 1). Where the running totals of both sides meet again, the narrations in between are
+# paired one to one, but only when one side of the group is a single run, the group has at
+# least two narrations, EVERY pair passes _pair_ok (names + length ratio) and at least one
+# pair starts with the same known name; a Persian item that ends with a glued verse heading
+# (_trailing_heading) is left out. These rows only fill narrations that no earlier row
+# covers (merge_v2_rows); build_db's content check still judges each one.
+
+
+def _trailing_heading(t):
+    """The Persian ends inside a quoted verse with an elision «…...…»: the next verse
+    heading of the book glued to the narration (the short-heading case of is_verse_heading)."""
+    k = t.rfind("«")
+    return k >= 0 and "..." in t[k:] and len(t) - k < 400
+
+
+def accepted_pairs(ar_runs, fa_runs):
+    """The (Arabic run, Persian run) pairs align() accepts, without building rows."""
+    sm = difflib.SequenceMatcher(a=[len(r) for r in ar_runs], b=[len(r) for r in fa_runs], autojunk=False)
+    acc = []
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            ra, rf = ar_runs[blk.a + k], fa_runs[blk.b + k]
+            ok_seq = numbering_ok(ra) and [i["n"] for i in rf] == list(range(1, len(rf) + 1))
+            bad = any(not names_agree(x["text"], y["text"]) for x, y in zip(ra, rf))
+            weak = any(x.get("positional") for x in ra) and not any(
+                names_match(x["text"], y["text"]) for x, y in zip(ra, rf))
+            if ok_seq and not bad and not weak:
+                acc.append((blk.a + k, blk.b + k))
+    return acc
+
+
+def group_align(ar_runs, fa_runs, surah, log):
+    bounds = [(-1, -1)] + sorted(accepted_pairs(ar_runs, fa_runs)) + [(len(ar_runs), len(fa_runs))]
+    out = []
+    for (a0, f0), (a1, f1) in zip(bounds, bounds[1:]):
+        ai, fj = list(range(a0 + 1, a1)), list(range(f0 + 1, f1))
+        if not ai or not fj:
+            continue
+        pa, pf = [0], [0]
+        for i in ai:
+            pa.append(pa[-1] + len(ar_runs[i]))
+        for j in fj:
+            pf.append(pf[-1] + len(fa_runs[j]))
+        common = [(x, pf.index(v)) for x, v in enumerate(pa) if v in pf]
+        for (x0, y0), (x1, y1) in zip(common, common[1:]):
+            ga, gf = ai[x0:x1], fj[y0:y1]
+            if not ga or not gf or (len(ga) > 1 and len(gf) > 1) or (len(ga) == 1 and len(gf) == 1):
+                continue
+            A = [x for i in ga for x in ar_runs[i]]
+            F = [y for j in gf for y in fa_runs[j]]
+            if len(A) < 2 or not all(_pair_ok(x, y) and names_agree(x["text"], y["text"]) for x, y in zip(A, F)):
+                continue
+            if not any(names_match(x["text"], y["text"]) for x, y in zip(A, F)):
+                continue
+            log.append(f"{surah}: v3 group ar runs {ga} ({[len(ar_runs[i]) for i in ga]}) = "
+                       f"fa runs {gf} ({[len(fa_runs[j]) for j in gf]})")
+            for x, y in zip(A, F):
+                if _trailing_heading(y["text"]):
+                    log.append(f"{surah}: v3 pair ar block {x['block_index']} narr. {x['n']} skipped (glued verse heading)")
+                    continue
+                out.append({"surah": surah, "block_index": x["block_index"],
+                            "num_global": x["num_global"], "num_local": x["n"], "text": y["text"]})
+                if x.get("inferred"):
+                    out[-1]["pos"] = x["pos"]
+    return out
+
+
 def merge_paren_rows(old, new, log):
     """Rows of one surah: old = «n.» parse, new = «n.» + «n)» parse (see PAREN_SURAHS)."""
     key = lambda r: (r["block_index"], r["num_global"], r["num_local"])
@@ -738,6 +810,7 @@ def main(argv=None):
                 v2rows, keys = align(ar2, fa_v2[s], s, []), block_keys(a.burhan_cache, s)
                 got = apply_swallow_cuts(got, v2rows, keys, log, cut_hits)
                 got = merge_v2_rows(got, v2rows, keys, log, manual)
+                got = merge_v2_rows(got, group_align(ar2, fa_v2[s], s, log), keys, log, manual)
             rows += got
             stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
                         "aligned": len(got)}
