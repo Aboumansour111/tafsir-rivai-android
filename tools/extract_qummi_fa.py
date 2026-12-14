@@ -48,6 +48,8 @@ VERSE_NUM = re.compile(r"\(\s*(\d+)\s*\)")
 SURAH_INTRO = re.compile(r"^\s*(\d+)?\s*-?\s*سور(?:ه|ۀ|ة)\s.*(?:نازل|آیه)")
 SENT_END = tuple(".!?؟:»)]…")
 MIN_MATCH = 0.6
+HARAKAT = re.compile(r"[\u064B-\u0652]")
+VERSE_TR = re.compile(r"^\s*(\d+)\s*-")
 HEAD = re.compile(r"^تفسیر\s+سور(?:ه|ۀ)\s+(.+?)\s*$")
 # surah titles in this translation that differ from build_db.NAMES_FA
 QUMMI_ALIASES = {"بنی اسرائیل": 17, "انبیا": 21, "سبا": 34, "الذاریات": 51, "لهب": 111,
@@ -81,10 +83,22 @@ def _words(t):
     return [re.sub(r"^(?:وال|بال|فال|ال)(?=..)", "", w) for w in build_db.normalize_search(t).split()]
 
 
-def verse_heading(line, surah, last_verse, tz):
-    """→ list of verse numbers when the line is a verse heading of this surah, else None."""
+def _in_verse(w, ref):
+    # «وَ»/«فَ» is often printed as a separate word in the translation while Tanzil
+    # attaches it («وَ اسْتَعينُوا» / «واستعينوا»): the word also counts when و+w or ف+w
+    # is a word of the verse.
+    return w in ref or ("و" + w) in ref or ("ف" + w) in ref
+
+
+def verse_heading(line, surah, last_verse, tz, next_line=None):
+    """→ list of verse numbers when the line is a verse heading of this surah, else None.
+    A vocalised Arabic line without «(n)» counts as the heading of verse n only when
+    the very next line is its translation «n- …» (same ≥ 60 % word check)."""
     if not re.search(r"\(\s*\d+\s*\)\s*$", line):
-        return None
+        m = VERSE_TR.match(next_line or "")
+        if not m or not HARAKAT.search(line) or VERSE_NUM.search(line):
+            return None
+        line = line + " (" + m.group(1) + ")"
     pieces = VERSE_NUM.split(line)
     nums, ok = [], True
     for k in range(1, len(pieces), 2):
@@ -94,7 +108,7 @@ def verse_heading(line, surah, last_verse, tz):
         if ref is None or not ws:
             ok = False
             break
-        if sum(1 for w in ws if w in ref) / len(ws) < MIN_MATCH:
+        if sum(1 for w in ws if _in_verse(w, ref)) / len(ws) < MIN_MATCH:
             ok = False
             break
         nums.append(n)
@@ -136,7 +150,7 @@ def sections(lines, names_fa, tz, log):
         if FOOT_LINE.match(ln):
             page_break = True
             continue
-        vs = verse_heading(ln, surah, last_verse, tz)
+        vs = verse_heading(ln, surah, last_verse, tz, lines[i + 1] if i + 1 < len(lines) else None)
         if vs:
             if cur is None or cur["lines"]:  # a new heading group
                 cur = {"verses": [], "lines": []}
@@ -165,10 +179,6 @@ def section_text(sec):
         else:
             parts.append(t)
     return "\n".join(re.sub(r"[ \t]{2,}", " ", p).strip() for p in parts)
-
-
-HARAKAT = re.compile(r"[\u064B-\u0652]")
-VERSE_TR = re.compile(r"^\s*(\d+)\s*-")
 
 
 def quoted_verses(text, surah, verses, tz):
