@@ -8,7 +8,7 @@ assert d["source"]["url"].startswith("https://www.ghaemiyeh.com/"), "source cred
 assert rows, "no rows"
 seen = set()
 for r in rows:
-    k = (r["surah"], r["block_index"], r["num_global"], r["num_local"])
+    k = (r["surah"], r["block_index"], r["num_global"], r["num_local"], r.get("pos"))
     assert k not in seen, f"duplicate {k}"
     seen.add(k)
     t = r["text"]
@@ -36,4 +36,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extract_burhan_fa as E  # noqa: E402
 assert E.NUM_PAREN.match("11- ابن فارسی در روضة الواعظین") and not E.NUM_PAREN.match("1) [1] - امالی")
 assert E.SUB_CHAPTER.match("فصلی درباره حسد و معنای آن")
+# V2 additive parse (docs/review/burhan_parser_diag/): footnotes «n) n- …», «1(» run start
+assert E.V2_FOOT_LINE.match("3) 3- تفسیر عیاشی، ج 1") and E.V2_FOOT_LINE.match("2) 2ـ اختصاص ص 274.")
+assert not E.V2_FOOT_LINE.match("2) شیبانی در نهج‌البیان")
+assert E.V2_NUM1_PAREN.match("1(  محمد بن عباس از حسین بن عامر")
+# a block with some numbers: «g/ [l]-» fixes the numbers around it (4:1, 2080/[4] and 2087/[11])
+it = lambda g=None, l=None: {"num_global": g, "num_local": l}
+mixed = [it() for _ in range(17)] + [it(2080, 4)] + [it() for _ in range(6)] + [it(2087, 11)]
+assert E.infer_mixed(mixed) == list(range(1, 15)) + list(range(1, 12))
+assert E.infer_mixed([it(), it(10, 2), it(12, 3)]) is None  # global numbers disagree
+assert E.infer_mixed([it(10, 1), it(), it(12, 4)]) is None  # «[1]», ?, «[4]»: numbers contradict
+assert E.infer_mixed([it(), it(), it(10, 2)]) == [1, 1, 2]  # a 1-narration heading, then «[1]», «[2]»
+# old rows keep their keys; V2 rows with «pos» point only at unnumbered narrations
+pos_rows = [r for r in rows if "pos" in r]
+assert pos_rows and all(r["num_global"] is None for r in pos_rows)
 print("burhan_fa ok:", len(rows), "rows;", json.dumps(d["stats"], ensure_ascii=False))

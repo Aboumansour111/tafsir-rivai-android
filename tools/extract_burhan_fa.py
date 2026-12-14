@@ -65,6 +65,22 @@ BOOK_END = re.compile(r"^فصل[\u200c\u00ad ]?های پایانی کتاب")
 # 114: «فصلی در این که معوّذتان از قرآن هستند»): they were glued to the narration before.
 SUB_CHAPTER = re.compile(r"^فصلی\s+(?:در|درباره)\s")
 FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
+# --- additive second parse (2026-12-14, after b749f6d; docs/review/burhan_parser_diag/) ----
+# The «n.» parser above loses narrations in three recurring shapes, seen most in surahs
+# 2, 3, 4, 6, 18, 20, 21, 25, 26, 40 (vols 2-7):
+#   * a narration numbered «n)» / «n(» inside a «n.» run (e.g. 4: «1. …», «2) شیبانی …», «3. …»):
+#     only surah 88 on and PAREN_SURAHS accepted it, elsewhere it was glued to narration n-1;
+#   * a run that starts «1(» (surah 18: «1(  محمد بن عباس …»): only «1)» started a run;
+#   * a page footnote written «n) n- …» / «n) nـ …» (no «[n]»; e.g. 2: «3) 3- تفسیر عیاشی…»).
+# And on the Arabic side ThaqalaynTafsirData has blocks with only SOME numbers (surahs 3, 4,
+# 6: «2080/ [4]-» and «2087/ [11]-» among 23 «- …» narrations in 4:1): such a block was not
+# numbered by position, so its unnumbered narrations were never aligned (see infer_mixed).
+# The second parse (V2) runs in ADDITION to the old one and only adds rows (merge_v2_rows):
+# every earlier row stays byte for byte and in the same order; a new row is appended after
+# the old rows of its surah only for a narration no old row covers and with a Persian text
+# no old row uses. build_db's content check judges every row as before.
+V2_FOOT_LINE = re.compile(r"^\s*\d+\s*[)(]\s*\d+\s*[-\u0640\u2013]")
+V2_NUM1_PAREN = re.compile(r"^\s*1\s*[)(]\s+(?!\[)(\S.*)$")
 FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
 # «فضلیت» is a printing typo for «فضیلت» in vols 5, 6 and 8 (surahs 15, 18, 19, 22, 23, 25, 26, 42);
@@ -108,8 +124,10 @@ def is_verse_heading(line, nxt):
     return False
 
 
-def persian_runs(lines, names_fa, log, paren=()):
-    """→ {surah: [run, …]}, run = [{"n": int, "text": str}, …]."""
+def persian_runs(lines, names_fa, log, paren=(), v2=False):
+    """→ {surah: [run, …]}, run = [{"n": int, "text": str}, …].
+    v2: the additive second parse (see V2_FOOT_LINE): «n)» everywhere, «1(» starts a run,
+    «n) n- …» footnotes dropped."""
     out = {}
     surah = None
     in_fadl = False
@@ -150,11 +168,13 @@ def persian_runs(lines, names_fa, log, paren=()):
             continue
         if surah is None or FOOT_LINE.match(ln) or ln == "ghaemiyeh.com":
             continue
+        if v2 and V2_FOOT_LINE.match(ln):
+            continue
         m = NUM_LINE.match(ln)
-        m1 = None if m else NUM1_PAREN.match(ln)
+        m1 = None if m else (V2_NUM1_PAREN if v2 else NUM1_PAREN).match(ln)
         if not m and not m1:
             mp = NUM_PAREN.match(ln)
-            if mp and (surah >= PAREN_FROM_SURAH or surah in paren) and run is not None and int(mp.group(1)) == len(run) + 1:
+            if mp and (v2 or surah >= PAREN_FROM_SURAH or surah in paren) and run is not None and int(mp.group(1)) == len(run) + 1:
                 # «n)» continues the current run only with the next number (no guessing)
                 cur = {"n": int(mp.group(1)), "parts": [mp.group(2)]}
                 run.append(cur)
@@ -196,7 +216,50 @@ def clean_fa(t):
     return re.sub(r"[ \t]{2,}", " ", t).strip()
 
 
-def arabic_runs(cache, surah):
+def infer_mixed(items):
+    """V2 only. Local numbers for a block that has SOME numbered narrations: each numbered
+    narration «g/ [l]-» fixes the numbers around it (l-1, l-2 … back to 1, and l+1, l+2 …
+    forward up to the next restart); narrations before the first restart are 1..k (a block
+    starts at a verse heading, as for blocks without numbers). Accepted only when every
+    numbered narration agrees: global minus position constant (no narration lost or split
+    in the Arabic data) and no two numbers contradict. → list of numbers or None."""
+    m = len(items)
+    q = [(p, it) for p, it in enumerate(items) if it["num_local"] is not None]
+    if not q or len(q) == m or any(it["num_global"] is None for _, it in q):
+        return None
+    if len({it["num_global"] - p for p, it in q}) != 1:
+        return None
+    lab = [None] * m
+    for p, it in q:
+        lab[p] = it["num_local"]
+    for p, it in q:  # backward to 1
+        l, k = it["num_local"] - 1, p - 1
+        while l >= 1 and k >= 0:
+            if lab[k] is not None and lab[k] != l:
+                return None
+            lab[k] = l
+            l, k = l - 1, k - 1
+    for p, it in q:  # forward up to the next filled position
+        l, k = it["num_local"] + 1, p + 1
+        while k < m and lab[k] is None:
+            lab[k] = l
+            l, k = l + 1, k + 1
+        if k < m and lab[k] not in (l, 1):
+            return None
+    k = 0
+    while k < m and lab[k] is None:
+        k += 1
+    if k:
+        if lab[k] != 1:
+            return None
+        lab[:k] = list(range(1, k + 1))
+    for a, b in zip(lab, lab[1:]):
+        if b != 1 and b != a + 1:
+            return None
+    return lab
+
+
+def arabic_runs(cache, surah, v2=False):
     with open(os.path.join(cache, f"{surah}.json"), encoding="utf-8") as f:
         d = json.load(f)
     refs = {r["block"] for r in d["ayahs"]}
@@ -211,13 +274,25 @@ def arabic_runs(cache, surah):
         # narrations are numbered 1..k by position (the translation restarts at 1
         # under each heading too). Blocks with some numbers keep the strict rule.
         unnumbered_block = all(it["num_local"] is None for it in items if it["marker"] is not None)
-        if unnumbered_block:
+        lab = infer_mixed([it for it in items if it["marker"] is not None]) if v2 else None
+        if unnumbered_block or lab:
             run = None
         pos = 0
         for it in items:
             if it["marker"] is None:
                 continue  # headings / unnumbered text: never aligned
             n = it["num_local"]
+            if lab:
+                pos += 1
+                if n is None:
+                    n = lab[pos - 1]
+                    if n == 1 or run is None:
+                        run = []
+                        runs.append(run)
+                    # «pos» = place among the block's numbered/«-» narrations (build_db key)
+                    run.append({"n": n, "block_index": bi, "num_global": None, "text": it["text"],
+                                "positional": True, "inferred": True, "pos": pos})
+                    continue
             if n is None and unnumbered_block:
                 pos += 1
                 n = pos
@@ -228,7 +303,7 @@ def arabic_runs(cache, surah):
                 run = []
                 runs.append(run)
             run.append({"n": n, "block_index": bi, "num_global": it["num_global"],
-                        "text": it["text"], "positional": unnumbered_block})
+                        "text": it["text"], "positional": unnumbered_block or bool(lab)})
     return runs
 
 
@@ -318,6 +393,8 @@ def align(ar_runs, fa_runs, surah, log):
                 g = x["num_global"]
                 out.append({"surah": surah, "block_index": x["block_index"],
                             "num_global": g, "num_local": j + 1, "text": y["text"]})
+                if x.get("inferred"):
+                    out[-1]["pos"] = x["pos"]
     if surah >= CONTENT_FROM_SURAH:
         out += content_align(ar_runs, fa_runs, surah, accepted, matched, log)
     for i, r in enumerate(ar_runs):
@@ -378,6 +455,8 @@ def content_align(ar_runs, fa_runs, surah, accepted, matched, log):
             x, y = A[i], F[j]
             out.append({"surah": surah, "block_index": x["block_index"],
                         "num_global": x["num_global"], "num_local": x["n"], "text": y["text"]})
+            if x.get("inferred"):
+                out[-1]["pos"] = x["pos"]
             log.append(f"{surah}: content-aligned ar block {x['block_index']} narr. {x['n']}"
                        f" ↔ fa item {j + 1} of gap ({how})")
         done = {i for i, _, _ in pairs}
@@ -520,6 +599,70 @@ def merge_paren_rows(old, new, log):
     return out
 
 
+def block_keys(cache, surah):
+    """{block_index: [(num_global, num_local), …]} of the narrations build_db can match
+    (marker present), in order; the place in the list (1-based) is the row's «pos»."""
+    with open(os.path.join(cache, f"{surah}.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    refs = {r["block"] for r in d["ayahs"]}
+    out = {}
+    for bi, bhtml in enumerate(d["blocks"]):
+        paras = build_db.block_paragraphs(bhtml)
+        if not paras or bi not in refs:
+            continue
+        items = build_db.split_inline_heading(build_db.split_numbered(paras))
+        out[bi] = [(it["num_global"], it["num_local"]) for it in items if it["marker"] is not None]
+        out[("sha", bi)] = [build_db._sha16(it["text"]) for it in items if it["marker"] is not None]
+    return out
+
+
+def manual_pair_keys(path=build_db.MANUAL_PAIRS_JSON):
+    """(surah, Arabic sha16) and Persian sha16 of tools/data/manual_pairs.json: those narrations
+    and texts already have a reviewed verbatim pairing, so the V2 parse never touches them."""
+    rows = build_db.load_manual_pairs(path)
+    return ({(r["surah"], r["arabic_sha256_16"]) for r in rows if r["source"] == "burhan"},
+            {r["persian_sha256_16"] for r in rows if r["source"] == "burhan"})
+
+
+def row_pos(r, keys):
+    """Narration a row goes to, as build_db matches it: (block_index, pos) or None."""
+    c = keys.get(r["block_index"], [])
+    if r.get("pos"):
+        p = r["pos"]
+        return (r["block_index"], p) if 1 <= p <= len(c) and c[p - 1] == (None, None) else None
+    if r["num_global"] is not None:
+        hit = [k for k, (g, _) in enumerate(c, 1) if g == r["num_global"]]
+        return (r["block_index"], hit[0]) if len(hit) == 1 else None
+    if c and all(g is None and l is None for g, l in c):
+        k = r["num_local"]
+        return (r["block_index"], k) if 1 <= k <= len(c) else None
+    loc = [k for k, (g, l) in enumerate(c, 1) if l == r["num_local"] and g is None]
+    return (r["block_index"], loc[0]) if loc else None
+
+
+def merge_v2_rows(old, new, keys, log, manual=(set(), set())):
+    """Rows of one surah: old = final rows of the old parse (kept byte for byte, in order);
+    new = rows of the V2 parse. A new row is appended only if it maps to a narration, that
+    narration has no old row and no manual pair, and its Persian text is neither the text
+    of an old row nor of a manual pair."""
+    taken = {row_pos(r, keys) for r in old} - {None}
+    texts = {r["text"] for r in old}
+    out = list(old)
+    for r in new:
+        p = row_pos(r, keys)
+        if p is None or p in taken or r["text"] in texts:
+            continue
+        if ((r["surah"], keys[("sha", p[0])][p[1] - 1]) in manual[0]
+                or build_db._sha16(r["text"].strip()) in manual[1]):
+            continue
+        taken.add(p)
+        texts.add(r["text"])
+        out.append(r)
+        log.append(f'{r["surah"]}: v2 added block {r["block_index"]} narr. pos {p[1]}'
+                   f' (global {r["num_global"]}, local {r["num_local"]})')
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", action="append", required=True)
@@ -528,10 +671,11 @@ def main(argv=None):
     ap.add_argument("--log", default=None)
     a = ap.parse_args(argv)
     log, rows, stats = [], [], {}
+    manual = manual_pair_keys()
     for h in a.html:
         lines = html_to_lines(h)
         fa = persian_runs(lines, build_db.NAMES_FA, log)
-        fa_p = None
+        fa_p = fa_v2 = None
         for s in sorted(fa):
             ar = arabic_runs(a.burhan_cache, s)
             got = align(ar, fa[s], s, log)
@@ -539,6 +683,12 @@ def main(argv=None):
                 if fa_p is None:
                     fa_p = persian_runs(lines, build_db.NAMES_FA, [], paren=PAREN_SURAHS)
                 got = merge_paren_rows(got, align(ar, fa_p[s], s, log), log)
+            if fa_v2 is None:
+                fa_v2 = persian_runs(lines, build_db.NAMES_FA, [], v2=True)
+            if s in fa_v2:
+                ar2 = arabic_runs(a.burhan_cache, s, v2=True)
+                got = merge_v2_rows(got, align(ar2, fa_v2[s], s, []), block_keys(a.burhan_cache, s), log,
+                                    manual)
             rows += got
             stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
                         "aligned": len(got)}
