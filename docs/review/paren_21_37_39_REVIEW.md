@@ -29,3 +29,10 @@ attached verse (accepted class), 8954's Arabic has no body («… قال:»).
 
 Open (owner): 7132, 9182, 9199 have a correct «n)» translation that was not applied because
 the earlier (wrong, rejected) row is kept; could be added later as explicit manual pairs.
+
+## 2026-12-14 (after the owner's «همه رو انجام بده», 21:44)
+- 7132 (id 7018) and 9182 (id 9160): their «n)» text added verbatim as manual pairs in
+  tools/data/manual_pairs.json (id, surah and both hashes pinned). DB +2, 0 changed/removed.
+- 9199 (id 9181): NOT added. Its «n)» text ends with the next verse heading
+  («أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ …»), a trailing verse the delegated review always rejects;
+  manual pairs are verbatim, so it cannot be cut.
