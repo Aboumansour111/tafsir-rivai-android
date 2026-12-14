@@ -3627,6 +3627,447 @@
    "persian_sha256_16": "b8da36562daf8d4f",
    "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 113 item «6)» = source line 4920; strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (سند با همسایه به همان اندازه جور است (1 در برابر 1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
    "text": "و حضرت امام جعفر صادق علیه السلام فرمود: هر که این سوره را در هر شبی از شب­های ماه رمضان در نمازی مستحب یا واجب بخواند، همچون کسی باشد که در مکّه روزه گرفته و به اذن خداوند متعال ثواب کسی که حج گزارده و عمره به جای آورده از برای او باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12074,
+   "surah": 2,
+   "arabic_sha256_16": "3ddf81c2f130a27f",
+   "persian_sha256_16": "cb170f527bfc902c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ\nاول چیزی که خداوند واجب کرد روزه بود ولی آن را در ماه رمضان بر پیامبران و امت های گذشته واجب نکرده بود، خداوند هنگامی که پیامبر آخر الزمانش را به پیامبری مبعوث کرد واجب بودن روزه را در ماه رمضان اختصاص به او و امتش قرار داد\nقبل از این که روزه در ماه رمضان واجب شود مردم به غیر از آن ماه چند روزی را روزه می گرفتند تا این که این آیه نازل شد:شَهْرُ رَمَضَانَ الَّذِى أَنْزِلَ فِيهِ الْقُرْآنُ\nاز امام صادق الله دربارهٔ ماه رمضان سؤال شد که قرآن در آن چگونه نازل شده است آیا قرآن در طول بیست سال نازل شده است؟ حضرت فرمود: قرآن یک جا در ماه رمضان به بیت المعمور نازل شده و سپس به تدریج در طول بیست سال از بیت المعمور بر رسول خدا له نازل گردیده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12077,
+   "surah": 2,
+   "arabic_sha256_16": "349f49303a1d8a79",
+   "persian_sha256_16": "c80df0ba14459319",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ الرَّفَثُ إِلَى نِسَائِكُمْ هُنَّ لِبَاسٌ لَكُمْ وَ أَنْتُمْ لِبَاسٌ لَهُنَّ عَلِمَ اللَّهُ أَنَّكُمْ كُنْتُمْ تَخْتَانُونَ أَنْفُسَكُمْ فَتَابَ عَلَيْكُمْ وَ عَفَا عَنْكُمْ\nاز امام صادق علیه السلام روایت شده که فرمود: خوردن و آمیزش با زنان در شب های ماه رمضان بعد از خواب حرام بود حتی اگر کسی بعد از نماز شام هنوز افطار نکرده خوابش می برد و آن گاه بیدار می شد دیگر نمی توانست چیزی بخورد و اما عمل زناشوئی شب و روز حرام بود، در این میان مردی از اصحاب رسول خدا صلّی اللّه علیه و آله و سلّم که نامش (خوات بن جبير انصاری) برادر عبد اللّه بن جبیر بود همان که رسول خدا صلّی اللّه علیه و آله و سلّم او را با پنجاه نفر از تیر اندازان موکل بر دهانه دره احد کرده بود رفقایش گریختند و او با یازده نفر دیگر پای مردی کردند تا در همان دهانه دره شهید شدند.\nبرادر این عبد اللّه یعنی خوات بن جبیر در جنگ خندق پیر مردی نا توان بود و با زبان روزه با رسول خدا صلّی اللّه علیه و آله و سلّم کار می کرد هنگام عصر نزد خانواده اش آمد و پرسید غذایی دارید؟\nگفتند: خوابت نبرد تا برایت طعامی درست کنیم، ولی تهیه غذا طول كشید و او را خواب ربود، در حالی که هنوز افطار نکرده بود همین که بیدار شد به خانواده اش گفت طعام خوردن بر من حرام شد دیگر امشب نمی توانم چیزی بخورم، صبح که شد به سر کار خود در خندق رفت، و به کار حفر خندق پرداخت و از شدت ضعف بی هوش شد، رسول خدا صلّی اللّه علیه و آله و سلّم وضع او را که دید به حالش رقت آورد.\nاز سوی دیگر جوانانی بودند که در شب رمضان پنهانی با همسران خود مباشرت می کردند لذا خداوند متعال به منظور تخفیف بر این دو طایفه این آیه را نازل کرد که أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ الرَّفَثُ إِلَى نِسَائِكُمْ هُنَّ لِبَاسٌ لَكُمْ وَ أَنْتُمْ لِبَاسٌ لَهُنَّ عَلِمَ اللهُ أَنَّكُمْ كُنتُمْ تَخْتَانُونَ أَنْفُسَكُمْ فَتَابَ عَلَيْكُمْ وَ عَفَا عَنْكُمْ فَالآنَ بَاشِرُوهُنَّ وَ ابْتَغُوا ما كتب الله لَكُمْ وَ كُلُوا وَ اشْرَبُوا حتَّى يَتَبَيَّنَ لَكُمُ الْخَيْطُ الْأَبْيَضُ مِنَ الْخَيْطِ الْأَسْوَدِ مِنَ الْفَجْرِ ثُمَّ أَتِمُّوا الصِّيَامَ إِلَى اللَّيْلِ که در آن مباشرت با زنان در شب های ماه رمضان حلال\nشد، حَتَّى يَتَبَيَّنَ لَكُمُ الْخَيْطُ الأَبْيَضُ مِنَ الْخَيْطِ الْأَسْوَدِ مِنَ الْفَجْرِ كه خوردن و آشامیدن را تا جدا شدن سفیدی روز از سیاهی شب حلال کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12148,
+   "surah": 3,
+   "arabic_sha256_16": "d4ce1be3624e765f",
+   "persian_sha256_16": "6fba220436b76597",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "يَا أَهْلَ الْكِتَابِ لِمَ تُحَاجُّونَ فِي إِبْرَاهِيمَ وَ مَا أُنْزِلَتِ التَّوْرَاةُ وَ الْإِنْجِيلُ إِلا مِنْ بَعْدِهِ أَفَلَا تَعْقِلُونَ\nسپس فرمود هٰا أَنْتُمْ هُؤُلاءِ یعنی شما ها يا آن ها.\nحاجَجْتُمْ فِيمَا لَكُمْ بِهِ عِلْمٌ یعنی به آن چه که در تورات و انجیل آمده است.\nفَلِمَ تُحَاجُّونَ فِيمَا لَيْسَ لَكُمْ بِهِ عِلْمٌ یعنی چرا درباره آن چه که در\nصحف إبراهيم است و بدان علم ندارید محاجه می کنید و خداوند می داند آن چه را که شما نمی دانید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12149,
+   "surah": 3,
+   "arabic_sha256_16": "982c0ebde33394b8",
+   "persian_sha256_16": "1180605c7590d8b1",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس فرمود:مٰا كَانَ إِبْرَاهِيمُ يَهُودِيًّا وَ لا نَصْرَانِيًّا وَلَكِنْ كَانَ حَنِيفاً مُسْلِماً وَ مَا كَانَ مِنَ الْمُشْرِكِينَ سپس خداوند عزوجل نزدیک ترین مردم به ابراهیم که حج بجا می آورد را توصیف کرده و می فرماید:إِنَّ أَوْلَى النَّاسِ بِإِبْرَاهِيمَ لَلَّذِينَ اتَّبَعُوهُ وَ هَذَا النَّبِيُّ وَ الَّذِينَ آمَنُوا وَ اللّهُ وَلِيُّ الْمُؤْمِنِينَ\nعمر بن یزید ،گوید امام صادق علیه السلام فرمود به خدا سوگند شما از آل محمد هستید.\nعرض کردم: فدایت گردم از خود آن ها.\nسه بار فرمود: بله، از خود آن ها سپس به هم دیگر نگاهی کردیم و بعد فرمود: ای عمر خداوند تبارک و تعالی در کتابش می فرماید:إِنَّ أَوْلَى النَّاسِ بِإِبْرَاهِيمَ لَلَّذِينَ اتَّبَعُوهُ وَ هَذَا النَّبِيُّ وَ الَّذِينَ آمَنُوا وَ اللّهُ وَلِيُّ الْمُؤْمِنِينَ همانا نزدیک ترین مردم به ابراهیم کسانی هستند که از او پیروی می کنند و این پیامبر و کسانی که به او ایمان آورده اند؛ و خداوند سر پرست مؤمنان است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12198,
+   "surah": 3,
+   "arabic_sha256_16": "85b1b7da8e514e3f",
+   "persian_sha256_16": "8f4dae37cf7ab519",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس امیر المؤمنین علیه السلام و یاران آن حضرت را ذکر فرمود و فرمود:فَالَّذِينَ هَاجَرُوا وَ أُخْرِجُوا مِنْ دِيَارِهِمْ یعنی امیر المؤمنين و سلمان و ابوذر هنگامی که خروج کنند.\nوَ أُوذُوا فِي سَبِيلِي وَ قَاتَلُوا وَ قُتِلُوا لَأُكَفِّرَنَّ عَنْهُمْ سَيِّئَاتِهِمْ وَ\nلَأُدْخِلَنَّهُمْ جَنَّاتٍ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ ثَوَابًا مِنْ عِنْدِ اللَّهِ وَ اللَّهُ عِنْدَهُ حُسْنُ الثَّوَابِ و در راه من آزار دیدند و جهاد کرده و کشته شدند بیقین گناهانشان را می پوشانم و آن ها را به بهشت هایی وارد می کنم که در زیر درختانش نهر ها جاری است. این پاداشی از جانب خداست و بهترین ثواب ها در نزد خداست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12335,
+   "surah": 5,
+   "arabic_sha256_16": "a952afef96557e03",
+   "persian_sha256_16": "f7e3fbe2001c11ab",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس کتاب الهی نازل شد که از اصحاب رسول خدا صلّی اللّه علیه و آله و سلّم خبر می داد و فرمود: وَ حَسِبُوا أَلا تَكُونَ فِتْنَةٌ يعنى مردم گمان کردند که خداوند آن ها را به وسیلۀ ولایت امیر المومنین علیه السلام آزمایش و امتحان نمی کند.\nفَعَمُوا وَ صَمُّوا می فرماید و در زمان رسول خدا صلّی اللّه علیه و آله و سلّم نیز نتوانستند مقام حضرت علی علیه السلام را مشاهده کنند هم کور و هم کر شدند و به سخنان پیامبر گوش ندادند و تا وفات پیامبر اکرم و قیام امیر المومنین علیه السلام و تا این ساعت و تا ظهور حضرت قائم عجل اللّه تعالی فرجه شریف بر کوری و کری خود باقی می مانند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12602,
+   "surah": 8,
+   "arabic_sha256_16": "a2ad2b1ac6417827",
+   "persian_sha256_16": "7bd7fb8783b4143c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "إِنَّ الَّذِينَ آمَنُوا وَ هَاجَرُوا وَ جَاهَدُوا بِأَمْوَالِهِمْ وَأَنفُسِهِمْ فِي سَبِيلِ اللَّهِ وَالَّذِينَ اوَوْا وَنَصَرُوا أُولَئِكَ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ\nدر اول نبوت بعد از مرگ ارث متوفی به برادران می رسید نه بر فرزندان هنگامی که رسول خدا صلی الله علیه و آله به مدینه هجرت فرمودند بین مهاجرین و انصار عقد اخوت جاری کرد و هر گاه یکی از آن ها فوت می کرد ارتش به برادر دینی اش می رسید خداوند بعد از جنگ بدر این آیه را نازل فرمود: النَّبِيُّ أَوْلَى بِالْمُؤْمِنِينَ مِنْ أَنْفُسِهِمْ وَأَزْوَاجُهُ أُمَّهَاتُهُمْ وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَى بِبَعْضٍ فِي كِتَابِ اللَّهِ مِنَ الْمُؤْمِنِينَ وَالْمُهَاجِرِينَ إِلَّا أَنْ تَفْعَلُوا إِلَى أَوْلِيَائِكُمْ مَعْرُوفًا آية اخوت با آية أُولُوا الْأَرْحَامِ بَعْضُهُمْ أَوْلَى بِبَعْضٍ نسخ شده است.\nوَ الَّذِينَ آمَنُوا وَلَمْ يُهَاجِرُوا مَا لَكُمْ مِنْ وَلايَتِهِمْ مِنْ شَيْءٍ حَتَّى يُهَاجِرُوا وَ إِنِ اسْتَنْصَرُوكُمْ فِي الدِّينِ فَعَلَيْكُمُ النَّصْرُ إِلا عَلَى قَوْمٍ بَيْنَكُمْ وَ بَيْنَهُمْ مِيثَاقَ این آیه دربارۀ اعراب نازل شده است و علتش این بود که رسول خدا صلی الله علیه و آله با عده ای از آن ها مصالحه نمود که در مکه بمانند و به مدینه هجرت نکنند و هر وقت پیامبر به مشرکین حمله کردند آن ها هم به یاری پیامبر بشتابند ولی از غنیمت چیزی عائد آن ها نمی شوند و از طرف دیگر پیامبر هم پیمان شد که اگر دشمنی به آن ها حمله کند آن حضرت آن ها را یاری کند مگر آن قومی که بین آن قوم و رسول خدا صلی الله علیه و اله پیمان عدم تعرض به یکدیگر بسته شده باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12796,
+   "surah": 12,
+   "arabic_sha256_16": "9e14895f71f76f44",
+   "persian_sha256_16": "5bf8d876255673a7",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ شَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَاهِمَ مَعْدُودَةٍ وَ كَانُوا فِيهِ مِنَ الزَّاهِدِينَ می فرماید: یوسف را به هیجده در هم فروختند چنان که خداوند می فرماید وَ کانُوا فِيهِ مِنَ الزَّاهِدِينَ و نسبت به فروختن او بی رغبت بودند.\nابو بصیر روایت می کند که امام رضا علیه السلام در تفسیر آیه وَ شَرَوْهُ بِثَمَنِ بَخْسٍ دَرَاهِمَ مَعْدُودَةٍ فرمود: ثمن بخس بیست در هم بود و آن قیمت سگ شكاری بود که هر وقت کسی آن سگ را می کشت در عوض آن بیست درهم به صاحب سگ می داد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12824,
+   "surah": 13,
+   "arabic_sha256_16": "7e119f87009b8f82",
+   "persian_sha256_16": "213da898d9241744",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "الَّذِينَ يُوفُونَ بِعَهْدِ اللَّهِ وَلا يَنقُضُونَ الْمِيثَاق * وَالَّذِينَ يَصِلُونَ مَا أَمَرَ اللهُ بِهِ أَنْ يُوصَلَ وَ يَخْشَوْنَ رَبَّهُمْ وَيَخَافُونَ سُوءَ الْحِسَابِ\nمحمد بن فضيل روایت می کند که امام رضا علیه السلام فرمودند: رحم آل محمد علیهم السلام به عرش الهی متصل هست و می گوید: اللهم صل من وصلني واقطع من قطعني؛ «خداوندا هر کسی به من پیوست به او رحمت نما و هر کس از من قطع پیوند نمود از او قطع کن» و این دعا درباره هر رحمی جاری می شود.\nو این آیه درباره آل محمد نازل شده است. و این آن عهد و پیمانی است که خداوند در عالم ذر از ولایت امیرالمومنین علیه السلام و ائمه علیهم السلام بعد از او گرفت چنان که خداوند می فرماید: الَّذِينَ يُوفُونَ بِعَهْدِ اللهِ وَلا يَنقُضُونَ الميفاق کسانی که به عهد الهی وفا می کنند و پیمان را نقض نمی کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12825,
+   "surah": 13,
+   "arabic_sha256_16": "afbb95e9fc7c8a8c",
+   "persian_sha256_16": "a7d1923ff80333c3",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَالَّذِينَ صَبَرُوا ابْتِغَاءَ وَجْهِ رَبِّهِمْ وَأَقَامُوا الصَّلاةَ وَأَنْفَقُوا مِمَّا رَزَقْنَاهُمْ سِرًّا وَ عَلانِيَةً وَ يَدْرَونَ بِالْحَسَنَةِ السَّيِّئَةَ﴾ یعنی دفع می کنند.\nابو بصیر از امام صادق علیه السلام روایت می کند که فرمودند رسول خدا صلی الله علیه و آله به فرمودند: ای علی هیچ خانه ای نیست که در آن شادی باشد مگر آن که به حزن و اندوهی مبتلا می گردند و هیچ خانه ای هم نیست که در آن غم و اندوه باشد و بعد از آن برای اهل آن خانه فرج و گشایشی بوجود می آید پس هرگاه مرتکب گناهی شدی به دنبال آن عمل حسنه ای انجام بده که هر چه سریع تر آن سینه را از بین می برد و بر تو باد به کارهای نیک انجام دادن که آن مرگ های بد را از بین می برد. همانا رسول خدا صلی الله علیه و آله امیر المومنین علیه السلام را مورد خطاب قرار داده برای تادیب مردم است نه این که امیرالمومنین علی علیه السلام دارای سیئه ای بوده است و مرتکب گناه می شده است.\nامام صادق علیه السلام می فرماید: روزی رسول خدا صلی الله علیه و آله دستش را بر روی شانه عباس گذاشته بودند که امیرالمومنین علی علیه السلام آمدند، رسول خدا صلی الله علیه و آله با او معانقه کرده و میان دو چشم علی علیه السلام را ،بوسیدند عباس هم بر على علیه السلام سلام کرد ولی آن حضرت جواب عباس را آرام ،داد عباس از جواب آرام آن حضرت خشمگین شده و :گفت ای رسول خدا على متکبر و مغرور است. پیامبر صلی الله علیه و آله فرمودند: ای عباس درباره علی این حرف را مگو همین الآن جبرئیل را دیدم که به من گفت دو ملک موکل بر علی را دیدم که به من گفتند از روزی که علی از مادر به دنیا آمده تا به امروز هیچ گناهی برای او ننوشته ایم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13080,
+   "surah": 19,
+   "arabic_sha256_16": "785591064159a951",
+   "persian_sha256_16": "4f67a00997a643d9",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "كَلا سَيَكْفُرُونَ بِعِبَادَتِهِمْ وَ يَكُونُونَ عَلَيْهِمْ صِدًّا که مراد از ضد هم نشینی که به او نزدیک می شود.\nابو بصیر روایت می کند که امام صادق علیه السلام در تفسير آيۀ وَ اتَّخَذُوا مِنْ دُونِ اللّهِ آلِهَةً لِيَكُونُوا لَهُمْ عِزَّا * كَلأَ سَيَكْفُرُونَ بِعِبَادَتِهِمْ وَ يَكُونُونَ عَلَيْهِمْ ضِدًّا فرمودند: یعنی روز قیامت، که مقصود آن جناب این است که این شرکایی که مشرکین آن ها را معبود خود گرفتند، روز قیامت ضد ایشان خواهند بود، و از ایشان و عبادت شان تا قیامت بیزاری خواهند جست.\nسپس فرمود: عبادت سجده و رکوع نیست همانا آن طاعت مردان است، هر کس مخلوقی را در معصیت و نا فرمانی خالق اطاعت کند به تحقیق او را عبادت کرده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13099,
+   "surah": 20,
+   "arabic_sha256_16": "ce2f82a3e18284b9",
+   "persian_sha256_16": "9116360045a79f45",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فَإِنَّا قَدْ فَتَنَّا قَوْمَكَ مِنْ بَعْدِكَ وَ أَضَلَّهُمُ السَّامِرِيُّ\nیعنی سامری به وسیله گوساله ای که ساخت آن ها را گم راه کرد.\nو سبب آن این بود که وقتی خدای تعالی به موسی وعده داد که تورات و الواح را تا سی روز دیگر بر او نازل می کند، موسی علیه السلام به بنی اسرائیل مژده داد و گفت که برای گرفتن تورات سی روز به میقات می روم. برادر خود هارون را جانشین خود کرد. سی روز تمام شد و موسی نیامد. بنی اسرائیل سر به طغیان نهاده و از فرمان هارون بیرون شدند و خواستند که او را بکشند، می گفتند: موسی دروغ گفته و از ما فرار کرده، در این میان ابلیس به صورت مردی نزد ایشان آمد و گفت: موسی از شما فرار کرده و دیگر تا ابد بر نمی گردد، برای این که بدون خدا نمانید زیور های تان را جمع کنید تا برای تان معبودی بسازم که عبادتش کنید.\nآن روزی که لشگر موسی به دریا زدند و دنبال آنان فرعون و یارانش هم به دریا زدند و غرق شدند سامری پیشاپیش لشگر موسی بود، و جبرئیل را دید که بر حیوانی شبیه اسب رمکه سوار بود، و دید که آن اسب پای خود را به هر نقطه زمین می گذارد خاک زیر پایش حرکت می کند، سامری که از نیکان اصحاب موسی بود، مقداری از خاک زیر پای اسب جبرئیل را بر داشت و آن را در انبانی ریخت و به عنوان افتخار بر بنی اسرائیل نزد خود نگاه می داشت تا آن روزی که گفتیم ابلیس آمد و پیشنهاد کرد که معبودی بسازند، آن روز بعد از آن که گوساله ساخته شد، ابلیس گفت حالا آن خاک را بیاور، سامری خاک را آورد، ابلیس آن را در داخل گوساله ریخت، به محض این که خاک در شکم آن قرار گرفت، گوساله به حرکت در آمده و صدای گوساله معمولی در آورد، پشم و موی بر بدنش رویید، بنی اسرائیل در برابر آن به سجده افتادند، و عدد آن هایی که به سجده افتادند هفتاد هزار نفر بود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13215,
+   "surah": 23,
+   "arabic_sha256_16": "70c8e97d5ce36b59",
+   "persian_sha256_16": "29a839e6a6c5ed6c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "كُلُّ حِزْبٍ بِمَا لَدَيْهِمْ فَرِحُونَ می فرماید: هر کسی که برای خودش دینی را\nاختیار کند بدان دین خوشحال می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13302,
+   "surah": 26,
+   "arabic_sha256_16": "893de06c17943191",
+   "persian_sha256_16": "f780a65d36a21416",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ إِذْ نَادَى رَبُّكَ مُوسَى أَنِ انْتِ الْقَوْمَ الظَّالِمِينَ\nأبان بن عثمان روايت کرد از امام صادق علیه السلام که فرمود: هنگامی که خداوند موسی علیه السلام را به سوی فرعون فرستاد موسی به در کاخ فرعون آمد و اجازۀ ورود خواست ولی به او اجازۀ ورود ندادند. پس موسی عصایش را به در کاخ زد که همۀ در ها باز شدند و موسی علیه السلام به نزد فرعون رفت و به او فرمود که خداوند جهانیان من را به سوی تو فرستاده است و از او خواست که بنی اسرائیل را آزاد کرده با او همراه نماید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13309,
+   "surah": 26,
+   "arabic_sha256_16": "e9bda91add484a94",
+   "persian_sha256_16": "55888f38ab6b0bdd",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فرعون گفت: فَأْتِ بِهِ إِنْ كُنْتَ مِنَ الصَّادِقِینَ آن معجزه را بیاور اگر از راست گویان هستی.\nفَأَلْقَى عَصَاهُ فَإِذَا هِيَ تُعْبَانٌ مُبِينٌ در این هنگام موسی علیه السلام عصای خود را بر زمین انداخت که نا گاه به اژدهائی بزرگ تبدیل شد اطرافیان فرعون همه فرار کردند و ترس همۀ وجود فرعون را فرا گرفت و نتوانست جلوی خود را بگیرد و لذا با ترس و لرز گفت: تو را سوگند می دهم به خدا و آن شیری که در نزد ما خورده ای این را از ما دور کن.\nموسی علیه السلام دست دراز کرد و آن را گرفت نَزَعَ يَدَهُ فَإِذَا هِيَ بَيْضاءُ لِلنَّاظِرِينَ سپس موسی علیه السلام دست در گریبان خود فرو برد و وقتی دستش را بیرون آورد از نور آن همۀ دیده ها خیره شد.\nهنگامی که موسی علیه السلام عصا را گرفت فرعون خواست به رسالت موسی ایمان آورده و خدا را به یگانگی تصدیق کند که هامان به فرعون گفت: تو خود معبود مردمی و خلایق تو را به خدایی پرستش می کنند اکنون می خواهی پیرو عقیده یکی از بنده های خود بشوی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13356,
+   "surah": 27,
+   "arabic_sha256_16": "cd6536c138b87a7c",
+   "persian_sha256_16": "a3d164f21a6f80d2",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فرستادۀ بلقیس برگشت و آن چه را که از عظمت و قدرت سلیمان دیده بود برای او بیان کرد. بلقیس دانست که تاب مقاومت با سلیمان را ندارد پس به خاطر صلح و تسلیم به سوی سلیمان به راه افتاد. چون سلیمان دانست که بلقیس به سویش می آید به جنّیان و شیاطین که در خدمتش بودند فرمود: أَيُّكُمْ يَأْتِينِي بِعَرْشِهَا قَبْلَ أَنْ يَأْتُونِي مُسْلِمِينَ کدام یک از شما ها تخت بلقیس را نزد من می آورید قبل از این که اسلام آورندگان بیایند.\nعفریتی از جنّیان گفت: أَنّا آتِیکَ بِهِ قَبْلَ أَنْ تَقُومَ مِنْ مَقَامِكَ وَ إِنِّي عَلَيْهِ لَقَوِيٌّ أَمِينٌ قبل از این که از جایت برخیزی من آن را در نزد تو حاضر می کنم، زیرا که من در برداشتن آن تخت قدرتمند و امین هستم.\nسليمان علیه السلام فرمود: زود تر از آن می خواهم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13418,
+   "surah": 28,
+   "arabic_sha256_16": "5cc7567b3603c254",
+   "persian_sha256_16": "f8a31d3d3c171824",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "إِنَّ الَّذِي فَرَضَ عَلَيْكَ الْقُرْآنَ لَرَادُّكَ إِلَى مَعَادٍ حریز روایت می کند که از امام باقر علیه السلام دربارۀ جابر سؤال شد، حضرت علیه السلام فرمود: خداوند جابر را رحمت کند که فقهش به نهایت رسید و او تاویل این آیه را می دانست: إِنَّ الَّذِي فَرَضَ عَلَيْكَ الْقُرْآنَ لَرَادُّكَ إِلَى مَعَادٍ كه مراد از معاد در این جا رجعت است.\nابو خالد کابلی روایت می کند که امام سجاد علیه السلام در تفسير آيۀ إِنَّ الَّذِي فَرَضَ عَلَيْكَ الْقُرْآنَ لَرَاد إِلَى مَعَادٍ فرمود: پیامبر صلی اللّه علیه و آله و سلم و امیر المومنین علیه السلام و ائمه علیهم السلام به سوی شما بر می گردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13428,
+   "surah": 29,
+   "arabic_sha256_16": "4729013a16e6f68a",
+   "persian_sha256_16": "41442d6b330213e9",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس آن را بر داستان ابراهیم عطف نموده و فرمود: فَمَا كَانَ جَوَابَ قَوْمِهِ إِلاّ أَنْ قَالُوا اقْتُلُوهُ أَوْ حَرِّفُوهُ فَأَنْجَاهُ اللّهُ مِنَ النّارِ إِنَّ فِي ذَلِكَ لَآيَاتٍ لِقَوْمٍ\nيُؤْمِنُونَ که این از معطوف قطع شده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13465,
+   "surah": 31,
+   "arabic_sha256_16": "afd427ec6dfc29a9",
+   "persian_sha256_16": "dda8adb45dc6cd47",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "الم * تِلْكَ آيَاتُ الْكِتَابِ الْحَكِيمِ * هُدى وَ رَحْمَةً لِلْمُحْسِنِينَ * الَّذِينَ يُقِيمُونَ الصَّلاةَ وَ يُؤْتُونَ الزَّكَاةَ وَ هُمْ بِالآخِرَةِ هُمْ يُوقِنُونَ * أُولَئِكَ عَلَى هُدىً مِنْ رَبِّهِمْ که هدی به معنی بیان است.\nوَ أُولئِكَ هُمُ الْمُفْلِحُونَ و آن ها از رستگاران هستند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13705,
+   "surah": 39,
+   "arabic_sha256_16": "4dbf61e1da700484",
+   "persian_sha256_16": "7443a76729d91038",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "أَلَمْ تَرَ أَنَّ اللَّهَ أَنْزَلَ مِنَ السَّمَاءِ مَاءً فَسَلَكَهُ يَنَابِيعَ فِي الْأَرْضِ که مراد از «ينابيع» یعنی آب چشمه ها و چاه هاست از آن چیزهائی که خداوند از آسمان نازل فرموده و در دل زمین جای گرفته است.\nثُمَّ يُخْرِجُ بِهِ زَرْعاً مُختلِفاً أَلْوَانُهُ ثُمَّ يَهِيجُ یعنی خشک شده تا این که زرد می شوند.\nثُمَّ يَجْعَلُهُ حُطاماً «حطام» یعنی زمانی که خشک شد و ریزه ریزه گردید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13918,
+   "surah": 46,
+   "arabic_sha256_16": "085b95fa55f743bc",
+   "persian_sha256_16": "f55208ed65948539",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَاذْكُرْ أَخَا عَادٍ إِذْ أَنْذَرَ قَوْمَهُ بِالْأَحْقَافِ احقاف از سرزمین عاد است که ابتدای آن از شُقُوق (که منزلی در راه کوفه به مکه پس از واقصه می باشد) و انتهای آن تا اجفر (جایی میان فید و خزیمیه) است و مجموع آن چهار منزل .است\nروایت است که معتصم دستور داد که در بطائیه چاهی را حفر کنند سيصد قامت زمین را کندند آبی از آن بیرون نیامد لذا از پیدا کردن آب ناامید شده و از آن چاه دست بر داشتند و دیگر آن را نکندند. هنگامی که متوکل امور مملکت را بدست گرفت دستور داد آن چاه را دوباره بکنند تا به آب برسند حفر کنندگان چاه در هر صد قامت تسمه قرقره ای قرار می دادند تا این که به صخره ای رسیدند آن صخره را شکستند از آن باد سردی بیرون آمد که هر کسی در اطراف آن بود را هلاک نمود جریان را به متوکل اطلاع دادند ولی او علت آن را نفهمید؛ گفتند که دربارۀ آن از امام هادى علیه السلام سؤال شود؛ و لذا جریان را برای امام علیه السلام نوشتند.\nامام علیه السلام در جواب آن ها فرمود: آن جا محل سکونت قوم عاد «احقاف» است که خداوند آن ها را به وسیلهٔ باد «صرصر» یعنی گردبادی بسیار سرد و شتابنده هلاک نمود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13919,
+   "surah": 46,
+   "arabic_sha256_16": "88b32b56d0598d44",
+   "persian_sha256_16": "41722020b770e9de",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس خداوند حال قوم عاد را حکایت کرده و فرمود: قَالُوا أَجِئْتَنا لِتَأْفِكَنَا یعنی با دروغ ما را از چیزهایی که پدرانمان پرستش می کردند دور کنی.\nفَأْتِنَا بِمَا تَعِدُنا یعنی از عذاب.\nإِنْ كُنْتَ مِنَ الصَّادِقِينَ اگر از راستگویان هستی.\nو هود علیه السلام پیامبر آن ها بود و سرزمینی پربرکت داشتند پس خداوند در هنگام عذاب آن ها هفت سال باران را بر آن ها نفرستاد تا این که خشکسالی آن سر زمین را از بین برد و خیر برکت از آن جا رخت بر بست هود علیه السلام به آن ها فرمود اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ - تا - وَلَا تَتَوَلَّوْا مُجْرِمِينَ توبه کنید و به سوی آن ها بر گردید.\nولی آن ها ایمان نیاورده و طغیانگری نمودند خداوند به هود علیه السلام وحى فرستاد که آن ها در فلان وقت با عذاب دردناک باد هلاک خواهند شد.\nدر وقت موعود ابری در آسمان ظاهر گشت که به سوی آن ها می آمد با دیدن آن ابر خوشحال شدند و به همدیگر گفتند: هَذَا عَارِضٌ مُمْطِرُنا این ابر برای ما باران می آورد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13955,
+   "surah": 48,
+   "arabic_sha256_16": "af28093822b0f9b8",
+   "persian_sha256_16": "4c6697958d3b74fc",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "سپس فرمود: لِيُدْخِلَ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ - تا - الظَّانِّينَ بِاللَّهِ ظَنَّ السَّوْءِ عَلَيْهِمْ دَائِرَةُ السَّوْءِ این ها کسانی هستند که صلح را منکر شدند و رسول خدا صلی الله علیه و آله را متهم نمودند.\nوَ غَضِبَ اللهُ عَلَيْهِمْ وَ لَعَنَهُمْ وَ أَعَدَّ لَهُمْ جَهَنَّمَ وَ سَاءَتْ مَصِيراً * وَلِلَّهِ جُنُودُ السَّمَاوَاتِ وَالْأَرْضِ وَ كَانَ اللهُ عَزِيزاً حَكِيماً * إِنَّا أَرْسَلْنَاكَ شَاهِداً وَ مُبَشِّراً وَ نَذِيراً و خداوند بر آن ها غضب می کند و از رحمت خودش دور می گرداند و جهنم را برای آن ها آماده می کند که چه سرانجام بدی است و برای خداوند لشگرهای آسمان ها و زمین است و خداوند عزیز و حکیم است همانا ما تو را گواه و بشارت دهنده و انذار کننده (به سوی مردم) فرستادیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13971,
+   "surah": 49,
+   "arabic_sha256_16": "7ffa4d153eee605c",
+   "persian_sha256_16": "5bc17432174a9d3c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تُقَدِّمُوا بَيْنَ يَدَيِ اللهِ وَ رَسُولِهِ وَاتَّقُوا اللهَ إِنَّ اللَّهَ سَمِيعٌ عليمٌ\nاین آیه درباره بنی تمیم نازل شده است که وقتی نزد رسول خدا صلی الله علیه و آله می آمدند جلوی در حجره پیامبر صلی الله علیه و آله می ایستادند و صدا می کردند ای محمد پیش ما ،بیا و هنگامی که رسول خدا صلی الله علیه و آله بیرون می آمد در راه رفتن از آن حضرت جلو می افتادند و هنگام سخن گفتن صدایشان را از صدای آن حضرت بلند می کردند و می گفتند ای محمد ای محمد درباره فلان چیز چه می گویی؟ و مانند خودشان با آن حضرت سخن می گفتند که خداوند این آیه را نازل فرمود: يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تُقَدِّمُوا بَيْنَ يَدَيِ اللَّهِ وَ رَسُولِهِ"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13972,
+   "surah": 49,
+   "arabic_sha256_16": "edfd3edc167ebc40",
+   "persian_sha256_16": "95a110a181d8681e",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا لا تَرْفَعُوا أَصْوَاتَكُمْ فَوْقَ صَوْتِ النَّبِيِّ وَلَا تَجْهَرُوا لَهُ بِالْقَوْلِ كَجَهْرِ بَعْضِكُمْ لِبَعْضٍ أَنْ تَحْبَطَ أَعْمَالُكُمْ وَ أَنتُمْ لَا تَشْعُرُونَ - تا - إِنَّ الَّذِينَ يُنَادُونَكَ مِنْ وَرَاءِ الْحُجُرَاتِ و آن ها بنو تمیم بودند.\nولا يَعْقِلُونَ﴾ که بیشترشان نمی فهمند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14047,
+   "surah": 52,
+   "arabic_sha256_16": "bdfcf063a621465b",
+   "persian_sha256_16": "9dc7df5f21964d32",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا یعنی تو در حفاظت و حرز و امان و زیر پوشش نعمت ما هستی.\nوَ سَبِّحْ بِحَمْدِ رَبِّكَ حِينَ تَقُومُ تسبیح پروردگارت را هنگامی که برای نماز شب به پا می خیزی به جا بیاور."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14048,
+   "surah": 52,
+   "arabic_sha256_16": "33a6ffa4b32ddf82",
+   "persian_sha256_16": "13cbb368f4d2bc6c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فَسَبِّحْهُ قبل از نماز شب وَ إِدْبَارَ النُّجُومِ هنگام پشت کردن ستارگان ابن ابى نصر [بصیر] گوید که امام رضا علیه السلام فرمود: مراد از ادبار السجود چهار ركعت بعد از مغرب است و مراد از إدبار النجوم دو رکعت قبل از نماز صبح می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14072,
+   "surah": 53,
+   "arabic_sha256_16": "ce3a1fa4621d5c07",
+   "persian_sha256_16": "f57c2b202ca547d8",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "هذا نَذِيرٌ یعنی این رسول خدا صلی اللّه علیه و آله و سلم انذار کننده است.\nمِنَ النَّذْرِ الأُولى از انذار کنندگان پیشین است.\nمعمر گوید از امام صادق علیه السلام دربارۀ معنای آیۀ هذا نَذِيرٌ مِنَ النُّذُر الأولى سوال کردم ، فرمود : هنگامی که خداوند انسان ها را در ذر اول آفرید و آن ها را در یک صف قرار داد و بعد محمد صلى اللّه عليه وآله و سلم را مبعوث نمود که گروهی بر او ایمان آوردند و گروهی نیز منکر او شدند ، پس خداوند فرمود : هذا نَذِيرٌ مِنَ النُّذْرِ الأُولى ، یعنی هنگامی که خداوند عز و جل در ذر اول مردم را به سوی محمد فرا خواند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14146,
+   "surah": 57,
+   "arabic_sha256_16": "4285658d8320568e",
+   "persian_sha256_16": "3dd2b2315e44ed03",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "هُوَ الَّذِي خَلَقَ السَّمَاوَاتِ وَ الْأَرْضَ فِي سِتَّةِ أَيَّامٍ یعنی در شش وقت.\nثُمَّ اسْتَوَىٰ عَلَى الْعَرْشِ يَعْلَمُ مَا يَلِجُ فِي الْأَرْضِ ... سپس بر عرش قرار گرفت ، آن چه که در زمین فرو می رود و آن چه که از زمین بیرون می آید را می داند و نیز آن چه که از آسمان نازل می شود و آن چه که در آن بالا می رود ( را نیز می داند ) ، هر کجا که باشید او با شماست ، و خداوند به آن چه که انجام می دهید بیناست.\nاز آیۀ دوم تا آیۀ هفتم أَجْرٌ كَرِيمٌ از محکمات است.\nامام صادق علیه السلام فرمود : بر در بهشت نوشته شده که قرض دادن هیجده حسنه دارد و صدقه دادن ده حسنه ، چون قرض به شخص محتاج می رسد ولی صدقه چه بسا به دست کسی برسد که هیچ احتیاجی نداشته باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14147,
+   "surah": 57,
+   "arabic_sha256_16": "3dd92615ac88a8ab",
+   "persian_sha256_16": "6555fbf2cb546269",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "يَوْمَ تَرَى الْمُؤْمِنِينَ وَ الْمُؤْمِنَاتِ يَسْعَىٰ نُورُهُمْ بَيْنَ أَيْدِيهِمْ وَ بِأَيْمَانِهِمْ فرمود : در روز قیامت نور در بین مردم طبق درجات ایمانشان تقسیم می شود ، و نوری که به منافق می رسد تنها بین انگشت ابهام پای چپش را فرا می گیرد ، منافق به نور خود می نگرد ، و سپس به مؤمنین می گوید : بایستید تا\nمن از نور شما اقتباس کنم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14242,
+   "surah": 69,
+   "arabic_sha256_16": "2f223fdac7a5f761",
+   "persian_sha256_16": "6910b197ff3e8d9d",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "الْحَاقَّةُ * مَا الْحَاقَّةُ * وَ مَا أَدْرَاكَ مَا الْحَاقَّةُ فرمود : هشداری به نازل شدن عذاب است و دلیل بر آن آیۀ وَ حَاقَ بِآلِ فِرْعَوْنَ سُوءُ الْعَذَابِ می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14290,
+   "surah": 72,
+   "arabic_sha256_16": "87e81a6990b669f8",
+   "persian_sha256_16": "846bff54c00280dd",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "حسین بن زیاد گوید از امام صادق علیه السلام شنیدم که در معنای آیۀ وَ أَنَّا لَا نَدْرِي أَشَرٌّ أُرِيدَ بِمَنْ فِي الْأَرْضِ أَمْ أَرَادَ بِهِمْ رَبُّهُمْ رَشَدًا فرمود : به خدا سوگند خداوند شر را برای مردم اراده نکرد مگر زمانی که با معاویه بیعت کردند و حضرت حسن بن علی علیهما السلام را رها کردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14291,
+   "surah": 72,
+   "arabic_sha256_16": "4f8f4d83a804a512",
+   "persian_sha256_16": "33300817c5006b17",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فَمَنْ يُؤْمِنْ بِرَبِّهِ فَلَا يَخَافُ بَخْسًا وَ لَا رَهَقًا فرمود : بَخْسً به معنای نقصان و رَهَقً به معنای عذاب است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14318,
+   "surah": 74,
+   "arabic_sha256_16": "bbb2664767fb8226",
+   "persian_sha256_16": "53685425789a8f93",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "لَوَّاحَةٌ لِلْبَشَرِ عَلَيْهَا تِسْعَةَ عَشَرَ بر او گرم شده و او را می سوزاند.\nعَلَيْهَا تِسْعَةَ عَشَرَ ملائکه آن ها را عذاب می کنند و آن قول الهی است که فرمود : وَ مَا جَعَلْنَا أَصْحَابَ النَّارِ إِلَّا مَلَائِكَةً و آن ها ملائکه در آتش هستند که گناهکاران را عذاب می کنند.\nوَ مَا جَعَلْنَا عِدَّتَهُمْ إِلَّا فِتْنَةً لِلَّذِينَ كَفَرُوا برای هر مردی نوزده ملائکه است که او را عذاب می کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14448,
+   "surah": 87,
+   "arabic_sha256_16": "b27e151b0b8903e8",
+   "persian_sha256_16": "71131c08c3be11f9",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "الَّذِي خَلَقَ فَسَوَّىٰ * وَ الَّذِي قَدَّرَ فَهَدَىٰ مقدر فرموده اشیاء را با تقدیر اول ، سپس به سویش هدایت کرده هر که را می خواهد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14449,
+   "surah": 87,
+   "arabic_sha256_16": "ddba8a28041d878f",
+   "persian_sha256_16": "dc07e929ad74cca7",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فَجَعَلَهُ یعنی بعد از بیرون آمدن.\nغُثَاءً أَحْوَىٰ این است که همان نبات و گیاه بعد از رسیدن به حد بلوغش خشک و سیاه می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14453,
+   "surah": 87,
+   "arabic_sha256_16": "49b3e5edfb7cd4cb",
+   "persian_sha256_16": "29f958106b5060ef",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "ثُمَّ لَا يَمُوتُ فِيهَا وَ لَا يَحْيَىٰ یعنی در آتش می باشند هم چنان که خداوند فرمود : وَ يَأْتِيهِ الْمَوْتُ مِنْ كُلِّ مَكَانٍ وَ مَا هُوَ بِمَيِّتٍ مرگ از هر طرف بر او رو می کند ولی او مُردنی نیست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14471,
+   "surah": 89,
+   "arabic_sha256_16": "9bd8eeb627eaf0e4",
+   "persian_sha256_16": "d499d39765c56530",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ الشَّفْعِ منظور از شفع دو رکعت است.\nوَ الْوَتْرِ و منظور از وتر یک رکعت است که در آخر شب خوانده می شود.\nدر روایتی دیگر می فرماید : منظور از شَّفْعِ امام حسن علیه السلام و امام حسين علیه السلام و منظور از وَتْرِ امیر المؤمنین علیه السلام می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14490,
+   "surah": 90,
+   "arabic_sha256_16": "e0dda0f4c76de557",
+   "persian_sha256_16": "bd2acc6c92182a35",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ لِسَاناً یعنی امیر المؤمنين علیه السلام.\nوَ شَفَتَيْنِ یعنی امام حسن علیه السلام و امام حسين علیه السلام."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14497,
+   "surah": 90,
+   "arabic_sha256_16": "a9c1001f9db4ddfc",
+   "persian_sha256_16": "637f72d8a0274bf2",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ الَّذِينَ كَفَرُوا بِآيَاتِنَا آن هائی که با امیر المؤمنین علیه السلام مخالفت کردند.\nهُمْ أَصْحَابُ المَشْأَمَةِ مراد از المشأمة دشمنان آل محمد علیهم السلام هستند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14513,
+   "surah": 94,
+   "arabic_sha256_16": "0a80aaf5821db2df",
+   "persian_sha256_16": "3d81617f81a268dc",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ یعنی به وسیلۀ علی علیه السلام سینه ات را گشاده نمودیم و او را وصی تو قرار دادیم. و دیگری هنگام فتح مکه و اسلام آوردن قریش که خداوند سینه اش را گشاده نمود و امر را بر آن حضرت آسان کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14530,
+   "surah": 97,
+   "arabic_sha256_16": "69c46740686eebdd",
+   "persian_sha256_16": "90005ddcfacd1a6c",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ مَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ يعنى معنى شب قدر را درک نمی کنی که همانا\nخداوند در آن شب اجل ها ، ارزاق و هر امری که حادث می شود از مرگ یا زندگی یا فراخ سالی یا خشک سالی یا خیر و یا شر را مقدر می کند ؛ هم چنان که خداوند فرمود : فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ یعنی تا یک سال."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14531,
+   "surah": 97,
+   "arabic_sha256_16": "57aa43455c0018f2",
+   "persian_sha256_16": "ab7a708961b0ae79",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ رسول خدا صلى اللّه عليه وآله و سلم در خواب دید که میمون ها از منبرش بالا می روند ، غمگین و ناراحت شد پس خداوند نازل فرمود : إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ وَ مَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ يعنى شب قدر از هزار ماه بدون شب قدر که بنی امیه در آن حکومت کنند بهتر است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14549,
+   "surah": 101,
+   "arabic_sha256_16": "b8b9dd80fd0a1e62",
+   "persian_sha256_16": "9ab2070a80c7ece8",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ * وَ تَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ.\nفرمود : عِهْنِ به معنای پشم است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14564,
+   "surah": 107,
+   "arabic_sha256_16": "b96556914a7b7b57",
+   "persian_sha256_16": "7421a03916908cbd",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ این آیه در باره ابو جهل و کفار قریش نازل\nشده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14566,
+   "surah": 107,
+   "arabic_sha256_16": "bfb9520f3f45e1bf",
+   "persian_sha256_16": "8b5469a6d12ea4c2",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "فَوَيْلٌ لِلْمُصَلِّينَ * الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ یعنی کسانی که به طور کلی نماز را ترک کرده اند زیرا هر انسانی در نمازش سهو می کند و آن را بعضی اوقات به جا نمی آورد.\nامام صادق علیه السلام فرمود : منظور تاخیر نماز از اول وقت و بدون عذر است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14572,
+   "surah": 111,
+   "arabic_sha256_16": "53a533652c3bd6b4",
+   "persian_sha256_16": "e1c85b18ce0fb04f",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "وَ امْرَأَتُهُ حَمَّالَةَ الْحَطَبِ ام جميل دختر صخر بود ، و عليه رسول خدا صلی اللّه علیه و آله و سلم سخن چینی می کرد و احادیث و سخنان رسول خدا صلی اللّه علیه و آله و سلم را برای کفار می برد.\nحَمَّالَةَ الْحَطَبِ یعنی آتش عناد و دشمنی کفار را بر علیه رسول خدا صلی اللّه علیه و آله و سلم شعله ور می کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14573,
+   "surah": 111,
+   "arabic_sha256_16": "3aebe90ed0329225",
+   "persian_sha256_16": "432bdb9704bf4817",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "في جيدها یعنی در گردن او.\nحَبْلٌ مِنْ مَسَدٍ یعنی ریسمانی از آتش است.\nاسم ابو لهب عبد مناف بود پس خداوند او را « مناف » کنیه داد زیرا « مناف » بتی بود که آن را عبادت می کردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14577,
+   "surah": 114,
+   "arabic_sha256_16": "2834ac2394b18b72",
+   "persian_sha256_16": "99bbba6cfa1259be",
+   "evidence": "qummi_round3 (docs/review/qummi_round3/): one of several passing spans (unique=no) of the Ghaemiyeh translation section of the same surah, chosen by hand; strict review.py check passed for this block; whole Arabic and Persian read by hand (start, end, nothing missing, no other verse's commentary)",
+   "text": "مَلِكِ النَّاسِ * إِلَٰهِ النَّاسِ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ خناس اسم شیطانی است که در سینه های مردم می باشد و در آن وسوسه می کند و آن ها را از کارهای خیر مایوس می کند و وعدۀ فقر به آن ها می دهد و آن ها را بر معاصی و کارهای زشت وا می دارد و آن قول خداوند است که فرمود :\nالشَّيْطَانُ يَعِدُكُمُ الْفَقْرَ وَ يَأْمُرُكُمْ بِالْفَحْشَاءِ شیطان فقر را برای شما آماده می کند و شماها را به سوی فحشا امر می کند.\nامام صادق علیه السلام فرمود : هیچ قلبی نیست مگر این که دو گوش دارد که در يكی ملکی مرشد و در دیگری شیطانی فریب دهنده قرار دارد ، فرشته بر کارهای نیک و خیر امر می کند و شیطان از آن باز می دارد و هم چنین از انسان ها نیز شیطانی است که مردم را بر انجام معاصی وا می دارند و نیز شیطان از جن هم چنین می کند.\nامام صادق علیه السلام فرمود : سبب نزول معوذتین این بود که رسول خدا صلی اللّه علیه و آله و سلم ترسید ( بیمار شد ) پس جبرئیل با این دو سوره نازل شده و آن حضرت را تعویذ نمود.\nابن عباس در معنای آیۀ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ گوید : یعنی شیطان ملعون که در قلب آدمی است ، برای او بینی مانند بینی خنزیر است ، هنگامی که آدمی رو به دنیا و بر چیزهائی بیاورد که خداوند آن را دوست ندارد وسوسه اش می کند که بطرف آن برود و زمانی که ذکر خدا را می گوید تحریکش می کند که برگردد و ذکر خدا را نگوید."
   }
  ]
 }
