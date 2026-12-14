@@ -3420,6 +3420,150 @@
    "persian_sha256_16": "0dd3c128cc048277",
    "evidence": "swallowing_fix (docs/review/swallowing_fix/tails.tsv): V2 parse item that the old row of narration 7936 had swallowed (cut 2026-12-14 with owner permission); strict review.py check passed for this narration only; start/end read by hand",
    "text": "شرف الدین نجفی از محمد بن جمهور، از امام صادق علیه السلام در مورد آیه «وَالشُّعَرَاء یَتَّبِعُهُمُ الْغَاوُونَ» روایت می کند: کدام شاعران را دیده اید که مردم از آنان پیروی کنند؟ همانا منظور از این آیه فقیهانی هستند که قلب مردم را از باطل مملو می سازند، همانا آنان شاعرانی هستند که مردم از آنان پیروی می کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12075,
+   "surah": 2,
+   "arabic_sha256_16": "bc0a947d08e922c3",
+   "persian_sha256_16": "ed73a974d78120b2",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ عَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ\nکسی که در ماه رمضان مریض شود و روزه اش را بخورد و بعد صحت خود را به دست بیاورد تا ماه رمضان آینده وقت دارد قضای روزه اش را بجا بیاورد و برای هر روزه ای را هم که خورده یک مد طعام صدقه بدهد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12493,
+   "surah": 7,
+   "arabic_sha256_16": "8ba291aa57f2181c",
+   "persian_sha256_16": "497e75cc74f97232",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "پس خداوند فرمود: اهْبِطُوا بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ یعنی از بهشت بیرون روید که شما آدم و ابلیس دشمن هم هستید.\nوَلَكُمْ فِي الْأَرْضِ مُسْتَقَرٌّ وَمَتَاعٌ إِلى حِينٍ یعنی تا روز قيامت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12563,
+   "surah": 7,
+   "arabic_sha256_16": "e6b1d6b2712dbe55",
+   "persian_sha256_16": "54d567d18e3db7e5",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "مراد از فاذا هم مبصرون یعنی هنگامی که شیطان آن ها را به گناه واداشت بینا می گردند.\nمقصود از وَ إِخْوَاتُهُمْ يعني جن."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12603,
+   "surah": 8,
+   "arabic_sha256_16": "06dd5c842b0c40e0",
+   "persian_sha256_16": "2f764388ddfcce9f",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ الَّذِينَ كَفَرُوا بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ یعنی آن ها که بعضی به بعضی دیگر کمک می کنند سپس فرمود: إِلا تَفْعَلُوهُ ، یعنی اگر آن کار را انجام ندهند فتنه و فسادی بزرگ در روی زمین بوجود می آید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12604,
+   "surah": 8,
+   "arabic_sha256_16": "9f23506d7b157d03",
+   "persian_sha256_16": "937a9813c5ba24d0",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "این آیه وَ الَّذِينَ آمَنُوا مِنْ بَعْدُ وَ هَاجَرُوا وَ جَاهَدُوا مَعَكُمْ فَأُولئِكَ مِنْكُمْ وَأُولُوا الْأَرْحَامِ بَعْضُهُمْ أَوْلَى بِبَعْضٍ فِي كِتَابِ الله با آية وَ الَّذِينَ عَقَدَتْ أيْمَانُكُمْ فَآتُوهُمْ نَصِيبَهُمْ نسخ شده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13027,
+   "surah": 17,
+   "arabic_sha256_16": "d61cf8f8b57267bd",
+   "persian_sha256_16": "3b45a2a7ce13beda",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "خداوند قول موسی را نقل می کند: وَ إِنِّي لَأَظُنُّكَ يَا فِرْعَوْنُ مَثْبُوراً يعنى هلاک کننده است که به سوی هلاکت فرا می خواند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13029,
+   "surah": 17,
+   "arabic_sha256_16": "716badc9459d4f3d",
+   "persian_sha256_16": "7c49f4b90a40feeb",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ قُرْآناً فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَى مُكْثٍ یعنی قرآن را مدت دار و به مرور زمان برای مردم بخوان.\nوَ نَزَّلْنَاهُ تَنْزِيلاً که آن را به مرور بر تو نازل کردیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13084,
+   "surah": 19,
+   "arabic_sha256_16": "09aae835ecda08de",
+   "persian_sha256_16": "bb2c3d43dfd4239a",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "تَكَادُ السَّمَاوَاتُ يَتَقَطَّرْنَ مِنْهُ یعنی از آن چه که گفتند نزدیک است آسمان از گفتۀ آنان و نسبتی که دادند متلاشی گردد.\nوَ تَنْشَقُ الْأَرْضُ وَ تَخِرُّ الْجِبَالُ هَدًّا زمین از آن چه گفتند شکافته شده و کوه ها فرو ریزد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13277,
+   "surah": 25,
+   "arabic_sha256_16": "8365c716c8bbef7b",
+   "persian_sha256_16": "73d0311ba8217c00",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "یونس بن ظبیان گوید از امام صادق علیه السلام از این آیه وَ يَوْمَ تَشَقَّقُ السَّمَاءُ بِالْغَنامِ سؤال کردم، فرمودند: مراد از غمام امیر المومنین علیه السلام می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13760,
+   "surah": 41,
+   "arabic_sha256_16": "f498ef81b23f01dd",
+   "persian_sha256_16": "8e6a206092756451",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "حم * تَنْزِيلٌ مِنَ الرَّحْمَنِ الرَّحِيمِ که آیه تَنْزِيلٌ مِنَ الرَّحْمَنِ الرَّحِيمِ مبتدا و جملۀ فُصِّلَتْ آيَاتُه خبرش می باشد یعنی قرآن را خداوندی که رحمان و رحیم است فرستاده است\nفُصِّلَتْ آيَاتُهُ یعنی بیان کنندۀ حلال و حرام و احکام و سنت هاست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13764,
+   "surah": 41,
+   "arabic_sha256_16": "2efdc82f412bc95b",
+   "persian_sha256_16": "166444bbca790488",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس خداوند مومنین را ذکر کرده و فرمود: إِنَّ الَّذِينَ آمَنُوا وَ عَمِلُوا الصَّالِحَاتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ یعنی پاداشی که خداوند بدون منت به آن ها می دهد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14101,
+   "surah": 55,
+   "arabic_sha256_16": "ad23fcf3ecf6f749",
+   "persian_sha256_16": "9cd919fd0b08545d",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سَنَفْرُغُ لَكُمْ أَيُّهَ الثَّقَلَانِ امام علیه السلام فرمود : منظور از ثقلان ما و کتاب خدا هستیم و دلیل بر آن فرمایش رسول خدا صلی اللّه علیه و آله و سلم است که فرمود : همانا دو چیز گران بهاء در میان شما به یادگار می گذارم کتاب خدا و اهل بيتم می باشند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14254,
+   "surah": 69,
+   "arabic_sha256_16": "9c6f6a8761b3bd9c",
+   "persian_sha256_16": "575009030b81b15a",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "ثُمَّ فِي سِلْسِلَةٍ ذَرْعُهَا سَبْعُونَ ذِرَاعًا فَاسْلُكُوهُ فرمود : معنى « سلسلة السبعين ذراع » در باطن همان هفتاد ستم کار می باشند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14298,
+   "surah": 72,
+   "arabic_sha256_16": "a4eb0a57229ce401",
+   "persian_sha256_16": "cd98daac1077929a",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "قُلْ إِنَّمَا أَدْعُو رَبِّي فرمود : همانا پروردگارم مرا به آن امر نموده است.\nلَا أَمْلِكُ لَكُمْ ضَرًّا وَ لَا رَشَدًا اگر از ولایت علی علیه السلام روی برگردانید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14427,
+   "surah": 84,
+   "arabic_sha256_16": "88a55277bb7b0fbd",
+   "persian_sha256_16": "6b6620a27d08e67c",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "يَا أَيُّهَا الْإِنْسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا یعنی هر کدام را می خواهی خیر یا شر را پیش بفرست.\nفَمُلَاقِيهِ یعنی آن چه را که از خیر و یا شر را پیش فرستاده ای آن را ملاقات کن و ببین."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14517,
+   "surah": 94,
+   "arabic_sha256_16": "39c8a110fa6ec17b",
+   "persian_sha256_16": "47db5b30481f3f0e",
+   "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ إِلَىٰ رَبِّكَ فَارْغَبْ\nامام صادق علیه السلام در معنای آیۀ ذیل فرمودند : فَإِذَا فَرَغْتَ هنگامی که از در نبوتت فارغ شدی فَانْصَب على علیه السلام را به ولايت منصوب كن وَ إِلَىٰ رَبِّكَ فَارْغَبْ و در آن به سوی پروردگارت مشتاق باش."
   }
  ]
 }
