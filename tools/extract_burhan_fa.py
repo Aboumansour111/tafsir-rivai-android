@@ -330,9 +330,16 @@ def align(ar_runs, fa_runs, surah, log):
 #      rejects a Persian item that swallowed further narrations; when the
 #      Arabic ends with «:» its body is missing in ThaqalaynTafsirData, so a
 #      longer translation is allowed (up to RATIO_TRUNCATED_MAX).
-# Applied only from surah 88, so surahs 1-87 keep their checked output byte
-# for byte. build_db's content check still runs on every row afterwards.
-CONTENT_FROM_SURAH = 88
+# build_db's content check still runs on every row afterwards.
+# 2026-12-14 (after 0.3.4): extended to every surah (CONTENT_FROM_SURAH 88 -> 1).
+# It only fills Arabic runs that no whole run matched, so every row the run
+# alignment produced stays byte for byte and in the same order. Before surah 88
+# a pair whose Arabic body is missing («… قال:») must in addition share
+# >= EARLY_TRUNC_NAMES chain names at the head (_head_names): the length ratio
+# cannot vouch for it there (e.g. 2:… «علي بن إبراهيم: …» was paired with an
+# Imam al-Askari narration). Surah 88 on is unchanged.
+CONTENT_FROM_SURAH = 1
+EARLY_TRUNC_NAMES = 2
 ANCHOR_MIN, ANCHOR_MARGIN, ANCHOR_WORDS = 0.25, 0.08, 4
 RATIO_BAND = (0.7, 2.5)
 RATIO_TRUNCATED_MAX = 15.0
@@ -349,6 +356,8 @@ def content_align(ar_runs, fa_runs, surah, accepted, matched, log):
         A = [x for i in ai for x in ar_runs[i]]
         F = [y for j in range(f0 + 1, f1) for y in fa_runs[j]]
         pairs = _content_pairs(A, F)
+        if surah < PAREN_FROM_SURAH:
+            pairs = [(i, j, how) for i, j, how in pairs if _early_ok(A[i], F[j], surah, log)]
         for i, j, how in pairs:
             x, y = A[i], F[j]
             out.append({"surah": surah, "block_index": x["block_index"],
@@ -364,6 +373,18 @@ def content_align(ar_runs, fa_runs, surah, accepted, matched, log):
                 log.append(f"{surah}: arabic run #{i}: narr. {miss} have no reliable translation")
                 matched.add(i)
     return out
+
+
+def _early_ok(x, y, surah, log):
+    """Surahs before 88: a pair with a body-less Arabic needs shared chain names."""
+    if not x["text"].rstrip().endswith(":"):
+        return True
+    shared = _head_names(x["text"], _AR_HEAD_END) & _head_names(y["text"], _FA_HEAD_END)
+    if len(shared) >= EARLY_TRUNC_NAMES:
+        return True
+    log.append(f"{surah}: content pair ar block {x['block_index']} narr. {x['n']} dropped "
+               f"(Arabic without body, {len(shared)} shared chain names)")
+    return False
 
 
 def _ratio_ok(x, y):
