@@ -182,6 +182,8 @@ fun NarrationSheet(
                             marker = n.marker,
                             isnad = n.isnad,
                             matn = n.matn,
+                            translation = n.translation,
+                            translationLabel = n.translationLabel,
                             index = index,
                             modifier = Modifier.padding(top = 14.dp),
                         )

@@ -164,6 +164,8 @@ fun NarrationCard(
     index: Int? = null,
     ref: String? = null,
     container: Color? = null,
+    translation: String? = null,
+    translationLabel: String? = null,
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
@@ -208,6 +210,19 @@ fun NarrationCard(
             }
             if (isnad.isNotBlank()) Text(isnad, style = t.isnad, color = c.inkSoft)
             if (matn.isNotBlank()) Text(matn, style = t.matn, color = c.ink)
+            if (!translation.isNullOrBlank()) {
+                // ترجمه‌ی فارسی چاپ‌شده، آرام و زیر متن عربی (Vazirmatn، رنگ ملایم، بدون تزئین)
+                Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(Hairline).background(c.rule))
+                Text(
+                    translation,
+                    style = t.surahMeta.copy(fontSize = 14.sp, lineHeight = 26.sp),
+                    color = c.inkSoft,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                if (!translationLabel.isNullOrBlank()) {
+                    Text(translationLabel, style = t.sectionLabel.copy(fontSize = 11.sp), color = c.inkFaint)
+                }
+            }
             if (!ref.isNullOrBlank()) {
                 Text("مأخذ: ${ref.toFaDigits()}", style = t.sectionLabel.copy(fontSize = 11.sp), color = c.inkFaint, modifier = Modifier.padding(top = 2.dp))
             }

@@ -184,6 +184,10 @@ object QuranDb {
         val sourceName: String?,
         val isnad: String,
         val matn: String,
+        /** ترجمه‌ی فارسی چاپ‌شده (کلمه‌به‌کلمه از منبع؛ جدول narration_translation) یا null. */
+        val translation: String? = null,
+        /** برچسب منبع ترجمه، مثلاً «ترجمه: ناظمیان، گنجیان، خورشا — قائمیه». */
+        val translationLabel: String? = null,
     )
 
     /** روایات یک block؛ اگر [ayahFrom] != [ayahTo] روایات درباره‌ی بازه‌ای از آیات است (شماره‌ها در سوره). */
@@ -200,10 +204,13 @@ object QuranDb {
         // source_id → (block_id → block)
         val bySource = LinkedHashMap<Int, LinkedHashMap<Int, Triple<Int, Int, MutableList<NarrationItem>>>>()
         d.rawQuery(
-            """SELECT b.source_id, b.id, b.ayah_from, b.ayah_to, n.id, n.kind, n.marker, n.source_name, n.isnad_len, n.text
+            """SELECT b.source_id, b.id, b.ayah_from, b.ayah_to, n.id, n.kind, n.marker, n.source_name, n.isnad_len, n.text,
+                      t.text, ts.translators_fa, ts.via_fa
                FROM ayah_block ab
                JOIN tafsir_block b ON b.id = ab.block_id
                JOIN narration n ON n.block_id = b.id
+               LEFT JOIN narration_translation t ON t.narration_id = n.id
+               LEFT JOIN translation_source ts ON ts.id = t.source_id
                WHERE ab.ayah_id = ?
                ORDER BY b.source_id, b.block_index, n.seq""",
             arrayOf(ayahId.toString()),
@@ -222,6 +229,8 @@ object QuranDb {
                         sourceName = c.getString(7),
                         isnad = text.substring(0, cut).trim(),
                         matn = text.substring(cut).trim(),
+                        translation = c.getString(10),
+                        translationLabel = if (c.isNull(10)) null else translationLabel(c.getString(11), c.getString(12)),
                     ),
                 )
             }
@@ -229,6 +238,18 @@ object QuranDb {
         return sources.map { (id, name) ->
             val blocks = bySource[id].orEmpty().map { (blockId, b) -> BlockNarrations(blockId, b.first, b.second, b.third) }
             SourceNarrations(id, name, blocks.sumOf { b -> b.items.count { !it.isHeading } }, blocks)
+        }
+    }
+
+    /** «رضا ناظمیان، علی گنجیان، صادق خورشا» + «کتابخانه دیجیتال قائمیه (…)» → «ترجمه: ناظمیان، گنجیان، خورشا — قائمیه». */
+    private fun translationLabel(translators: String?, via: String?): String {
+        val names = translators.orEmpty().split('،', ',').map { it.trim() }.filter { it.isNotEmpty() }
+            .joinToString("، ") { it.substringAfterLast(' ') }
+        val site = if (via.orEmpty().contains("قائمیه")) "قائمیه" else via.orEmpty().substringBefore('(').trim()
+        return buildString {
+            append("ترجمه")
+            if (names.isNotEmpty()) append(": ").append(names)
+            if (site.isNotEmpty()) append(" — ").append(site)
         }
     }
 
