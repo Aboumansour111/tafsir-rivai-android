@@ -148,6 +148,24 @@ fun SourcesScreen(bottomPadding: Dp) {
                 )
             }
         }
+        item(key = "virtues-tr") {
+            SourceCard(
+                label = "ترجمه‌ی فارسی · فضیلت سوره‌ها",
+                title = "ترجمه تفسیر روایی البرهان، بخش «فضیلت و ثواب قرائت سوره»",
+                body = "ترجمه‌ی رضا ناظمیان، علی گنجیان، صادق خورشا؛ کتاب صبح / نهاد کتابخانه‌های عمومی کشور. " +
+                    "نسخه‌ی دیجیتال: کتابخانه دیجیتال قائمیه. کلمه‌به‌کلمه از همین منبع؛ فقط روایت‌هایی که با اطمینان با متن عربی تطبیق شدند ترجمه دارند. حق نشر ترجمه با ناشر است.",
+                url = "https://www.ghaemiyeh.com/show-book/502511",
+            )
+        }
+        item(key = "ghaemiyeh") {
+            SourceCard(
+                label = "اجازه‌ی استفاده",
+                title = "کتابخانه دیجیتال قائمیه (ghaemiyeh.com · ghbook.ir)",
+                body = "متن ترجمه‌های فارسی این اپ از کتابخانه‌ی دیجیتال قائمیه برداشته شده است. قائمیه درباره‌ی استفاده از متون خود نوشته است: " +
+                    "«به صورت رایگان و باذکر منبع بلامانع است».",
+                url = "https://www.ghbook.ir",
+            )
+        }
         item(key = "fonts-label") {
             Text("فونت‌ها", style = TafsirTheme.type.sectionLabel, color = c.vermilion, modifier = Modifier.padding(top = 8.dp, start = 4.dp))
         }
