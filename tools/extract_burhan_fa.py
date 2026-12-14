@@ -62,6 +62,7 @@ FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
 # «فضلیت» is a printing typo for «فضیلت» in vols 5, 6 and 8 (surahs 15, 18, 19, 22, 23, 25, 26, 42);
 # recognised with the owner's approval (2026-12-14): +21 rows, no existing row changed.
+FADL_HEAD_MAX = 120
 FADL_HEAD = re.compile(r"^(?:فضیلت|فضیلت و ثواب|فضلیت)")
 ARABIC_MARKS = re.compile(r"[\u064B-\u0652\u0670]")
 
@@ -128,7 +129,9 @@ def persian_runs(lines, names_fa, log):
         if BOOK_END.match(ln):
             surah, run, cur, body_started = None, None, None, False
             continue
-        if FADL_HEAD.match(ln):
+        if FADL_HEAD.match(ln) and len(ln) < FADL_HEAD_MAX:
+            # a heading is a short line; V5 has a body line «فضیلت، همانند یکدیگریم …»
+            # (surah 13) that used to end the surah and drop the rest of its narrations
             in_fadl, surah = True, None
             run, cur = None, None
             continue

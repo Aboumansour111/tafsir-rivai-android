@@ -1926,32 +1926,90 @@
 12: content-aligned ar block 9 narr. 2 ↔ fa item 2 of gap (chain-name anchor)
 12: content-aligned ar block 9 narr. 8 ↔ fa item 8 of gap (anchor)
 12: arabic run #10: narr. [4, 5, 6, 7] have no reliable translation
-13: run ar#15/fa#4 rejected (names differ at [0])
+13: run ar#10/fa#13 rejected (numbering)
 13: content-aligned ar block 0 narr. 1 ↔ fa item 1 of gap (anchor)
 13: content-aligned ar block 0 narr. 2 ↔ fa item 2 of gap (chain-name anchor)
 13: content-aligned ar block 1 narr. 2 ↔ fa item 4 of gap (chain-name anchor)
 13: content-aligned ar block 1 narr. 3 ↔ fa item 5 of gap (position between name anchors)
-13: arabic run #3: narr. [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 5460, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29] have no reliable translation
-13: arabic run #4: narr. [1, 2, 3, 4, 5, 6, 7] have no reliable translation
-13: arabic run #5: narr. [1, 2, 3, 4, 5, 6, 5] have no reliable translation
-13: arabic run #6: narr. [1, 2, 3, 4, 5, 6, 7] have no reliable translation
-13: arabic run #7: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] have no reliable translation
-13: arabic run #8: narr. [1, 2, 3] have no reliable translation
-13: arabic run #9: narr. [1, 2, 3] have no reliable translation
-13: arabic run #10: narr. [5, 6, 2, 3, 4] have no reliable translation
-13: arabic run #11: narr. [1, 2, 3, 4, 5, 6, 6] have no reliable translation
-13: arabic run #12: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] have no reliable translation
-13: arabic run #13: narr. [1, 2, 3] have no reliable translation
-13: arabic run #14: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9] have no reliable translation
-13: arabic run #15: narr. [1] have no reliable translation
-13: arabic run #16: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31] have no reliable translation
-13: arabic run #17: narr. [1] have no reliable translation
-13: arabic run #18: narr. [1, 2] have no reliable translation
-13: arabic run #19: narr. [1, 2, 3, 4, 5, 6, 7] have no reliable translation
-13: arabic run #20: narr. [1, 2, 3, 4, 5, 6] have no reliable translation
-13: arabic run #21: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] have no reliable translation
-13: arabic run #22: narr. [1, 2, 3, 4, 5, 6] have no reliable translation
-13: arabic run #23: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25] have no reliable translation
+13: content-aligned ar block 3 narr. 2 ↔ fa item 2 of gap (chain-name anchor)
+13: content-aligned ar block 3 narr. 3 ↔ fa item 3 of gap (anchor)
+13: content-aligned ar block 3 narr. 4 ↔ fa item 4 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 5 ↔ fa item 5 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 6 ↔ fa item 6 of gap (anchor)
+13: content-aligned ar block 3 narr. 7 ↔ fa item 7 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 8 ↔ fa item 8 of gap (anchor)
+13: content-aligned ar block 3 narr. 9 ↔ fa item 9 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 10 ↔ fa item 10 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 11 ↔ fa item 11 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 12 ↔ fa item 12 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 13 ↔ fa item 13 of gap (anchor)
+13: content-aligned ar block 3 narr. 14 ↔ fa item 14 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 15 ↔ fa item 15 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 16 ↔ fa item 16 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 17 ↔ fa item 17 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 5460 ↔ fa item 18 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 19 ↔ fa item 19 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 20 ↔ fa item 20 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 21 ↔ fa item 21 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 22 ↔ fa item 22 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 23 ↔ fa item 23 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 24 ↔ fa item 24 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 25 ↔ fa item 25 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 26 ↔ fa item 26 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 27 ↔ fa item 27 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 28 ↔ fa item 28 of gap (position between anchors)
+13: content-aligned ar block 3 narr. 29 ↔ fa item 29 of gap (anchor)
+13: content-aligned ar block 5 narr. 1 ↔ fa item 1 of gap (anchor)
+13: content-aligned ar block 5 narr. 2 ↔ fa item 2 of gap (position between anchors)
+13: content-aligned ar block 6 narr. 3 ↔ fa item 3 of gap (anchor)
+13: content-aligned ar block 6 narr. 4 ↔ fa item 4 of gap (position between anchors)
+13: content-aligned ar block 6 narr. 5 ↔ fa item 5 of gap (position between anchors)
+13: content-aligned ar block 6 narr. 6 ↔ fa item 6 of gap (position between anchors)
+13: arabic run #5: narr. [5] have no reliable translation
+13: content-aligned ar block 9 narr. 1 ↔ fa item 1 of gap (anchor)
+13: content-aligned ar block 9 narr. 2 ↔ fa item 2 of gap (position between anchors)
+13: content-aligned ar block 9 narr. 3 ↔ fa item 3 of gap (anchor)
+13: content-aligned ar block 10 narr. 5 ↔ fa item 5 of gap (anchor)
+13: content-aligned ar block 11 narr. 6 ↔ fa item 6 of gap (position between anchors)
+13: content-aligned ar block 11 narr. 2 ↔ fa item 7 of gap (anchor)
+13: content-aligned ar block 11 narr. 3 ↔ fa item 8 of gap (chain-name anchor)
+13: content-aligned ar block 11 narr. 4 ↔ fa item 9 of gap (position between name anchors)
+13: content-aligned ar block 11 narr. 1 ↔ fa item 10 of gap (position between name anchors)
+13: content-aligned ar block 12 narr. 2 ↔ fa item 11 of gap (chain-name anchor)
+13: content-aligned ar block 12 narr. 3 ↔ fa item 12 of gap (chain-name anchor)
+13: content-aligned ar block 12 narr. 6 ↔ fa item 14 of gap (chain-name anchor)
+13: content-aligned ar block 12 narr. 6 ↔ fa item 15 of gap (position between name anchors)
+13: arabic run #11: narr. [4, 5] have no reliable translation
+13: content-aligned ar block 18 narr. 1 ↔ fa item 1 of gap (anchor)
+13: content-aligned ar block 18 narr. 2 ↔ fa item 2 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 3 ↔ fa item 3 of gap (anchor)
+13: content-aligned ar block 18 narr. 4 ↔ fa item 4 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 5 ↔ fa item 5 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 6 ↔ fa item 6 of gap (anchor)
+13: content-aligned ar block 18 narr. 7 ↔ fa item 7 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 8 ↔ fa item 8 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 9 ↔ fa item 9 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 10 ↔ fa item 10 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 11 ↔ fa item 11 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 12 ↔ fa item 12 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 13 ↔ fa item 13 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 14 ↔ fa item 14 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 15 ↔ fa item 15 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 16 ↔ fa item 16 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 17 ↔ fa item 17 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 18 ↔ fa item 18 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 19 ↔ fa item 19 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 20 ↔ fa item 20 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 21 ↔ fa item 21 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 23 ↔ fa item 23 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 24 ↔ fa item 24 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 25 ↔ fa item 25 of gap (position between name anchors)
+13: content-aligned ar block 18 narr. 26 ↔ fa item 26 of gap (chain-name anchor)
+13: content-aligned ar block 18 narr. 27 ↔ fa item 27 of gap (anchor)
+13: content-aligned ar block 18 narr. 28 ↔ fa item 28 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 29 ↔ fa item 29 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 30 ↔ fa item 30 of gap (position between anchors)
+13: content-aligned ar block 18 narr. 31 ↔ fa item 31 of gap (position between anchors)
 14: run ar#4/fa#2 rejected (numbering)
 14: content-aligned ar block 0 narr. 1 ↔ fa item 1 of gap (anchor)
 14: arabic run #0: narr. [2] have no reliable translation
