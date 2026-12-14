@@ -45,6 +45,14 @@
 - دریافت: کتابخانه قائمیه https://ghaemiyeh.com/fa/library/front/507274 (دانلود متنی).
 - ملاحظات: قمی در دیتابیس هر block = یک کارت است؛ تطبیق ترجمه با blockها (بر اساس آیه/سرفصل) باید در همان مرحله بررسی شود. حق نشر متعلق به ناشر است؛ پیشنهاد: اجازه گرفته شود.
 
+### ترجمه‌ی فارسی قرآن — فولادوند (Tanzil)
+- `fa.fooladvand` (محمدمهدی فولادوند)، دریافت در بیلد: `https://tanzil.net/trans/?transID=fa.fooladvand&type=txt-2` (قالب `سوره|آیه|متن`، Last Update: May 3, 2022). متن عیناً در `ayah_translation`.
+- شرایط Tanzil (tanzil.net/trans، بررسی ۲۰۲۶-۱۲-۱۴): «The translations provided at this page are for non-commercial purposes only. If used otherwise, you need to obtain necessary permission from the translator or the publisher»؛ لینک به tanzil.net/trans در صفحه‌ی منابع هست.
+
+### ترجمه‌ی تفسیر قمی — استخراج (۲۰۲۶-۱۲-۱۴)
+- HTML جلدهای ۱–۵: صفحه‌های `ghaemiyeh.com/fa/library/front/507274`، `507283`، `507293`، `507302`، `507312` ← دومین لینک `library/download/…` (۶۰۰۸۶۹۹، ۶۰۰۸۷۴۴، ۶۰۰۸۷۹۴، ۶۰۰۸۸۳۹، ۶۰۰۸۸۸۹).
+- `python3 tools/extract_qummi_fa.py --html Q1.html … --html Q5.html --qummi-cache tools/.cache/ar.qummi --tanzil tools/.cache/quran-simple-clean.txt --out tools/data/qummi_fa.json`. قاعده‌ها در docstring. خطوط سرآیه (متن عربی قرآن) و پاورقی‌ها حذف، بقیه عیناً.
+
 ## بعدی‌ها (بررسی نشده)
 - نور الثقلین: OpenITI (`1112IbnJumcaHuwayzi.TafsirNurThaqalayn`) — مجوز و نگاشت آیه‌ای هنوز بررسی نشده.
 - تفاسیر دیگر: کتابخانه مدرسه فقاهت lib.eshia.ir (صفحه‌ای، نه آیه‌ای؛ شرایط استفاده بررسی نشده).
