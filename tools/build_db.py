@@ -38,6 +38,9 @@ VIRTUES_JSON = os.path.join(ROOT, "tools", "data", "burhan_virtues.json")
 # Persian translation of al-Burhan narrations (Nazemian, Ganjian, Khorsha),
 # extracted and aligned by tools/extract_burhan_fa.py; committed JSON.
 BURHAN_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_fa.json")
+# Persian translation of Tafsir al-Qummi (Jaber Rezvani), split by verse
+# headings by tools/extract_qummi_fa.py; committed JSON.
+QUMMI_FA_JSON = os.path.join(ROOT, "tools", "data", "qummi_fa.json")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -551,7 +554,7 @@ def _overlap(a, b):
     return len(a & b) / min(len(a), len(b)) if a and b else 0.0
 
 
-def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
+def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id=1, whole_block=False):
     """Attach Persian translations to narration rows.
 
     A JSON row (surah, block_index, num_global, num_local) is matched to the
@@ -564,19 +567,22 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
     Content check (added after a misaligned positional run was found): the
     Persian text must share more names/quoted words with its Arabic narration
     at least as many as with any of the 3 narrations before or after it in the same surah, and
-    share at least one; otherwise the row is left out (stats: rejected_content)."""
+    share at least one; otherwise the row is left out (stats: rejected_content).
+
+    [whole_block] (Tafsir al-Qummi): every block is one narration row without
+    a marker; a JSON row (surah, block_index) goes to that row. Same content check."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     src = data["source"]
     tsid = db.execute("SELECT id FROM tafsir_source WHERE code=?", (tafsir_code,)).fetchone()[0]
-    db.execute("INSERT INTO translation_source VALUES(1,?,?,?,?,?,?,?,0)", (
-        code, tsid, src["title_fa"], src["translators_fa"], src["publisher_fa"], src["via"], src["url"]))
+    db.execute("INSERT INTO translation_source VALUES(?,?,?,?,?,?,?,?,0)", (
+        tr_id, code, tsid, src["title_fa"], src["translators_fa"], src["publisher_fa"], src["via"], src["url"]))
     by_block = {}
     for nid, surah, bi, g, l in db.execute(
             """SELECT n.id, b.surah_id, b.block_index, n.num_global, n.num_local
                FROM narration n JOIN tafsir_block b ON b.id=n.block_id
-               WHERE b.source_id=? AND n.kind='narration' AND n.marker IS NOT NULL
-               ORDER BY n.id""", (tsid,)):
+               WHERE b.source_id=? AND n.kind='narration' AND (n.marker IS NOT NULL OR ?)
+               ORDER BY n.id""", (tsid, 1 if whole_block else 0)):
         by_block.setdefault((surah, bi), []).append((nid, g, l))
     order = db.execute(
         """SELECT n.id, b.surah_id, n.text FROM narration n JOIN tafsir_block b ON b.id=n.block_id
@@ -605,7 +611,9 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
         cands = by_block.get((r["surah"], r["block_index"]), [])
         hit = [c for c in cands if r["num_global"] is not None and c[1] == r["num_global"]]
         nid = hit[0][0] if len(hit) == 1 else None
-        if nid is None and r["num_global"] is None:
+        if whole_block:
+            nid = cands[0][0] if len(cands) == 1 else None
+        elif nid is None and r["num_global"] is None:
             if cands and all(c[1] is None and c[2] is None for c in cands):
                 # block without any numbers (al-Burhan from surah 4 on in
                 # ThaqalaynTafsirData): num_local = position in the block
@@ -627,16 +635,16 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
             st["rejected_content"] += 1
             continue
         used.add(nid)
-        db.execute("INSERT INTO narration_translation VALUES(?,1,?)", (nid, text))
+        db.execute("INSERT INTO narration_translation VALUES(?,?,?)", (nid, tr_id, text))
         st["matched"] += 1
         k = str(r["surah"])
         st["per_surah"][k] = st["per_surah"].get(k, 0) + 1
-    db.execute("UPDATE translation_source SET narration_count=? WHERE id=1", (st["matched"],))
+    db.execute("UPDATE translation_source SET narration_count=? WHERE id=?", (st["matched"], tr_id))
     st["unmatched_keys"] = unmatched[:50]
     return st
 
 
-def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_FA_JSON):
+def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_FA_JSON, qummi_json=QUMMI_FA_JSON):
     suras, ayahs, clean = load_quran(cache)
     if len(clean) != 6236 or any(c[:2] != u[:2] for c, u in zip(clean, ayahs)):
         raise SystemExit("Tanzil simple-clean text does not align with Uthmani text")
@@ -749,6 +757,9 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
     stats["virtues"] = load_virtues(db, virtues_json)
     stats["translations"] = load_translations(db, translations_json)
+    if qummi_json and os.path.exists(qummi_json):
+        stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
+                                                        tr_id=2, whole_block=True)
     stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
     # denormalised counters for UI (surah list bar, ayah marker)
@@ -779,7 +790,9 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
         "virtues_source": "al-Burhan «فضلها» sections, tools/data/burhan_virtues.json "
                           "(from gadir.free.fr/tefsir/al-burhan, same Bi'tha edition)",
         "translation_source": "fa.burhan: ترجمه تفسیر روایی البرهان (ناظمیان، گنجیان، خورشا), "
-                              "via ghaemiyeh.com, tools/data/burhan_fa.json - verbatim",
+                              "via ghaemiyeh.com, tools/data/burhan_fa.json - verbatim; "
+                              "fa.qummi: ترجمه تفسیر قمی (جابر رضوانی), via ghaemiyeh.com, "
+                              "tools/data/qummi_fa.json - verbatim, split by verse headings",
         "quran_translation_source": "fa.fooladvand: Mohammad Mahdi Fooladvand, Tanzil.net "
                                     "(tanzil.net/trans; non-commercial use) - verbatim",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),
@@ -804,9 +817,10 @@ def main(argv=None):
     ap.add_argument("--stats-json", help="write build stats to this file")
     ap.add_argument("--virtues", default=VIRTUES_JSON, help="burhan_virtues.json")
     ap.add_argument("--translations", default=BURHAN_FA_JSON, help="burhan_fa.json")
+    ap.add_argument("--qummi-translations", default=QUMMI_FA_JSON, help="qummi_fa.json")
     a = ap.parse_args(argv)
     download_all(a.cache, a.offline)
-    stats = build(a.output, a.cache, a.fts, a.virtues, a.translations)
+    stats = build(a.output, a.cache, a.fts, a.virtues, a.translations, a.qummi_translations)
     an = stats.pop("anomalies")
     print(json.dumps(stats, ensure_ascii=False, indent=1))
     print(f"anomalies: {len(an)}")

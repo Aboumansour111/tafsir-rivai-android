@@ -164,8 +164,8 @@ def main(argv=None):
 
     print("Persian translations (fa.burhan):")
     tj = json.load(open(build_db.BURHAN_FA_JSON, encoding="utf-8"))
-    nt = one(db, "SELECT COUNT(*) FROM narration_translation")
-    check(one(db, "SELECT COUNT(*) FROM translation_source") == 1, "one translation source")
+    nt = one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=1")
+    check(one(db, "SELECT code FROM translation_source WHERE id=1") == "fa.burhan", "translation source 1 = fa.burhan")
     check(one(db, "SELECT url FROM translation_source WHERE id=1").startswith("https://www.ghaemiyeh.com/"),
           "translation source credits ghaemiyeh.com")
     # build_db keeps a row only when it passes the content check (names/quotes shared with its
@@ -179,7 +179,7 @@ def main(argv=None):
     check(one(db, "SELECT narration_count FROM translation_source WHERE id=1") == nt, "translation_source.narration_count")
     check(one(db, """SELECT COUNT(*) FROM narration_translation t LEFT JOIN narration n ON n.id=t.narration_id
                      LEFT JOIN tafsir_block b ON b.id=n.block_id
-                     WHERE n.id IS NULL OR n.kind!='narration' OR b.source_id!=1""") == 0,
+                     WHERE t.source_id=1 AND (n.id IS NULL OR n.kind!='narration' OR b.source_id!=1)""") == 0,
           "translations attach only to al-Burhan narration rows")
     check(one(db, "SELECT COUNT(*) FROM narration_translation WHERE TRIM(text)='' OR text LIKE '%<%'") == 0,
           "translation text: no empty / HTML")
@@ -197,8 +197,29 @@ def main(argv=None):
     j114 = sum(1 for r in tj["rows"] if r["surah"] == 114)
     check(j114 <= 14, f"surah 114 does not swallow the closing chapters «فصل‌های پایانی کتاب» ({j114} JSON rows)")
     jt = {r["text"].strip() for r in tj["rows"]}
-    bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation") if t not in jt)
+    bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=1") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
+
+    print("Persian translation (fa.qummi):")
+    qj = json.load(open(build_db.QUMMI_FA_JSON, encoding="utf-8"))
+    nq = one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=2")
+    qb = one(db, "SELECT COUNT(*) FROM tafsir_block WHERE source_id=2")
+    check(one(db, "SELECT code FROM translation_source WHERE id=2") == "fa.qummi", "translation source 2 = fa.qummi")
+    check(one(db, "SELECT url FROM translation_source WHERE id=2").startswith("https://ghaemiyeh.com/"), "fa.qummi credits ghaemiyeh.com")
+    check(0.8 * len(qj["rows"]) <= nq <= len(qj["rows"]), f"most qummi JSON rows kept after content check ({nq}/{len(qj['rows'])})")
+    check(nq >= 0.6 * qb, f"≥60 % of al-Qummi blocks translated ({nq}/{qb})")
+    check(one(db, "SELECT narration_count FROM translation_source WHERE id=2") == nq, "fa.qummi narration_count")
+    check(one(db, """SELECT COUNT(*) FROM narration_translation t JOIN narration n ON n.id=t.narration_id
+                     JOIN tafsir_block b ON b.id=n.block_id WHERE t.source_id=2 AND b.source_id!=2""") == 0,
+          "fa.qummi attaches only to al-Qummi blocks")
+    qt = {r["text"].strip() for r in qj["rows"]}
+    check(sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=2") if t not in qt) == 0,
+          "fa.qummi text stored verbatim from qummi_fa.json")
+    q21 = one(db, """SELECT t.text FROM narration_translation t JOIN narration n ON n.id=t.narration_id
+                     JOIN tafsir_block b ON b.id=n.block_id WHERE t.source_id=2 AND b.surah_id=2 AND b.block_index=0""")
+    check(q21 is not None and "ابو بصیر از امام صادق" in q21, "al-Baqara 1-2 (block 0): «ابو بصیر از امام صادق…»")
+    check(one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=2 AND (text LIKE '%ghaemiyeh%' OR text GLOB '*([0-9])*')") == 0,
+          "fa.qummi: no site line / footnote marks")
 
     print("Quran translation (fa.fooladvand, Tanzil):")
     check(one(db, "SELECT COUNT(*) FROM quran_translation_source") == len(build_db.QURAN_TRANSLATIONS),
