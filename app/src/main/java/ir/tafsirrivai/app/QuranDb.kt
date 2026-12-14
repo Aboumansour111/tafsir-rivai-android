@@ -145,11 +145,13 @@ object QuranDb {
         val meccan: Boolean,
         val narrationCount: Int,
         val bismillahPrefixed: Boolean,
+        /** تعداد روایات «فضلها» (فضیلت قرائت سوره) در جدول surah_virtue. */
+        val virtueCount: Int = 0,
     )
 
     fun surahs(context: Context): List<SurahInfo> =
         get(context).rawQuery(
-            "SELECT id, name_ar, name_fa, ayah_count, revelation, narration_count, bismillah_prefixed FROM surah ORDER BY id",
+            "SELECT id, name_ar, name_fa, ayah_count, revelation, narration_count, bismillah_prefixed, virtue_count FROM surah ORDER BY id",
             null,
         ).use { c ->
             buildList(114) {
@@ -157,6 +159,7 @@ object QuranDb {
                     SurahInfo(
                         id = c.getInt(0), nameAr = c.getString(1), nameFa = c.getString(2), ayahCount = c.getInt(3),
                         meccan = c.getString(4) == "meccan", narrationCount = c.getInt(5), bismillahPrefixed = c.getInt(6) == 1,
+                        virtueCount = c.getInt(7),
                     ),
                 )
             }
@@ -227,5 +230,49 @@ object QuranDb {
             val blocks = bySource[id].orEmpty().map { (blockId, b) -> BlockNarrations(blockId, b.first, b.second, b.third) }
             SourceNarrations(id, name, blocks.sumOf { b -> b.items.count { !it.isHeading } }, blocks)
         }
+    }
+
+    // ───────────── مرحله ۴٫۲: فضایل سوره («فضلها») ─────────────
+
+    /** یک روایت فضیلت سوره؛ [ref] ارجاع منبعِ محقق کتاب (مثلاً «ثواب الأعمال: 111.»). */
+    data class VirtueItem(
+        val id: Long,
+        val marker: String?,
+        val sourceName: String?,
+        val isnad: String,
+        val matn: String,
+        val ref: String?,
+    )
+
+    /** روایات فضیلت یک سوره از یک منبع؛ [heading] عنوان بخش در کتاب (مثلاً «فضلها»). */
+    data class SourceVirtues(val sourceId: Int, val nameFa: String, val heading: String, val items: List<VirtueItem>)
+
+    /** فضایل سوره به تفکیک منبع (فقط منابعی که روایت دارند؛ فعلاً فقط البرهان). فهرست خالی = روایتی ثبت نشده. */
+    fun virtues(context: Context, surahId: Int): List<SourceVirtues> {
+        val bySource = LinkedHashMap<Int, Triple<String, String, MutableList<VirtueItem>>>()
+        get(context).rawQuery(
+            """SELECT v.source_id, s.name_fa, v.heading, v.id, v.marker, v.source_name, v.isnad_len, v.text, v.ref
+               FROM surah_virtue v JOIN tafsir_source s ON s.id = v.source_id
+               WHERE v.surah_id = ?
+               ORDER BY v.source_id, v.seq""",
+            arrayOf(surahId.toString()),
+        ).use { c ->
+            while (c.moveToNext()) {
+                val group = bySource.getOrPut(c.getInt(0)) { Triple(c.getString(1), c.getString(2), ArrayList()) }
+                val text = c.getString(7) ?: ""
+                val cut = c.getInt(6).coerceIn(0, text.length)
+                group.third.add(
+                    VirtueItem(
+                        id = c.getLong(3),
+                        marker = c.getString(4),
+                        sourceName = c.getString(5),
+                        isnad = text.substring(0, cut).trim(),
+                        matn = text.substring(cut).trim(),
+                        ref = c.getString(8),
+                    ),
+                )
+            }
+        }
+        return bySource.map { (id, g) -> SourceVirtues(id, g.first, g.second, g.third) }
     }
 }
