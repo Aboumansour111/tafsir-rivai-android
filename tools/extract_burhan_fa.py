@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Extract the Persian translation of al-Burhan (ترجمه تفسیر روایی البرهان,
+tr. Reza Nazemian, Ali Ganjian, Sadegh Khorsha; Ketab-e Sobh / Nahad-e
+Ketabkhaneha-ye Omumi, 1388-1389) from the Ghaemiyeh HTML export and align
+each Persian narration with an Arabic narration of ar.burhan (ThaqalaynTafsirData).
+
+Text policy: the translation is copied word for word. Only removed: HTML,
+page-footnote lines « n) [n] - …» (translator/editor references), the
+footnote reference marks «(n)» (ASCII digits) inside the text, and page
+breaks (a narration cut by a page break is joined back with one space).
+Nothing is translated, summarised or generated.
+
+Alignment (no guessing):
+  * The translation numbers narrations from 1 under every verse heading,
+    exactly like the local number «[n]» of the Arabic marker «268/ [1]-».
+  * Both sides are cut into runs (a run starts where the number goes back to 1).
+  * Runs are aligned per surah with difflib on their sequence of lengths;
+    a matched run is kept only when both sides are numbered 1..k (same k). A run is also rejected when the
+    known transmitter names at the start of its narrations disagree.
+  * Everything not matched is written to the log (tools/data/burhan_fa_log.txt).
+
+Usage:
+  python3 tools/extract_burhan_fa.py --html V2.html [--html V3.html ...] \
+      --burhan-cache tools/.cache/ar.burhan --out tools/data/burhan_fa.json
+Volume HTML: https://www.ghaemiyeh.com/show-book/502512 (vol 2) … «نسخه دیجیتالی HTML».
+Standard library only.
+"""
+import argparse
+import difflib
+import html as htmlmod
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_db  # noqa: E402  (block_paragraphs, split_numbered, split_inline_heading, is_heading)
+
+# Persian surah titles used in the translation → surah number.
+FA_ALIASES = {"حمد": 1, "فاتحه": 1, "فاتحة الکتاب": 1}
+
+NUM_LINE = re.compile(r"^\s*(\d+)\s*\.\s+(.*)$")
+FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
+FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
+TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
+FADL_HEAD = re.compile(r"^(?:فضیلت|فضیلت و ثواب)")
+ARABIC_MARKS = re.compile(r"[\u064B-\u0652\u0670]")
+
+
+def html_to_lines(path):
+    s = open(path, encoding="utf-8").read()
+    s = re.sub(r"(?is)<(script|style).*?</\1>", "", s)
+    s = re.sub(r"(?i)<br\s*/?>|</p>|</div>|</h\d>|</li>", "\n", s)
+    t = htmlmod.unescape(re.sub(r"<[^>]+>", "", s))
+    return [ln.strip() for ln in t.split("\n") if ln.strip()]
+
+
+def norm_name(s):
+    s = s.replace("ي", "ی").replace("ك", "ک").replace("\u200c", " ")
+    return re.sub(r"\s+", " ", ARABIC_MARKS.sub("", s)).strip()
+
+
+def surah_number(title, names_fa):
+    title = norm_name(re.sub(r"\(.*?\)", "", title))
+    if title in FA_ALIASES:
+        return FA_ALIASES[title]
+    for i, n in enumerate(names_fa, 1):
+        if norm_name(n) == title:
+            return i
+    return None
+
+
+def is_verse_heading(line, nxt):
+    if line.startswith("[") and line.endswith("]"):
+        return True
+    if line == "اشاره":
+        return True
+    marks = len(ARABIC_MARKS.findall(line))
+    if nxt is not None and nxt.startswith("[") and marks >= 3:
+        return True
+    return False
+
+
+def persian_runs(lines, names_fa, log):
+    """→ {surah: [run, …]}, run = [{"n": int, "text": str}, …]."""
+    out = {}
+    surah = None
+    in_fadl = False
+    run, cur = None, None
+    body_started = False
+    for i, ln in enumerate(lines):
+        m = TAFSIR_HEAD.match(ln)
+        if m and "....." not in ln:
+            num = surah_number(m.group(1), names_fa)
+            if num is None:
+                log.append(f"fa: unknown surah heading «{ln}»")
+                surah = None
+            else:
+                surah = num
+                out.setdefault(surah, [])
+            run, cur, in_fadl, body_started = None, None, False, True
+            continue
+        if not body_started:
+            continue
+        if ln.startswith("سوره ") and len(ln) < 40 and "....." not in ln:
+            # next surah title page; stop attaching continuations
+            run, cur = None, None
+            continue
+        if FADL_HEAD.match(ln):
+            in_fadl, surah = True, None
+            run, cur = None, None
+            continue
+        if surah is None or FOOT_LINE.match(ln) or ln == "ghaemiyeh.com":
+            continue
+        m = NUM_LINE.match(ln)
+        if m:
+            n = int(m.group(1))
+            if n == 1 or run is None:
+                run = []
+                out[surah].append(run)
+            cur = {"n": n, "parts": [m.group(2)]}
+            run.append(cur)
+            continue
+        nxt = next((x for x in lines[i + 1:i + 6] if not FOOT_LINE.match(x)), None)
+        if is_verse_heading(ln, nxt):
+            cur = None  # a heading ends the narration; the run continues
+            continue
+        if cur is not None:
+            cur["parts"].append(ln)  # continuation after a page break
+    res = {}
+    for s, runs in out.items():
+        rr = []
+        for r in runs:
+            rr.append([{"n": it["n"], "text": clean_fa(" ".join(it["parts"]))} for it in r])
+        res[s] = rr
+    return res
+
+
+def clean_fa(t):
+    t = FOOT_REF.sub("", t)
+    return re.sub(r"[ \t]{2,}", " ", t).strip()
+
+
+def arabic_runs(cache, surah):
+    with open(os.path.join(cache, f"{surah}.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    refs = {r["block"] for r in d["ayahs"]}
+    runs, run = [], None
+    for bi, bhtml in enumerate(d["blocks"]):
+        paras = build_db.block_paragraphs(bhtml)
+        if not paras or bi not in refs:
+            continue
+        items = build_db.split_inline_heading(build_db.split_numbered(paras))
+        for it in items:
+            if it["marker"] is None:
+                continue  # headings / unnumbered text: never aligned
+            n = it["num_local"]
+            if n is None:
+                run = None  # number missing → break the run
+                continue
+            if n == 1 or run is None:
+                run = []
+                runs.append(run)
+            run.append({"n": n, "block_index": bi, "num_global": it["num_global"],
+                        "text": it["text"]})
+    return runs
+
+
+# transmitter names that start many narrations: Arabic form → Persian form
+NAMES = [("محمد بن يعقوب", "محمد بن یعقوب"), ("العياشي", "عیاشی"),
+         ("علي بن إبراهيم", "علی بن ابراهیم"), ("ابن بابويه", "ابن بابویه"),
+         ("الطبرسي", "طبرسی"), ("الشيخ", "شیخ"), ("سعد بن عبد الله", "سعد بن عبد الله")]
+
+
+def names_agree(ar, fa):
+    """False only when the Arabic starts with a known name and the Persian
+    clearly starts with a different known name."""
+    a = ar[:40]
+    f = norm_name(fa[:60]).replace("محمّد", "محمد")
+    ka = next((p for x, p in NAMES if x in a), None)
+    kf = next((p for _, p in NAMES if p in f), None)
+    if ka and kf and ka != kf:
+        return False
+    return True
+
+
+def numbering_ok(ra):
+    """Arabic run numbered 1..k; a single typo in a local number (e.g. «297»
+    for 30 in al-Fatiha, really a swapped «3/297]») is accepted only when the global numbers around it
+    are consecutive."""
+    for j, it in enumerate(ra):
+        if it["n"] == j + 1:
+            continue
+        prev = ra[j - 1]["num_global"] if j > 0 else None
+        nxt = ra[j + 1]["num_global"] if j + 1 < len(ra) else None
+        if prev is None:
+            return False
+        g = prev + 1
+        # the source sometimes swaps the two numbers («297/ [3]» → read as 3/297)
+        if g not in (it["num_global"], it["n"]) or (nxt is not None and nxt != g + 1):
+            return False
+    return True
+
+
+def align(ar_runs, fa_runs, surah, log):
+    sig = lambda runs: [len(r) for r in runs]
+    sa, sf = sig(ar_runs), sig(fa_runs)
+    sm = difflib.SequenceMatcher(a=sa, b=sf, autojunk=False)
+    out, matched = [], set()
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            ra, rf = ar_runs[blk.a + k], fa_runs[blk.b + k]
+            ok_seq = numbering_ok(ra) and [i["n"] for i in rf] == list(range(1, len(rf) + 1))
+            bad = [j for j, (x, y) in enumerate(zip(ra, rf)) if not names_agree(x["text"], y["text"])]
+            if not ok_seq or bad:
+                log.append(f"{surah}: run ar#{blk.a + k}/fa#{blk.b + k} rejected "
+                           f"({'numbering' if not ok_seq else 'names differ at ' + str(bad)})")
+                continue
+            matched.add(blk.a + k)
+            for j, (x, y) in enumerate(zip(ra, rf)):
+                # global number as stored by build_db (marker read as written)
+                g = x["num_global"]
+                out.append({"surah": surah, "block_index": x["block_index"],
+                            "num_global": g, "num_local": j + 1, "text": y["text"]})
+    for i, r in enumerate(ar_runs):
+        if i not in matched:
+            log.append(f"{surah}: arabic run #{i} ({len(r)} narr., global "
+                       f"{r[0]['num_global']}…{r[-1]['num_global']}) has no reliable translation")
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--html", action="append", required=True)
+    ap.add_argument("--burhan-cache", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--log", default=None)
+    a = ap.parse_args(argv)
+    log, rows, stats = [], [], {}
+    for h in a.html:
+        fa = persian_runs(html_to_lines(h), build_db.NAMES_FA, log)
+        for s in sorted(fa):
+            ar = arabic_runs(a.burhan_cache, s)
+            got = align(ar, fa[s], s, log)
+            rows += got
+            stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
+                        "aligned": len(got)}
+    # keep source order (already surah → run → narration); no re-sorting
+    doc = {"source": {
+        "title_fa": "ترجمه تفسیر روایی البرهان",
+        "translators_fa": "رضا ناظمیان، علی گنجیان، صادق خورشا",
+        "publisher_fa": "کتاب صبح / نهاد کتابخانه‌های عمومی کشور، تهران، ۱۳۸۸–۱۳۸۹",
+        "via": "کتابخانه دیجیتال قائمیه (ghaemiyeh.com)",
+        "url": "https://www.ghaemiyeh.com/show-book/502511"},
+        "stats": stats, "rows": rows}
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=0)
+    with open(a.log or os.path.splitext(a.out)[0] + "_log.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(log) + "\n")
+    print(json.dumps(stats, ensure_ascii=False), "rows", len(rows), "log", len(log))
+
+
+if __name__ == "__main__":
+    main()
