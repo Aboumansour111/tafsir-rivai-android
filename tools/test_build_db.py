@@ -151,6 +151,31 @@ def main(argv=None):
     check(one(db, "SELECT COUNT(*) FROM surah_virtue WHERE text LIKE '%من قرأ%'") > 200,
           "most virtue rows are «من قرأ…» narrations")
 
+    print("Persian translations (fa.burhan):")
+    tj = json.load(open(build_db.BURHAN_FA_JSON, encoding="utf-8"))
+    nt = one(db, "SELECT COUNT(*) FROM narration_translation")
+    check(one(db, "SELECT COUNT(*) FROM translation_source") == 1, "one translation source")
+    check(one(db, "SELECT url FROM translation_source WHERE id=1").startswith("https://www.ghaemiyeh.com/"),
+          "translation source credits ghaemiyeh.com")
+    check(nt == len(tj["rows"]), f"every JSON translation row attached ({nt}/{len(tj['rows'])})")
+    check(one(db, "SELECT narration_count FROM translation_source WHERE id=1") == nt, "translation_source.narration_count")
+    check(one(db, """SELECT COUNT(*) FROM narration_translation t LEFT JOIN narration n ON n.id=t.narration_id
+                     LEFT JOIN tafsir_block b ON b.id=n.block_id
+                     WHERE n.id IS NULL OR n.kind!='narration' OR b.source_id!=1""") == 0,
+          "translations attach only to al-Burhan narration rows")
+    check(one(db, "SELECT COUNT(*) FROM narration_translation WHERE TRIM(text)='' OR text LIKE '%<%'") == 0,
+          "translation text: no empty / HTML")
+    f1 = db.execute("""SELECT n.num_global, t.text FROM narration_translation t JOIN narration n ON n.id=t.narration_id
+                       JOIN tafsir_block b ON b.id=n.block_id WHERE b.surah_id=1 ORDER BY n.id""").fetchall()
+    n1 = one(db, """SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id
+                    WHERE b.surah_id=1 AND b.source_id=1 AND n.kind='narration'""")
+    check(len(f1) == 51 == n1, f"al-Fatiha: 51/51 narrations translated ({len(f1)}/{n1})")
+    check(bool(f1) and f1[0][0] == 256 and f1[0][1].startswith("علی بن ابراهیم بن هاشم"),
+          "al-Fatiha first translation = 256 «علی بن ابراهیم بن هاشم…»")
+    jt = {r["text"].strip() for r in tj["rows"]}
+    bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation") if t not in jt)
+    check(bad == 0, "translation text stored verbatim from burhan_fa.json")
+
     db.close()
     size = os.path.getsize(a.db)
     with open(a.db, "rb") as f:

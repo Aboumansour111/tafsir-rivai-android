@@ -35,6 +35,9 @@ DEFAULT_CACHE = os.path.join(ROOT, "tools", ".cache")
 # «فضلها» sections of al-Burhan (missing in ThaqalaynTafsirData), extracted by
 # tools/extract_burhan_virtues.py and committed as a small JSON file.
 VIRTUES_JSON = os.path.join(ROOT, "tools", "data", "burhan_virtues.json")
+# Persian translation of al-Burhan narrations (Nazemian, Ganjian, Khorsha),
+# extracted and aligned by tools/extract_burhan_fa.py; committed JSON.
+BURHAN_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_fa.json")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -376,6 +379,24 @@ CREATE TABLE surah_virtue(
   text TEXT NOT NULL
 );
 CREATE INDEX surah_virtue_surah ON surah_virtue(surah_id, source_id, seq);
+-- Published Persian translations (copied verbatim from the source; never
+-- machine-translated). One row per translated work.
+CREATE TABLE translation_source(
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,        -- 'fa.burhan'
+  tafsir_source_id INTEGER NOT NULL REFERENCES tafsir_source(id),
+  title_fa TEXT NOT NULL,
+  translators_fa TEXT NOT NULL,
+  publisher_fa TEXT NOT NULL,
+  via_fa TEXT NOT NULL,             -- where the text was taken from
+  url TEXT NOT NULL,
+  narration_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE narration_translation(
+  narration_id INTEGER PRIMARY KEY REFERENCES narration(id),
+  source_id INTEGER NOT NULL REFERENCES translation_source(id),
+  text TEXT NOT NULL
+);
 """
 
 
@@ -442,7 +463,58 @@ def load_virtues(db, path):
     return st
 
 
-def build(out, cache, fts, virtues_json=VIRTUES_JSON):
+def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
+    """Attach Persian translations to narration rows.
+
+    A JSON row (surah, block_index, num_global, num_local) is matched to the
+    narration of that al-Burhan block with the same global number; when the
+    global number is missing or repeated inside the block, the num_local-th
+    numbered narration of the block is used only if its number agrees.
+    Unmatched rows are counted and listed, never guessed."""
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    src = data["source"]
+    tsid = db.execute("SELECT id FROM tafsir_source WHERE code=?", (tafsir_code,)).fetchone()[0]
+    db.execute("INSERT INTO translation_source VALUES(1,?,?,?,?,?,?,?,0)", (
+        code, tsid, src["title_fa"], src["translators_fa"], src["publisher_fa"], src["via"], src["url"]))
+    by_block = {}
+    for nid, surah, bi, g, l in db.execute(
+            """SELECT n.id, b.surah_id, b.block_index, n.num_global, n.num_local
+               FROM narration n JOIN tafsir_block b ON b.id=n.block_id
+               WHERE b.source_id=? AND n.kind='narration' AND n.marker IS NOT NULL
+               ORDER BY n.id""", (tsid,)):
+        by_block.setdefault((surah, bi), []).append((nid, g, l))
+    st = {"rows": 0, "matched": 0, "unmatched": 0, "duplicates": 0, "per_surah": {}}
+    unmatched = []
+    used = set()
+    for r in data["rows"]:
+        st["rows"] += 1
+        cands = by_block.get((r["surah"], r["block_index"]), [])
+        hit = [c for c in cands if r["num_global"] is not None and c[1] == r["num_global"]]
+        nid = hit[0][0] if len(hit) == 1 else None
+        if nid is None and r["num_global"] is None:
+            loc = [c for c in cands if c[2] == r["num_local"] and c[1] is None]
+            nid = loc[0][0] if len(loc) == 1 else None
+        text = r["text"].strip()
+        if nid is None or not text:
+            st["unmatched"] += 1
+            unmatched.append(f'{r["surah"]}/{r["block_index"]}/{r["num_global"]}/{r["num_local"]}')
+            continue
+        if nid in used:
+            st["duplicates"] += 1
+            unmatched.append(f'dup {r["surah"]}/{r["block_index"]}/{r["num_global"]}')
+            continue
+        used.add(nid)
+        db.execute("INSERT INTO narration_translation VALUES(?,1,?)", (nid, text))
+        st["matched"] += 1
+        k = str(r["surah"])
+        st["per_surah"][k] = st["per_surah"].get(k, 0) + 1
+    db.execute("UPDATE translation_source SET narration_count=? WHERE id=1", (st["matched"],))
+    st["unmatched_keys"] = unmatched[:50]
+    return st
+
+
+def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_FA_JSON):
     suras, ayahs, clean = load_quran(cache)
     if len(clean) != 6236 or any(c[:2] != u[:2] for c, u in zip(clean, ayahs)):
         raise SystemExit("Tanzil simple-clean text does not align with Uthmani text")
@@ -543,6 +615,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON):
     # «فضلها» (virtues of the surah), al-Burhan only: Tafsir al-Qummi has no
     # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
     stats["virtues"] = load_virtues(db, virtues_json)
+    stats["translations"] = load_translations(db, translations_json)
 
     # denormalised counters for UI (surah list bar, ayah marker)
     db.executescript("""
@@ -560,7 +633,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON):
       SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id);
     """)
     meta = {
-        "schema_version": "2",
+        "schema_version": "3",
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fts_version": str(fts),
         "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
@@ -570,6 +643,8 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON):
         "tafsir_source": "github.com/narmafraz/ThaqalaynTafsirData (from altafsir.com, Aal al-Bayt Institute)",
         "virtues_source": "al-Burhan «فضلها» sections, tools/data/burhan_virtues.json "
                           "(from gadir.free.fr/tefsir/al-burhan, same Bi'tha edition)",
+        "translation_source": "fa.burhan: ترجمه تفسیر روایی البرهان (ناظمیان، گنجیان، خورشا), "
+                              "via ghaemiyeh.com, tools/data/burhan_fa.json - verbatim",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),
     }
     db.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
@@ -591,9 +666,10 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true", help="use cache only")
     ap.add_argument("--stats-json", help="write build stats to this file")
     ap.add_argument("--virtues", default=VIRTUES_JSON, help="burhan_virtues.json")
+    ap.add_argument("--translations", default=BURHAN_FA_JSON, help="burhan_fa.json")
     a = ap.parse_args(argv)
     download_all(a.cache, a.offline)
-    stats = build(a.output, a.cache, a.fts, a.virtues)
+    stats = build(a.output, a.cache, a.fts, a.virtues, a.translations)
     an = stats.pop("anomalies")
     print(json.dumps(stats, ensure_ascii=False, indent=1))
     print(f"anomalies: {len(an)}")

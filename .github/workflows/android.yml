@@ -37,6 +37,7 @@ jobs:
       - name: Check quran.db
         run: |
           python3 tools/test_extract_virtues.py
+          python3 tools/test_extract_burhan_fa.py
           python3 tools/test_build_db.py app/src/main/assets/quran.db
 
       - uses: actions/setup-java@v4
