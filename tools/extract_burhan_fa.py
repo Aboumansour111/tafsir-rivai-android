@@ -37,9 +37,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_db  # noqa: E402  (block_paragraphs, split_numbered, split_inline_heading, is_heading)
 
 # Persian surah titles used in the translation → surah number.
-FA_ALIASES = {"حمد": 1, "فاتحه": 1, "فاتحة الکتاب": 1}
+FA_ALIASES = {"حمد": 1, "فاتحه": 1, "فاتحة الکتاب": 1,
+              "محمد صلی الله علیه و آله و سلم": 47, "رحمن": 55, "انشراح": 94, "زلزال": 99}
 
 NUM_LINE = re.compile(r"^\s*(\d+)\s*\.\s+(.*)$")
+# vol 9: the first narration under a verse heading is often written «1) …» (not «1. …»);
+# a page footnote is always «n) [n] - …», so «1)» followed by text (not «[») is narration 1.
+NUM1_PAREN = re.compile(r"^\s*1\s*\)\s+(?!\[)(\S.*)$")
 FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
 FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
@@ -113,6 +117,13 @@ def persian_runs(lines, names_fa, log):
         if surah is None or FOOT_LINE.match(ln) or ln == "ghaemiyeh.com":
             continue
         m = NUM_LINE.match(ln)
+        m1 = None if m else NUM1_PAREN.match(ln)
+        if m1:
+            run = []
+            out[surah].append(run)
+            cur = {"n": 1, "parts": [m1.group(1)]}
+            run.append(cur)
+            continue
         if m:
             n = int(m.group(1))
             if n == 1 or run is None:

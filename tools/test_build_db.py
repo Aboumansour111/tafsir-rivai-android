@@ -168,7 +168,14 @@ def main(argv=None):
     check(one(db, "SELECT COUNT(*) FROM translation_source") == 1, "one translation source")
     check(one(db, "SELECT url FROM translation_source WHERE id=1").startswith("https://www.ghaemiyeh.com/"),
           "translation source credits ghaemiyeh.com")
-    check(nt == len(tj["rows"]), f"every JSON translation row attached ({nt}/{len(tj['rows'])})")
+    # build_db keeps a row only when it passes the content check (names/quotes shared with its
+    # Arabic narration at least as much as with its neighbours); the rest is left out, never guessed.
+    check(0.7 * len(tj["rows"]) <= nt <= len(tj["rows"]), f"most JSON rows attached after content check ({nt}/{len(tj['rows'])})")
+    # known misaligned positional rows (found by hand) must be rejected; known-good ones kept
+    for bad in (2362, 10099):
+        check(one(db, f"SELECT COUNT(*) FROM narration_translation WHERE narration_id={bad}") == 0, f"misaligned row {bad} rejected")
+    for good in (7949, 9838):
+        check(one(db, f"SELECT COUNT(*) FROM narration_translation WHERE narration_id={good}") == 1, f"verified row {good} kept")
     check(one(db, "SELECT narration_count FROM translation_source WHERE id=1") == nt, "translation_source.narration_count")
     check(one(db, """SELECT COUNT(*) FROM narration_translation t LEFT JOIN narration n ON n.id=t.narration_id
                      LEFT JOIN tafsir_block b ON b.id=n.block_id
@@ -180,7 +187,7 @@ def main(argv=None):
                        JOIN tafsir_block b ON b.id=n.block_id WHERE b.surah_id=1 ORDER BY n.id""").fetchall()
     n1 = one(db, """SELECT COUNT(*) FROM narration n JOIN tafsir_block b ON b.id=n.block_id
                     WHERE b.surah_id=1 AND b.source_id=1 AND n.kind='narration'""")
-    check(len(f1) == 51 == n1, f"al-Fatiha: 51/51 narrations translated ({len(f1)}/{n1})")
+    check(n1 == 51 and len(f1) >= 40, f"al-Fatiha: ≥40/51 narrations translated after content check ({len(f1)}/{n1})")
     check(bool(f1) and f1[0][0] == 256 and f1[0][1].startswith("علی بن ابراهیم بن هاشم"),
           "al-Fatiha first translation = 256 «علی بن ابراهیم بن هاشم…»")
     jt = {r["text"].strip() for r in tj["rows"]}

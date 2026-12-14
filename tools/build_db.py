@@ -472,6 +472,29 @@ def load_virtues(db, path):
     return st
 
 
+_VERIFY_STOP = None
+
+
+def _content_tokens(s):
+    """Shared-content tokens of a narration (names, Quran quotes, Arabic terms):
+    normalised words of 3+ letters minus very common formula words."""
+    global _VERIFY_STOP
+    if _VERIFY_STOP is None:
+        _VERIFY_STOP = set(normalize_search(
+            "علي عليه السلام الله قال عن ابي ابن بن في من الي انه ان هذا ذلك كان التي الذي هو هي ما لا "
+            "قد ثم او اذا عز جل صلي اله و آله رسول امام جعفر محمد عبد").split())
+    out = set()
+    for w in normalize_search(s).split():
+        w = re.sub(r"^(?:وال|بال|ال)(?=...)", "", w)  # Arabic article: «الحسن» = «حسن»
+        if len(w) >= 3 and w not in _VERIFY_STOP:
+            out.add(w)
+    return out
+
+
+def _overlap(a, b):
+    return len(a & b) / min(len(a), len(b)) if a and b else 0.0
+
+
 def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
     """Attach Persian translations to narration rows.
 
@@ -480,7 +503,12 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
     global number is missing, a narration with the same local number is used;
     in a block with no numbers at all (surah 4 on), the num_local-th
     narration of the block (the extractor numbers such blocks by position).
-    Unmatched rows are counted and listed, never guessed."""
+    Unmatched rows are counted and listed, never guessed.
+
+    Content check (added after a misaligned positional run was found): the
+    Persian text must share more names/quoted words with its Arabic narration
+    at least as many as with any of the 3 narrations before or after it in the same surah, and
+    share at least one; otherwise the row is left out (stats: rejected_content)."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     src = data["source"]
@@ -494,7 +522,26 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
                WHERE b.source_id=? AND n.kind='narration' AND n.marker IS NOT NULL
                ORDER BY n.id""", (tsid,)):
         by_block.setdefault((surah, bi), []).append((nid, g, l))
-    st = {"rows": 0, "matched": 0, "unmatched": 0, "duplicates": 0, "per_surah": {}}
+    order = db.execute(
+        """SELECT n.id, b.surah_id, n.text FROM narration n JOIN tafsir_block b ON b.id=n.block_id
+           WHERE b.source_id=? AND n.kind='narration' ORDER BY n.id""", (tsid,)).fetchall()
+    pos = {r[0]: i for i, r in enumerate(order)}
+    tok_cache = {}
+
+    def toks_at(i):
+        if i not in tok_cache:
+            tok_cache[i] = _content_tokens(order[i][2])
+        return tok_cache[i]
+
+    def content_ok(nid, text):
+        i = pos[nid]
+        ft = _content_tokens(text)
+        me = _overlap(ft, toks_at(i))
+        others = [_overlap(ft, toks_at(j)) for j in range(max(0, i - 3), min(len(order), i + 4))
+                  if j != i and order[j][1] == order[i][1]]
+        return me > 0 and me >= max(others, default=0.0)
+
+    st = {"rows": 0, "matched": 0, "unmatched": 0, "duplicates": 0, "rejected_content": 0, "per_surah": {}}
     unmatched = []
     used = set()
     for r in data["rows"]:
@@ -519,6 +566,9 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
         if nid in used:
             st["duplicates"] += 1
             unmatched.append(f'dup {r["surah"]}/{r["block_index"]}/{r["num_global"]}')
+            continue
+        if not content_ok(nid, text):
+            st["rejected_content"] += 1
             continue
         used.add(nid)
         db.execute("INSERT INTO narration_translation VALUES(?,1,?)", (nid, text))
