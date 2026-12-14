@@ -243,6 +243,21 @@ def names_agree(ar, fa):
     return True
 
 
+def names_agree_earliest(ar, fa):
+    """Like names_agree, but each side's known name is the one that comes first in
+    the text (not the first in NAMES): «ابن بابویه، از پدرش، از علی بن ابراهیم…»
+    is «ابن بابویه». Used only by the vol-9 content alignment (surah 88 on)."""
+    a = ar[:40]
+    f = norm_name(fa[:60]).replace("محمّد", "محمد")
+
+    def first(t, forms):
+        hits = [(t.find(x), p) for x, p in forms if x in t]
+        return min(hits)[1] if hits else None
+    ka = first(a, [(x, p) for x, p in NAMES])
+    kf = first(f, [(p, p) for _, p in NAMES])
+    return not (ka and kf and ka != kf)
+
+
 def numbering_ok(ra):
     """Arabic run numbered 1..k; a single typo in a local number (e.g. «297»
     for 30 in al-Fatiha, really a swapped «3/297]») is accepted only when the global numbers around it
@@ -360,7 +375,58 @@ def _ratio_ok(x, y):
 
 
 def _pair_ok(x, y):
-    return names_agree(x["text"], y["text"]) and _ratio_ok(x, y)
+    return names_agree_earliest(x["text"], y["text"]) and _ratio_ok(x, y)
+
+
+# chain-name anchors (vol 9, only inside a stretch the content anchors left
+# unpaired because the two counts differ): the names of the chain / source at
+# the head of each narration (Arabic up to the first quote or «يقول/سألت/قلت»,
+# Persian up to «فرمود/گفت/روایت/نقل/پرسید/شنیدم» or a quote), compared as
+# build_db content words. A pair is an anchor when it shares >= NAME_MIN such
+# words and beats every other pair of its row and of its column by >= NAME_MARGIN;
+# anchors are kept in increasing order and must pass _pair_ok; between them
+# narrations are paired by position only when both counts are equal.
+NAME_MIN, NAME_MARGIN = 3, 2
+_AR_HEAD_END = re.compile(r"[\"“«{]|يقول|سألت|قلت")
+_FA_HEAD_END = re.compile(r"فرمود|گفت|روایت|نقل|پرسید|شنیدم|«|\"")
+_PUNCT = re.compile(r"[^\w\u0600-\u06ff\s]|[\d_\u060c\u061b\u061f\u066a-\u066d\u06d4\u0660-\u0669\u06f0-\u06f9]")
+
+
+def _head_names(t, end):
+    head = " ".join(t.split()[:60])
+    m = end.search(head, 12)
+    return build_db._content_tokens(_PUNCT.sub(" ", head[:m.start()] if m else " ".join(t.split()[:25])))
+
+
+def _name_pairs(A, F, i0, j0, i1, j1):
+    """Positional + chain-name pairs strictly inside (i0, i1) x (j0, j1)."""
+    ii, jj = list(range(i0 + 1, i1)), list(range(j0 + 1, j1))
+    if not ii or not jj:
+        return []
+    ha = {i: _head_names(A[i]["text"], _AR_HEAD_END) for i in ii}
+    hf = {j: _head_names(F[j]["text"], _FA_HEAD_END) for j in jj}
+    S = {(i, j): len(ha[i] & hf[j]) for i in ii for j in jj}
+    cand = []
+    for i in ii:
+        j = max(jj, key=lambda j: S[(i, j)])
+        s = S[(i, j)]
+        row2 = max([S[(i, k)] for k in jj if k != j], default=0)
+        col2 = max([S[(k, j)] for k in ii if k != i], default=0)
+        if s >= NAME_MIN and s - row2 >= NAME_MARGIN and s - col2 >= NAME_MARGIN and _pair_ok(A[i], F[j]):
+            cand.append((i, j))
+    best = []
+    for k, (i, j) in enumerate(cand):
+        prev = max((best[m] for m in range(k) if cand[m][1] < j), key=len, default=[])
+        best.append(prev + [(i, j)])
+    anchors = max(best, key=len, default=[])
+    pairs = []
+    for (a0, b0), (a1, b1) in zip([(i0, j0)] + anchors, anchors + [(i1, j1)]):
+        if a1 - a0 == b1 - b0:
+            for d in range(1, a1 - a0):
+                pairs.append((a0 + d, b0 + d, "position between name anchors"))
+        if (a1, b1) != (i1, j1):
+            pairs.append((a1, b1, "chain-name anchor"))
+    return pairs
 
 
 def _content_pairs(A, F):
@@ -390,9 +456,12 @@ def _content_pairs(A, F):
         if i1 - i0 == j1 - j0:
             for d in range(1, i1 - i0):
                 pairs.append((i0 + d, j0 + d, "position between anchors"))
+        else:
+            # unequal counts: no positional pairing; chain-name anchors only
+            pairs += _name_pairs(A, F, i0, j0, i1, j1)
         if (i1, j1) != (len(A), len(F)):
             pairs.append((i1, j1, "anchor"))
-    return [(i, j, how) for i, j, how in pairs if _pair_ok(A[i], F[j])]
+    return sorted((i, j, how) for i, j, how in pairs if _pair_ok(A[i], F[j]))
 
 
 def main(argv=None):
