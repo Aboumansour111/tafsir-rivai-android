@@ -78,7 +78,7 @@
 **قدم‌های بعدی / Next steps:** (به‌روز ۲۰۲۶-۱۲-۱۴، بعد از b912294 / 13b6bb6)
 - انجام شد: ترجمه‌ی فولادوند (Tanzil) زیر آیه + دکمه‌ی «ترجمه»، البرهان جلد ۹ («n)» و `BOOK_END`)، ترجمه‌ی قمی (`tools/extract_qummi_fa.py`، تطبیق سرآیه)، ترجمه‌ی فضایل (`tools/extract_burhan_virtues_fa.py`)، FTS ترجمه‌ها (`ayah_tr_fts`، `narration_tr_fts`)، workflow `release.yml`. جزئیات و پوشش: `docs/PROGRESS.md`.
 - داده‌های ترجمه کامیت‌شده‌اند (`tools/data/*_fa.json` و لاگ‌ها)؛ اجرای دوباره‌ی استخراج به HTML قائمیه نیاز دارد (دومین لینک `library/download/…` هر صفحه، curl با User-Agent مرورگر). خروجی البرهان برای سوره‌های ۱–۸۷ نباید عوض شود.
-1. **مرحله ۷**: مالک keystore بسازد و چهار Secret را اضافه کند: `RELEASE_KEYSTORE_BASE64`، `RELEASE_KEYSTORE_PASSWORD`، `RELEASE_KEY_ALIAS`، `RELEASE_KEY_PASSWORD`؛ بعد Actions ← release ← Run workflow. versionCode/versionName هنوز 1 / 0.1.0.
+1. ~~مرحله ۷~~ انجام شد (c5aecb2): Secrets ثبت‌اند، workflow «release» با Run workflow APK امضاشده می‌دهد (گواهی SHA-256 e112bfd4…a1d7). برای نسخه‌ی بعد versionCode/versionName را بالا ببر. مالک APK دیباگ را روی گوشی خودش تست کرده و مشکلی ندیده.
 2. پوشش بیشتر ترجمه‌ها بدون حدس (لاگ‌ها: `tools/data/burhan_fa_log.txt`، `qummi_fa_log.txt`، `burhan_virtues_fa_log.txt`).
 3. اجازه‌ی کتبی ناشران (کتاب صبح، بنی‌الزهراء) و قائمیه پیش از انتشار؛ شرط Tanzil برای ترجمه: فقط غیرتجاری.
 4. حجم APK نزدیک ۲۵ مگ است؛ اگر بیشتر شد، اول متن FTS را بررسی کن (نه حذف متن).
