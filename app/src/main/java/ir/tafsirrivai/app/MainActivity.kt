@@ -36,6 +36,7 @@ import ir.tafsirrivai.app.ui.screens.PlaceholderTab
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
 import ir.tafsirrivai.app.ui.screens.SourcesScreen
 import ir.tafsirrivai.app.ui.screens.SettingsScreen
+import ir.tafsirrivai.app.ui.screens.BookmarksScreen
 import androidx.compose.foundation.isSystemInDarkTheme
 import ir.tafsirrivai.app.ui.screens.SurahListScreen
 import ir.tafsirrivai.app.ui.screens.VirtuesSheet
@@ -147,6 +148,8 @@ private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale:
                             )
                         } else if (tab == 3) {
                             SourcesScreen(space)
+                        } else if (tab == 1) {
+                            BookmarksScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })
                         } else if (tab == 2) {
                             SettingsScreen(settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space)
                         } else {

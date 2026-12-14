@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
+import ir.tafsirrivai.app.Bookmarks
 import ir.tafsirrivai.app.ui.components.NarrationCard
 import ir.tafsirrivai.app.ui.components.toFaDigits
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
@@ -119,6 +120,7 @@ fun NarrationSheet(
                                 color = c.ink,
                             )
                         }
+                        BookmarkToggle(ayah.id)
                     }
                     Text(
                         shorten(ayah.text),
@@ -300,6 +302,31 @@ private fun RangeNote(from: Int, to: Int, modifier: Modifier = Modifier) {
             "این روایات درباره آیات ${from.toFaDigits()} تا ${to.toFaDigits()} است",
             style = TafsirTheme.type.sectionLabel,
             color = c.goldText,
+        )
+    }
+}
+
+/** دکمه‌ی «نشانک» در سر برگه: روشن = لاجوردی تخت. */
+@Composable
+private fun BookmarkToggle(ayahId: Int) {
+    val context = LocalContext.current
+    val c = TafsirTheme.colors
+    var on by rememberSaveable(ayahId) { androidx.compose.runtime.mutableStateOf(Bookmarks.has(context, ayahId)) }
+    val shape = RoundedCornerShape(50)
+    Box(
+        Modifier
+            .clip(shape)
+            .background(if (on) c.tileLapis else Color.Transparent)
+            .border(Hairline, if (on) c.tileLapis else c.rule, shape)
+            .selectable(selected = on, role = Role.Checkbox, onClick = { on = Bookmarks.toggle(context, ayahId) })
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            if (on) "نشانک‌شده" else "نشانک",
+            style = TafsirTheme.type.sectionLabel,
+            color = if (on) c.onLapis else c.inkSoft,
+            maxLines = 1,
         )
     }
 }

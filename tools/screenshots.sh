@@ -74,3 +74,27 @@ sleep 3
 tap "منابع"
 sleep 3
 shot 11-sources-tab-night
+tap "تنظیمات"
+sleep 3
+shot 12-settings-night
+adb shell cmd uimode night no
+sleep 4
+tap "فهرست"
+sleep 3
+tap "الفاتحة"
+sleep 5
+# آیه‌ی ۲ فاتحه: روایت با ترجمه‌ی فارسی؛ نشانک بزن و برگه را بالا بکش تا ترجمه دیده شود
+hold "ٱلْحَمْدُ لِلَّهِ"
+sleep 4
+tap "نشانک"
+sleep 2
+adb shell input swipe 540 2000 540 700 800
+sleep 3
+shot 13-narration-translation
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell input keyevent KEYCODE_BACK
+sleep 3
+tap "نشانک"
+sleep 3
+shot 14-bookmarks

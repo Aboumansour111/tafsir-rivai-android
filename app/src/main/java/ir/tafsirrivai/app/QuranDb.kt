@@ -332,4 +332,22 @@ object QuranDb {
         get(context).rawQuery("SELECT name_fa, narration_count FROM tafsir_source ORDER BY id", null).use { c ->
             buildList { while (c.moveToNext()) add(c.getString(0) to c.getInt(1)) }
         }
+
+    // ───────────── مرحله ۵: نشانک ─────────────
+
+    data class BookmarkItem(val ayahId: Int, val surahId: Int, val surahNameFa: String, val surahNameAr: String, val number: Int, val text: String)
+
+    /** آیه‌های نشانک‌شده به همان ترتیب [ids]. */
+    fun ayahsByIds(context: Context, ids: List<Int>): List<BookmarkItem> {
+        if (ids.isEmpty()) return emptyList()
+        val byId = HashMap<Int, BookmarkItem>()
+        get(context).rawQuery(
+            """SELECT a.id, s.id, s.name_fa, s.name_ar, a.number, a.text FROM ayah a JOIN surah s ON s.id = a.surah_id
+               WHERE a.id IN (${ids.joinToString(",")})""",
+            null,
+        ).use { c ->
+            while (c.moveToNext()) byId[c.getInt(0)] = BookmarkItem(c.getInt(0), c.getInt(1), c.getString(2), c.getString(3), c.getInt(4), c.getString(5))
+        }
+        return ids.mapNotNull { byId[it] }
+    }
 }
