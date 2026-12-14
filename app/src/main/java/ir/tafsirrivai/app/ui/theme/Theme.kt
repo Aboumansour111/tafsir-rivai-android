@@ -31,10 +31,10 @@ private fun TafsirColors.toMaterial(): ColorScheme {
         primary = vermilion, onPrimary = paper,
         primaryContainer = vermilionWash, onPrimaryContainer = ink,
         inversePrimary = vermilion,
-        // فقط یک رنگ تأکیدی؛ secondary/tertiary هم جوهری‌اند (بدون سبز/طلایی).
-        secondary = inkSoft, onSecondary = paper,
+        // تذهیب: secondary لاجوردی، tertiary طلایی (متن طلایی روی کاغذ = goldText).
+        secondary = lapis, onSecondary = onLapis,
         secondaryContainer = paperSunken, onSecondaryContainer = ink,
-        tertiary = inkSoft, onTertiary = paper,
+        tertiary = goldText, onTertiary = paper,
         tertiaryContainer = paperSunken, onTertiaryContainer = ink,
         background = paper, onBackground = ink,
         surface = paper, onSurface = ink,
