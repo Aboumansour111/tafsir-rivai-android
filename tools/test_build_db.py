@@ -119,6 +119,38 @@ def main(argv=None):
     check(one(db, "SELECT SUM(narration_count) FROM surah") ==
           one(db, "SELECT SUM(narration_count) FROM tafsir_source"), "surah.narration_count sums match")
 
+    print("surah virtues («فضلها», al-Burhan):")
+    with open(build_db.VIRTUES_JSON, encoding="utf-8") as f:
+        vj = json.load(f)["surahs"]
+    n_json = sum(len(v["items"]) for v in vj.values())
+    check(one(db, "SELECT COUNT(*) FROM surah_virtue") == n_json, f"surah_virtue rows = JSON items ({n_json})")
+    check(one(db, "SELECT COUNT(*) FROM surah WHERE virtue_count != (SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id)") == 0,
+          "surah.virtue_count consistent")
+    check(one(db, "SELECT COUNT(*) FROM surah WHERE virtue_count>0") == len(vj), f"{len(vj)} surahs have virtues")
+    bad_seq = 0
+    for (sid,) in db.execute("SELECT id FROM surah WHERE virtue_count>0").fetchall():
+        rows = db.execute("SELECT seq,num_local,num_global FROM surah_virtue WHERE surah_id=? ORDER BY seq", (sid,)).fetchall()
+        if [r[0] for r in rows] != list(range(len(rows))) or [r[1] for r in rows] != list(range(1, len(rows) + 1)) \
+                or [r[2] for r in rows] != list(range(rows[0][2], rows[0][2] + len(rows))):
+            bad_seq += 1
+    check(bad_seq == 0, "virtue numbering contiguous per surah (local 1..k, global consecutive)")
+    check(one(db, """SELECT COUNT(*) FROM surah_virtue v JOIN narration n ON n.num_global=v.num_global
+                     JOIN tafsir_block b ON b.id=n.block_id WHERE b.source_id=1""") == 0,
+          "no virtue number duplicates a verse-commentary narration number")
+    check(one(db, """SELECT COUNT(*) FROM surah_virtue v WHERE EXISTS (SELECT 1 FROM surah_virtue w
+                     WHERE w.surah_id < v.surah_id AND w.num_global >= v.num_global)""") == 0,
+          "virtue numbers increase with surah order")
+    check([r[0] for r in db.execute("SELECT num_global FROM surah_virtue WHERE surah_id=36 ORDER BY seq")]
+          == list(range(8883, 8889)), "Yasin virtues = 8883..8888")
+    check(one(db, "SELECT num_global FROM surah_virtue WHERE surah_id=1 AND seq=0") == 222, "al-Fatiha virtues start at 222")
+    check(one(db, """SELECT COUNT(*) FROM surah_virtue WHERE TRIM(text)='' OR text LIKE '%<%'
+                     OR text LIKE '%البرهان في تفسير القرآن%' OR instr(text,'_____')>0 OR text GLOB '*«[0-9]»*'""") == 0,
+          "virtue text: no empty / HTML / page header / footnote leftovers")
+    check(one(db, "SELECT COUNT(*) FROM surah_virtue WHERE isnad_len<0 OR isnad_len>LENGTH(text)") == 0,
+          "virtue isnad_len within text")
+    check(one(db, "SELECT COUNT(*) FROM surah_virtue WHERE text LIKE '%من قرأ%'") > 200,
+          "most virtue rows are «من قرأ…» narrations")
+
     db.close()
     size = os.path.getsize(a.db)
     with open(a.db, "rb") as f:

@@ -32,6 +32,9 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "quran.db")
 DEFAULT_CACHE = os.path.join(ROOT, "tools", ".cache")
+# «فضلها» sections of al-Burhan (missing in ThaqalaynTafsirData), extracted by
+# tools/extract_burhan_virtues.py and committed as a small JSON file.
+VIRTUES_JSON = os.path.join(ROOT, "tools", "data", "burhan_virtues.json")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -307,7 +310,8 @@ CREATE TABLE surah(
   revelation_order INTEGER NOT NULL,
   first_ayah_id INTEGER NOT NULL,
   bismillah_prefixed INTEGER NOT NULL, -- 1: Tanzil text of ayah 1 starts with the basmala
-  narration_count INTEGER NOT NULL DEFAULT 0
+  narration_count INTEGER NOT NULL DEFAULT 0,
+  virtue_count INTEGER NOT NULL DEFAULT 0   -- rows in surah_virtue
 );
 CREATE TABLE ayah(
   id INTEGER PRIMARY KEY,           -- 1..6236 (mushaf order)
@@ -355,6 +359,23 @@ CREATE TABLE narration(
   text TEXT NOT NULL                -- cleaned narration text (paragraphs joined by \\n)
 );
 CREATE INDEX narration_block ON narration(block_id, seq);
+-- «فضلها»: narrations on the virtue/reward of reciting a surah (al-Burhan,
+-- section before the verse commentary). Text unedited, like narration.text.
+CREATE TABLE surah_virtue(
+  id INTEGER PRIMARY KEY,
+  surah_id INTEGER NOT NULL REFERENCES surah(id),
+  source_id INTEGER NOT NULL REFERENCES tafsir_source(id),
+  seq INTEGER NOT NULL,             -- order inside the section, from 0
+  heading TEXT NOT NULL,            -- section title in the book, e.g. 'فضلها'
+  marker TEXT,                      -- '8883/ 1-'
+  num_global INTEGER,
+  num_local INTEGER,
+  source_name TEXT,
+  isnad_len INTEGER NOT NULL DEFAULT 0,
+  ref TEXT,                         -- editor's source reference, e.g. 'ثواب الأعمال: 111.'
+  text TEXT NOT NULL
+);
+CREATE INDEX surah_virtue_surah ON surah_virtue(surah_id, source_id, seq);
 """
 
 
@@ -388,7 +409,40 @@ def read_tanzil_txt(cache, name):
     return ayahs
 
 
-def build(out, cache, fts):
+def load_virtues(db, path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    burhan = 1  # tafsir_source.id of ar.burhan
+    vid = 0
+    st = {"surahs": 0, "rows": 0, "with_source": 0, "isnad_detected": 0}
+    for key in sorted(data["surahs"], key=int):
+        sec = data["surahs"][key]
+        n = int(key)
+        if not 1 <= n <= 114:
+            raise SystemExit(f"virtues: bad surah {key}")
+        st["surahs"] += 1
+        prev_src = None
+        for seq, it in enumerate(sec["items"]):
+            text = it["text"].strip()
+            if not text:
+                raise SystemExit(f"virtues: empty text {key}/{seq}")
+            src, inh = extract_source(text)
+            if inh:
+                src = prev_src
+            elif src:
+                prev_src = src
+            il = isnad_split(text)
+            vid += 1
+            db.execute("INSERT INTO surah_virtue VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (
+                vid, n, burhan, seq, sec.get("heading") or "فضلها", it.get("marker"),
+                it.get("num_global"), it.get("num_local"), src, il, it.get("ref"), text))
+            st["rows"] += 1
+            st["with_source"] += 1 if src else 0
+            st["isnad_detected"] += 1 if il else 0
+    return st
+
+
+def build(out, cache, fts, virtues_json=VIRTUES_JSON):
     suras, ayahs, clean = load_quran(cache)
     if len(clean) != 6236 or any(c[:2] != u[:2] for c, u in zip(clean, ayahs)):
         raise SystemExit("Tanzil simple-clean text does not align with Uthmani text")
@@ -415,7 +469,7 @@ def build(out, cache, fts):
         db.execute("INSERT INTO ayah_fts(rowid,text) VALUES(?,?)", (i, normalize_search(clean[i - 1][2])))
     for s in suras:
         idx = int(s["index"])
-        db.execute("INSERT INTO surah VALUES(?,?,?,?,?,?,?,?,?,0)", (
+        db.execute("INSERT INTO surah VALUES(?,?,?,?,?,?,?,?,?,0,0)", (
             idx, s["name"], NAMES_FA[idx - 1], s["tname"], int(s["ayas"]),
             s["type"].lower(), int(s["order"]), int(s["start"]) + 1,
             1 if (idx not in (1, 9) and normalize_search(first_text[idx]).startswith(normalize_search(BISMILLAH))) else 0))
@@ -486,6 +540,10 @@ def build(out, cache, fts):
                 st["blocks"] += 1
         stats[code] = st
 
+    # «فضلها» (virtues of the surah), al-Burhan only: Tafsir al-Qummi has no
+    # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
+    stats["virtues"] = load_virtues(db, virtues_json)
+
     # denormalised counters for UI (surah list bar, ayah marker)
     db.executescript("""
     UPDATE tafsir_block SET narration_count = (
@@ -498,9 +556,11 @@ def build(out, cache, fts):
       JOIN tafsir_block b ON b.id=ab.block_id WHERE ab.ayah_id=ayah.id);
     UPDATE surah SET narration_count = (
       SELECT COALESCE(SUM(narration_count),0) FROM tafsir_block WHERE surah_id=surah.id);
+    UPDATE surah SET virtue_count = (
+      SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id);
     """)
     meta = {
-        "schema_version": "1",
+        "schema_version": "2",
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fts_version": str(fts),
         "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
@@ -508,6 +568,8 @@ def build(out, cache, fts):
         "quran_source": "Tanzil Quran Text (Uthmani), tanzil.net, CC BY 3.0 - unmodified; "
                         "ayah_fts indexed from Tanzil simple-clean",
         "tafsir_source": "github.com/narmafraz/ThaqalaynTafsirData (from altafsir.com, Aal al-Bayt Institute)",
+        "virtues_source": "al-Burhan «فضلها» sections, tools/data/burhan_virtues.json "
+                          "(from gadir.free.fr/tefsir/al-burhan, same Bi'tha edition)",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),
     }
     db.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
@@ -528,9 +590,10 @@ def main(argv=None):
     ap.add_argument("--fts", type=int, choices=(4, 5), default=5)
     ap.add_argument("--offline", action="store_true", help="use cache only")
     ap.add_argument("--stats-json", help="write build stats to this file")
+    ap.add_argument("--virtues", default=VIRTUES_JSON, help="burhan_virtues.json")
     a = ap.parse_args(argv)
     download_all(a.cache, a.offline)
-    stats = build(a.output, a.cache, a.fts)
+    stats = build(a.output, a.cache, a.fts, a.virtues)
     an = stats.pop("anomalies")
     print(json.dumps(stats, ensure_ascii=False, indent=1))
     print(f"anomalies: {len(an)}")
