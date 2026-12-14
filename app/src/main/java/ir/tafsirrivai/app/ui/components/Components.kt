@@ -1,6 +1,26 @@
 package ir.tafsirrivai.app.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,29 +82,25 @@ fun NarrationDot(modifier: Modifier = Modifier, size: Dp = 5.dp) {
 }
 
 /**
- * شماره آیه: گل هشت‌پر مویی (ستاره‌ی خاتم) با رقم فارسی؛ بدون تذهیب.
- * آیه‌ی دارای روایت: خط شنگرفی و زمینه‌ی بسیار کم‌رنگ شنگرفی (نشانگر «اینجا نگه دار»)؛
- * آیه‌ی بدون روایت: خط و رقم جوهری کم‌رنگ.
+ * شماره آیه: شمسه‌ی طلایی تذهیب با مرکز کاغذی و رقم فارسی لاجوردی‌ـجوهری (خوانا).
+ * آیه‌ی دارای روایت: حلقه‌ی درونی و نقطه‌ی کوچک شنگرفی بالای شمسه و رقم شنگرفی (نشانگر «اینجا نگه دار»).
  */
 @Composable
 fun AyahNumberMarker(number: Int, hasNarrations: Boolean, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    val line = if (hasNarrations) c.vermilion else c.inkFaint
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val stroke = Hairline.toPx() * 1.15f
-            val r = minOf(size.width, size.height) / 2 - stroke
-            val cx = size.width / 2
-            val cy = size.height / 2
-            val star = khatamPath(cx, cy, r)
-            if (hasNarrations) drawPath(star, c.vermilionWash)
-            drawPath(star, line, style = Stroke(stroke))
-            drawCircle(line.copy(alpha = 0.45f), radius = r * 0.66f, center = Offset(cx, cy), style = Stroke(stroke * 0.7f))
+            drawShamseh(
+                center = Offset(size.width / 2, size.height / 2),
+                r = minOf(size.width, size.height) / 2,
+                c = c,
+                accent = if (hasNarrations) c.vermilion else null,
+            )
         }
         Text(
             number.toFaDigits(),
-            style = TafsirTheme.type.ayahNumber.let { if (number >= 100) it.copy(fontSize = 9.5.sp) else it },
-            color = if (hasNarrations) c.vermilion else c.inkSoft,
+            style = TafsirTheme.type.ayahNumber.let { if (number >= 100) it.copy(fontSize = 9.sp) else it.copy(fontSize = 10.5.sp) },
+            color = if (hasNarrations) c.vermilion else c.ink,
             maxLines = 1,
             softWrap = false,
         )
@@ -107,7 +123,7 @@ fun ayahParagraph(ayahs: List<AyahLine>): Pair<AnnotatedString, Map<String, Inli
             append('\u00A0')
             val id = "ayah-${a.number}"
             appendInlineContent(id, "(${a.number})")
-            val side = if (a.number >= 100) 31.sp else 28.sp
+            val side = if (a.number >= 100) 34.sp else 31.sp
             inline[id] = InlineTextContent(
                 Placeholder(width = side, height = side, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
             ) { AyahNumberMarker(a.number, a.hasNarrations, Modifier.fillMaxSize()) }
@@ -134,9 +150,9 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * کارت روایت به سبک «حاشیه‌نویسی»: شماره‌ی روایت در یک دایره‌ی مویی شنگرفی در حاشیه‌ی شروع (راست)
- * و یک رشته‌ی مویی که تا پایان روایت پایین می‌آید؛ نام منبع اولیه شنگرفی، سند کوچک‌تر و کم‌رنگ،
- * متن حدیث پررنگ. بدون زمینه و سایه. اگر [index] خالی باشد، فقط رشته‌ی شنگرفی کشیده می‌شود.
+ * کارت روایت: کارت گرد نرم با سایه‌ی ملایم، نوار شنگرفی در لبه‌ی شروع (راست)، شماره‌ی روایت در
+ * شمسه‌ی طلایی کوچک، نام منبع اولیه شنگرفی، سند کوچک‌تر و کم‌رنگ، متن حدیث پررنگ و درشت.
+ * [ref] ارجاع منبع (مثلاً در فضایل سوره) زیر متن، کوچک. متن روایت هیچ تغییری نمی‌کند.
  */
 @Composable
 fun NarrationCard(
@@ -146,55 +162,56 @@ fun NarrationCard(
     matn: String,
     modifier: Modifier = Modifier,
     index: Int? = null,
+    ref: String? = null,
+    container: Color? = null,
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
-    val gutter = 30.dp
+    val shape = RoundedCornerShape(16.dp)
+    val bg = container ?: if (c.isDark) c.paperSunken else c.paper
     Box(
         modifier
             .fillMaxWidth()
+            .shadow(if (c.isDark) 0.dp else 2.dp, shape, clip = false, ambientColor = c.shadow.copy(alpha = 0.25f), spotColor = c.shadow.copy(alpha = 0.25f))
+            .clip(shape)
+            .background(bg)
+            .border(Hairline, c.gold.copy(alpha = if (c.isDark) 0.28f else 0.32f), shape)
             .drawBehind {
-                val s = Hairline.toPx()
-                val g = gutter.toPx()
-                val x = if (layoutDirection == LayoutDirection.Rtl) size.width - g / 2 else g / 2
-                val top = if (index != null) g + 4.dp.toPx() else 0f
-                if (index == null) {
-                    drawLine(c.vermilion, Offset(x, 0f), Offset(x, size.height), strokeWidth = 2.dp.toPx())
-                } else if (size.height > top) {
-                    drawLine(
-                        Brush.verticalGradient(listOf(c.rule, c.rule, Color.Transparent), startY = top, endY = size.height),
-                        Offset(x, top), Offset(x, size.height), strokeWidth = s,
-                    )
-                }
-            },
-    ) {
-        if (index != null) {
-            Box(Modifier.size(gutter), contentAlignment = Alignment.Center) {
-                Canvas(Modifier.size(24.dp)) {
-                    val s = Hairline.toPx()
-                    drawCircle(c.vermilion, radius = size.minDimension / 2 - s, style = Stroke(s))
-                }
-                Text(index.toFaDigits(), style = t.ayahNumber, color = c.vermilion, maxLines = 1, softWrap = false)
+                val bar = 3.dp.toPx()
+                val x = if (layoutDirection == LayoutDirection.Rtl) size.width - bar else 0f
+                drawRect(
+                    Brush.verticalGradient(listOf(c.vermilion, c.vermilion.copy(alpha = 0.35f))),
+                    topLeft = Offset(x, 0f),
+                    size = androidx.compose.ui.geometry.Size(bar, size.height),
+                )
             }
-        }
-        Column(
-            Modifier.fillMaxWidth().padding(start = gutter + 12.dp, top = 2.dp, bottom = 2.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            if (!source.isNullOrBlank() || !marker.isNullOrBlank()) {
-                Row(
-                    Modifier.height(26.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (!source.isNullOrBlank()) {
-                        Text(source, style = t.narrationSource, color = c.vermilion, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 14.dp),
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                Modifier.fillMaxWidth().height(28.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (index != null) {
+                    Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+                        Canvas(Modifier.fillMaxSize()) {
+                            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 10)
+                        }
+                        Text(index.toFaDigits(), style = t.ayahNumber.copy(fontSize = 10.sp), color = c.ink, maxLines = 1, softWrap = false)
                     }
-                    if (!marker.isNullOrBlank() && marker != "-") Text(marker.toFaDigits(), style = t.narrationMarker, color = c.inkFaint, maxLines = 1)
                 }
+                if (!source.isNullOrBlank()) {
+                    Text(source, style = t.narrationSource, color = c.vermilion, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                }
+                Box(Modifier.weight(1f))
+                if (!marker.isNullOrBlank() && marker != "-") Text(marker.toFaDigits(), style = t.narrationMarker, color = c.inkFaint, maxLines = 1)
             }
             if (isnad.isNotBlank()) Text(isnad, style = t.isnad, color = c.inkSoft)
             if (matn.isNotBlank()) Text(matn, style = t.matn, color = c.ink)
+            if (!ref.isNullOrBlank()) {
+                Text("مأخذ: ${ref.toFaDigits()}", style = t.sectionLabel.copy(fontSize = 11.sp), color = c.inkFaint, modifier = Modifier.padding(top = 2.dp))
+            }
         }
     }
 }
@@ -202,29 +219,49 @@ fun NarrationCard(
 /** ارقام فارسی با جداکننده‌ی هزارگان «٬». */
 fun Int.toFaGrouped(): String = "%,d".format(java.util.Locale.US, this).replace(',', '٬').toFaDigits()
 
-/** شماره‌ی سوره در فهرست: ستاره‌ی خاتم مویی کم‌رنگ با رقم شنگرفی. */
+/** شماره‌ی سوره: شمسه‌ی طلایی با رقم فارسی. */
 @Composable
 fun SurahNumberBadge(number: Int, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
+    Box(modifier.size(42.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val s = Hairline.toPx()
-            val r = size.minDimension / 2 - s
-            drawPath(khatamPath(size.width / 2, size.height / 2, r), c.inkFaint.copy(alpha = 0.6f), style = Stroke(s))
+            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 12)
         }
         Text(
             number.toFaDigits(),
-            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Medium),
-            color = c.vermilion,
+            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Medium, fontSize = if (number >= 100) 10.sp else 11.5.sp),
+            color = c.ink,
             maxLines = 1,
             softWrap = false,
         )
     }
 }
 
+/** نشان کوچک «فضایل» کنار سوره‌هایی که روایت فضیلت قرائت دارند: شمسه‌ی ریز + برچسب طلایی. */
+@Composable
+fun VirtueBadge(modifier: Modifier = Modifier) {
+    val c = TafsirTheme.colors
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(c.gold.copy(alpha = if (c.isDark) 0.16f else 0.14f))
+            .border(Hairline, c.gold.copy(alpha = 0.6f), RoundedCornerShape(50))
+            .padding(start = 4.dp, end = 7.dp, top = 1.dp, bottom = 1.dp)
+            .semantics { contentDescription = "دارای روایت فضیلت سوره" },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Canvas(Modifier.size(11.dp)) {
+            drawPath(scallopPath(size.width / 2, size.height / 2, size.minDimension * 0.36f, 8, 0.16f), c.gold)
+            drawCircle(c.vermilion, radius = size.minDimension * 0.13f)
+        }
+        Text("فضایل", style = TafsirTheme.type.sectionLabel.copy(fontSize = 10.sp, lineHeight = 14.sp), color = c.goldText, maxLines = 1)
+    }
+}
+
 /**
- * سرلوح مینیمال سوره: نوار گره‌چینی مویی، نام سوره بزرگ و شنگرفی، خط توضیح با نماد مکی/مدنی،
- * و جداکننده‌ی ستاره. بدون قاب و تذهیب.
+ * سرلوح تذهیب‌شده‌ی بالای هر سوره: کنگره و تاج، لوح لاجوردی با گره، جدول طلایی و شنگرفی، دو اسلیمی،
+ * و نام سوره در کتیبه. نگه داشتن روی سرلوح (یا زدن چیپ «فضیلت سوره») برگه‌ی فضایل را باز می‌کند.
  */
 @Composable
 fun Sarlowh(
@@ -235,29 +272,51 @@ fun Sarlowh(
     ayahCount: Int,
     juz: Int,
     modifier: Modifier = Modifier,
+    virtueCount: Int = 0,
+    onShowVirtues: (() -> Unit)? = null,
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
+    val haptic = LocalHapticFeedback.current
+    val show by rememberUpdatedState(onShowVirtues)
+    val crest = 26.dp
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        GirihBand(Modifier.padding(horizontal = 4.dp), height = 26.dp)
-        Text(
-            nameAr,
-            style = t.surahTitle,
-            color = c.vermilion,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
-        )
-        Text(
-            "سوره‌ی ${number.toFaDigits()} · $nameFa",
-            style = t.surahMeta,
-            color = c.inkSoft,
-            textAlign = TextAlign.Center,
-        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(176.dp)
+                .drawWithCache {
+                    val cell = 22.dp.toPx()
+                    val lattice = gerehLatticePath(size, cell)
+                    val crestPx = crest.toPx()
+                    onDrawBehind { drawSarlowh(c, crestPx, lattice = lattice, latticeCell = cell) }
+                }
+                .pointerInput(Unit) {
+                    detectTapGestures(onLongPress = {
+                        show?.let { f -> haptic.performHapticFeedback(HapticFeedbackType.LongPress); f() }
+                    })
+                }
+                .semantics {
+                    if (onShowVirtues != null) onLongClick(label = "فضیلت سوره") { show?.invoke(); true }
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                nameAr,
+                style = t.surahTitle.copy(fontSize = 34.sp, lineHeight = 50.sp),
+                color = c.cartoucheInk,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                modifier = Modifier.offset(y = crest / 2),
+            )
+        }
         Row(
-            Modifier.padding(top = 6.dp),
+            Modifier.padding(top = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            Text("سوره‌ی ${number.toFaDigits()} · $nameFa", style = t.sectionLabel, color = c.inkSoft)
+            Text("·", style = t.sectionLabel, color = c.inkFaint)
             RevelationGlyph(meccan, color = c.vermilion)
             Text(if (meccan) "مکی" else "مدنی", style = t.sectionLabel, color = c.inkSoft)
             Text("·", style = t.sectionLabel, color = c.inkFaint)
@@ -265,6 +324,28 @@ fun Sarlowh(
             Text("·", style = t.sectionLabel, color = c.inkFaint)
             Text("جزء ${juz.toFaDigits()}", style = t.sectionLabel, color = c.inkSoft)
         }
-        StarRule(Modifier.padding(top = 18.dp))
+        if (onShowVirtues != null) {
+            Row(
+                Modifier
+                    .padding(top = 10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(c.gold.copy(alpha = if (c.isDark) 0.14f else 0.12f))
+                    .border(Hairline, c.gold.copy(alpha = 0.7f), RoundedCornerShape(50))
+                    .clickable(role = Role.Button, onClickLabel = "فضیلت سوره") { onShowVirtues() }
+                    .padding(horizontal = 14.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Canvas(Modifier.size(14.dp)) {
+                    drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, c.vermilion, petals = 8)
+                }
+                Text(
+                    if (virtueCount > 0) "فضیلت سوره · ${virtueCount.toFaDigits()} روایت" else "فضیلت سوره",
+                    style = t.sectionLabel,
+                    color = c.goldText,
+                )
+            }
+        }
+        GoldRule(Modifier.padding(top = 14.dp))
     }
 }
