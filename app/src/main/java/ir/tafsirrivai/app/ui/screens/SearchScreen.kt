@@ -1,5 +1,6 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.StatusBarIconsForPaperBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -52,6 +53,7 @@ import kotlinx.coroutines.withContext
  */
 @Composable
 fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> Unit) {
+    StatusBarIconsForPaperBackground()
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val insets = WindowInsets.safeDrawing.asPaddingValues()

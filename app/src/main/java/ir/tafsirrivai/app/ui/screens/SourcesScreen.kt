@@ -1,5 +1,6 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.StatusBarIconsForPaperBackground
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -59,6 +60,7 @@ private data class SourcesData(
 /** زبانه‌ی «منابع»: متن قرآن، تفاسیر، فضایل، ترجمه‌ها و مجوز فونت‌ها. */
 @Composable
 fun SourcesScreen(bottomPadding: Dp) {
+    StatusBarIconsForPaperBackground()
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val insets = WindowInsets.safeDrawing.asPaddingValues()

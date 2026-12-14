@@ -1,5 +1,6 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.StatusBarIconsForPaperBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +44,7 @@ fun SettingsScreen(
     onFontScale: (Float) -> Unit,
     bottomPadding: Dp,
 ) {
+    StatusBarIconsForPaperBackground()
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
     val insets = WindowInsets.safeDrawing.asPaddingValues()

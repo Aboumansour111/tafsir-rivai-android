@@ -1,5 +1,6 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.StatusBarIconsForPaperBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +46,7 @@ import kotlinx.coroutines.withContext
 /** زبانه‌ی «نشانک»: آیه‌های نشانک‌شده، جدیدترین اول؛ زدن ← صفحه‌ی خواندن همان آیه. */
 @Composable
 fun BookmarksScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> Unit) {
+    StatusBarIconsForPaperBackground()
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val insets = WindowInsets.safeDrawing.asPaddingValues()
