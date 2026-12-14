@@ -49,27 +49,35 @@
 
 ---
 
-## وضعیت فعلی / Current state (به‌روز: ۲۰۲۶-۱۲-۱۴، بعد از مرحله ۴٫۱)
+## وضعیت فعلی / Current state (به‌روز: ۲۰۲۶-۱۲-۱۴، بعد از مراحل ۴٫۲ و ۴٫۳)
 
-**انجام‌شده / Done:** مراحل ۱–۴ + بازطراحی بصری ۴٫۱. فهرست سوره‌ها (سرصفحه با عنوان و آمار، جزء، مکی/مدنی)، صفحه خواندن (نوار بالا با پیشرفت، سرلوح گره‌چینی مویی، گل هشت‌پر شماره آیه)، نگه داشتن روی آیه ← برگه روایات (کنترل بخش‌بندی منابع، روایت‌های شماره‌دار به سبک حاشیه‌نویسی)، حالت شب از سیستم، آیکون تطبیقی وکتوری. جزئیات و SHAها: `docs/PROGRESS.md`.
+> **توجه: بخش «طراحی» بالای این فایل (نسخه‌ی خطی مدرن، بدون طلایی/قاب) لغو شده است.** قانون طراحی معتبر همان «قوانین زبان طراحی» در همین بخش است.
+
+**انجام‌شده / Done:** مراحل ۱–۴، بازطراحی ۴٫۱، **۴٫۲ فضایل سوره** (جدول `surah_virtue` از بخش «فضلها»ی البرهان؛ برگه‌ی `VirtuesSheet` با نگه داشتن روی نام سوره در فهرست یا سرلوح) و **۴٫۳ بازطراحی ترکیبی تذهیب + لوکس مدرن**. جزئیات، SHAها و نتیجه‌ی CI: `docs/PROGRESS.md`.
 
 **نقشه‌ی کد / Code map** (`app/src/main/java/ir/tafsirrivai/app/`):
-- `MainActivity.kt` — ناوبری state-based (`openSurah`)، `AnimatedContent` با لغزش RTL.
-- `QuranDb.kt` — SQLite از assets (`surahs()`, `ayahs()`, `narrations()`); `QuranMeta.kt` — `juzOf(surah, ayah)`.
-- `ui/theme/` — رنگ‌ها `TafsirTheme.colors.*`، سبک‌ها `TafsirTheme.type.*` (Vazirmatn رابط، Amiri Quran فقط قرآن، Noto Naskh Arabic روایات/نام سوره).
-- `ui/components/Ornament.kt` — `paperBackground()`, `khatamPath()`, `GirihBand`, `StarRule`, `RevelationGlyph`, `Hairline`; `Components.kt` — `AyahNumberMarker`, `ayahParagraph`, `Sarlowh`, `SurahNumberBadge`, `NarrationCard`, `toFaDigits/toFaGrouped`.
-- `ui/screens/` — `SurahListScreen`, `ReadingScreen` (+`ReadingTopBar`), `NarrationSheet` (+`SourceSegments`, `RangeNote`).
-- آیکون: `res/drawable/ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `drawable-v26/ic_launcher.xml` (adaptive), `drawable/ic_launcher.xml` (API 24–25).
-- اسکرین‌شات: Actions ← **screenshots** ← Run workflow؛ `tools/screenshots.sh` گره‌ها را با متن پیدا می‌کند (اگر برچسب‌ها عوض شد، selectorها را به‌روز کن).
+- `MainActivity.kt` — ناوبری state-based: `tab` (۰ فهرست، ۱ نشانک، ۲ تنظیمات، ۳ منابع)، `openSurah`/`openAyah`، `virtueSurah`؛ `AnimatedContent` با لغزش RTL؛ نوار وضعیت با آیکون روشن.
+- `QuranDb.kt` — `surahs()` (با `virtueCount`)، `ayahs()`، `narrations()`، `virtues()`؛ `ReadingPrefs.kt` — آخرین سوره/آیه (SharedPreferences)؛ `QuranMeta.kt` — `juzOf`.
+- `ui/theme/` — `TafsirTheme.colors.*` (paper, ink…, vermilion, gold, goldBright, goldText, lapis, lapisDeep, turquoise, onLapis, cartouche, cartoucheInk, bronze, shadow)، `TafsirTheme.type.*`.
+- `ui/components/Illumination.kt` — تذهیب برداری: `drawSarlowh`, `cartouchePath`, `drawShamseh`, `scallopPath`, `starPath`, `archPath`, `leafPath`, `drawEslimi`, `gerehLatticePath`/`drawGerehLattice`, `PageBorder`, `GoldRule`, `BarIcon`/`drawBarIcon`؛ `Ornament.kt` — `paperBackground()`, `khatamPath()` (+ قدیمی‌های بی‌استفاده)؛ `Components.kt` — `AyahNumberMarker` (شمسه)، `ayahParagraph`، `Sarlowh` (تذهیب + `onShowVirtues`)، `SurahNumberBadge`، `VirtueBadge`، `NarrationCard(ref=)`.
+- `ui/screens/` — `SurahListScreen` (سرلوح متحرک + پارالاکس، «ادامهٔ خواندن»، کارت سوره با نگه داشتن ← فضایل)، `ReadingScreen` (+`ReadingTopBar`، جدول صفحه، بازگشت به آخرین آیه)، `NarrationSheet`، `VirtuesSheet` (+`GoldHandle`)، `HomeShell` (`HomeBottomBar`، `PlaceholderTab` برای سه زبانه‌ی مرحله ۵).
+- داده‌ی فضایل: `tools/extract_burhan_virtues.py` ← `tools/data/burhan_virtues.json` (کامیت‌شده؛ CI به سایت منبع وابسته نیست).
+- اسکرین‌شات: Actions ← **screenshots** ← Run workflow؛ `tools/screenshots.sh` (۱۱ تصویر) گره‌ها را با متن روی صفحه پیدا می‌کند («البقرة»، «آل عمران»، آیه‌ی ۲ بقره، «فضیلت سوره»، «منابع»). اگر برچسب‌ها عوض شد، selectorها را به‌روز کن.
 
-**قوانین زبان طراحی / Design rules (ثابت):** کاغذ `#F3ECDD`، جوهر `#1C2433`، فقط یک تأکید شنگرفی `#B4331F`؛ شب `#1B1A18` / `#E8DFCB` / `#E2735A`. بدون سبز/طلایی، بدون سایه‌ی سنگین، بدون قاب و تذهیب شلوغ؛ تزئین فقط خط مویی گره‌چینی/خاتم با Canvas. کنتراست متن ≥ ۴٫۵:۱. متن قرآن و روایات هرگز تغییر نکند. بدون کتابخانه‌ی سنگین جدید؛ APK زیر ۲۵ مگ (اکنون ≈۱۷٫۴ مگ). ساخت فقط با GitHub Actions؛ کامیت کوچک از طریق REST API؛ هیچ فایلی بدون اجازه پاک نشود؛ بعد از هر کامیت `docs/PROGRESS.md` به‌روز شود. هیچ‌چیز هنوز روی گوشی واقعی آزمایش نشده — ادعا نکن.
+**قوانین زبان طراحی / Design rules (جدید، از ۲۰۲۶-۱۲-۱۴؛ قانون قدیم «بدون طلایی / بدون قاب تزئینی» لغو شد):**
+- سبک ترکیبی: **تذهیب نسخه‌ی خطی** (سرلوح کامل طلایی/لاجوردی/شنگرفی، اسلیمی و گره، کتیبه‌ی نام سوره، شمسه‌ی طلایی شماره‌ی آیه، جدول ظریف دور صفحه‌ی خواندن، سرلوح بزرگ صفحه‌ی اول فهرست) + **اپ لوکس مدرن** (کارت‌های گرد با سایه‌ی نرم، گرادیان‌های عمیق لاجوردی→فیروزه‌ای و شنگرفی→طلایی/مفرغی، سرصفحه‌ی بزرگ با گره متحرک/پارالاکس، کارت «ادامهٔ خواندن»، انیمیشن‌های نرم، نوار پایین شیک: فهرست، نشانک، تنظیمات، منابع).
+- همه‌ی تزئینات با Canvas/Path یا وکتور؛ **هیچ تصویر بیت‌مپی**؛ APK زیر ۲۵ مگ.
+- حالت شب به همان اندازه شکیل: لاجوردی تیره (`#0C1327`) با طلایی.
+- خوانایی متن قرآن و حدیث فدای تزئین نشود: متن روی کاغذ ساده، کنتراست متن ≥ ۴٫۵:۱ (طلایی روی کاغذ فقط با `goldText`)، تزئین هرگز زیر یا روی متن آیه/حدیث نیفتد.
+- فونت‌ها ثابت: Vazirmatn (رابط)، Amiri Quran (فقط قرآن)، Noto Naskh Arabic (روایات و نام سوره).
+- متن قرآن و روایات هرگز تغییر یا خلاصه نشود. بدون کتابخانه‌ی سنگین جدید. ساخت فقط با GitHub Actions؛ کامیت کوچک از طریق REST API؛ هیچ فایلی بدون اجازه پاک نشود؛ بعد از هر کامیت `docs/PROGRESS.md` به‌روز شود. هیچ‌چیز هنوز روی گوشی واقعی آزمایش نشده — ادعا نکن.
 
 **قدم‌های بعدی / Next steps:**
-1. **مرحله ۴٫۵ — ترجمه‌های فارسی با ذکر منبع:**
+1. **مرحله ۴٫۵ — ترجمه‌های فارسی با ذکر منبع** (هنوز شروع نشده):
    - «ترجمه تفسیر روایی البرهان» (ناظمیان، گنجیان، خورشا): https://www.ghaemiyeh.com/show-book/502511
    - ترجمه تفسیر قمی (جابر رضوانی): https://ghaemiyeh.com/fa/library/front/507274
-   - اسکریپت جدا در `tools/` (هم‌ترازی روایت فارسی با روایت عربی + تست)، جدول جدید در دیتابیس (مثلاً `narration_translation(narration_id, source_id, text)`)، نمایش زیر متن عربی در `NarrationCard` با برچسب منبع ترجمه، و ذکر صریح مترجم/ناشر در صفحه‌ی منابع. چالش‌ها و حق نشر: `docs/DATA_SOURCES.md` و بخش «کارهای بعدی» در PROGRESS.
-2. **مرحله ۵:** صفحه «منابع» (Tanzil، altafsir/آل‌البیت، ThaqalaynTafsirData، مترجمان، مجوز فونت‌ها از `assets/licenses`)؛ تنظیمات: حالت شب (سیستم/روز/شب → پارامتر `darkTheme` در `TafsirRivaiTheme`) و اندازه قلم (`LocalTafsirType` مقیاس‌شده + مقیاس Placeholder در `ayahParagraph`)؛ نشانک آیه؛ ادامه از آخرین آیه (ذخیره در SharedPreferences، بدون DataStore سنگین).
+   - اسکریپت جدا در `tools/` (هم‌ترازی روایت فارسی با روایت عربی + تست)، جدول جدید (مثلاً `narration_translation(narration_id, source_id, text)`)، نمایش زیر متن عربی در `NarrationCard` با برچسب منبع ترجمه، ذکر مترجم/ناشر در صفحه‌ی منابع. چالش‌ها و حق نشر: `docs/DATA_SOURCES.md`.
+2. **مرحله ۵** (هنوز شروع نشده): صفحه‌ی «منابع» واقعی به‌جای `PlaceholderTab(3)` (Tanzil، altafsir/آل‌البیت، ThaqalaynTafsirData، چاپ مؤسسة البعثة برای فضایل، مترجمان، مجوز فونت‌ها از `assets/licenses`)؛ تنظیمات به‌جای `PlaceholderTab(2)`: حالت شب (سیستم/روز/شب → `darkTheme` در `TafsirRivaiTheme`) و اندازه‌ی قلم (`LocalTafsirType` مقیاس‌شده + مقیاس Placeholder در `ayahParagraph`)؛ نشانک آیه به‌جای `PlaceholderTab(1)`. «ادامه از آخرین آیه» در ۴٫۳ پیاده شد (`ReadingPrefs`).
 3. مرحله ۶ جستجو (FTS4)، مرحله ۷ release امضاشده با Secrets.
 
-**English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics). Steps 1–4 and the 4.1 visual redesign are done and verified only by CI builds and emulator screenshots (not on a physical phone). Next: step 4.5 Persian translations (Ghaemiyeh links above, with attribution), then step 5 (sources screen, night-mode/font-size settings, bookmarks, resume last ayah). Keep the "modern manuscript" design language and all rules above.
+**English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics/payments, APK < 25 MB). Done: steps 1–4, 4.1, 4.2 (surah virtues «فضلها» from al-Burhan → `surah_virtue`, long-press surah name → VirtuesSheet; Qummi has no such section) and 4.3 (hybrid redesign: vector manuscript illumination — sarlowh, cartouche, gold shamseh ayah markers, eslimi/gereh, page border — plus modern luxury UI: rounded soft-shadow cards, lapis→turquoise / vermilion→bronze gradients, animated gereh hero with parallax, continue-reading card, floating bottom bar). The old "no gold / no decorative frames" rule is revoked. Verified only by CI builds and emulator screenshots, never on a physical phone. Next: step 4.5 Persian translations, then step 5 (real Sources/Settings/Bookmarks tabs, which are placeholders now).
