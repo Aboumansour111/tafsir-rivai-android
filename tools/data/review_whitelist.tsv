@@ -2,6 +2,7 @@
 # Decided 2026-12-14 by delegated review (owner: «نمیخواد، خودت همه رو تست کن»); reasons: docs/review/owner_delegated_review.tsv
 # A row is admitted only if source, id, surah (and seq), the SHA-256 prefix of the Arabic text and of the Persian text all match.
 # source=burhan: id = narration.id; source=fadail: id = surah_virtue.id, seq = surah_virtue.seq
+# source=qummi (owner's permission 2026-12-14 22:18): id = narration.id of the al-Qummi block row; reasons: docs/review/qummi_round1/
 source	id	surah	seq	arabic_sha256_16	persian_sha256_16
 burhan	8	1		264fe8f85523ea7a	6b99802cb7b9db74
 burhan	30	1		da0ed47a3f078cba	18d66ecefa69944d
@@ -645,3 +646,6 @@ burhan	11190	71		37154549228b8709	410729ba1869d712
 burhan	11218	72		9c34e700d7cbba3a	0069c5c6dc2d7def
 burhan	11483	81		c6ee200e5bc1fea1	92f26c91a3ef128a
 burhan	11540	83		7c9c4420c4a94077	f832f2942aa2918c
+qummi	13071	19		03b10359f87d8dd6	1bce5e0d2515fb0d
+qummi	13198	23		f890339a8f645016	68e4d7d064d6c52c
+qummi	13871	44		b304c6ba23f7c96c	2ad2774854a00381
