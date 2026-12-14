@@ -1,0 +1,21 @@
+narration_id	surah	num_local	fa_vol	fa_run	fa_item	decision	reason
+1908	4	None	V3	0	11	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+1981	4	None	V3	9	1	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+2082	4	None	V3	19	11	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+2400	4	None	V3	62	6	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+2410	4	None	V3	62	16	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+2417	4	23	V3	62	23	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5166	12	4	V5	1	4	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5173	12	11	V5	1	11	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5258	12	4	V5	4	4	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5260	12	6	V5	4	6	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5264	12	10	V5	4	10	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5266	12	12	V5	4	12	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5271	12	17	V5	4	17	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+5282	12	28	V5	4	28	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+6668	18	21	V6	15	21	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+8122	28	1	V7	12	1	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+8512	33	3	V7	2	3	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+8577	33	2	V7	10	4	reject	ترجمه بیش از عربی است: متن عربی منبع در «الرجس:» بریده شده و ادامه‌اش در ترجمه هست (نسبت 1.93)
+8644	33	5	V7	17	8	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
+8648	33	1	V7	18	2	accept	strict check passed; start, end and chain read by hand: same narration, nothing from a neighbour
