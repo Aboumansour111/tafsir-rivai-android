@@ -114,7 +114,7 @@ data class AyahLine(val number: Int, val text: String, val hasNarrations: Boolea
  * متن پیوسته‌ی چند آیه (مثل مصحف) با شماره‌ی هر آیه به‌صورت inline در انتهای آن.
  * خروجی را به `Text(text, inlineContent = …)` بدهید.
  */
-fun ayahParagraph(ayahs: List<AyahLine>): Pair<AnnotatedString, Map<String, InlineTextContent>> {
+fun ayahParagraph(ayahs: List<AyahLine>, scale: Float = 1f): Pair<AnnotatedString, Map<String, InlineTextContent>> {
     val inline = HashMap<String, InlineTextContent>()
     val text = buildAnnotatedString {
         ayahs.forEachIndexed { i, a ->
@@ -123,7 +123,7 @@ fun ayahParagraph(ayahs: List<AyahLine>): Pair<AnnotatedString, Map<String, Inli
             append('\u00A0')
             val id = "ayah-${a.number}"
             appendInlineContent(id, "(${a.number})")
-            val side = if (a.number >= 100) 34.sp else 31.sp
+            val side = (if (a.number >= 100) 34f else 31f).times(scale).sp
             inline[id] = InlineTextContent(
                 Placeholder(width = side, height = side, placeholderVerticalAlign = PlaceholderVerticalAlign.TextCenter),
             ) { AyahNumberMarker(a.number, a.hasNarrations, Modifier.fillMaxSize()) }

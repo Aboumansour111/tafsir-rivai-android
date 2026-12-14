@@ -80,6 +80,7 @@ import ir.tafsirrivai.app.ui.components.paperBackground
 import ir.tafsirrivai.app.ui.components.ayahParagraph
 import ir.tafsirrivai.app.ui.components.toFaDigits
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
+import ir.tafsirrivai.app.ui.theme.DefaultTafsirType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -242,8 +243,10 @@ private fun AyahItemRow(
     val c = TafsirTheme.colors
     val haptic = LocalHapticFeedback.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)
-    val (annotated, inline) = remember(ayah.id, text) {
-        ayahParagraph(listOf(AyahLine(ayah.number, text, ayah.narrationCount > 0)))
+    // مقیاس قلم کاربر (تنظیمات) روی اندازه‌ی شماره‌ی آیه هم اعمال می‌شود.
+    val scale = TafsirTheme.type.ayah.fontSize.value / DefaultTafsirType.ayah.fontSize.value
+    val (annotated, inline) = remember(ayah.id, text, scale) {
+        ayahParagraph(listOf(AyahLine(ayah.number, text, ayah.narrationCount > 0)), scale)
     }
     val bg by animateColorAsState(
         if (selected) c.vermilionWash else Color.Transparent,

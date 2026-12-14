@@ -82,6 +82,17 @@ val DefaultTafsirType = TafsirType(
     statNumber = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = 17.sp, lineHeight = 24.sp),
 )
 
+/** همه‌ی سبک‌ها با ضریب [f] (تنظیم «اندازه‌ی قلم»)؛ ۱ = پیش‌فرض. */
+fun TafsirType.scaled(f: Float): TafsirType {
+    if (f == 1f) return this
+    fun TextStyle.s() = copy(fontSize = (fontSize.value * f).sp, lineHeight = (lineHeight.value * f).sp)
+    return TafsirType(
+        surahTitle = surahTitle.s(), surahMeta = surahMeta.s(), ayah = ayah.s(), ayahNumber = ayahNumber,
+        isnad = isnad.s(), matn = matn.s(), narrationSource = narrationSource.s(), narrationMarker = narrationMarker.s(),
+        sectionLabel = sectionLabel.s(), display = display, barTitle = barTitle, statNumber = statNumber,
+    )
+}
+
 /** Typography متریال: همه با Vazirmatn و فاصله‌ی خط بیشتر برای فارسی. */
 val TafsirMaterialTypography: Typography = Typography().run {
     fun TextStyle.v(lh: Float = 1.55f) = copy(fontFamily = Vazirmatn, letterSpacing = 0.sp, lineHeight = (fontSize.value * lh).sp)

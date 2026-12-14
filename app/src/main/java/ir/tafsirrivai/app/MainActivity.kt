@@ -35,6 +35,8 @@ import ir.tafsirrivai.app.ui.screens.HomeBottomBar
 import ir.tafsirrivai.app.ui.screens.PlaceholderTab
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
 import ir.tafsirrivai.app.ui.screens.SourcesScreen
+import ir.tafsirrivai.app.ui.screens.SettingsScreen
+import androidx.compose.foundation.isSystemInDarkTheme
 import ir.tafsirrivai.app.ui.screens.SurahListScreen
 import ir.tafsirrivai.app.ui.screens.VirtuesSheet
 import ir.tafsirrivai.app.ui.screens.bottomBarSpace
@@ -53,10 +55,26 @@ class MainActivity : ComponentActivity() {
         // سرلوح فهرست و نوار بالای صفحه‌ی خواندن لاجوردی‌اند ← آیکون‌های روشن در نوار وضعیت.
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {
-            TafsirRivaiTheme { AppRoot() }
+            val ctx = LocalContext.current
+            var themeMode by remember { mutableIntStateOf(AppSettings.themeMode(ctx)) }
+            var fontScale by remember { mutableStateOf(AppSettings.fontScale(ctx)) }
+            val dark = when (themeMode) {
+                AppSettings.THEME_LIGHT -> false
+                AppSettings.THEME_DARK -> true
+                else -> isSystemInDarkTheme()
+            }
+            TafsirRivaiTheme(darkTheme = dark, fontScale = fontScale) {
+                AppRoot(
+                    settings = Settings(themeMode, fontScale),
+                    onThemeMode = { themeMode = it; AppSettings.setThemeMode(ctx, it) },
+                    onFontScale = { fontScale = it; AppSettings.setFontScale(ctx, it) },
+                )
+            }
         }
     }
 }
+
+private data class Settings(val themeMode: Int, val fontScale: Float)
 
 private sealed interface SurahsState {
     data object Loading : SurahsState
@@ -70,7 +88,7 @@ private sealed interface SurahsState {
  * صفحه خواندن به فهرست برمی‌گردد (برگه‌ی روایات بازگشت را خودش می‌بندد).
  */
 @Composable
-private fun AppRoot() {
+private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale: (Float) -> Unit) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val state by produceState<SurahsState>(SurahsState.Loading) {
@@ -129,6 +147,8 @@ private fun AppRoot() {
                             )
                         } else if (tab == 3) {
                             SourcesScreen(space)
+                        } else if (tab == 2) {
+                            SettingsScreen(settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space)
                         } else {
                             PlaceholderTab(tab, space)
                         }
