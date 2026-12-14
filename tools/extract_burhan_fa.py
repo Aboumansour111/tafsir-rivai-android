@@ -49,6 +49,13 @@ NUM1_PAREN = re.compile(r"^\s*1\s*\)\s+(?!\[)(\S.*)$")
 # Applied only from surah 88 (al-Ghashiya) on: earlier volumes keep their checked output
 # (allowing it everywhere moved some already-verified rows, so it was not done).
 PAREN_FROM_SURAH = 88
+# 2026-12-14 (after e997110): surahs 21 and 37-39 (vols 5-6) are numbered «n)» too, so the
+# «n.»-only parser merged most of their narrations into one item. For these surahs the
+# «n)» parse runs IN ADDITION to the old one and only adds rows (merge_paren_rows):
+# every earlier row stays byte for byte and in order, except an earlier row whose text
+# the new parse shows to be the narration followed by further, swallowed narrations
+# (new text = a strict prefix of the old text): that row is cut to its own narration.
+PAREN_SURAHS = (21, 37, 38, 39)
 # Surah 98 also has one «11- …» (dash) in the middle of a «n)» run: same rule.
 NUM_PAREN = re.compile(r"^\s*(\d+)\s*[)(\-\u2013]\s+(?!\[)(\S.*)$")
 # vol 9 ends with «فصل‌های پایانی کتاب» (closing chapters, not commentary on any surah):
@@ -101,7 +108,7 @@ def is_verse_heading(line, nxt):
     return False
 
 
-def persian_runs(lines, names_fa, log):
+def persian_runs(lines, names_fa, log, paren=()):
     """→ {surah: [run, …]}, run = [{"n": int, "text": str}, …]."""
     out = {}
     surah = None
@@ -141,7 +148,7 @@ def persian_runs(lines, names_fa, log):
         m1 = None if m else NUM1_PAREN.match(ln)
         if not m and not m1:
             mp = NUM_PAREN.match(ln)
-            if mp and surah >= PAREN_FROM_SURAH and run is not None and int(mp.group(1)) == len(run) + 1:
+            if mp and (surah >= PAREN_FROM_SURAH or surah in paren) and run is not None and int(mp.group(1)) == len(run) + 1:
                 # «n)» continues the current run only with the next number (no guessing)
                 cur = {"n": int(mp.group(1)), "parts": [mp.group(2)]}
                 run.append(cur)
@@ -490,6 +497,23 @@ def _content_pairs(A, F):
     return sorted((i, j, how) for i, j, how in pairs if _pair_ok(A[i], F[j]))
 
 
+def merge_paren_rows(old, new, log):
+    """Rows of one surah: old = «n.» parse, new = «n.» + «n)» parse (see PAREN_SURAHS)."""
+    key = lambda r: (r["block_index"], r["num_global"], r["num_local"])
+    by_new = {key(r): r for r in new}
+    out = []
+    for r in old:
+        n = by_new.get(key(r))
+        if n and n["text"] != r["text"] and r["text"].startswith(n["text"]) and len(n["text"]) < len(r["text"]):
+            log.append(f'{r["surah"]}: paren cut {r["num_global"]} ({len(r["text"])} -> {len(n["text"])} chars)')
+            out.append(n)
+        else:
+            out.append(r)
+    seen = {key(r) for r in old}
+    out += [r for r in new if key(r) not in seen]  # build_db's content check judges every row
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", action="append", required=True)
@@ -499,10 +523,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     log, rows, stats = [], [], {}
     for h in a.html:
-        fa = persian_runs(html_to_lines(h), build_db.NAMES_FA, log)
+        lines = html_to_lines(h)
+        fa = persian_runs(lines, build_db.NAMES_FA, log)
+        fa_p = None
         for s in sorted(fa):
             ar = arabic_runs(a.burhan_cache, s)
             got = align(ar, fa[s], s, log)
+            if s in PAREN_SURAHS:
+                if fa_p is None:
+                    fa_p = persian_runs(lines, build_db.NAMES_FA, [], paren=PAREN_SURAHS)
+                got = merge_paren_rows(got, align(ar, fa_p[s], s, log), log)
             rows += got
             stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
                         "aligned": len(got)}
