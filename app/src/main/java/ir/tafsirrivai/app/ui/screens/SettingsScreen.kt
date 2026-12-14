@@ -73,7 +73,8 @@ fun SettingsScreen(
                 )
                 Text("پیش‌نمایش", style = t.sectionLabel, color = c.inkFaint, modifier = Modifier.padding(top = 10.dp))
                 Text("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", style = t.ayah, color = c.ink, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-                Text("قال: «من قرأ القرآن…»", style = t.matn, color = c.ink)
+                // نمونه‌ی خنثی (نه متن حدیث ساختگی): فقط اندازه‌ی قلم روایات را نشان می‌دهد
+                Text("نمونه‌ی اندازه‌ی متن روایت", style = t.matn, color = c.ink)
             }
         }
         item(key = "note") {

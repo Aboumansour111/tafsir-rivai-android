@@ -91,10 +91,12 @@ sleep 2
 adb shell input swipe 540 2000 540 700 800
 sleep 3
 shot 13-narration-translation
-adb shell input keyevent KEYCODE_BACK
-sleep 2
-adb shell input keyevent KEYCODE_BACK
+adb shell input keyevent KEYCODE_BACK    # بستن برگه
 sleep 3
+adb shell input keyevent KEYCODE_BACK    # بازگشت به فهرست
+sleep 3
+adb shell am start -W -n $PKG/.MainActivity   # اگر بازگشت دوم از اپ بیرون رفت، دوباره جلو بیاید
+sleep 5
 tap "نشانک"
 sleep 3
 shot 14-bookmarks
