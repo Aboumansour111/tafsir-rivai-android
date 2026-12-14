@@ -22,3 +22,10 @@ fa.burhan **8,714** (+55 new, all passing the strict check; 3 sampled by hand: 2
 11394 — each passed build_db only because of the next verse's glued heading and fails the strict check
 (chain names do not match, or text longer than the Arabic): not reliable pairs.
 narration, tafsir_block, ayah, surah tables identical. test_build_db: ALL CHECKS PASSED.
+
+## Round 2 (2026-12-15, owner: «برو»): the 84 held-back rows read by hand
+Arabic and Persian start and end of all 84 were read. 70 are the right narration and were taken off the
+blacklist (they pass build_db's own check). 14 stay blacklisted with a reason: 224, 2948, 3308, 7148, 7709,
+8166, 8555, 8804, 9711, 10408, 10459, 10793, 10918, 11317 (wrong narration, footnote text inside, partial,
+or Arabic data without a body / cut before a verse so the Persian cannot be checked). Decisions per row:
+`held_back.tsv`. DB diff vs 68c43bb: +70, 0 changed, 0 removed; fa.burhan 8,714 → **8,784**; test_build_db ALL CHECKS PASSED.
