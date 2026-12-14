@@ -325,3 +325,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - df58ba0 (local fcc3242): manual_pairs +7 al-Burhan (9258, 11651, 11949, 11950, 11953, 11995, 11997), owner delegated («فرق نمیکنه، خودت تصمیم بگیر»); each read by hand; docs/review/open_items_round2. DB diff +7, 0 changed/removed, prior rows identical and in order; test_build_db ALL CHECKS PASSED. CI: build-db 49382875138 ✅, android 49382875337 ✅. fa.burhan 8,660 → 8,667.
 - b0fec6b (local): parser abridged-heading fix measured only, NOT applied (changes ~400 existing rows): docs/review/heading_fix_diag (8,667 → 8,811 if applied; 158 added, 14 removed, 402 tail cuts; blacklist/manual hashes 7113, 10332, 6686 would break). Needs owner's explicit permission.
 - Not touched: 8459, `_content_tokens`, release.
+
+## 2026-12-15 00:00 — glued-heading cut applied (owner: «اصلاح سرآیه را اعمال کن»)
+- 68c43bb: extract_burhan_fa tail pass `cut_glued_headings` (parser and alignment unchanged; 683 JSON rows shortened, keys/order identical). Blacklist: 7113/10332 re-hashed, 84 new rows held back (strict check fails). Whitelist: 2517, 9838, 10072. fa.burhan 8,667 → 8,714 (+55, 8 removed as unreliable, 409 tail cuts). test_build_db ALL CHECKS PASSED. CI: build-db 49386353482 ✅, android 49386353572 ✅. docs/review/heading_fix.
+- Open: 84 held-back rows (docs/review/heading_fix/held_back.tsv) need hand reading; Qummi 101 multi-span blocks; 8459, `_content_tokens` (owner); release on «ریلیز کن».
