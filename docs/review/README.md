@@ -16,3 +16,6 @@ diff ردیف‌های `tools/data/qummi_fa.json` پیش و پس از اصلاح
 
 ## پیش‌بازبینی خودکار — ۲۰۲۶-۱۲-۱۴
 فایل‌های تازه‌ی `prereview_burhan_rejected.tsv`، `prereview_fadail_rejected.tsv`، `prereview_long_accepted.tsv` برای هر ردیف سه فهرست بالا یک پیشنهاد («احتمالاً درست» / «احتمالاً نادرست» / «نامعلوم») با نشانه و دلیل کوتاه دارند؛ روش و شمارش‌ها در `prereview_SUMMARY.md`، اسکریپت در `prereview/`. فقط پیشنهاد است؛ فایل‌های بالا و دیتابیس تغییری نکردند.
+
+## بازبینی واگذارشده و فهرست سفید — ۲۰۲۶-۱۲-۱۴
+مالک بازبینی را واگذار کرد. `owner_delegated_review.tsv`: تصمیم و دلیل برای همه‌ی ردیف‌های `prereview_burhan_rejected.tsv` و `prereview_fadail_rejected.tsv`؛ پذیرفته‌ها در `tools/data/review_whitelist.tsv` (با هش متن عربی و فارسی) که `build_db` فقط همان‌ها را از بررسی محتوا معاف می‌کند. اسکریپت‌ها و diff دیتابیس در `owner_delegated/`. `vol9_fix_diff.tsv`: ردیف‌های تازه‌ی جلد ۹ (کامیت d8994d6).
