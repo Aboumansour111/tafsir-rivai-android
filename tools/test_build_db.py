@@ -194,6 +194,29 @@ def main(argv=None):
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
 
+    print("Quran translation (fa.fooladvand, Tanzil):")
+    check(one(db, "SELECT COUNT(*) FROM quran_translation_source") == len(build_db.QURAN_TRANSLATIONS),
+          "quran_translation_source rows = QURAN_TRANSLATIONS")
+    check(one(db, "SELECT code FROM quran_translation_source WHERE id=1") == "fa.fooladvand", "source 1 = fa.fooladvand")
+    check(one(db, "SELECT url FROM quran_translation_source WHERE id=1") == "https://tanzil.net/trans/",
+          "credit links tanzil.net/trans")
+    check(one(db, "SELECT COUNT(*) FROM ayah_translation WHERE source_id=1") == 6236, "6236 translated ayahs")
+    check(one(db, "SELECT COUNT(DISTINCT ayah_id) FROM ayah_translation WHERE source_id=1") == 6236, "one row per ayah")
+    check(one(db, "SELECT ayah_count FROM quran_translation_source WHERE id=1") == 6236, "ayah_count = 6236")
+    check(one(db, "SELECT COUNT(*) FROM ayah_translation WHERE TRIM(text)='' OR text LIKE '%<%' OR text LIKE '%|%'") == 0,
+          "translation text: no empty / HTML / separator")
+    tr = lambda s_, a_: one(db, """SELECT t.text FROM ayah_translation t JOIN ayah a ON a.id=t.ayah_id
+                                    WHERE a.surah_id=? AND a.number=? AND t.source_id=1""", s_, a_)
+    check(tr(1, 1) == "به نام خداوند رحمتگر مهربان", "1:1 = «به نام خداوند رحمتگر مهربان»")
+    check(tr(2, 255).startswith("خداست که معبودی جز او نیست"), "2:255 starts «خداست که معبودی جز او نیست»")
+    check(tr(112, 1) == "بگو: «اوست خدای یگانه،", "112:1 = «بگو: «اوست خدای یگانه،»")
+    # verbatim: every row equals its line in the Tanzil file (byte for byte)
+    src = {(s_, a_): t for s_, a_, t in build_db.read_tanzil_txt(a.cache, "fa.fooladvand.txt")}
+    ids = {r[0]: (r[1], r[2]) for r in db.execute("SELECT id, surah_id, number FROM ayah")}
+    diff = sum(1 for aid, t in db.execute("SELECT ayah_id, text FROM ayah_translation WHERE source_id=1")
+               if src.get(ids[aid]) != t)
+    check(diff == 0 and len(src) == 6236, "translation stored verbatim from Tanzil fa.fooladvand.txt")
+
     db.close()
     size = os.path.getsize(a.db)
     with open(a.db, "rb") as f:

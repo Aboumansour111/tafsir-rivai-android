@@ -44,6 +44,15 @@ TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
 TANZIL_CLEAN_URL = ("https://tanzil.net/pub/download/index.php"
                     "?quranType=simple-clean&outType=txt-2&agree=true")
 TANZIL_META_URL = "https://tanzil.net/res/text/metadata/quran-data.xml"
+# Persian Quran translation (Tanzil, tanzil.net/trans): Mohammad Mahdi Fooladvand.
+# Tanzil terms: non-commercial use only; text kept verbatim; credit + link in the app.
+QURAN_TRANSLATIONS = [
+    # code, cache file, url, name_fa, translator_fa, via_fa, page url
+    ("fa.fooladvand", "fa.fooladvand.txt",
+     "https://tanzil.net/trans/?transID=fa.fooladvand&type=txt-2",
+     "ترجمه‌ی فولادوند", "محمدمهدی فولادوند", "Tanzil.net (tanzil.net/trans)",
+     "https://tanzil.net/trans/"),
+]
 TAFSIR_URL = ("https://raw.githubusercontent.com/narmafraz/"
               "ThaqalaynTafsirData/main/{edition}/{surah}.json")
 
@@ -103,6 +112,8 @@ def download_all(cache, offline):
     fetch(TANZIL_TEXT_URL, os.path.join(cache, "quran-uthmani.txt"), offline)
     fetch(TANZIL_CLEAN_URL, os.path.join(cache, "quran-simple-clean.txt"), offline)
     fetch(TANZIL_META_URL, os.path.join(cache, "quran-data.xml"), offline)
+    for _code, fname, url, *_ in QURAN_TRANSLATIONS:
+        fetch(url, os.path.join(cache, fname), offline)
     jobs = [(TAFSIR_URL.format(edition=s[0], surah=n),
              os.path.join(cache, s[0], f"{n}.json")) for s in SOURCES for n in range(1, 115)]
     with ThreadPoolExecutor(16) as ex:
@@ -399,6 +410,24 @@ CREATE TABLE narration_translation(
   source_id INTEGER NOT NULL REFERENCES translation_source(id),
   text TEXT NOT NULL
 );
+-- Persian translation of the Quran (Tanzil, tanzil.net/trans), copied verbatim:
+-- one row per ayah, text exactly as in Tanzil's «sura|aya|text» file.
+CREATE TABLE quran_translation_source(
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,        -- 'fa.fooladvand'
+  name_fa TEXT NOT NULL,
+  translator_fa TEXT NOT NULL,
+  via_fa TEXT NOT NULL,
+  url TEXT NOT NULL,
+  last_update TEXT NOT NULL DEFAULT '', -- «Last Update» line of the Tanzil file
+  ayah_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE ayah_translation(
+  ayah_id INTEGER NOT NULL REFERENCES ayah(id),
+  source_id INTEGER NOT NULL REFERENCES quran_translation_source(id),
+  text TEXT NOT NULL,
+  PRIMARY KEY(ayah_id, source_id)
+) WITHOUT ROWID;
 """
 
 
@@ -437,6 +466,33 @@ def read_tanzil_txt(cache, name):
             s, a, t = line.split("|", 2)
             ayahs.append((int(s), int(a), t))
     return ayahs
+
+
+def load_quran_translations(db, cache, ayah_id):
+    """Tanzil translations, verbatim. Every one of the 6236 ayahs must have exactly one
+    non-empty line; anything else stops the build (never patched or guessed)."""
+    out = {}
+    for sid, (code, fname, _url, name_fa, translator_fa, via_fa, page) in enumerate(QURAN_TRANSLATIONS, 1):
+        path = os.path.join(cache, fname)
+        rows = read_tanzil_txt(cache, fname)
+        last_update = ""
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("#") and "Last Update:" in line:
+                    last_update = line.split("Last Update:", 1)[1].strip()
+        seen = set()
+        for s, a, t in rows:
+            if (s, a) not in ayah_id or (s, a) in seen or not t.strip():
+                raise SystemExit(f"{code}: bad line {s}|{a}")
+            seen.add((s, a))
+        if len(seen) != 6236:
+            raise SystemExit(f"{code}: {len(seen)} ayahs, expected 6236")
+        db.execute("INSERT INTO quran_translation_source VALUES(?,?,?,?,?,?,?,?)",
+                   (sid, code, name_fa, translator_fa, via_fa, page, last_update, len(rows)))
+        db.executemany("INSERT INTO ayah_translation VALUES(?,?,?)",
+                       [(ayah_id[(s, a)], sid, t) for s, a, t in rows])
+        out[code] = {"ayahs": len(rows), "last_update": last_update}
+    return out
 
 
 def load_virtues(db, path):
@@ -693,6 +749,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
     stats["virtues"] = load_virtues(db, virtues_json)
     stats["translations"] = load_translations(db, translations_json)
+    stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
     # denormalised counters for UI (surah list bar, ayah marker)
     db.executescript("""
@@ -710,7 +767,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
       SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id);
     """)
     meta = {
-        "schema_version": "4",
+        "schema_version": "5",
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fts_version": str(fts),
         "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
@@ -723,6 +780,8 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
                           "(from gadir.free.fr/tefsir/al-burhan, same Bi'tha edition)",
         "translation_source": "fa.burhan: ترجمه تفسیر روایی البرهان (ناظمیان، گنجیان، خورشا), "
                               "via ghaemiyeh.com, tools/data/burhan_fa.json - verbatim",
+        "quran_translation_source": "fa.fooladvand: Mohammad Mahdi Fooladvand, Tanzil.net "
+                                    "(tanzil.net/trans; non-commercial use) - verbatim",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),
     }
     db.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
