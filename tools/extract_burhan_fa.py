@@ -180,6 +180,9 @@ def cut_glued_headings(rows, heads, log):
             out.append(r)
             continue
         nt = t[:-len(h)].rstrip()
+        # 2026-12-15 (owner-approved): the heading's footnote mark «n)» that sat just before it
+        # is a page artifact, not narration text (one row: surah 18, global 6691).
+        nt = re.sub(r"\s*\d+\s*\)$", "", nt)
         if not nt:
             out.append(r)
             continue
