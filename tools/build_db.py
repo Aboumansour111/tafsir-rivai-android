@@ -41,6 +41,8 @@ BURHAN_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_fa.json")
 # Persian translation of Tafsir al-Qummi (Jaber Rezvani), split by verse
 # headings by tools/extract_qummi_fa.py; committed JSON.
 QUMMI_FA_JSON = os.path.join(ROOT, "tools", "data", "qummi_fa.json")
+# Persian translation of al-Burhan «فضلها» (tools/extract_burhan_virtues_fa.py); committed JSON.
+VIRTUES_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_virtues_fa.json")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -408,6 +410,11 @@ CREATE TABLE translation_source(
   url TEXT NOT NULL,
   narration_count INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE surah_virtue_translation(
+  virtue_id INTEGER PRIMARY KEY REFERENCES surah_virtue(id),
+  source_id INTEGER NOT NULL REFERENCES translation_source(id),
+  text TEXT NOT NULL
+);
 CREATE TABLE narration_translation(
   narration_id INTEGER PRIMARY KEY REFERENCES narration(id),
   source_id INTEGER NOT NULL REFERENCES translation_source(id),
@@ -469,6 +476,36 @@ def read_tanzil_txt(cache, name):
             s, a, t = line.split("|", 2)
             ayahs.append((int(s), int(a), t))
     return ayahs
+
+
+def load_virtue_translations(db, path, tr_id=1):
+    """Persian «فضلها» rows (surah, seq) → surah_virtue of al-Burhan, verbatim, with the
+    same content check as load_translations, compared within the surah's virtues."""
+    st = {"rows": 0, "matched": 0, "rejected_content": 0, "unmatched": 0}
+    if not path or not os.path.exists(path):
+        return st
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    by_surah = {}
+    for vid, sid, seq, text in db.execute("SELECT id, surah_id, seq, text FROM surah_virtue ORDER BY surah_id, seq"):
+        by_surah.setdefault(sid, []).append((vid, seq, _content_tokens(text)))
+    for r in rows:
+        st["rows"] += 1
+        items = by_surah.get(r["surah"], [])
+        hit = [i for i, it in enumerate(items) if it[1] == r["seq"]]
+        if len(hit) != 1:
+            st["unmatched"] += 1
+            continue
+        k = hit[0]
+        ft = _content_tokens(r["text"])
+        me = _overlap(ft, items[k][2])
+        others = [_overlap(ft, it[2]) for j, it in enumerate(items) if j != k]
+        if not (me > 0 and me >= max(others, default=0.0)):
+            st["rejected_content"] += 1
+            continue
+        db.execute("INSERT INTO surah_virtue_translation VALUES(?,?,?)", (items[k][0], tr_id, r["text"].strip()))
+        st["matched"] += 1
+    return st
 
 
 def load_quran_translations(db, cache, ayah_id):
@@ -757,6 +794,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
     stats["virtues"] = load_virtues(db, virtues_json)
     stats["translations"] = load_translations(db, translations_json)
+    stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON)
     if qummi_json and os.path.exists(qummi_json):
         stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
                                                         tr_id=2, whole_block=True)

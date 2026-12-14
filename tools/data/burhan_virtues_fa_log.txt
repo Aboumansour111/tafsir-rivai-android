@@ -1,0 +1,39 @@
+1: 35 Persian paragraphs vs 34 Arabic narrations; left out
+6: 11 Persian paragraphs vs 8 Arabic narrations; left out
+7: 4 Persian paragraphs vs 3 Arabic narrations; left out
+8: 6 Persian paragraphs vs 5 Arabic narrations; left out
+9: 6 Persian paragraphs vs 5 Arabic narrations; left out
+10: 5 Persian paragraphs vs 3 Arabic narrations; left out
+15: 0 virtues sections in the translation; left out
+18: 0 virtues sections in the translation; left out
+19: 0 virtues sections in the translation; left out
+20: 4 Persian paragraphs vs 3 Arabic narrations; left out
+22: 0 virtues sections in the translation; left out
+23: 0 virtues sections in the translation; left out
+25: 0 virtues sections in the translation; left out
+26: 0 virtues sections in the translation; left out
+27: 3 Persian paragraphs vs 2 Arabic narrations; left out
+28: 4 Persian paragraphs vs 3 Arabic narrations; left out
+30: 3 Persian paragraphs vs 2 Arabic narrations; left out
+35: 8 Persian paragraphs vs 6 Arabic narrations; left out
+36: 11 Persian paragraphs vs 6 Arabic narrations; left out
+37: 6 Persian paragraphs vs 5 Arabic narrations; left out
+40: 5 Persian paragraphs vs 4 Arabic narrations; left out
+42: 0 virtues sections in the translation; left out
+44: 5 Persian paragraphs vs 4 Arabic narrations; left out
+47: 7 Persian paragraphs vs 4 Arabic narrations; left out
+49: 8 Persian paragraphs vs 4 Arabic narrations; left out
+57: 7 Persian paragraphs vs 4 Arabic narrations; left out
+58: 4 Persian paragraphs vs 3 Arabic narrations; left out
+66: 4 Persian paragraphs vs 3 Arabic narrations; left out
+67: 6 Persian paragraphs vs 5 Arabic narrations; left out
+81: 3 Persian paragraphs vs 2 Arabic narrations; left out
+83: 5 Persian paragraphs vs 4 Arabic narrations; left out
+84: 4 Persian paragraphs vs 3 Arabic narrations; left out
+92: 4 Persian paragraphs vs 3 Arabic narrations; left out
+93: 4 Persian paragraphs vs 3 Arabic narrations; left out
+94: 4 Persian paragraphs vs 3 Arabic narrations; left out
+97: 7 Persian paragraphs vs 6 Arabic narrations; left out
+102: 6 Persian paragraphs vs 5 Arabic narrations; left out
+112: 35 Persian paragraphs vs 29 Arabic narrations; left out
+114: 4 Persian paragraphs vs 3 Arabic narrations; left out

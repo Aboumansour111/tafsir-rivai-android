@@ -200,6 +200,16 @@ def main(argv=None):
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=1") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
 
+    print("Persian translation of «فضلها» (fa.burhan):")
+    vfj = json.load(open(build_db.VIRTUES_FA_JSON, encoding="utf-8"))["rows"]
+    nv = one(db, "SELECT COUNT(*) FROM surah_virtue_translation")
+    check(150 <= nv <= len(vfj), f"virtue translations kept after content check ({nv}/{len(vfj)})")
+    check(one(db, "SELECT COUNT(*) FROM surah_virtue_translation WHERE source_id!=1 OR TRIM(text)='' OR text LIKE '%<%'") == 0,
+          "virtue translations: fa.burhan, no empty / HTML")
+    vt = {r["text"].strip() for r in vfj}
+    check(sum(1 for (t,) in db.execute("SELECT text FROM surah_virtue_translation") if t not in vt) == 0,
+          "virtue translation stored verbatim from burhan_virtues_fa.json")
+
     print("Persian translation (fa.qummi):")
     qj = json.load(open(build_db.QUMMI_FA_JSON, encoding="utf-8"))
     nq = one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=2")
