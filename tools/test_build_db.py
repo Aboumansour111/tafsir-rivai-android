@@ -201,7 +201,7 @@ def main(argv=None):
     mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "manual_pairs.json")
     if os.path.exists(mp):
         with open(mp, encoding="utf-8") as f:
-            jt |= {m["text"] for m in json.load(f)["rows"]}
+            jt |= {m["text"] for m in json.load(f)["rows"] if m["source"] == "burhan"}
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=1") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
 
@@ -218,16 +218,30 @@ def main(argv=None):
     print("Persian translation (fa.qummi):")
     qj = json.load(open(build_db.QUMMI_FA_JSON, encoding="utf-8"))
     nq = one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=2")
+    # owner's permission 2026-12-14 22:18: explicit whitelist / manual pairs also for fa.qummi
+    qman = [m for m in build_db.load_manual_pairs() if m["source"] == "qummi"]
+    qwl = build_db.load_whitelist()["qummi"]
+    for nid, (su, _, ash, psh) in sorted(qwl.items()):
+        row = db.execute("""SELECT b.surah_id, n.text, t.text FROM narration_translation t JOIN narration n
+                            ON n.id=t.narration_id JOIN tafsir_block b ON b.id=n.block_id
+                            WHERE t.source_id=2 AND n.id=?""", (nid,)).fetchone()
+        check(row is not None and (row[0], build_db._sha16(row[1]), build_db._sha16(row[2])) == (su, ash, psh),
+              f"fa.qummi whitelist row {nid} present with matching hashes")
+    for m in qman:
+        t = db.execute("SELECT text FROM narration_translation WHERE source_id=2 AND narration_id=?",
+                       (m["narration_id"],)).fetchone()
+        check(t is not None and t[0] == m["text"], f"fa.qummi manual pair {m['narration_id']} stored verbatim")
     qb = one(db, "SELECT COUNT(*) FROM tafsir_block WHERE source_id=2")
     check(one(db, "SELECT code FROM translation_source WHERE id=2") == "fa.qummi", "translation source 2 = fa.qummi")
     check(one(db, "SELECT url FROM translation_source WHERE id=2").startswith("https://ghaemiyeh.com/"), "fa.qummi credits ghaemiyeh.com")
-    check(0.8 * len(qj["rows"]) <= nq <= len(qj["rows"]), f"most qummi JSON rows kept after content check ({nq}/{len(qj['rows'])})")
+    check(0.8 * len(qj["rows"]) <= nq <= len(qj["rows"]) + len(qman),
+          f"most qummi JSON rows kept after content check ({nq}/{len(qj['rows'])} + {len(qman)} manual)")
     check(nq >= 0.6 * qb, f"≥60 % of al-Qummi blocks translated ({nq}/{qb})")
     check(one(db, "SELECT narration_count FROM translation_source WHERE id=2") == nq, "fa.qummi narration_count")
     check(one(db, """SELECT COUNT(*) FROM narration_translation t JOIN narration n ON n.id=t.narration_id
                      JOIN tafsir_block b ON b.id=n.block_id WHERE t.source_id=2 AND b.source_id!=2""") == 0,
           "fa.qummi attaches only to al-Qummi blocks")
-    qt = {r["text"].strip() for r in qj["rows"]}
+    qt = {r["text"].strip() for r in qj["rows"]} | {m["text"] for m in qman}
     check(sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=2") if t not in qt) == 0,
           "fa.qummi text stored verbatim from qummi_fa.json")
     q21 = one(db, """SELECT t.text FROM narration_translation t JOIN narration n ON n.id=t.narration_id
