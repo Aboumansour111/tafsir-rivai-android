@@ -254,6 +254,17 @@ def main(argv=None):
                if src.get(ids[aid]) != t)
     check(diff == 0 and len(src) == 6236, "translation stored verbatim from Tanzil fa.fooladvand.txt")
 
+    print("translation search (ayah_tr_fts, narration_tr_fts):")
+    q = lambda t, w: one(db, f"SELECT COUNT(*) FROM {t} WHERE {t} MATCH ?", build_db.normalize_fa_search(w))
+    check(q("ayah_tr_fts", "رحمتگر") > 0, "ayah_tr_fts finds «رحمتگر»")
+    hit = db.execute("SELECT a.surah_id, a.number FROM ayah_tr_fts f JOIN ayah a ON a.id=f.rowid WHERE ayah_tr_fts MATCH ?",
+                     (build_db.normalize_fa_search("خدای یگانه"),)).fetchall()
+    check((112, 1) in hit, "«خدای یگانه» finds 112:1")
+    check(q("ayah_tr_fts", "می‌کند") > 0 and q("ayah_tr_fts", "می کند") == q("ayah_tr_fts", "می‌کند"), "ZWNJ = space («می‌کند» = «می کند»)")
+    check(q("ayah_tr_fts", "اوست") > 0, "punctuation stripped («اوست» found inside «اوست)")
+    check(q("narration_tr_fts", "ابو بصیر") > 0, "narration_tr_fts finds «ابو بصیر»")
+    check(one(db, "SELECT COUNT(*) FROM narration_tr_fts WHERE narration_tr_fts MATCH 'امام'") > 1000, "narration_tr_fts covers many rows")
+
     db.close()
     size = os.path.getsize(a.db)
     with open(a.db, "rb") as f:

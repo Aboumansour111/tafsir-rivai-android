@@ -441,14 +441,27 @@ CREATE TABLE ayah_translation(
 """
 
 
+FTS_TABLES = ("ayah_fts", "narration_fts",
+              # Persian translations, separate tables (rowid = ayah.id / narration.id)
+              "ayah_tr_fts", "narration_tr_fts")
+
+
 def fts_sql(version):
     if version == 5:
-        return ("CREATE VIRTUAL TABLE ayah_fts USING fts5(text, content='', "
-                "tokenize='unicode61 remove_diacritics 0');\n"
-                "CREATE VIRTUAL TABLE narration_fts USING fts5(text, content='', "
-                "tokenize='unicode61 remove_diacritics 0');")
-    return ("CREATE VIRTUAL TABLE ayah_fts USING fts4(content='', text);\n"
-            "CREATE VIRTUAL TABLE narration_fts USING fts4(content='', text);")
+        return "\n".join(f"CREATE VIRTUAL TABLE {t} USING fts5(text, content='', "
+                         "tokenize='unicode61 remove_diacritics 0');" for t in FTS_TABLES)
+    return "\n".join(f"CREATE VIRTUAL TABLE {t} USING fts4(content='', text);" for t in FTS_TABLES)
+
+
+_NON_WORD = re.compile(r"[^\w\s]")
+
+
+def normalize_fa_search(s):
+    """Index text for Persian translations: normalize_search (which, like the app's query
+    normalisation, turns ZWNJ into a space: «می‌کند» = «می کند») with punctuation such as
+    «» ، ؛ ؟ turned into spaces (FTS4's simple tokenizer would keep them inside words)."""
+    s = normalize_search(s)
+    return WS.sub(" ", _NON_WORD.sub(" ", s)).strip()
 
 
 def load_quran(cache):
@@ -800,6 +813,14 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
                                                         tr_id=2, whole_block=True)
     stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
+    # search index of the Persian translations (search only; texts stay verbatim)
+    db.executemany("INSERT INTO ayah_tr_fts(rowid,text) VALUES(?,?)",
+                   [(aid, normalize_fa_search(t)) for aid, t in
+                    db.execute("SELECT ayah_id, text FROM ayah_translation WHERE source_id=1").fetchall()])
+    db.executemany("INSERT INTO narration_tr_fts(rowid,text) VALUES(?,?)",
+                   [(nid, normalize_fa_search(t)) for nid, t in
+                    db.execute("SELECT narration_id, text FROM narration_translation").fetchall()])
+
     # denormalised counters for UI (surah list bar, ayah marker)
     db.executescript("""
     UPDATE tafsir_block SET narration_count = (
@@ -816,7 +837,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
       SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id);
     """)
     meta = {
-        "schema_version": "5",
+        "schema_version": "6",
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fts_version": str(fts),
         "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
@@ -839,6 +860,8 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     db.commit()
     db.execute("INSERT INTO narration_fts(narration_fts) VALUES('optimize')")
     db.execute("INSERT INTO ayah_fts(ayah_fts) VALUES('optimize')")
+    db.execute("INSERT INTO ayah_tr_fts(ayah_tr_fts) VALUES('optimize')")
+    db.execute("INSERT INTO narration_tr_fts(narration_tr_fts) VALUES('optimize')")
     db.commit()
     db.execute("VACUUM")
     db.close()
