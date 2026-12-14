@@ -2,6 +2,7 @@ package ir.tafsirrivai.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -30,8 +31,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import ir.tafsirrivai.app.ui.components.paperBackground
+import ir.tafsirrivai.app.ui.screens.HomeBottomBar
+import ir.tafsirrivai.app.ui.screens.PlaceholderTab
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
 import ir.tafsirrivai.app.ui.screens.SurahListScreen
+import ir.tafsirrivai.app.ui.screens.VirtuesSheet
+import ir.tafsirrivai.app.ui.screens.bottomBarSpace
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import ir.tafsirrivai.app.ui.theme.TafsirRivaiTheme
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +49,8 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // سرلوح فهرست و نوار بالای صفحه‌ی خواندن لاجوردی‌اند ← آیکون‌های روشن در نوار وضعیت.
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {
             TafsirRivaiTheme { AppRoot() }
         }
@@ -72,10 +82,18 @@ private fun AppRoot() {
         }
     }
     var openSurah by rememberSaveable { mutableIntStateOf(0) }
+    var openAyah by rememberSaveable { mutableIntStateOf(1) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var virtueSurah by rememberSaveable { mutableIntStateOf(0) }
+    var lastRead by remember { mutableStateOf<ReadingPrefs.LastRead?>(null) }
     // وضعیت اسکرول فهرست در سطح ریشه تا بعد از بازگشت از سوره همان‌جا بماند.
     val listState = rememberLazyListState()
 
+    LaunchedEffect(openSurah) {
+        if (openSurah == 0) lastRead = withContext(Dispatchers.IO) { ReadingPrefs.lastRead(context) }
+    }
     BackHandler(enabled = openSurah != 0) { openSurah = 0 }
+    BackHandler(enabled = openSurah == 0 && tab != 0) { tab = 0 }
 
     Box(Modifier.fillMaxSize().paperBackground()) {
         when (val s = state) {
@@ -98,11 +116,27 @@ private fun AppRoot() {
             ) { id ->
                 val surah = s.surahs.firstOrNull { it.id == id }
                 if (surah == null) {
-                    SurahListScreen(s.surahs, listState, onOpen = { openSurah = it.id })
+                    val space = bottomBarSpace()
+                    Box(Modifier.fillMaxSize()) {
+                        if (tab == 0) {
+                            SurahListScreen(
+                                s.surahs, listState,
+                                lastRead = lastRead,
+                                bottomPadding = space,
+                                onOpen = { su, ayah -> openAyah = ayah; openSurah = su.id },
+                                onVirtues = { virtueSurah = it.id },
+                            )
+                        } else {
+                            PlaceholderTab(tab, space)
+                        }
+                        HomeBottomBar(tab, onSelect = { tab = it }, modifier = Modifier.align(Alignment.BottomCenter))
+                    }
                 } else {
-                    ReadingScreen(surah, onBack = { openSurah = 0 })
+                    ReadingScreen(surah, onBack = { openSurah = 0 }, initialAyah = openAyah)
                 }
             }
         }
+        val vs = (state as? SurahsState.Ready)?.surahs?.firstOrNull { it.id == virtueSurah }
+        if (vs != null) VirtuesSheet(surah = vs, onDismiss = { virtueSurah = 0 })
     }
 }

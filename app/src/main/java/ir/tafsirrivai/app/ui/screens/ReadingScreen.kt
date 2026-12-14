@@ -59,6 +59,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.QuranMeta
+import ir.tafsirrivai.app.ReadingPrefs
+import ir.tafsirrivai.app.ui.components.GoldRule
+import ir.tafsirrivai.app.ui.components.PageBorder
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.Brush
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import ir.tafsirrivai.app.ui.components.AyahLine
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.Sarlowh
@@ -76,7 +85,7 @@ import kotlinx.coroutines.withContext
  * تشخیص داده شود. نگه داشتن ← لرزش ملایم ← برگه‌ی روایات ([NarrationSheet]).
  */
 @Composable
-fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
+fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int = 1) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val ayahs by produceState<List<QuranDb.AyahItem>?>(null, surah.id) {
@@ -86,7 +95,10 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
     }
     // شناسه‌ی سراسری آیه‌ای که برگه‌اش باز است (۰ = بسته). با چرخش صفحه حفظ می‌شود.
     var sheetAyahId by rememberSaveable(surah.id) { mutableIntStateOf(0) }
+    var showVirtues by rememberSaveable(surah.id) { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    // بازگشت به آخرین آیه (کارت «ادامهٔ خواندن»): پس از بارگذاری آیات یک‌بار اسکرول می‌شود.
+    var restored by remember(surah.id) { mutableStateOf(initialAyah <= 1) }
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val ld = LocalLayoutDirection.current
 
@@ -105,14 +117,32 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
     }
     val barHeight = 58.dp
 
+    LaunchedEffect(ayahs) {
+        val list = ayahs ?: return@LaunchedEffect
+        if (!restored) {
+            val headerItems = 1 + if (surah.bismillahPrefixed && list.isNotEmpty()) 1 else 0
+            listState.scrollToItem(headerItems + (initialAyah - 1).coerceIn(0, list.lastIndex.coerceAtLeast(0)))
+            restored = true
+        }
+    }
+    // ذخیره‌ی آخرین جای خواندن (با کمی تأخیر تا هنگام اسکرول سریع پشت سر هم نوشته نشود).
+    LaunchedEffect(surah.id) {
+        snapshotFlow { if (restored && ayahs != null) currentNumber else -1 }.collectLatest { n ->
+            if (n > 0) {
+                delay(700)
+                withContext(Dispatchers.IO) { ReadingPrefs.save(context, surah.id, n) }
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize().paperBackground()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                start = insets.calculateStartPadding(ld) + 18.dp,
-                end = insets.calculateEndPadding(ld) + 18.dp,
-                top = insets.calculateTopPadding() + barHeight + 20.dp,
+                start = insets.calculateStartPadding(ld) + 24.dp,
+                end = insets.calculateEndPadding(ld) + 24.dp,
+                top = insets.calculateTopPadding() + barHeight + 24.dp,
                 bottom = insets.calculateBottomPadding() + 56.dp,
             ),
         ) {
@@ -125,6 +155,8 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
                     ayahCount = surah.ayahCount,
                     juz = QuranMeta.juzOf(surah.id),
                     modifier = Modifier.padding(bottom = 6.dp),
+                    virtueCount = surah.virtueCount,
+                    onShowVirtues = { showVirtues = true },
                 )
             }
             val list = ayahs
@@ -149,9 +181,20 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
                         onLongPress = { sheetAyahId = a.id },
                     )
                 }
-                item(key = "end") { StarRule(Modifier.padding(top = 24.dp)) }
+                item(key = "end") { GoldRule(Modifier.padding(top = 24.dp)) }
             }
         }
+        // جدول (کادر ظریف صفحه) زیر نوار بالا؛ لمس را نمی‌گیرد.
+        PageBorder(
+            Modifier
+                .fillMaxSize()
+                .padding(
+                    top = insets.calculateTopPadding() + barHeight + 6.dp,
+                    bottom = insets.calculateBottomPadding() + 6.dp,
+                    start = insets.calculateStartPadding(ld) + 6.dp,
+                    end = insets.calculateEndPadding(ld) + 6.dp,
+                ),
+        )
         ReadingTopBar(
             surah = surah,
             current = currentNumber,
@@ -161,6 +204,9 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit) {
         )
     }
 
+    if (showVirtues) {
+        VirtuesSheet(surah = surah, onDismiss = { showVirtues = false })
+    }
     if (sheetAyahId != 0) {
         val a = ayahs?.firstOrNull { it.id == sheetAyahId }
         if (a != null) {
@@ -253,7 +299,7 @@ private fun ReadingTopBar(
         animationSpec = tween(260),
         label = "progress",
     )
-    Column(Modifier.fillMaxWidth().paperBackground(vignette = false)) {
+    Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(c.lapisDeep, c.lapis, c.lapisDeep)))) {
         Row(
             Modifier.fillMaxWidth().padding(top = topInset).height(height).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -264,7 +310,7 @@ private fun ReadingTopBar(
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(color = c.vermilion),
+                        indication = ripple(color = c.goldBright),
                         role = Role.Button,
                         onClickLabel = "بازگشت به فهرست",
                         onClick = onBack,
@@ -277,17 +323,17 @@ private fun ReadingTopBar(
                     val s = 1.6.dp.toPx()
                     val y = size.height / 2
                     val tip = size.width * 0.86f
-                    drawLine(c.ink, Offset(size.width * 0.12f, y), Offset(tip, y), s, cap = StrokeCap.Round)
-                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y - size.height * 0.32f), s, cap = StrokeCap.Round)
-                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
+                    drawLine(c.onLapis, Offset(size.width * 0.12f, y), Offset(tip, y), s, cap = StrokeCap.Round)
+                    drawLine(c.onLapis, Offset(tip, y), Offset(tip - size.width * 0.32f, y - size.height * 0.32f), s, cap = StrokeCap.Round)
+                    drawLine(c.onLapis, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
                 }
             }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(surah.nameAr, style = t.barTitle, color = c.ink, maxLines = 1)
+                Text(surah.nameAr, style = t.barTitle, color = c.goldBright, maxLines = 1)
                 Text(
                     "جزء ${juz.toFaDigits()} · آیه‌ی ${current.toFaDigits()} از ${surah.ayahCount.toFaDigits()}",
                     style = t.sectionLabel,
-                    color = c.inkSoft,
+                    color = c.onLapis,
                     maxLines = 1,
                 )
             }
@@ -295,13 +341,13 @@ private fun ReadingTopBar(
                 SurahNumberBadge(surah.id, Modifier.size(34.dp))
             }
         }
-        Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(3.dp)) {
             val y = size.height - Hairline.toPx() / 2
-            drawLine(c.rule, Offset(0f, y), Offset(size.width, y), Hairline.toPx())
+            drawLine(c.gold.copy(alpha = 0.45f), Offset(0f, y), Offset(size.width, y), Hairline.toPx())
             val w = size.width * progress.coerceIn(0f, 1f)
             val rtl = layoutDirection == LayoutDirection.Rtl
             val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
-            drawLine(c.vermilion, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
+            drawLine(c.goldBright, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
         }
     }
 }
