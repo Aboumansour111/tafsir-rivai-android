@@ -153,6 +153,41 @@ def is_verse_heading(line, nxt):
     return False
 
 
+def abridged_heading(ln, lines, i):
+    """An abridged verse heading «…...…» (≥3 Arabic marks) whose next non-footnote line is a verse
+    heading. persian_runs does not see it as a heading, so it is glued to the end of the narration
+    before it; cut_glued_headings removes it from that tail (owner's permission 2026-12-15 00:00)."""
+    if ("..." not in ln and "\u2026" not in ln) or len(ARABIC_MARKS.findall(ln)) < 3:
+        return False
+    rest = [x for x in lines[i + 1:i + 8] if not FOOT_LINE.match(x)]
+    return len(rest) >= 1 and is_verse_heading(rest[0], rest[1] if len(rest) > 1 else None)
+
+
+def glued_headings(lines):
+    """Cleaned texts of the abridged verse headings of one volume."""
+    return {clean_fa(ln) for i, ln in enumerate(lines) if abridged_heading(ln, lines, i) and clean_fa(ln)}
+
+
+def cut_glued_headings(rows, heads, log):
+    """Tail pass, after every other pass: a row whose text ends with an abridged verse heading of
+    its volume loses that heading (and the space before it). Only shortens rows; order, keys and
+    alignment are unchanged."""
+    out = []
+    for r in rows:
+        t = r["text"]
+        h = max((h for h in heads if t.endswith(h) and len(t) > len(h)), key=len, default=None)
+        if h is None:
+            out.append(r)
+            continue
+        nt = t[:-len(h)].rstrip()
+        if not nt:
+            out.append(r)
+            continue
+        log.append(f'{r["surah"]}: glued heading cut {r["num_global"]}/{r["num_local"]} ({len(t)} -> {len(nt)} chars)')
+        out.append(dict(r, text=nt))
+    return out
+
+
 def persian_runs(lines, names_fa, log, paren=(), v2=False):
     """→ {surah: [run, …]}, run = [{"n": int, "text": str}, …].
     v2: the additive second parse (see V2_FOOT_LINE): «n)» everywhere, «1(» starts a run,
@@ -794,6 +829,7 @@ def main(argv=None):
     cut_hits = set()
     for h in a.html:
         lines = html_to_lines(h)
+        heads = glued_headings(lines)
         fa = persian_runs(lines, build_db.NAMES_FA, log)
         fa_p = fa_v2 = None
         for s in sorted(fa):
@@ -811,6 +847,7 @@ def main(argv=None):
                 got = apply_swallow_cuts(got, v2rows, keys, log, cut_hits)
                 got = merge_v2_rows(got, v2rows, keys, log, manual)
                 got = merge_v2_rows(got, group_align(ar2, fa_v2[s], s, log), keys, log, manual)
+            got = cut_glued_headings(got, heads, log)
             rows += got
             stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
                         "aligned": len(got)}

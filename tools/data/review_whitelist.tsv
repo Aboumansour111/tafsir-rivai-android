@@ -651,3 +651,7 @@ qummi	13198	23		f890339a8f645016	68e4d7d064d6c52c
 qummi	13871	44		b304c6ba23f7c96c	2ad2774854a00381
 burhan	1531	3		49e236b817094ce3	cec2a1133c91f18a
 burhan	1532	3		7ad5597c3b14620c	148d6854c5b7de02
+# 2026-12-15 glued-heading cut (owner: «اصلاح سرآیه را اعمال کن»): 2517, 9838, 10072 passed only with the glued heading; the cut text passes the strict review.py check; start/end read by hand (docs/review/heading_fix/)
+burhan	2517	4		cb2b855ed0121e41	2b37716eeade0993
+burhan	9838	46		762cfab506879f2f	a15b8809b85e8b07
+burhan	10072	49		e6924a85e47fc555	753029da653e3f8f
