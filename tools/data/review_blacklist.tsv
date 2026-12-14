@@ -1,0 +1,8 @@
+# Explicit blacklist approved by the owner 2026-12-14 (docs/review/wrong_rows_RELOCATE.md).
+# A pairing is dropped only if source, id, surah and both text hashes match exactly; the content check is unchanged.
+source	id	surah	arabic_sha256_16	persian_sha256_16	reason
+burhan	91	2	d7f4c111b396dd7d	6fc6e867a9566e8a	translation belongs to 90
+burhan	5158	11	40c84de089f9ba1f	f5cb0ff33a2fcd92	translation = 5158 + 5159 merged
+burhan	7113	21	43c4ca71620e13fd	f9d304eb84ae7e53	translation belongs to 7079 + 7080
+burhan	8647	33	b6c02792ef57de10	b37a4bbce69bd653	translation belongs to 8682
+burhan	10332	54	cbc8e527a8cf5b8b	ccde00b69b1ca675	translation belongs to 10338
