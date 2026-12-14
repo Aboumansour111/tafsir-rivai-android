@@ -165,3 +165,12 @@
 4. اجازه‌ی بازنشر کتاب صبح و بنی‌الزهراء؛ Tanzil فقط غیرتجاری. هیچ ادعای تست روی گوشی نکن.
 
 **روش کار:** مثل قبل (tarball/Git Data API؛ HTML قائمیه با curl و UA مرورگر: show-book/502512…502519 ← دومین لینک library/download). دیتابیس پایه برای diff: artifact «quran-db» اجرای build-db قبلی.
+
+---
+## یادداشت تحویل — ۲۰۲۶-۱۲-۱۴ (پس از 0.3.4)
+- آخرین ریلیز: 0.3.4 (versionCode 7)، اجرای release ‏49344306445 روی 0f8fa73؛ گواهی امضا باید همیشه `e112bfd4…a1d7` بماند.
+- ورود ردیف‌ها فقط از سه راه: `tools/data/review_whitelist.tsv` (۳۰۴+۲۶)، `tools/data/review_blacklist.tsv` (۵)، `tools/data/manual_pairs.json` (۱۲، متن عینی از HTML قائمیه). هر سه با id، سوره و هش هر دو متن قفل‌اند؛ اگر سطری اعمال نشود ساخت می‌ایستد. بررسی محتوای build_db را شل نکن.
+- عدد مرجع build-stats: translations.matched ۴٬۱۷۷، whitelisted ۳۰۴، blacklisted ۵، manual ۱۲؛ virtue_translations ۳۷۱.
+- گزارش‌ها: docs/review/long_accepted_REVIEW.md، wrong_rows_RELOCATE.md، wrong_rows_APPLIED.tsv، vol9_fix2_diff.tsv.
+- باز: 8459 (احتمالاً درست، دست نخورده)؛ `_content_tokens` («عباس،» در برابر «عباس») بدون اجازه تغییر نکند؛ ۱۱۰/۵، ۱۱۳، ۱۱۱/۸–۱۱ بی‌حدس راهی ندارند؛ اجازه‌ی کتاب صبح و بنی‌الزهراء.
+- قوانین مالک بی‌تغییر: پاسخ فارسی، کد و کامیت انگلیسی؛ متن قرآن و حدیث عینی؛ فقط workflowهای موجود؛ PROGRESS فقط افزودنی؛ بدون حذف بی‌اجازه، رمز، تبلیغ، آمار یا INTERNET؛ هرگز ادعای تست روی گوشی نکن.
