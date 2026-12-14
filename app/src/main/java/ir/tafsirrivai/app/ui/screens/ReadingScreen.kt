@@ -66,6 +66,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clipToBounds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import ir.tafsirrivai.app.ui.components.AyahLine
@@ -136,15 +137,19 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
     }
 
     Box(Modifier.fillMaxSize().paperBackground()) {
+        // متن فقط داخل جدول (کادر صفحه) اسکرول می‌شود تا روی خطوط کادر نیفتد (اصلاح پس از اسکرین‌شات).
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = insets.calculateStartPadding(ld) + 24.dp,
-                end = insets.calculateEndPadding(ld) + 24.dp,
-                top = insets.calculateTopPadding() + barHeight + 24.dp,
-                bottom = insets.calculateBottomPadding() + 56.dp,
-            ),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = insets.calculateStartPadding(ld) + 18.dp,
+                    end = insets.calculateEndPadding(ld) + 18.dp,
+                    top = insets.calculateTopPadding() + barHeight + 20.dp,
+                    bottom = insets.calculateBottomPadding() + 20.dp,
+                )
+                .clipToBounds(),
+            contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 36.dp),
         ) {
             item(key = "header") {
                 Sarlowh(
