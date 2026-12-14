@@ -9,6 +9,7 @@ object AppSettings {
     private const val PREFS = "settings"
     private const val KEY_THEME = "theme_mode"
     private const val KEY_SCALE = "font_scale"
+    private const val KEY_AYAH_TRANSLATION = "ayah_translation"
 
     const val THEME_SYSTEM = 0
     const val THEME_LIGHT = 1
@@ -24,6 +25,11 @@ object AppSettings {
         val v = prefs(context).getFloat(KEY_SCALE, 1f)
         return FontScales.minByOrNull { kotlin.math.abs(it - v) } ?: 1f
     }
+
+    /** ترجمه‌ی فارسی زیر هر آیه (دکمه‌ی «ترجمه» بالای صفحه‌ی خواندن)؛ پیش‌فرض روشن. */
+    fun ayahTranslation(context: Context): Boolean = prefs(context).getBoolean(KEY_AYAH_TRANSLATION, true)
+    fun setAyahTranslation(context: Context, on: Boolean) =
+        prefs(context).edit().putBoolean(KEY_AYAH_TRANSLATION, on).apply()
 
     fun setThemeMode(context: Context, mode: Int) = prefs(context).edit().putInt(KEY_THEME, mode).apply()
     fun setFontScale(context: Context, scale: Float) = prefs(context).edit().putFloat(KEY_SCALE, scale).apply()

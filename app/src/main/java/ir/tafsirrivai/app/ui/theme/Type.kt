@@ -47,6 +47,13 @@ data class TafsirType(
     val display: TextStyle,      // عنوان اپ در سرصفحه‌ی فهرست (حروف‌چینی خوشنویسانه با نسخ)
     val barTitle: TextStyle,     // نام سوره در نوار بالا و ردیف فهرست
     val statNumber: TextStyle,   // عددهای آمار سرصفحه
+    val ayahTranslation: TextStyle = DefaultAyahTranslation, // ترجمه‌ی فارسی زیر آیه (Vazirmatn)
+)
+
+/** ترجمه‌ی فارسی آیه: Vazirmatn، کوچک‌تر از متن عربی و با فاصله‌ی خط فارسی. */
+val DefaultAyahTranslation = TextStyle(
+    fontFamily = Vazirmatn, fontWeight = FontWeight.Normal,
+    fontSize = 15.sp, lineHeight = 28.sp, textDirection = TextDirection.Rtl,
 )
 
 val DefaultTafsirType = TafsirType(
@@ -90,6 +97,7 @@ fun TafsirType.scaled(f: Float): TafsirType {
         surahTitle = surahTitle.s(), surahMeta = surahMeta.s(), ayah = ayah.s(), ayahNumber = ayahNumber,
         isnad = isnad.s(), matn = matn.s(), narrationSource = narrationSource.s(), narrationMarker = narrationMarker.s(),
         sectionLabel = sectionLabel.s(), display = display, barTitle = barTitle, statNumber = statNumber,
+        ayahTranslation = ayahTranslation.s(),
     )
 }
 

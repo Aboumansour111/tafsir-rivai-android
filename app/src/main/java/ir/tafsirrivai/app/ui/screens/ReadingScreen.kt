@@ -5,6 +5,7 @@ import ir.tafsirrivai.app.ui.components.FlatRule
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -59,6 +60,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import ir.tafsirrivai.app.AppSettings
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.QuranMeta
 import ir.tafsirrivai.app.ReadingPrefs
@@ -100,6 +102,8 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
     // شناسه‌ی سراسری آیه‌ای که برگه‌اش باز است (۰ = بسته). با چرخش صفحه حفظ می‌شود.
     var sheetAyahId by rememberSaveable(surah.id) { mutableIntStateOf(0) }
     var showVirtues by rememberSaveable(surah.id) { mutableStateOf(false) }
+    // ترجمه‌ی فارسی زیر آیه‌ها (دکمه‌ی «ترجمه» در نوار بالا)؛ در AppSettings ذخیره می‌شود.
+    var showTranslation by remember { mutableStateOf(AppSettings.ayahTranslation(context)) }
     val listState = rememberLazyListState()
     // بازگشت به آخرین آیه (کارت «ادامهٔ خواندن»): پس از بارگذاری آیات یک‌بار اسکرول می‌شود.
     var restored by remember(surah.id) { mutableStateOf(initialAyah <= 1) }
@@ -187,6 +191,7 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                         text = shown,
                         selected = a.id == sheetAyahId,
                         onLongPress = { sheetAyahId = a.id },
+                        translation = if (showTranslation) a.translation else null,
                     )
                     if (a.pageEnd) PageEndMark(a.page)
                 }
@@ -200,6 +205,11 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
             topInset = insets.calculateTopPadding(),
             height = barHeight,
             onBack = onBack,
+            translationOn = showTranslation,
+            onToggleTranslation = {
+                showTranslation = !showTranslation
+                AppSettings.setAyahTranslation(context, showTranslation)
+            },
         )
     }
 
@@ -240,6 +250,7 @@ private fun AyahItemRow(
     text: String,
     selected: Boolean,
     onLongPress: () -> Unit,
+    translation: String? = null,
 ) {
     val c = TafsirTheme.colors
     val haptic = LocalHapticFeedback.current
@@ -276,6 +287,15 @@ private fun AyahItemRow(
     ) {
         Column {
             Text(annotated, inlineContent = inline, style = TafsirTheme.type.ayah, color = c.ink, modifier = Modifier.fillMaxWidth())
+            if (!translation.isNullOrBlank()) {
+                // ترجمه‌ی فولادوند (Tanzil) عیناً، زیر متن عربی و جدا از آن (بدون هم‌پوشانی، بدون تزئین).
+                Text(
+                    translation,
+                    style = TafsirTheme.type.ayahTranslation,
+                    color = c.inkSoft,
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp),
+                )
+            }
         }
     }
 }
@@ -291,6 +311,8 @@ private fun ReadingTopBar(
     topInset: Dp,
     height: Dp,
     onBack: () -> Unit,
+    translationOn: Boolean = false,
+    onToggleTranslation: () -> Unit = {},
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
@@ -338,6 +360,7 @@ private fun ReadingTopBar(
                     maxLines = 1,
                 )
             }
+            TranslationToggle(on = translationOn, onToggle = onToggleTranslation)
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 SurahNumberBadge(surah.id, Modifier.size(34.dp))
             }
@@ -369,5 +392,41 @@ private fun PageEndMark(page: Int) {
             modifier = Modifier.padding(horizontal = 12.dp),
         )
         Box(Modifier.weight(1f).height(Hairline).background(c.rule))
+    }
+}
+
+/**
+ * دکمه‌ی روشن/خاموش ترجمه در نوار بالا: قرص تخت؛ روشن = فیروزه‌ای پر، خاموش = فقط خط دور.
+ * ناحیه‌ی لمس ۴۸dp.
+ */
+@Composable
+private fun TranslationToggle(on: Boolean, onToggle: () -> Unit) {
+    val c = TafsirTheme.colors
+    val shape = RoundedCornerShape(50)
+    val fill by animateColorAsState(if (on) c.tileTurquoise else Color.Transparent, tween(200), label = "trFill")
+    Box(
+        Modifier
+            .height(48.dp)
+            .clip(shape)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = ripple(color = c.goldBright),
+                role = Role.Switch,
+                onClickLabel = if (on) "پنهان کردن ترجمه" else "نمایش ترجمه",
+                onClick = onToggle,
+            )
+            .semantics { contentDescription = if (on) "ترجمه روشن است" else "ترجمه خاموش است" }
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .clip(shape)
+                .background(fill, shape)
+                .border(Hairline * 2, if (on) c.tileTurquoise else c.onLapis, shape)
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+        ) {
+            Text("ترجمه", style = TafsirTheme.type.sectionLabel, color = if (on) c.lapisDeep else c.onLapis, maxLines = 1)
+        }
     }
 }

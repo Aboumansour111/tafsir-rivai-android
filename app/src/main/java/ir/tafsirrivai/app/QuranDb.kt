@@ -167,18 +167,47 @@ object QuranDb {
 
     /** [id] شناسه‌ی سراسری آیه (۱..۶۲۳۶)، [number] شماره در سوره. */
     /** [page] صفحه‌ی مصحف مدینه (۱..۶۰۴، خط عثمان طه)؛ [pageEnd] = آخرین آیه‌ی آن صفحه. */
+    /** [translation] ترجمه‌ی فارسی Tanzil (فولادوند)، عیناً از فایل منبع؛ null اگر نباشد. */
     data class AyahItem(
         val id: Int, val number: Int, val text: String, val narrationCount: Int,
-        val page: Int = 0, val pageEnd: Boolean = false,
+        val page: Int = 0, val pageEnd: Boolean = false, val translation: String? = null,
     )
+
+    /** شناسه‌ی ترجمه‌ی قرآن در `quran_translation_source` (۱ = fa.fooladvand). */
+    const val QURAN_TRANSLATION_ID = 1
 
     fun ayahs(context: Context, surahId: Int): List<AyahItem> =
         get(context).rawQuery(
-            "SELECT id, number, text, narration_count, page, page_end FROM ayah WHERE surah_id = ? ORDER BY number",
+            """SELECT a.id, a.number, a.text, a.narration_count, a.page, a.page_end, t.text
+               FROM ayah a LEFT JOIN ayah_translation t ON t.ayah_id = a.id AND t.source_id = $QURAN_TRANSLATION_ID
+               WHERE a.surah_id = ? ORDER BY a.number""",
             arrayOf(surahId.toString()),
         ).use { c ->
             buildList {
-                while (c.moveToNext()) add(AyahItem(c.getInt(0), c.getInt(1), c.getString(2), c.getInt(3), c.getInt(4), c.getInt(5) == 1))
+                while (c.moveToNext()) add(
+                    AyahItem(
+                        c.getInt(0), c.getInt(1), c.getString(2), c.getInt(3), c.getInt(4), c.getInt(5) == 1,
+                        if (c.isNull(6)) null else c.getString(6),
+                    ),
+                )
+            }
+        }
+
+    data class QuranTranslationInfo(
+        val nameFa: String, val translatorFa: String, val viaFa: String, val url: String,
+        val lastUpdate: String, val ayahCount: Int,
+    )
+
+    /** منبع ترجمه‌ی قرآن برای زبانه‌ی «منابع». */
+    fun quranTranslationSources(context: Context): List<QuranTranslationInfo> =
+        get(context).rawQuery(
+            "SELECT name_fa, translator_fa, via_fa, url, last_update, ayah_count FROM quran_translation_source ORDER BY id",
+            null,
+        ).use { c ->
+            buildList {
+                while (c.moveToNext()) add(
+                    QuranTranslationInfo(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getInt(5)),
+                )
             }
         }
 
