@@ -34,6 +34,7 @@ import ir.tafsirrivai.app.ui.components.paperBackground
 import ir.tafsirrivai.app.ui.screens.HomeBottomBar
 import ir.tafsirrivai.app.ui.screens.PlaceholderTab
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
+import ir.tafsirrivai.app.ui.screens.SourcesScreen
 import ir.tafsirrivai.app.ui.screens.SurahListScreen
 import ir.tafsirrivai.app.ui.screens.VirtuesSheet
 import ir.tafsirrivai.app.ui.screens.bottomBarSpace
@@ -126,6 +127,8 @@ private fun AppRoot() {
                                 onOpen = { su, ayah -> openAyah = ayah; openSurah = su.id },
                                 onVirtues = { virtueSurah = it.id },
                             )
+                        } else if (tab == 3) {
+                            SourcesScreen(space)
                         } else {
                             PlaceholderTab(tab, space)
                         }

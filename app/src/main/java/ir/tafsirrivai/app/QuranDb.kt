@@ -296,4 +296,40 @@ object QuranDb {
         }
         return bySource.map { (id, g) -> SourceVirtues(id, g.first, g.second, g.third) }
     }
+
+    // ───────────── مرحله ۵: صفحه‌ی منابع ─────────────
+
+    /** یک ترجمه‌ی چاپ‌شده (جدول translation_source) با تعداد روایت‌های ترجمه‌دار. */
+    data class TranslationSourceInfo(
+        val titleFa: String,
+        val translatorsFa: String,
+        val publisherFa: String,
+        val viaFa: String,
+        val url: String,
+        val tafsirNameFa: String,
+        val narrationCount: Int,
+    )
+
+    fun translationSources(context: Context): List<TranslationSourceInfo> =
+        try {
+            get(context).rawQuery(
+                """SELECT t.title_fa, t.translators_fa, t.publisher_fa, t.via_fa, t.url, s.name_fa, t.narration_count
+                   FROM translation_source t JOIN tafsir_source s ON s.id = t.tafsir_source_id ORDER BY t.id""",
+                null,
+            ).use { c ->
+                buildList {
+                    while (c.moveToNext()) add(
+                        TranslationSourceInfo(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getInt(6)),
+                    )
+                }
+            }
+        } catch (e: Exception) {
+            emptyList() // دیتابیس قدیمی بدون جدول ترجمه
+        }
+
+    /** تعداد روایات (بدون سرفصل) هر تفسیر، برای صفحه‌ی منابع. */
+    fun tafsirCounts(context: Context): List<Pair<String, Int>> =
+        get(context).rawQuery("SELECT name_fa, narration_count FROM tafsir_source ORDER BY id", null).use { c ->
+            buildList { while (c.moveToNext()) add(c.getString(0) to c.getInt(1)) }
+        }
 }

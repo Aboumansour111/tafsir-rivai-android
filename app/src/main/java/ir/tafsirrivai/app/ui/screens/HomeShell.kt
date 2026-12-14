@@ -141,20 +141,7 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
             .padding(top = insets.calculateTopPadding() + 24.dp, start = 20.dp, end = 20.dp, bottom = bottomPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(120.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .drawBehind {
-                    val b = 44.dp.toPx()
-                    drawRect(c.tileLapis)
-                    drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = c.onLapis, modifier = Modifier.padding(top = 44.dp))
-        }
+        TabHeader(title)
         Text(
             note,
             style = MaterialTheme.typography.bodyMedium,
@@ -163,5 +150,26 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
             modifier = Modifier.padding(top = 22.dp, start = 8.dp, end = 8.dp),
         )
         FlatRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp))
+    }
+}
+
+/** سرصفحه‌ی زبانه‌ها: بلوک لاجوردی تخت با نوار کاشی گره و عنوان. */
+@Composable
+fun TabHeader(title: String, modifier: Modifier = Modifier) {
+    val c = TafsirTheme.colors
+    val t = TafsirTheme.type
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(120.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .drawBehind {
+                val b = 44.dp.toPx()
+                drawRect(c.tileLapis)
+                drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = c.onLapis, modifier = Modifier.padding(top = 44.dp))
     }
 }
