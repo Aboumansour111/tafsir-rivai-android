@@ -15,7 +15,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
 import ir.tafsirrivai.app.ui.components.AyahNumberMarker
 import ir.tafsirrivai.app.ui.components.Hairline
-import ir.tafsirrivai.app.ui.components.StarRule
+import ir.tafsirrivai.app.ui.components.GoldRule
+import ir.tafsirrivai.app.ui.components.drawShamseh
 import ir.tafsirrivai.app.ui.components.khatamPath
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -86,12 +87,12 @@ fun NarrationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
+        shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,
         tonalElevation = 0.dp,
-        scrimColor = c.ink.copy(alpha = 0.18f),
-        dragHandle = { SheetHandle() },
+        scrimColor = Color.Black.copy(alpha = 0.32f),
+        dragHandle = { GoldHandle() },
     ) {
         val sources = data
         val current = sources?.let { list ->
@@ -100,13 +101,13 @@ fun NarrationSheet(
                 ?: list.firstOrNull { it.blocks.isNotEmpty() }
         }
         LazyColumn(
-            contentPadding = PaddingValues(start = 22.dp, end = 22.dp, bottom = 40.dp),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "head") {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        AyahNumberMarker(ayah.number, hasNarrations = true, modifier = Modifier.size(34.dp))
+                        AyahNumberMarker(ayah.number, hasNarrations = true, modifier = Modifier.size(40.dp))
                         Column(Modifier.weight(1f)) {
                             Text("روایات آیه", style = TafsirTheme.type.sectionLabel, color = c.vermilion)
                             Text(
@@ -170,7 +171,7 @@ fun NarrationSheet(
                             style = TafsirTheme.type.narrationSource,
                             color = c.inkSoft,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
                         )
                     } else {
                         NarrationCard(
@@ -179,12 +180,12 @@ fun NarrationSheet(
                             isnad = n.isnad,
                             matn = n.matn,
                             index = index,
-                            modifier = Modifier.padding(top = 22.dp),
+                            modifier = Modifier.padding(top = 14.dp),
                         )
                     }
                 }
             }
-            item(key = "end") { StarRule(Modifier.padding(top = 28.dp)) }
+            item(key = "end") { GoldRule(Modifier.padding(top = 24.dp)) }
         }
     }
 }
@@ -217,12 +218,12 @@ private fun SourceSegments(
     modifier: Modifier = Modifier,
 ) {
     val c = TafsirTheme.colors
-    val outer = RoundedCornerShape(12.dp)
-    val inner = RoundedCornerShape(9.dp)
+    val outer = RoundedCornerShape(50)
+    val inner = RoundedCornerShape(50)
     Row(
         modifier
             .fillMaxWidth()
-            .height(46.dp)
+            .height(48.dp)
             .clip(outer)
             .background(c.paperSunken)
             .border(Hairline, c.rule, outer)
@@ -233,10 +234,10 @@ private fun SourceSegments(
         sources.forEach { s ->
             val selected = s.sourceId == selectedId
             val enabled = s.blocks.isNotEmpty()
-            val bg by animateColorAsState(if (selected) c.paperRaised else c.paperSunken, tween(200), label = "seg")
-            val edge by animateColorAsState(if (selected) c.vermilion.copy(alpha = 0.55f) else Color.Transparent, tween(200), label = "segEdge")
+            val bg by animateColorAsState(if (selected) c.lapis else c.paperSunken, tween(200), label = "seg")
+            val edge by animateColorAsState(if (selected) c.gold else Color.Transparent, tween(200), label = "segEdge")
             val fg = when {
-                selected -> c.vermilion
+                selected -> c.onLapis
                 enabled -> c.ink
                 else -> c.inkFaint
             }
@@ -263,10 +264,10 @@ private fun SourceSegments(
                     Modifier
                         .padding(start = 8.dp)
                         .clip(RoundedCornerShape(50))
-                        .background(if (selected) c.vermilionWash else c.paper.copy(alpha = 0.6f))
+                        .background(if (selected) c.goldBright.copy(alpha = 0.22f) else c.paper.copy(alpha = 0.6f))
                         .padding(horizontal = 7.dp, vertical = 1.dp),
                 ) {
-                    Text(s.count.toFaDigits(), style = TafsirTheme.type.narrationMarker, color = if (selected) c.vermilion else c.inkFaint)
+                    Text(s.count.toFaDigits(), style = TafsirTheme.type.narrationMarker, color = if (selected) c.goldBright else c.inkFaint)
                 }
             }
         }
@@ -281,18 +282,19 @@ private fun RangeNote(from: Int, to: Int, modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(c.vermilionWash.copy(alpha = c.vermilionWash.alpha * 0.7f))
+            .background(c.gold.copy(alpha = if (c.isDark) 0.12f else 0.1f))
+            .border(Hairline, c.gold.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Canvas(Modifier.size(10.dp)) {
-            drawPath(khatamPath(size.width / 2, size.height / 2, size.minDimension / 2 - 1f), c.vermilion, style = Stroke(Hairline.toPx() * 1.2f))
+        Canvas(Modifier.size(14.dp)) {
+            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 8)
         }
         Text(
             "این روایات درباره آیات ${from.toFaDigits()} تا ${to.toFaDigits()} است",
             style = TafsirTheme.type.sectionLabel,
-            color = c.vermilion,
+            color = c.goldText,
         )
     }
 }
