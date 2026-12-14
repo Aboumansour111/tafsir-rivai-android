@@ -60,7 +60,9 @@ SUB_CHAPTER = re.compile(r"^فصلی\s+(?:در|درباره)\s")
 FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
 FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
-FADL_HEAD = re.compile(r"^(?:فضیلت|فضیلت و ثواب)")
+# «فضلیت» is a printing typo for «فضیلت» in vols 5, 6 and 8 (surahs 15, 18, 19, 22, 23, 25, 26, 42);
+# recognised with the owner's approval (2026-12-14): +21 rows, no existing row changed.
+FADL_HEAD = re.compile(r"^(?:فضیلت|فضیلت و ثواب|فضلیت)")
 ARABIC_MARKS = re.compile(r"[\u064B-\u0652\u0670]")
 
 

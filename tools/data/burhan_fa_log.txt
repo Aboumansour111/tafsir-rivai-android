@@ -429,7 +429,6 @@
 18: run ar#2/fa#2 rejected (names differ at [5])
 18: run ar#3/fa#7 rejected (numbering)
 18: run ar#9/fa#61 rejected (numbering)
-18: run ar#10/fa#62 rejected (names differ at [0])
 18: arabic run #1 (21 narr., global 6616…6636) has no reliable translation
 18: arabic run #2 (17 narr., global 6639…6655) has no reliable translation
 18: arabic run #3 (1 narr., global 6657…6657) has no reliable translation
@@ -504,7 +503,6 @@
 21: arabic run #22 (11 narr., global 7214…7224) has no reliable translation
 22: run ar#4/fa#4 rejected (positional run without a matching name)
 22: run ar#27/fa#37 rejected (names differ at [2])
-22: run ar#30/fa#39 rejected (names differ at [0])
 22: arabic run #4 (1 narr., global None…None) has no reliable translation
 22: arabic run #11 (4 narr., global 7277…7280) has no reliable translation
 22: arabic run #16 (5 narr., global 7330…7334) has no reliable translation
@@ -515,7 +513,6 @@
 22: arabic run #28 (3 narr., global 7415…7417) has no reliable translation
 22: arabic run #29 (2 narr., global 7418…7419) has no reliable translation
 22: arabic run #30 (4 narr., global 7420…7423) has no reliable translation
-22: arabic run #31 (10 narr., global 7424…7433) has no reliable translation
 23: run ar#10/fa#14 rejected (names differ at [0])
 23: arabic run #0 (17 narr., global 7438…7454) has no reliable translation
 23: arabic run #5 (10 narr., global 7473…7482) has no reliable translation
@@ -543,8 +540,7 @@
 25: run ar#14/fa#4 rejected (names differ at [1])
 25: run ar#15/fa#5 rejected (names differ at [1])
 25: run ar#18/fa#11 rejected (positional run without a matching name)
-25: run ar#20/fa#39 rejected (names differ at [0, 2])
-25: run ar#21/fa#40 rejected (numbering)
+25: run ar#26/fa#33 rejected (names differ at [1, 2])
 25: arabic run #0 (2 narr., global 7741…7743) has no reliable translation
 25: arabic run #3 (1 narr., global 7750…7750) has no reliable translation
 25: arabic run #4 (5 narr., global 7751…7755) has no reliable translation
@@ -567,10 +563,7 @@
 25: arabic run #22 (7 narr., global 7818…7824) has no reliable translation
 25: arabic run #23 (8 narr., global 7825…7832) has no reliable translation
 25: arabic run #24 (13 narr., global 7833…7845) has no reliable translation
-25: arabic run #25 (6 narr., global 7846…7851) has no reliable translation
 25: arabic run #26 (8 narr., global 7852…7859) has no reliable translation
-25: arabic run #27 (2 narr., global 7860…7861) has no reliable translation
-25: arabic run #28 (3 narr., global 7862…7864) has no reliable translation
 26: run ar#3/fa#4 rejected (names differ at [0])
 26: run ar#6/fa#11 rejected (numbering)
 26: run ar#11/fa#18 rejected (numbering)
