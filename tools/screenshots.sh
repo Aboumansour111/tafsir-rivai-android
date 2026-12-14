@@ -10,7 +10,24 @@ OUT=${1:-shots}
 mkdir -p "$OUT"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "saved $OUT/$1.png"; }
 # مرکز اولین گره‌ی uiautomator که متنش شامل الگو است (اعراب و کشیده نادیده گرفته می‌شوند).
+# دیالوگ «… isn't responding» شبیه‌ساز (مثلاً Pixel Launcher) را با «Wait» می‌بندد.
+dismiss_anr() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null
+  local xy
+  xy=$(python3 - <<'PY'
+import re, xml.etree.ElementTree as ET
+nodes = list(ET.parse("/tmp/ui.xml").iter("node"))
+if any("isn't responding" in n.get("text", "") for n in nodes):
+    for n in nodes:
+        if n.get("text", "") == "Wait":
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds"))); print((x1 + x2) // 2, (y1 + y2) // 2); break
+PY
+)
+  if [ -n "$xy" ]; then echo "ANR dialog: Wait"; adb shell input tap $xy; sleep 2; fi
+}
 center_of() {
+  dismiss_anr >&2
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null
   python3 - "$1" <<'PY'
@@ -32,6 +49,7 @@ tap()  { read X Y < <(center_of "$1"); adb shell input tap $X $Y; }
 adb shell cmd uimode night no
 adb shell am start -W -n $PKG/.MainActivity
 sleep 12                       # کپی اولیه‌ی دیتابیس
+dismiss_anr
 shot 01-surah-list
 hold "البقرة"                  # فضیلت سوره از فهرست
 sleep 4
