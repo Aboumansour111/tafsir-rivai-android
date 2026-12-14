@@ -298,6 +298,8 @@ object QuranDb {
         val isnad: String,
         val matn: String,
         val ref: String?,
+        val translation: String? = null,
+        val translationLabel: String? = null,
     )
 
     /** روایات فضیلت یک سوره از یک منبع؛ [heading] عنوان بخش در کتاب (مثلاً «فضلها»). */
@@ -307,8 +309,11 @@ object QuranDb {
     fun virtues(context: Context, surahId: Int): List<SourceVirtues> {
         val bySource = LinkedHashMap<Int, Triple<String, String, MutableList<VirtueItem>>>()
         get(context).rawQuery(
-            """SELECT v.source_id, s.name_fa, v.heading, v.id, v.marker, v.source_name, v.isnad_len, v.text, v.ref
+            """SELECT v.source_id, s.name_fa, v.heading, v.id, v.marker, v.source_name, v.isnad_len, v.text, v.ref,
+                      t.text, ts.translators_fa, ts.via_fa
                FROM surah_virtue v JOIN tafsir_source s ON s.id = v.source_id
+               LEFT JOIN surah_virtue_translation t ON t.virtue_id = v.id
+               LEFT JOIN translation_source ts ON ts.id = t.source_id
                WHERE v.surah_id = ?
                ORDER BY v.source_id, v.seq""",
             arrayOf(surahId.toString()),
@@ -325,6 +330,8 @@ object QuranDb {
                         isnad = text.substring(0, cut).trim(),
                         matn = text.substring(cut).trim(),
                         ref = c.getString(8),
+                        translation = c.getString(9),
+                        translationLabel = if (c.isNull(9)) null else translationLabel(c.getString(10), c.getString(11)),
                     ),
                 )
             }

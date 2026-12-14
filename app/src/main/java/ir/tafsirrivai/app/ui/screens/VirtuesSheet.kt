@@ -164,6 +164,8 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                     matn = v.matn,
                     index = i + 1,
                     ref = v.ref,
+                    translation = v.translation,
+                    translationLabel = v.translationLabel,
                     modifier = Modifier.padding(top = 14.dp),
                 )
             }

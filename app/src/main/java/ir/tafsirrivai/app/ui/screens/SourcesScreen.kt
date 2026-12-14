@@ -140,7 +140,8 @@ fun SourcesScreen(bottomPadding: Dp) {
                     label = "ترجمه‌ی فارسی · ${tr.tafsirNameFa}",
                     title = tr.titleFa,
                     body = "ترجمه‌ی ${tr.translatorsFa}؛ ${tr.publisherFa}. نسخه‌ی دیجیتال: ${tr.viaFa}. " +
-                        "ترجمه‌ی ${tr.narrationCount.toFaGrouped()} روایت، کلمه‌به‌کلمه از همین منبع؛ فقط روایت‌هایی که با اطمینان با متن عربی تطبیق شدند ترجمه دارند. حق نشر ترجمه با ناشر است.",
+                        (if (tr.tafsirNameFa.contains("قمی")) "ترجمه‌ی ${tr.narrationCount.toFaGrouped()} بخش، کلمه‌به‌کلمه از همین منبع، جداشده با سرآیه‌ها؛ فقط بخش‌هایی که با اطمینان با متن عربی تطبیق شدند ترجمه دارند. حق نشر ترجمه با ناشر است."
+                        else "ترجمه‌ی ${tr.narrationCount.toFaGrouped()} روایت، کلمه‌به‌کلمه از همین منبع؛ فقط روایت‌هایی که با اطمینان با متن عربی تطبیق شدند ترجمه دارند. حق نشر ترجمه با ناشر است."),
                     url = tr.url,
                 )
             }
