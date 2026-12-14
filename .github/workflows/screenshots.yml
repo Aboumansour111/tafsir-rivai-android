@@ -62,5 +62,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-screenshots
-          path: shots/*.png
+          path: |
+            shots/*.png
+            shots/*.xml
           retention-days: 14

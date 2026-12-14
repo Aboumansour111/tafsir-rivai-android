@@ -93,10 +93,13 @@ sleep 3
 shot 13-narration-translation
 adb shell input keyevent KEYCODE_BACK    # بستن برگه
 sleep 3
-adb shell input keyevent KEYCODE_BACK    # بازگشت به فهرست
-sleep 3
-adb shell am start -W -n $PKG/.MainActivity   # اگر بازگشت دوم از اپ بیرون رفت، دوباره جلو بیاید
-sleep 5
+# به‌جای بازگشت دوم (که در اجرای قبلی صفحه را نامعلوم گذاشت) اپ را از نو باز می‌کنیم؛
+# نشانک در SharedPreferences مانده است. صفحه‌ی آغاز = فهرست با نوار پایین.
+adb shell am force-stop $PKG
+sleep 2
+adb shell am start -W -n $PKG/.MainActivity
+sleep 6
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml "$OUT/ui-before-14.xml" >/dev/null || true
 tap "نشانک"
 sleep 3
 shot 14-bookmarks
