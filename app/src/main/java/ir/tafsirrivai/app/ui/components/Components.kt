@@ -82,7 +82,7 @@ fun NarrationDot(modifier: Modifier = Modifier, size: Dp = 5.dp) {
 }
 
 /**
- * شماره آیه: شمسه‌ی طلایی تذهیب با مرکز کاغذی و رقم فارسی لاجوردی‌ـجوهری (خوانا).
+ * شماره آیه (نئوپرشین تخت): ستاره‌ی هشت‌پر خطی آرام (پیش‌تر: شمسه‌ی طلایی تذهیب) با مرکز کاغذی و رقم فارسی لاجوردی‌ـجوهری (خوانا).
  * آیه‌ی دارای روایت: حلقه‌ی درونی و نقطه‌ی کوچک شنگرفی بالای شمسه و رقم شنگرفی (نشانگر «اینجا نگه دار»).
  */
 @Composable
@@ -90,11 +90,11 @@ fun AyahNumberMarker(number: Int, hasNarrations: Boolean, modifier: Modifier = M
     val c = TafsirTheme.colors
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            drawShamseh(
+            drawFlatAyahMarker(
                 center = Offset(size.width / 2, size.height / 2),
                 r = minOf(size.width, size.height) / 2,
                 c = c,
-                accent = if (hasNarrations) c.vermilion else null,
+                hasNarrations = hasNarrations,
             )
         }
         Text(
@@ -172,15 +172,14 @@ fun NarrationCard(
     Box(
         modifier
             .fillMaxWidth()
-            .shadow(if (c.isDark) 0.dp else 2.dp, shape, clip = false, ambientColor = c.shadow.copy(alpha = 0.25f), spotColor = c.shadow.copy(alpha = 0.25f))
             .clip(shape)
             .background(bg)
-            .border(Hairline, c.gold.copy(alpha = if (c.isDark) 0.28f else 0.32f), shape)
+            .border(Hairline, c.rule, shape)
             .drawBehind {
                 val bar = 3.dp.toPx()
                 val x = if (layoutDirection == LayoutDirection.Rtl) size.width - bar else 0f
                 drawRect(
-                    Brush.verticalGradient(listOf(c.vermilion, c.vermilion.copy(alpha = 0.35f))),
+                    c.vermilion,
                     topLeft = Offset(x, 0f),
                     size = androidx.compose.ui.geometry.Size(bar, size.height),
                 )
@@ -196,7 +195,7 @@ fun NarrationCard(
                 if (index != null) {
                     Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
                         Canvas(Modifier.fillMaxSize()) {
-                            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 10)
+                            drawFlatStar(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null)
                         }
                         Text(index.toFaDigits(), style = t.ayahNumber.copy(fontSize = 10.sp), color = c.ink, maxLines = 1, softWrap = false)
                     }
@@ -219,18 +218,19 @@ fun NarrationCard(
 /** ارقام فارسی با جداکننده‌ی هزارگان «٬». */
 fun Int.toFaGrouped(): String = "%,d".format(java.util.Locale.US, this).replace(',', '٬').toFaDigits()
 
-/** شماره‌ی سوره: شمسه‌ی طلایی با رقم فارسی. */
+/** شماره‌ی سوره: کاشی رنگی تخت (لاجوردی/شنگرفی/فیروزه‌ای به‌ترتیب) با ستاره‌ی هشت‌پر تیره‌تر و رقم روشن. */
 @Composable
 fun SurahNumberBadge(number: Int, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    Box(modifier.size(42.dp), contentAlignment = Alignment.Center) {
+    val tone = c.tileTone(number)
+    Box(modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(tone.bg), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 12)
+            drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension * 0.44f, 0.8f), tone.deep)
         }
         Text(
             number.toFaDigits(),
-            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Medium, fontSize = if (number >= 100) 10.sp else 11.5.sp),
-            color = c.ink,
+            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Bold, fontSize = if (number >= 100) 11.sp else 13.sp),
+            color = tone.on,
             maxLines = 1,
             softWrap = false,
         )
@@ -252,7 +252,7 @@ fun VirtueBadge(modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Canvas(Modifier.size(11.dp)) {
-            drawPath(scallopPath(size.width / 2, size.height / 2, size.minDimension * 0.36f, 8, 0.16f), c.gold)
+            drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension * 0.46f, 0.76f), c.gold)
             drawCircle(c.vermilion, radius = size.minDimension * 0.13f)
         }
         Text("فضایل", style = TafsirTheme.type.sectionLabel.copy(fontSize = 10.sp, lineHeight = 14.sp), color = c.goldText, maxLines = 1)
@@ -260,7 +260,7 @@ fun VirtueBadge(modifier: Modifier = Modifier) {
 }
 
 /**
- * سرلوح تذهیب‌شده‌ی بالای هر سوره: کنگره و تاج، لوح لاجوردی با گره، جدول طلایی و شنگرفی، دو اسلیمی،
+ * سرلوح تخت نئوپرشین بالای هر سوره (نوار کاشی گره + بلوک لاجوردی با نام سوره؛ پیش‌تر تذهیب: کنگره و تاج، لوح لاجوردی با گره، جدول طلایی و شنگرفی، دو اسلیمی،
  * و نام سوره در کتیبه. نگه داشتن روی سرلوح (یا زدن چیپ «فضیلت سوره») برگه‌ی فضایل را باز می‌کند.
  */
 @Composable
@@ -279,17 +279,19 @@ fun Sarlowh(
     val t = TafsirTheme.type
     val haptic = LocalHapticFeedback.current
     val show by rememberUpdatedState(onShowVirtues)
-    val crest = 26.dp
+    val band = 58.dp
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier
+                .padding(horizontal = 6.dp)
                 .fillMaxWidth()
-                .height(176.dp)
-                .drawWithCache {
-                    val cell = 22.dp.toPx()
-                    val lattice = gerehLatticePath(size, cell)
-                    val crestPx = crest.toPx()
-                    onDrawBehind { drawSarlowh(c, crestPx, lattice = lattice, latticeCell = cell) }
+                .height(150.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .drawBehind {
+                    // سرلوح تخت: نوار کاشی گره بالا + بلوک لاجوردی برای نام سوره
+                    val b = band.toPx()
+                    drawRect(c.tileLapis)
+                    drawGirihTiles(c, cell = b / 2f, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
                 }
                 .pointerInput(Unit) {
                     detectTapGestures(onLongPress = {
@@ -304,10 +306,10 @@ fun Sarlowh(
             Text(
                 nameAr,
                 style = t.surahTitle.copy(fontSize = 34.sp, lineHeight = 50.sp),
-                color = c.cartoucheInk,
+                color = c.onLapis,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
-                modifier = Modifier.offset(y = crest / 2),
+                modifier = Modifier.offset(y = band / 2),
             )
         }
         Row(
@@ -329,15 +331,14 @@ fun Sarlowh(
                 Modifier
                     .padding(top = 10.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(c.gold.copy(alpha = if (c.isDark) 0.14f else 0.12f))
-                    .border(Hairline, c.gold.copy(alpha = 0.7f), RoundedCornerShape(50))
+                    .background(c.tileTurquoise.copy(alpha = if (c.isDark) 0.22f else 0.18f))
                     .clickable(role = Role.Button, onClickLabel = "فضیلت سوره") { onShowVirtues() }
                     .padding(horizontal = 14.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Canvas(Modifier.size(14.dp)) {
-                    drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, c.vermilion, petals = 8)
+                    drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.76f), c.vermilion)
                 }
                 Text(
                     if (virtueCount > 0) "فضیلت سوره · ${virtueCount.toFaDigits()} روایت" else "فضیلت سوره",
@@ -346,6 +347,6 @@ fun Sarlowh(
                 )
             }
         }
-        GoldRule(Modifier.padding(top = 14.dp))
+        FlatRule(Modifier.padding(top = 14.dp))
     }
 }
