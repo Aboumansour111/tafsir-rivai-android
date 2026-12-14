@@ -47,7 +47,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * زبانه‌ی «جستجو»: در متن آیه‌ها (Tanzil ساده) و روایات عربی، با همان نرمال‌سازی نمایه‌ی FTS
+ * زبانه‌ی «جستجو»: در متن آیه‌ها (Tanzil ساده)، روایات عربی و ترجمه‌های فارسی (FTS جدا)، با همان نرمال‌سازی نمایه‌ی FTS
  * (حذف اعراب، یکسان‌سازی ی/ك/همزه). زدن نتیجه ← صفحه‌ی خواندن همان آیه.
  */
 @Composable
@@ -75,7 +75,7 @@ fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> U
                 value = query,
                 onValueChange = { query = it },
                 singleLine = true,
-                placeholder = { Text("واژه‌ای از آیه یا روایت…", color = c.inkFaint) },
+                placeholder = { Text("واژه‌ای از آیه، روایت یا ترجمه…", color = c.inkFaint) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -88,12 +88,13 @@ fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> U
         }
         val list = hits
         if (list != null) {
-            val ayahs = list.count { !it.isNarration }
-            val nars = list.size - ayahs
+            val ayahs = list.count { !it.isNarration && !it.isTranslation }
+            val nars = list.count { it.isNarration && !it.isTranslation }
+            val trs = list.count { it.isTranslation }
             item(key = "count") {
                 Text(
                     if (list.isEmpty()) "چیزی پیدا نشد."
-                    else "${ayahs.toFaDigits()} آیه · ${nars.toFaDigits()} روایت (حداکثر ۶۰ مورد از هر کدام)",
+                    else "${ayahs.toFaDigits()} آیه · ${nars.toFaDigits()} روایت · ${trs.toFaDigits()} ترجمه (حداکثر ۶۰ مورد از هر کدام)",
                     style = MaterialTheme.typography.bodySmall, color = c.inkSoft, textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -106,13 +107,21 @@ fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> U
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text(
-                        (if (h.isNarration) "روایت · " else "آیه · ") + "${h.surahNameFa} · آیه‌ی ${h.ayahNumber.toFaDigits()}",
+                        when {
+                            h.isTranslation && h.isNarration -> "ترجمه‌ی روایت · "
+                            h.isTranslation -> "ترجمه‌ی آیه · "
+                            h.isNarration -> "روایت · "
+                            else -> "آیه · "
+                        } + "${h.surahNameFa} · آیه‌ی ${h.ayahNumber.toFaDigits()}",
                         style = MaterialTheme.typography.titleSmall, color = c.ink,
                     )
                     Text(
                         h.text,
-                        style = if (h.isNarration) TafsirTheme.type.matn.copy(fontSize = 15.sp, lineHeight = 28.sp)
-                        else TafsirTheme.type.ayah.copy(fontSize = 18.sp, lineHeight = 36.sp),
+                        style = when {
+                            h.isTranslation -> TafsirTheme.type.ayahTranslation.copy(fontSize = 14.sp, lineHeight = 26.sp)
+                            h.isNarration -> TafsirTheme.type.matn.copy(fontSize = 15.sp, lineHeight = 28.sp)
+                            else -> TafsirTheme.type.ayah.copy(fontSize = 18.sp, lineHeight = 36.sp)
+                        },
                         color = c.inkSoft, maxLines = 3, overflow = TextOverflow.Ellipsis,
                     )
                 }

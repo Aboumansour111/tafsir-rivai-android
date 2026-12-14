@@ -418,9 +418,10 @@ object QuranDb {
         return words.mapIndexed { i, w -> if (i == words.lastIndex) "$w*" else w }.joinToString(" ")
     }
 
+    /** [isTranslation]: یافته در ترجمه‌ی فارسی (آیه: فولادوند؛ روایت: ترجمه‌ی البرهان/قمی)؛ [text] همان ترجمه است. */
     data class SearchHit(
         val surahId: Int, val surahNameFa: String, val ayahNumber: Int,
-        val text: String, val isNarration: Boolean,
+        val text: String, val isNarration: Boolean, val isTranslation: Boolean = false,
     )
 
     fun search(context: Context, raw: String, limit: Int = 60): List<SearchHit> {
@@ -440,6 +441,24 @@ object QuranDb {
                WHERE narration_fts MATCH ? AND n.kind = 'narration' ORDER BY n.id LIMIT ?""",
             arrayOf(q, limit.toString()),
         ).use { c -> while (c.moveToNext()) out += SearchHit(c.getInt(0), c.getString(1), c.getInt(2), c.getString(3), true) }
+        // ترجمه‌های فارسی: جدول‌های FTS جدا (ayah_tr_fts، narration_tr_fts)؛ دیتابیس قدیمی بدون آن‌ها = بی‌نتیجه
+        runCatching {
+            db.rawQuery(
+                """SELECT s.id, s.name_fa, a.number, t.text FROM ayah_tr_fts f
+                   JOIN ayah a ON a.id = f.rowid JOIN surah s ON s.id = a.surah_id
+                   JOIN ayah_translation t ON t.ayah_id = a.id AND t.source_id = $QURAN_TRANSLATION_ID
+                   WHERE ayah_tr_fts MATCH ? ORDER BY a.id LIMIT ?""",
+                arrayOf(q, limit.toString()),
+            ).use { c -> while (c.moveToNext()) out += SearchHit(c.getInt(0), c.getString(1), c.getInt(2), c.getString(3), false, true) }
+            db.rawQuery(
+                """SELECT s.id, s.name_fa, b.ayah_from, t.text FROM narration_tr_fts f
+                   JOIN narration_translation t ON t.narration_id = f.rowid
+                   JOIN narration n ON n.id = t.narration_id JOIN tafsir_block b ON b.id = n.block_id
+                   JOIN surah s ON s.id = b.surah_id
+                   WHERE narration_tr_fts MATCH ? ORDER BY n.id LIMIT ?""",
+                arrayOf(q, limit.toString()),
+            ).use { c -> while (c.moveToNext()) out += SearchHit(c.getInt(0), c.getString(1), c.getInt(2), c.getString(3), true, true) }
+        }
         return out
     }
 }
