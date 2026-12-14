@@ -386,7 +386,9 @@ def _pair_ok(x, y):
 # words and beats every other pair of its row and of its column by >= NAME_MARGIN;
 # anchors are kept in increasing order and must pass _pair_ok; between them
 # narrations are paired by position only when both counts are equal.
-NAME_MIN, NAME_MARGIN = 3, 2
+# NAME_MIN 3 -> 2 (2026-12-14, after 0.3.2): short chains such as «الطبرسي: عن عبد الله بن مسعود»
+# or «و عن عقبة بن عامر» carry only two names; the row/column margin and _pair_ok still apply.
+NAME_MIN, NAME_MARGIN = 2, 2
 _AR_HEAD_END = re.compile(r"[\"“«{]|يقول|سألت|قلت")
 _FA_HEAD_END = re.compile(r"فرمود|گفت|روایت|نقل|پرسید|شنیدم|«|\"")
 _PUNCT = re.compile(r"[^\w\u0600-\u06ff\s]|[\d_\u060c\u061b\u061f\u066a-\u066d\u06d4\u0660-\u0669\u06f0-\u06f9]")
