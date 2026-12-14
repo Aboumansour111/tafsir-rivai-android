@@ -38,4 +38,4 @@ check changed.
 Two tails are footnotes (4485, 6616). The other tails start a following narration; most of those
 narrations already have their own row (2849, 4768, 6484, 6644, 6688, 6721, 6941, 6945, 6975, 7838,
 8290). Tails whose narration has no row yet are judged separately (strict check), see
-`tails.tsv` if present.
+`tails.tsv`: 1531, 1532 (whitelist, their V2 JSON rows) and 7937 (manual pair) added after strict check and hand reading; 1533 rejected by hand; 2502, 6614 fail the strict check.
