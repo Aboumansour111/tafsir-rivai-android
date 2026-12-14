@@ -84,3 +84,22 @@
 4. حجم APK نزدیک ۲۵ مگ است؛ اگر بیشتر شد، اول متن FTS را بررسی کن (نه حذف متن).
 
 **English summary:** Persian RTL Quran narrative-tafsir reader (Kotlin/Compose, minSdk 24, targetSdk 35, offline, no ads/analytics/payments, APK < 25 MB). Done: steps 1–4, 4.1, 4.2 (surah virtues «فضلها» from al-Burhan → `surah_virtue`, long-press surah name → VirtuesSheet; Qummi has no such section) and 4.3 (hybrid redesign: vector manuscript illumination — sarlowh, cartouche, gold shamseh ayah markers, eslimi/gereh, page border — plus modern luxury UI: rounded soft-shadow cards, lapis→turquoise / vermilion→bronze gradients, animated gereh hero with parallax, continue-reading card, floating bottom bar). Step 4.4 (2026-12-14) replaced the illumination look with a "neo-Persian modern flat" design: flat turquoise/lapis/soft-vermilion blocks, simplified flat girih tile header art (NeoFlat.kt), coloured geometric surah-number tiles, cream cards, Material-You-like bottom bar; calm cream reading page with quiet octagram ayah markers; night = dimmed dark-lapis palette. The 4.3 illumination rule is revoked. Verified only by CI builds and emulator screenshots, never on a physical phone. Step 4.5 (main part): verbatim Persian translation of al-Burhan (Nazemian, Ganjian, Khorsha; via Ghaemiyeh) for 3,999 narrations (vols 2–9), shown under the Arabic in NarrationCard with source label. Step 5: real Sources tab, Settings (system/day/night, 4 font sizes), ayah bookmarks. Next: rest of 4.5 (vol 9 short surahs, Qummi translation), step 6 search, step 7 signed release.
+
+---
+
+## تحویل ۲۰۲۶-۱۲-۱۴ (بعد از نسخه‌ی 0.2.0) — برای ادامه‌دهنده‌ی بعدی
+
+**انجام‌شده در این دور (همه روی main، CI سبز):**
+- a84b572 — `tools/extract_burhan_fa.py`: جلد ۹ البرهان. از سوره‌ی ۸۸ به بعد: «n-» مثل «n)»، عنوان «فصلی در/درباره …» پایان روایت، و هم‌ترازی روایت‌به‌روایت با لنگرهای محتوایی (تابع `content_align`/`_content_pairs`، توضیح در کد). خروجی سوره‌های ۱–۸۷ بایت‌به‌بایت ثابت ماند. ردیف‌ها ۴٬۷۸۱ → ۴٬۸۶۱؛ دیتابیس بعد از بررسی محتوا ۳٬۷۷۱ → ۳٬۸۴۱. (CI android 49243008326، build-db 49243008542)
+- b5928df — `tools/extract_burhan_virtues_fa.py`: غلط چاپی «فضلیت»، بندهای شماره‌دار ۱..k، یادداشت ارجاعی آغاز بخش. ۳۰۵ → ۵۱۳ ردیف؛ دیتابیس ۲۰۹ → ۳۴۵ از ۵۱۳. (CI android 49243459036، build-db 49243459071)
+- 84281d3 — versionCode 2 / versionName 0.2.0. (CI android 49243694353)
+- release 49243913208 ✅: APK 13,228,445 بایت، SHA-256 90cfb0c8259f8007c9813045c70822abdcb1927d8e1fbbe78aab3a42e94a9569. اسکرین‌شات 49243725981 ✅ (بعد از یک Re-run به خاطر خطای شبیه‌ساز).
+
+**روش کار در این محیط:** مخزن با `GET /repos/{o}/{r}/tarball/main`؛ کامیت با Git Data API (blob ← tree با base_tree ← commit ← PATCH ref)؛ HTML قائمیه با curl و User-Agent مرورگر (البرهان: show-book/502512…502519، دومین لینک library/download؛ قمی: 6008699، 6008744، 6008794، 6008839، 6008889). قبل از هر تغییر در استخراج‌گر، خروجی فعلی را بازتولید کن (`cmp` با فایل کامیت‌شده) و بعد diff بگیر.
+
+**مانده:**
+1. (نیاز به اجازه‌ی مالک) شناختن «فضلیت» در `FADL_HEAD` در `extract_burhan_fa.py`: آزمایش‌شده، ۲۱ ردیف تازه می‌دهد و هیچ ردیف موجودی عوض نمی‌شود، ولی خروجی سوره‌های ۱–۸۷ را تغییر می‌دهد (برخلاف قانون فعلی).
+2. البرهان جلد ۹، روایت‌های هنوز بی‌ترجمه (لاگ `burhan_fa_log.txt`): ۱۱۱ (۱۰)، ۱۱۳ (۷)، ۱۱۴ (۶)، ۱۱۰ (۳)، ۸۹ (۲)، ۹۶ (۱). علت اصلی: داده‌ی عربی ThaqalaynTafsirData ناقص یا بریده است.
+3. تفسیر قمی: ۱٬۸۶۰ از ۲٬۵۶۵ block. لاگ: ۵۳۹ «no translation section»، ۱۳۸ «could not be split»، ۵۸ «touch no block». راه امنی بدون حدس پیدا نشد.
+4. حدود ۵٪ از ردیف‌های قبلیِ البرهان (سوره‌های ۸۸–۱۱۴) ترجمه‌ای دارند که بیش از ۴ برابر متن عربی است؛ بیشترشان چون داده‌ی عربی بدنه‌ی حدیث را ندارد. ارزش یک بازبینی دستی را دارد.
+5. پیش از انتشار عمومی: اجازه‌ی کتبی کتاب صبح، بنی‌الزهراء و قائمیه. Tanzil فقط برای استفاده‌ی غیرتجاری. هیچ ادعای تست روی گوشی نکن.
