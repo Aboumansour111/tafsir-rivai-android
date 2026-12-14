@@ -190,6 +190,12 @@ def main(argv=None):
     check(n1 == 51 and len(f1) >= 40, f"al-Fatiha: ≥40/51 narrations translated after content check ({len(f1)}/{n1})")
     check(bool(f1) and f1[0][0] == 256 and f1[0][1].startswith("علی بن ابراهیم بن هاشم"),
           "al-Fatiha first translation = 256 «علی بن ابراهیم بن هاشم…»")
+    # vol 9 (surahs 88-114): «n)» narration numbers + the book's closing chapters
+    late = one(db, """SELECT COUNT(*) FROM narration_translation t JOIN narration n ON n.id=t.narration_id
+                      JOIN tafsir_block b ON b.id=n.block_id WHERE b.surah_id BETWEEN 88 AND 114""")
+    check(late >= 200, f"surahs 88-114: ≥200 translated narrations ({late})")
+    j114 = sum(1 for r in tj["rows"] if r["surah"] == 114)
+    check(j114 <= 14, f"surah 114 does not swallow the closing chapters «فصل‌های پایانی کتاب» ({j114} JSON rows)")
     jt = {r["text"].strip() for r in tj["rows"]}
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")

@@ -44,6 +44,15 @@ NUM_LINE = re.compile(r"^\s*(\d+)\s*\.\s+(.*)$")
 # vol 9: the first narration under a verse heading is often written «1) …» (not «1. …»);
 # a page footnote is always «n) [n] - …», so «1)» followed by text (not «[») is narration 1.
 NUM1_PAREN = re.compile(r"^\s*1\s*\)\s+(?!\[)(\S.*)$")
+# vol 9, from about surah 88 on, EVERY narration is written «n) …» (sometimes «n( …»).
+# Footnotes stay «n) [n] - …» (FOOT_LINE, checked first), so «n)»/«n(» + text = narration n.
+# Applied only from surah 88 (al-Ghashiya) on: earlier volumes keep their checked output
+# (allowing it everywhere moved some already-verified rows, so it was not done).
+PAREN_FROM_SURAH = 88
+NUM_PAREN = re.compile(r"^\s*(\d+)\s*[)(]\s+(?!\[)(\S.*)$")
+# vol 9 ends with «فصل‌های پایانی کتاب» (closing chapters, not commentary on any surah):
+# before this fix those narrations were attached to surah 114.
+BOOK_END = re.compile(r"^فصل[\u200c\u00ad ]?های پایانی کتاب")
 FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
 FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
@@ -110,6 +119,9 @@ def persian_runs(lines, names_fa, log):
             # next surah title page; stop attaching continuations
             run, cur = None, None
             continue
+        if BOOK_END.match(ln):
+            surah, run, cur, body_started = None, None, None, False
+            continue
         if FADL_HEAD.match(ln):
             in_fadl, surah = True, None
             run, cur = None, None
@@ -118,6 +130,13 @@ def persian_runs(lines, names_fa, log):
             continue
         m = NUM_LINE.match(ln)
         m1 = None if m else NUM1_PAREN.match(ln)
+        if not m and not m1:
+            mp = NUM_PAREN.match(ln)
+            if mp and surah >= PAREN_FROM_SURAH and run is not None and int(mp.group(1)) == len(run) + 1:
+                # «n)» continues the current run only with the next number (no guessing)
+                cur = {"n": int(mp.group(1)), "parts": [mp.group(2)]}
+                run.append(cur)
+                continue
         if m1:
             run = []
             out[surah].append(run)
