@@ -197,6 +197,11 @@ def main(argv=None):
     j114 = sum(1 for r in tj["rows"] if r["surah"] == 114)
     check(j114 <= 14, f"surah 114 does not swallow the closing chapters «فصل‌های پایانی کتاب» ({j114} JSON rows)")
     jt = {r["text"].strip() for r in tj["rows"]}
+    # owner-approved manual pairings (tools/data/manual_pairs.json) are verbatim too
+    mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "manual_pairs.json")
+    if os.path.exists(mp):
+        with open(mp, encoding="utf-8") as f:
+            jt |= {m["text"] for m in json.load(f)["rows"]}
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=1") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
 
