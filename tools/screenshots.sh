@@ -3,7 +3,8 @@
 # خروجی (روز): 01-surah-list، 02-surah-virtues (نگه داشتن روی سوره در فهرست)، 03-reading (سرلوح)،
 #   04-narrations-sheet (کارت حدیث)، 05-reading-virtues (چیپ «فضیلت سوره» در سرلوح)
 # (شب): 06-reading-night، 07-narrations-sheet-night، 08-reading-scrolled-night، 09-surah-list-night،
-#   10-surah-virtues-night، 11-sources-tab-night
+#   10-surah-virtues-night، 11-sources-tab-night، 12-settings-night؛ (روز) 13-narration-translation، 14-bookmarks،
+#   15-reading-translation-on، 16-reading-translation-off
 set -euo pipefail
 PKG=ir.tafsirrivai.app
 OUT=${1:-shots}
@@ -121,3 +122,14 @@ adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb pull /sdcard/ui.xml 
 tap "نشانک"
 sleep 3
 shot 14-bookmarks
+# ترجمه‌ی فولادوند زیر آیه‌ها (پیش‌فرض روشن، در تصویر ۰۳ هم دیده می‌شود)؛ خاموش کردن با دکمه‌ی «ترجمه» در نوار بالا
+tap "فهرست"
+sleep 3
+tap "الفاتحة"
+sleep 5
+shot 15-reading-translation-on
+tap "ترجمه روشن"
+sleep 2
+shot 16-reading-translation-off
+tap "ترجمه خاموش"
+sleep 1
