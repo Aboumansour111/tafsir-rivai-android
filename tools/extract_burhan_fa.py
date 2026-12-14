@@ -136,6 +136,12 @@ def persian_runs(lines, names_fa, log, paren=()):
         if BOOK_END.match(ln):
             surah, run, cur, body_started = None, None, None, False
             continue
+        if FADL_HEAD.match(ln) and len(ln) < FADL_HEAD_MAX and surah is not None and "سوره" not in ln:
+            # a virtue heading of a verse inside the commentary (V2: «فضیلت آیة الکرسی», surah 2
+            # after 2:255-257), not a surah's virtue section («فضیلت و ثواب قرائت سوره …»): it used
+            # to end surah 2 and drop the rest of its narrations; now it only ends the narration
+            cur = None
+            continue
         if FADL_HEAD.match(ln) and len(ln) < FADL_HEAD_MAX:
             # a heading is a short line; V5 has a body line «فضیلت، همانند یکدیگریم …»
             # (surah 13) that used to end the surah and drop the rest of its narrations
