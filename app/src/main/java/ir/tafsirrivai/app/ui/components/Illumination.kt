@@ -351,7 +351,7 @@ fun GoldRule(modifier: Modifier = Modifier, height: Dp = 18.dp) {
 // ---------------------------------------------------------------- آیکون‌های نوار پایین
 
 /** آیکون‌های برداری نوار پایین (بدون کتابخانه‌ی آیکون). */
-enum class BarIcon { Index, Bookmark, Settings, Sources }
+enum class BarIcon { Index, Bookmark, Settings, Sources, Search }
 
 fun DrawScope.drawBarIcon(icon: BarIcon, color: Color) {
     val w = size.width
@@ -382,6 +382,11 @@ fun DrawScope.drawBarIcon(icon: BarIcon, color: Color) {
         BarIcon.Settings -> {
             drawPath(khatamPath(w / 2, h / 2, min(w, h) * 0.4f), color, style = st)
             drawCircle(color, radius = min(w, h) * 0.13f, center = Offset(w / 2, h / 2), style = st)
+        }
+        BarIcon.Search -> {
+            // ذره‌بین تخت
+            drawCircle(color, radius = min(w, h) * 0.26f, center = Offset(w * 0.44f, h * 0.44f), style = st)
+            drawLine(color, Offset(w * 0.63f, h * 0.63f), Offset(w * 0.84f, h * 0.84f), s * 1.2f, cap = StrokeCap.Round)
         }
         BarIcon.Sources -> {
             // کتاب باز

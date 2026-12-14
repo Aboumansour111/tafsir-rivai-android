@@ -60,6 +60,7 @@ val HomeTabs = listOf(
     "نشانک" to BarIcon.Bookmark,
     "تنظیمات" to BarIcon.Settings,
     "منابع" to BarIcon.Sources,
+    "جستجو" to BarIcon.Search,
 )
 
 /** فاصله‌ای که محتوای زیر نوار پایین شناور باید خالی بگذارد. */

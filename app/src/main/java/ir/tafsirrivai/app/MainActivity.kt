@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import ir.tafsirrivai.app.ui.components.paperBackground
 import ir.tafsirrivai.app.ui.screens.HomeBottomBar
 import ir.tafsirrivai.app.ui.screens.PlaceholderTab
+import ir.tafsirrivai.app.ui.screens.SearchScreen
 import ir.tafsirrivai.app.ui.screens.ReadingScreen
 import ir.tafsirrivai.app.ui.screens.SourcesScreen
 import ir.tafsirrivai.app.ui.screens.SettingsScreen
@@ -152,6 +153,8 @@ private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale:
                             BookmarksScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })
                         } else if (tab == 2) {
                             SettingsScreen(settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space)
+                        } else if (tab == 4) {
+                            SearchScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })
                         } else {
                             PlaceholderTab(tab, space)
                         }

@@ -356,4 +356,54 @@ object QuranDb {
         }
         return ids.mapNotNull { byId[it] }
     }
+
+    // ---------------------------------------------------------------- جستجو
+
+    private val harakat = Regex("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
+    private val normMap = mapOf(
+        'ٱ' to "ا", 'أ' to "ا", 'إ' to "ا", 'آ' to "ا", 'ٲ' to "ا", 'ٳ' to "ا",
+        'ى' to "ي", 'ی' to "ي", 'ئ' to "ي", 'ک' to "ك", 'ؤ' to "و", 'ة' to "ه", 'ۀ' to "ه",
+        'ء' to "", '\u200c' to " ",
+    )
+
+    /** همان normalize_search در tools/build_db.py (نمایه‌ی FTS)؛ فقط برای جستجو، هرگز برای نمایش. */
+    fun normalizeSearch(s: String): String {
+        val sb = StringBuilder()
+        for (ch in harakat.replace(s, "")) sb.append(normMap[ch] ?: ch)
+        return sb.toString().replace(Regex("\\s+"), " ").trim()
+    }
+
+    /** عبارت MATCH امن: هر واژه جدا (AND)، واژه‌ی آخر پیشوندی. null یعنی چیزی برای جستجو نیست. */
+    fun ftsQuery(raw: String): String? {
+        val words = normalizeSearch(raw).split(' ')
+            .map { w -> w.filter { it.isLetterOrDigit() } }
+            .filter { it.isNotEmpty() }
+        if (words.isEmpty() || words.last().length < 2 && words.size == 1) return null
+        return words.mapIndexed { i, w -> if (i == words.lastIndex) "$w*" else w }.joinToString(" ")
+    }
+
+    data class SearchHit(
+        val surahId: Int, val surahNameFa: String, val ayahNumber: Int,
+        val text: String, val isNarration: Boolean,
+    )
+
+    fun search(context: Context, raw: String, limit: Int = 60): List<SearchHit> {
+        val q = ftsQuery(raw) ?: return emptyList()
+        val db = get(context)
+        val out = ArrayList<SearchHit>()
+        db.rawQuery(
+            """SELECT s.id, s.name_fa, a.number, a.text FROM ayah_fts f
+               JOIN ayah a ON a.id = f.rowid JOIN surah s ON s.id = a.surah_id
+               WHERE ayah_fts MATCH ? ORDER BY a.id LIMIT ?""",
+            arrayOf(q, limit.toString()),
+        ).use { c -> while (c.moveToNext()) out += SearchHit(c.getInt(0), c.getString(1), c.getInt(2), c.getString(3), false) }
+        db.rawQuery(
+            """SELECT s.id, s.name_fa, b.ayah_from, n.text FROM narration_fts f
+               JOIN narration n ON n.id = f.rowid JOIN tafsir_block b ON b.id = n.block_id
+               JOIN surah s ON s.id = b.surah_id
+               WHERE narration_fts MATCH ? AND n.kind = 'narration' ORDER BY n.id LIMIT ?""",
+            arrayOf(q, limit.toString()),
+        ).use { c -> while (c.moveToNext()) out += SearchHit(c.getInt(0), c.getString(1), c.getInt(2), c.getString(3), true) }
+        return out
+    }
 }
