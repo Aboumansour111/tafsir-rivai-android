@@ -684,7 +684,9 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
     narration of that al-Burhan block with the same global number; when the
     global number is missing, a narration with the same local number is used;
     in a block with no numbers at all (surah 4 on), the num_local-th
-    narration of the block (the extractor numbers such blocks by position).
+    narration of the block (the extractor numbers such blocks by position);
+    a row with «pos» (block with only some numbers, extract_burhan_fa V2) goes to the
+    pos-th narration of the block, which must be an unnumbered one.
     Unmatched rows are counted and listed, never guessed.
 
     Content check (added after a misaligned positional run was found): the
@@ -750,6 +752,11 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
         nid = hit[0][0] if len(hit) == 1 else None
         if whole_block:
             nid = cands[0][0] if len(cands) == 1 else None
+        elif r.get("pos") and r["num_global"] is None:
+            # extract_burhan_fa V2 row for a block with only some numbers: «pos» = place among
+            # the block's narrations with a marker; only an unnumbered narration («- …») qualifies
+            k = r["pos"]
+            nid = cands[k - 1][0] if 1 <= k <= len(cands) and cands[k - 1][1:] == (None, None) else None
         elif nid is None and r["num_global"] is None:
             if cands and all(c[1] is None and c[2] is None for c in cands):
                 # block without any numbers (al-Burhan from surah 4 on in
