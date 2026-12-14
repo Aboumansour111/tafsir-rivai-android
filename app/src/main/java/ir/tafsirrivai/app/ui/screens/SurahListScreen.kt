@@ -1,5 +1,11 @@
 package ir.tafsirrivai.app.ui.screens
 
+import androidx.compose.ui.draw.drawBehind
+import ir.tafsirrivai.app.ui.components.FlatRule
+import ir.tafsirrivai.app.ui.components.drawGirihTiles
+import ir.tafsirrivai.app.ui.components.flatBackground
+import ir.tafsirrivai.app.ui.components.octagramPath
+import ir.tafsirrivai.app.ui.components.tileTone
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -108,7 +114,7 @@ fun SurahListScreen(
     val resume = lastRead?.let { lr -> surahs.firstOrNull { it.id == lr.surahId }?.let { it to lr.ayahNumber } }
         ?: surahs.firstOrNull()?.let { it to 0 }
 
-    Box(Modifier.fillMaxSize().paperBackground()) {
+    Box(Modifier.fillMaxSize().flatBackground()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
@@ -139,7 +145,7 @@ fun SurahListScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Canvas(Modifier.size(16.dp)) {
-                        drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, c.vermilion, petals = 8)
+                        drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.76f), c.vermilion)
                     }
                     Text("فهرست سوره‌ها", style = TafsirTheme.type.barTitle.copy(fontSize = 18.sp), color = c.ink)
                     Box(Modifier.weight(1f))
@@ -154,7 +160,7 @@ fun SurahListScreen(
                     onLongClick = { onVirtues(s) },
                 )
             }
-            item(key = "colophon") { GoldRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp)) }
+            item(key = "colophon") { FlatRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp)) }
         }
         // محافظ نوار وضعیت (روی سرلوح لاجوردی دیده نمی‌شود؛ پس از اسکرول محتوا زیر ساعت نرود).
         Box(
@@ -173,7 +179,7 @@ fun SurahListScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(Brush.horizontalGradient(listOf(c.lapisDeep, c.lapis, c.lapisDeep)))
+                    .background(c.lapisDeep)
                     .padding(top = insets.calculateTopPadding())
                     .height(52.dp)
                     .padding(horizontal = 22.dp),
@@ -181,7 +187,7 @@ fun SurahListScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Canvas(Modifier.size(16.dp)) {
-                    drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 8)
+                    drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.76f), c.tileTurquoise)
                 }
                 Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.goldBright)
                 Box(Modifier.weight(1f))
@@ -192,98 +198,43 @@ fun SurahListScreen(
 }
 
 /**
- * سرلوح بزرگ صفحه‌ی اول: گرادیان عمیق لاجوردی→فیروزه‌ای، شبکه‌ی گره طلایی که آرام حرکت می‌کند و
- * با اسکرول کندتر جابه‌جا می‌شود (پارالاکس)، کتیبه‌ی عنوان با دو شمسه و دو اسلیمی، و آمار.
- * حالت‌های انیمیشن فقط در مرحله‌ی رسم خوانده می‌شوند (بدون recomposition هر فریم).
+ * سرلوح صفحه‌ی اول (نئوپرشین تخت): نوار کاشی‌های گره‌ی تخت (فیروزه‌ای/لاجوردی/شنگرفی/کرم) که
+ * ستاره‌هایش آرام می‌چرخند، و بلوک لاجوردی با عنوان و آمار. حالت انیمیشن فقط در مرحله‌ی رسم خوانده می‌شود.
  */
 @Composable
 private fun Hero(surahCount: Int, ayahCount: Int, narrationCount: Int, topInset: Dp, listState: LazyListState) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
-    val inf = rememberInfiniteTransition(label = "gereh")
-    val phase by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(26_000, easing = LinearEasing)), label = "phase")
-    val shape = RoundedCornerShape(bottomStart = 34.dp, bottomEnd = 34.dp)
+    val inf = rememberInfiniteTransition(label = "girih")
+    val phase by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(24_000, easing = LinearEasing)), label = "phase")
+    val shape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
+    val band = 128.dp
     Box(
         Modifier
             .fillMaxWidth()
-            .height(topInset + 330.dp)
+            .height(topInset + band + 238.dp)
             .clip(shape)
-            .drawWithCache {
-                val cell = 34.dp.toPx()
-                val lattice = gerehLatticePath(size, cell)
-                val bg = Brush.linearGradient(
-                    listOf(c.lapisDeep, c.lapis, c.turquoise),
-                    start = Offset(size.width, 0f),
-                    end = Offset(0f, size.height),
-                )
-                val glowC = Offset(size.width / 2, size.height * 0.48f)
-                val glow = Brush.radialGradient(listOf(c.goldBright.copy(alpha = 0.16f), Color.Transparent), center = glowC, radius = size.width * 0.62f)
-                val hair = 1.dp.toPx()
-                onDrawBehind {
-                    drawRect(bg)
-                    val parallax = if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset * 0.45f else 0f
-                    translate(0f, parallax) {
-                        drawGerehLattice(lattice, cell, phase, c.goldBright.copy(alpha = 0.15f), hair)
-                    }
-                    drawRect(glow)
-                    // نوار طلایی مویی بالای لبه‌ی گرد پایین
-                    drawLine(
-                        Brush.horizontalGradient(listOf(Color.Transparent, c.goldBright.copy(alpha = 0.7f), Color.Transparent)),
-                        Offset(0f, size.height - 18.dp.toPx()), Offset(size.width, size.height - 18.dp.toPx()), hair,
-                    )
-                }
+            .drawBehind {
+                val top = topInset.toPx()
+                val b = band.toPx()
+                drawRect(c.tileLapis)
+                drawRect(c.lapisDeep, size = androidx.compose.ui.geometry.Size(size.width, top))
+                drawGirihTiles(c, cell = b / 2f, phase = phase, area = Rect(0f, top, size.width, top + b))
             },
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(top = topInset + 22.dp, start = 18.dp, end = 18.dp),
+            Modifier.fillMaxWidth().padding(top = topInset + band + 12.dp, start = 18.dp, end = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Text("تفسیر روایی", style = t.display.copy(fontSize = 38.sp, lineHeight = 56.sp), color = c.onLapis, textAlign = TextAlign.Center)
             Text(
-                "قرآن کریم با روایات اهل‌بیت علیهم‌السلام",
-                style = t.surahMeta,
-                color = c.onLapis,
-                textAlign = TextAlign.Center,
-            )
-            Box(
-                Modifier
-                    .padding(top = 14.dp)
-                    .fillMaxWidth()
-                    .height(118.dp)
-                    .drawWithCache {
-                        val hair = 1.dp.toPx()
-                        val cw = size.width * 0.74f
-                        val ch = size.height * 0.86f
-                        val r = Rect(size.width / 2 - cw / 2, size.height / 2 - ch / 2, size.width / 2 + cw / 2, size.height / 2 + ch / 2)
-                        val outer = cartouchePath(r)
-                        val inner = cartouchePath(Rect(r.left + hair * 7, r.top + hair * 5, r.right - hair * 7, r.bottom - hair * 5))
-                        val sr = ch * 0.2f
-                        val ew = r.left - sr * 1.2f
-                        onDrawBehind {
-                            drawPath(outer, c.lapisDeep.copy(alpha = 0.55f))
-                            drawPath(outer, c.goldBright, style = Stroke(hair * 2.2f))
-                            drawPath(inner, c.vermilion.copy(alpha = 0.85f), style = Stroke(hair))
-                            drawShamseh(Offset(r.left, r.center.y), sr, c, null, petals = 12)
-                            drawShamseh(Offset(r.right, r.center.y), sr, c, null, petals = 12)
-                            if (ew > hair * 18) {
-                                val box = Rect(0f, size.height * 0.12f, ew, size.height * 0.88f)
-                                drawEslimi(box, mirror = false, c = c, onDark = true)
-                                drawEslimi(Rect(size.width - ew, box.top, size.width, box.bottom), mirror = true, c = c, onDark = true)
-                            }
-                        }
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("تفسیر روایی", style = t.display.copy(fontSize = 44.sp, lineHeight = 66.sp), color = c.goldBright, textAlign = TextAlign.Center)
-            }
-            Text(
-                "از تفسیر البرهان و تفسیر قمی",
+                "قرآن کریم با روایات اهل‌بیت علیهم‌السلام · البرهان و قمی",
                 style = t.sectionLabel,
-                color = c.onLapis.copy(alpha = 0.9f),
+                color = c.onLapis.copy(alpha = 0.92f),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 10.dp),
             )
             Row(
-                Modifier.fillMaxWidth().padding(top = 16.dp),
+                Modifier.fillMaxWidth().padding(top = 14.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
             ) {
                 StatChip(surahCount.toFaGrouped(), "سوره")
@@ -302,12 +253,11 @@ private fun StatChip(value: String, label: String) {
         Modifier
             .width(92.dp)
             .clip(shape)
-            .background(c.lapisDeep.copy(alpha = 0.42f))
-            .border(Hairline, c.goldBright.copy(alpha = 0.55f), shape)
+            .background(c.tileLapisDeep)
             .padding(vertical = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(value, style = TafsirTheme.type.statNumber, color = c.goldBright, maxLines = 1)
+        Text(value, style = TafsirTheme.type.statNumber, color = c.onLapis, maxLines = 1)
         Text(label, style = TafsirTheme.type.sectionLabel, color = c.onLapis, maxLines = 1)
     }
 }
@@ -317,27 +267,23 @@ private fun StatChip(value: String, label: String) {
 private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
     val shape = RoundedCornerShape(24.dp)
-    val start = if (c.isDark) Color(0xFF8E2A19) else Color(0xFFA8321E)
-    val cream = Color(0xFFFFF6E4)
+    val cream = c.onTile
     Row(
         modifier
             .padding(horizontal = 18.dp)
             .fillMaxWidth()
-            .shadow(12.dp, shape, ambientColor = c.shadow, spotColor = c.shadow)
+            .shadow(if (c.isDark) 0.dp else 6.dp, shape, ambientColor = c.shadow.copy(alpha = 0.35f), spotColor = c.shadow.copy(alpha = 0.35f))
             .clip(shape)
-            .drawWithCache {
-                val cell = 26.dp.toPx()
-                val lattice = gerehLatticePath(size, cell)
-                val bg = Brush.linearGradient(listOf(start, c.bronze), start = Offset(size.width, 0f), end = Offset(0f, size.height))
-                onDrawBehind {
-                    drawRect(bg)
-                    drawGerehLattice(lattice, cell, 0f, c.goldBright.copy(alpha = 0.12f), 1.dp.toPx())
-                }
+            .background(c.tileVermilionDeep)
+            .drawBehind {
+                // دو ستاره‌ی تخت بزرگ و نیمه‌پیدا در گوشه (نقش کاشی)
+                val r = size.height * 0.62f
+                drawPath(octagramPath(size.width * 0.02f, size.height * 0.1f, r, 0.74f), c.tileVermilion.copy(alpha = 0.45f))
+                drawCircle(c.tileCream.copy(alpha = 0.35f), radius = r * 0.2f, center = Offset(size.width * 0.02f, size.height * 0.1f))
             }
-            .border(Hairline, c.goldBright.copy(alpha = 0.6f), shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = c.goldBright),
+                indication = ripple(color = c.onTile),
                 role = Role.Button,
                 onClick = onClick,
             )
@@ -358,7 +304,7 @@ private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Uni
                 maxLines = 1,
             )
         }
-        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 22.sp), color = c.goldBright, maxLines = 1)
+        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 22.sp), color = cream, maxLines = 1)
         Box(
             Modifier.size(40.dp).clip(RoundedCornerShape(50)).background(cream.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center,
@@ -387,10 +333,9 @@ private fun SurahCard(s: QuranDb.SurahInfo, barFraction: Float, onClick: () -> U
         Modifier
             .padding(horizontal = 14.dp, vertical = 5.dp)
             .fillMaxWidth()
-            .shadow(if (c.isDark) 0.dp else 1.5.dp, shape, ambientColor = c.shadow.copy(alpha = 0.3f), spotColor = c.shadow.copy(alpha = 0.3f))
             .clip(shape)
             .background(c.paperRaised)
-            .border(Hairline, c.gold.copy(alpha = if (c.isDark) 0.22f else 0.26f), shape)
+            .border(Hairline, c.rule, shape)
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(color = c.vermilion),
@@ -446,7 +391,7 @@ private fun NarrationBar(count: Int, fraction: Float) {
             if (w > 0f) {
                 val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
                 drawLine(
-                    Brush.horizontalGradient(listOf(c.gold, c.vermilion), startX = x0, endX = x1),
+                    c.tileTone(1 + (fraction * 2.99f).toInt()).bg,
                     Offset(x0, y), Offset(x1, y), strokeWidth = size.height, cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
             }

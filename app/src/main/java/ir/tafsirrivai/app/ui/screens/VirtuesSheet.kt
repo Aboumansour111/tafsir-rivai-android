@@ -1,5 +1,10 @@
 package ir.tafsirrivai.app.ui.screens
 
+import androidx.compose.ui.draw.drawBehind
+import ir.tafsirrivai.app.ui.components.FlatRule
+import ir.tafsirrivai.app.ui.components.FlatHandle
+import ir.tafsirrivai.app.ui.components.drawFlatStar
+import ir.tafsirrivai.app.ui.components.drawGirihTiles
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -82,7 +87,7 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
         contentColor = c.ink,
         tonalElevation = 0.dp,
         scrimColor = Color.Black.copy(alpha = 0.32f),
-        dragHandle = { GoldHandle() },
+        dragHandle = { Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) { FlatHandle() } },
     ) {
         val sources = data
         val current = sources?.firstOrNull { it.sourceId == picked } ?: sources?.firstOrNull()
@@ -94,23 +99,22 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                         Modifier
                             .padding(top = 8.dp)
                             .fillMaxWidth()
-                            .height(112.dp)
-                            .drawWithCache {
-                                val cell = 18.dp.toPx()
-                                val lattice = gerehLatticePath(size, cell)
-                                val crest = 18.dp.toPx()
-                                onDrawBehind {
-                                    drawSarlowh(c, crest, cartoucheWidthFraction = 0.56f, cartoucheHeightFraction = 0.6f, lattice = lattice, latticeCell = cell)
-                                }
+                            .height(104.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .drawBehind {
+                                // سرلوح تخت آرام: نوار باریک کاشی + بلوک لاجوردی
+                                val b = 36.dp.toPx()
+                                drawRect(c.tileLapis)
+                                drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
                             },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             surah.nameAr,
                             style = t.surahTitle.copy(fontSize = 26.sp, lineHeight = 38.sp),
-                            color = c.cartoucheInk,
+                            color = c.onLapis,
                             maxLines = 1,
-                            modifier = Modifier.padding(top = 18.dp),
+                            modifier = Modifier.padding(top = 36.dp),
                         )
                     }
                     Text(
@@ -149,7 +153,7 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                         color = c.vermilion,
                         textAlign = TextAlign.Center,
                     )
-                    GoldRule(Modifier.padding(top = 4.dp))
+                    FlatRule(Modifier.padding(top = 4.dp))
                 }
             }
             itemsIndexed(current.items, key = { _, v -> "v-${v.id}" }) { i, v ->
@@ -163,7 +167,7 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                     modifier = Modifier.padding(top = 14.dp),
                 )
             }
-            item(key = "end") { GoldRule(Modifier.padding(top = 24.dp)) }
+            item(key = "end") { FlatRule(Modifier.padding(top = 24.dp)) }
         }
     }
 }
@@ -177,7 +181,7 @@ private fun EmptyVirtues() {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Canvas(Modifier.size(40.dp)) {
-            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 12)
+            drawFlatStar(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null)
         }
         Text(
             "برای این سوره در منابع موجود (البرهان و تفسیر قمی) روایتی دربارهٔ فضیلت قرائت ثبت نشده است.",
@@ -233,7 +237,7 @@ internal fun GoldHandle() {
             val y = size.height / 2
             drawLine(c.gold.copy(alpha = 0.8f), Offset(0f, y), Offset(size.width * 0.38f, y), 2.dp.toPx())
             drawLine(c.gold.copy(alpha = 0.8f), Offset(size.width * 0.62f, y), Offset(size.width, y), 2.dp.toPx())
-            drawShamseh(Offset(size.width / 2, y), size.height / 2, c, null, petals = 8)
+            drawFlatStar(Offset(size.width / 2, y), size.height / 2, c, null)
         }
     }
 }

@@ -1,5 +1,9 @@
 package ir.tafsirrivai.app.ui.screens
 
+import androidx.compose.ui.draw.drawBehind
+import ir.tafsirrivai.app.ui.components.FlatRule
+import ir.tafsirrivai.app.ui.components.drawGirihTiles
+import ir.tafsirrivai.app.ui.components.flatBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -76,18 +80,18 @@ fun HomeBottomBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = M
             .padding(start = 16.dp, end = 16.dp, bottom = nav + 12.dp)
             .fillMaxWidth()
             .height(66.dp)
-            .shadow(14.dp, shape, ambientColor = c.shadow, spotColor = c.shadow)
+            .shadow(if (c.isDark) 0.dp else 10.dp, shape, ambientColor = c.shadow.copy(alpha = 0.4f), spotColor = c.shadow.copy(alpha = 0.4f))
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(c.lapisDeep, c.lapis, c.lapisDeep)))
-            .border(Hairline, c.gold.copy(alpha = 0.6f), shape)
+            .background(c.paperRaised)
+            .border(Hairline, c.rule, shape)
             .selectableGroup()
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         HomeTabs.forEachIndexed { i, (label, icon) ->
             val sel = i == selected
-            val tint by animateColorAsState(if (sel) c.goldBright else c.onLapis.copy(alpha = 0.78f), tween(220), label = "tab")
-            val pill by animateColorAsState(if (sel) c.goldBright.copy(alpha = 0.18f) else Color.Transparent, tween(220), label = "pill")
+            val tint by animateColorAsState(if (sel) (if (c.isDark) c.goldText else c.tileLapis) else c.inkSoft, tween(220), label = "tab")
+            val pill by animateColorAsState(if (sel) (if (c.isDark) c.goldText else c.tileLapis).copy(alpha = 0.16f) else Color.Transparent, tween(220), label = "pill")
             Column(
                 Modifier
                     .weight(1f)
@@ -97,7 +101,7 @@ fun HomeBottomBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = M
                         selected = sel,
                         role = Role.Tab,
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(color = c.goldBright),
+                        indication = ripple(color = c.tileLapis),
                         onClick = { onSelect(i) },
                     ),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -133,7 +137,7 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
     Column(
         Modifier
             .fillMaxSize()
-            .paperBackground()
+            .flatBackground()
             .padding(top = insets.calculateTopPadding() + 24.dp, start = 20.dp, end = 20.dp, bottom = bottomPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -141,15 +145,15 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
             Modifier
                 .fillMaxWidth()
                 .height(120.dp)
-                .drawWithCache {
-                    val cell = 20.dp.toPx()
-                    val lattice = gerehLatticePath(size, cell)
-                    val crest = 20.dp.toPx()
-                    onDrawBehind { drawSarlowh(c, crest, cartoucheWidthFraction = 0.5f, lattice = lattice, latticeCell = cell) }
+                .clip(RoundedCornerShape(24.dp))
+                .drawBehind {
+                    val b = 44.dp.toPx()
+                    drawRect(c.tileLapis)
+                    drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = c.cartoucheInk, modifier = Modifier.padding(top = 20.dp))
+            Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = c.onLapis, modifier = Modifier.padding(top = 44.dp))
         }
         Text(
             note,
@@ -158,6 +162,6 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 22.dp, start = 8.dp, end = 8.dp),
         )
-        GoldRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp))
+        FlatRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp))
     }
 }

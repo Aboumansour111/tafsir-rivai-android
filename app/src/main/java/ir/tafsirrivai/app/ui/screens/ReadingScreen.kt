@@ -1,5 +1,7 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.flatBackground
+import ir.tafsirrivai.app.ui.components.FlatRule
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -136,7 +138,7 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
         }
     }
 
-    Box(Modifier.fillMaxSize().paperBackground()) {
+    Box(Modifier.fillMaxSize().flatBackground()) {
         // متن فقط داخل جدول (کادر صفحه) اسکرول می‌شود تا روی خطوط کادر نیفتد (اصلاح پس از اسکرین‌شات).
         LazyColumn(
             state = listState,
@@ -186,20 +188,10 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                         onLongPress = { sheetAyahId = a.id },
                     )
                 }
-                item(key = "end") { GoldRule(Modifier.padding(top = 24.dp)) }
+                item(key = "end") { FlatRule(Modifier.padding(top = 24.dp)) }
             }
         }
-        // جدول (کادر ظریف صفحه) زیر نوار بالا؛ لمس را نمی‌گیرد.
-        PageBorder(
-            Modifier
-                .fillMaxSize()
-                .padding(
-                    top = insets.calculateTopPadding() + barHeight + 6.dp,
-                    bottom = insets.calculateBottomPadding() + 6.dp,
-                    start = insets.calculateStartPadding(ld) + 6.dp,
-                    end = insets.calculateEndPadding(ld) + 6.dp,
-                ),
-        )
+        // (نئوپرشین تخت: کادر تذهیبی PageBorder حذف از صفحه؛ خود تابع در Illumination.kt مانده است.)
         ReadingTopBar(
             surah = surah,
             current = currentNumber,
@@ -304,7 +296,7 @@ private fun ReadingTopBar(
         animationSpec = tween(260),
         label = "progress",
     )
-    Column(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(c.lapisDeep, c.lapis, c.lapisDeep)))) {
+    Column(Modifier.fillMaxWidth().background(c.lapis)) {
         Row(
             Modifier.fillMaxWidth().padding(top = topInset).height(height).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -348,11 +340,11 @@ private fun ReadingTopBar(
         }
         Canvas(Modifier.fillMaxWidth().height(3.dp)) {
             val y = size.height - Hairline.toPx() / 2
-            drawLine(c.gold.copy(alpha = 0.45f), Offset(0f, y), Offset(size.width, y), Hairline.toPx())
+            drawLine(c.lapisDeep, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), size.height)
             val w = size.width * progress.coerceIn(0f, 1f)
             val rtl = layoutDirection == LayoutDirection.Rtl
             val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
-            drawLine(c.goldBright, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
+            drawLine(c.tileTurquoise, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
         }
     }
 }

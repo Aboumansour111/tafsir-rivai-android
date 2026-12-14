@@ -1,5 +1,8 @@
 package ir.tafsirrivai.app.ui.screens
 
+import ir.tafsirrivai.app.ui.components.FlatRule
+import ir.tafsirrivai.app.ui.components.FlatHandle
+import ir.tafsirrivai.app.ui.components.drawFlatStar
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -92,7 +95,7 @@ fun NarrationSheet(
         contentColor = c.ink,
         tonalElevation = 0.dp,
         scrimColor = Color.Black.copy(alpha = 0.32f),
-        dragHandle = { GoldHandle() },
+        dragHandle = { Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) { FlatHandle() } },
     ) {
         val sources = data
         val current = sources?.let { list ->
@@ -185,7 +188,7 @@ fun NarrationSheet(
                     }
                 }
             }
-            item(key = "end") { GoldRule(Modifier.padding(top = 24.dp)) }
+            item(key = "end") { FlatRule(Modifier.padding(top = 24.dp)) }
         }
     }
 }
@@ -289,7 +292,7 @@ private fun RangeNote(from: Int, to: Int, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Canvas(Modifier.size(14.dp)) {
-            drawShamseh(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null, petals = 8)
+            drawFlatStar(Offset(size.width / 2, size.height / 2), size.minDimension / 2, c, null)
         }
         Text(
             "این روایات درباره آیات ${from.toFaDigits()} تا ${to.toFaDigits()} است",
