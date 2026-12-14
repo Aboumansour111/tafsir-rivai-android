@@ -49,10 +49,14 @@ NUM1_PAREN = re.compile(r"^\s*1\s*\)\s+(?!\[)(\S.*)$")
 # Applied only from surah 88 (al-Ghashiya) on: earlier volumes keep their checked output
 # (allowing it everywhere moved some already-verified rows, so it was not done).
 PAREN_FROM_SURAH = 88
-NUM_PAREN = re.compile(r"^\s*(\d+)\s*[)(]\s+(?!\[)(\S.*)$")
+# Surah 98 also has one «11- …» (dash) in the middle of a «n)» run: same rule.
+NUM_PAREN = re.compile(r"^\s*(\d+)\s*[)(\-\u2013]\s+(?!\[)(\S.*)$")
 # vol 9 ends with «فصل‌های پایانی کتاب» (closing chapters, not commentary on any surah):
 # before this fix those narrations were attached to surah 114.
 BOOK_END = re.compile(r"^فصل[\u200c\u00ad ]?های پایانی کتاب")
+# vol 9 sub-chapter titles inside a surah (113: «فصلی درباره حسد و معنای آن»,
+# 114: «فصلی در این که معوّذتان از قرآن هستند»): they were glued to the narration before.
+SUB_CHAPTER = re.compile(r"^فصلی\s+(?:در|درباره)\s")
 FOOT_LINE = re.compile(r"^\s*\d+\s*\)\s*\[\s*\d+\s*\]")
 FOOT_REF = re.compile(r"\(\s*\d+\s*\)")
 TAFSIR_HEAD = re.compile(r"^تفسیر\s+سوره(?:\s+های)?\s+(.+?)\s*$")
@@ -150,6 +154,9 @@ def persian_runs(lines, names_fa, log):
                 out[surah].append(run)
             cur = {"n": n, "parts": [m.group(2)]}
             run.append(cur)
+            continue
+        if surah >= PAREN_FROM_SURAH and SUB_CHAPTER.match(ln):
+            cur = None  # vol 9 sub-chapter title («فصلی درباره حسد …»): not part of a narration
             continue
         nxt = next((x for x in lines[i + 1:i + 6] if not FOOT_LINE.match(x)), None)
         if is_verse_heading(ln, nxt):
@@ -256,7 +263,7 @@ def align(ar_runs, fa_runs, surah, log):
     sig = lambda runs: [len(r) for r in runs]
     sa, sf = sig(ar_runs), sig(fa_runs)
     sm = difflib.SequenceMatcher(a=sa, b=sf, autojunk=False)
-    out, matched = [], set()
+    out, matched, accepted = [], set(), []
     for blk in sm.get_matching_blocks():
         for k in range(blk.size):
             ra, rf = ar_runs[blk.a + k], fa_runs[blk.b + k]
@@ -272,16 +279,118 @@ def align(ar_runs, fa_runs, surah, log):
                 log.append(f"{surah}: run ar#{blk.a + k}/fa#{blk.b + k} rejected ({why})")
                 continue
             matched.add(blk.a + k)
+            accepted.append((blk.a + k, blk.b + k))
             for j, (x, y) in enumerate(zip(ra, rf)):
                 # global number as stored by build_db (marker read as written)
                 g = x["num_global"]
                 out.append({"surah": surah, "block_index": x["block_index"],
                             "num_global": g, "num_local": j + 1, "text": y["text"]})
+    if surah >= CONTENT_FROM_SURAH:
+        out += content_align(ar_runs, fa_runs, surah, accepted, matched, log)
     for i, r in enumerate(ar_runs):
         if i not in matched:
             log.append(f"{surah}: arabic run #{i} ({len(r)} narr., global "
                        f"{r[0]['num_global']}…{r[-1]['num_global']}) has no reliable translation")
     return out
+
+
+# --- vol 9 (surah 88 on): narration-level alignment by content -------------
+# In the last surahs the run lengths of the two sides often differ although the
+# narrations are the same: ThaqalaynTafsirData lacks some narrations of the book
+# (e.g. surah 97 stops after 15 of 32, surah 110 lacks Ibn Shahrashub and Umm
+# Salama), the translation restarts its numbering under sub-chapters
+# («فصلی در …») while the Arabic block does not, or the Arabic block has more.
+# For an Arabic run that no whole run matched, the narrations of the unmatched
+# Persian runs between the same accepted neighbours are aligned one by one:
+#   1. anchors = pairs that are each other's strict best by shared content
+#      words (build_db._content_tokens: names, quoted Arabic, terms) with
+#      overlap >= ANCHOR_MIN, a margin >= ANCHOR_MARGIN over the second best on
+#      both sides, >= ANCHOR_WORDS shared words; kept only in increasing order;
+#   2. between two consecutive anchors (or the start of the gap) narrations
+#      are paired by position only when both sides have the same count;
+#   3. every pair (anchors included) must also pass names_agree() and a
+#      length ratio (Persian/Arabic characters) within RATIO_BAND, which
+#      rejects a Persian item that swallowed further narrations; when the
+#      Arabic ends with «:» its body is missing in ThaqalaynTafsirData, so a
+#      longer translation is allowed (up to RATIO_TRUNCATED_MAX).
+# Applied only from surah 88, so surahs 1-87 keep their checked output byte
+# for byte. build_db's content check still runs on every row afterwards.
+CONTENT_FROM_SURAH = 88
+ANCHOR_MIN, ANCHOR_MARGIN, ANCHOR_WORDS = 0.25, 0.08, 4
+RATIO_BAND = (0.7, 2.5)
+RATIO_TRUNCATED_MAX = 15.0
+
+
+def content_align(ar_runs, fa_runs, surah, accepted, matched, log):
+    acc = sorted(accepted)
+    bounds = [(-1, -1)] + acc + [(len(ar_runs), len(fa_runs))]
+    out = []
+    for (a0, f0), (a1, f1) in zip(bounds, bounds[1:]):
+        ai = [i for i in range(a0 + 1, a1) if i not in matched]
+        if not ai or f1 - f0 <= 1:
+            continue
+        A = [x for i in ai for x in ar_runs[i]]
+        F = [y for j in range(f0 + 1, f1) for y in fa_runs[j]]
+        pairs = _content_pairs(A, F)
+        for i, j, how in pairs:
+            x, y = A[i], F[j]
+            out.append({"surah": surah, "block_index": x["block_index"],
+                        "num_global": x["num_global"], "num_local": x["n"], "text": y["text"]})
+            log.append(f"{surah}: content-aligned ar block {x['block_index']} narr. {x['n']}"
+                       f" ↔ fa item {j + 1} of gap ({how})")
+        done = {i for i, _, _ in pairs}
+        for i in ai:
+            if all(k in done for k in range(len(A)) if A[k] in ar_runs[i]):
+                matched.add(i)
+            else:
+                miss = [A[k]["n"] for k in range(len(A)) if A[k] in ar_runs[i] and k not in done]
+                log.append(f"{surah}: arabic run #{i}: narr. {miss} have no reliable translation")
+                matched.add(i)
+    return out
+
+
+def _ratio_ok(x, y):
+    r = len(y["text"]) / max(1, len(x["text"]))
+    hi = RATIO_BAND[1]
+    if x["text"].rstrip().endswith(":"):
+        hi = RATIO_TRUNCATED_MAX  # Arabic body missing in the source data («… قال:»)
+    return RATIO_BAND[0] <= r <= hi
+
+
+def _pair_ok(x, y):
+    return names_agree(x["text"], y["text"]) and _ratio_ok(x, y)
+
+
+def _content_pairs(A, F):
+    ta = [build_db._content_tokens(x["text"]) for x in A]
+    tf = [build_db._content_tokens(y["text"]) for y in F]
+    S = [[build_db._overlap(tf[j], ta[i]) for j in range(len(F))] for i in range(len(A))]
+
+    def second(vals, k):
+        return max([v for n, v in enumerate(vals) if n != k], default=0.0)
+
+    cand = []
+    for i in range(len(A)):
+        j = max(range(len(F)), key=lambda j: S[i][j])
+        col = [S[k][j] for k in range(len(A))]
+        s = S[i][j]
+        if (s >= ANCHOR_MIN and s - second(S[i], j) >= ANCHOR_MARGIN and s - second(col, i) >= ANCHOR_MARGIN
+                and len(ta[i] & tf[j]) >= ANCHOR_WORDS and _pair_ok(A[i], F[j])):
+            cand.append((i, j))
+    # longest chain increasing on both sides
+    best = []
+    for k, (i, j) in enumerate(cand):
+        prev = max((best[m] for m in range(k) if cand[m][1] < j), key=len, default=[])
+        best.append(prev + [(i, j)])
+    anchors = max(best, key=len, default=[])
+    pairs = []
+    for (i0, j0), (i1, j1) in zip([(-1, -1)] + anchors, anchors + [(len(A), len(F))]):
+        if i1 - i0 == j1 - j0:
+            for d in range(1, i1 - i0):
+                pairs.append((i0 + d, j0 + d, "position between anchors"))
+        if (i1, j1) != (len(A), len(F)):
+            pairs.append((i1, j1, "anchor"))
+    return [(i, j, how) for i, j, how in pairs if _pair_ok(A[i], F[j])]
 
 
 def main(argv=None):
