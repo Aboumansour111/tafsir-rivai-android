@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # اسکرین‌شات واقعی از اپ روی شبیه‌ساز (فقط برای workflow «screenshots»). نیاز: adb، APK نصب‌شده.
-# خروجی: shots/01-surah-list.png، 02-reading.png، 03-narrations-sheet.png، 04-reading-night.png،
-#        05-narrations-sheet-night.png، 06-reading-scrolled-night.png، 07-surah-list-night.png
+# خروجی (روز): 01-surah-list، 02-surah-virtues (نگه داشتن روی سوره در فهرست)، 03-reading (سرلوح)،
+#   04-narrations-sheet (کارت حدیث)، 05-reading-virtues (چیپ «فضیلت سوره» در سرلوح)
+# (شب): 06-reading-night، 07-narrations-sheet-night، 08-reading-scrolled-night، 09-surah-list-night،
+#   10-surah-virtues-night، 11-sources-tab-night
 set -euo pipefail
 PKG=ir.tafsirrivai.app
 OUT=${1:-shots}
@@ -25,35 +27,50 @@ else:
 PY
 }
 adb shell settings put system screen_off_timeout 600000 || true
+hold() { read X Y < <(center_of "$1"); adb shell input swipe $X $Y $X $Y 1300; }   # نگه داشتن انگشت
+tap()  { read X Y < <(center_of "$1"); adb shell input tap $X $Y; }
 adb shell cmd uimode night no
 adb shell am start -W -n $PKG/.MainActivity
 sleep 12                       # کپی اولیه‌ی دیتابیس
 shot 01-surah-list
-read X Y < <(center_of "البقرة")
-adb shell input tap $X $Y
+hold "البقرة"                  # فضیلت سوره از فهرست
 sleep 4
-shot 02-reading
+shot 02-surah-virtues
+adb shell input keyevent KEYCODE_BACK
+sleep 3
+tap "البقرة"
+sleep 5
+shot 03-reading
 # آیه‌ی ۲ بقره: «ذلك الكتاب لا ريب فيه…»
-read X Y < <(center_of "ذَٰلِكَ ٱلْكِتَٰبُ")
-adb shell input swipe $X $Y $X $Y 1200   # نگه داشتن انگشت
+hold "ذَٰلِكَ ٱلْكِتَٰبُ"
 sleep 4
-shot 03-narrations-sheet
+shot 04-narrations-sheet
 adb shell input keyevent KEYCODE_BACK    # بستن برگه
+sleep 3
+tap "فضیلت سوره"                # چیپ زیر سرلوح
+sleep 4
+shot 05-reading-virtues
+adb shell input keyevent KEYCODE_BACK
 sleep 3
 adb shell cmd uimode night yes
 sleep 6
-shot 04-reading-night
-read X Y < <(center_of "ذَٰلِكَ ٱلْكِتَٰبُ")
-adb shell input swipe $X $Y $X $Y 1200
+shot 06-reading-night
+hold "ذَٰلِكَ ٱلْكِتَٰبُ"
 sleep 4
-shot 05-narrations-sheet-night
+shot 07-narrations-sheet-night
 adb shell input keyevent KEYCODE_BACK
 sleep 2
 adb shell input swipe 540 1800 540 700 700  # اسکرول تا نوار بالا و پیشرفت دیده شود
 sleep 3
-shot 06-reading-scrolled-night
-adb shell input keyevent KEYCODE_BACK    # بازگشت به فهرست
+shot 08-reading-scrolled-night
+adb shell input keyevent KEYCODE_BACK    # بازگشت به فهرست (کارت «ادامهٔ خواندن» حالا بقره را نشان می‌دهد)
+sleep 4
+shot 09-surah-list-night
+hold "آل عمران"
+sleep 4
+shot 10-surah-virtues-night
+adb shell input keyevent KEYCODE_BACK
 sleep 3
-adb shell input swipe 540 1800 540 900 700
+tap "منابع"
 sleep 3
-shot 07-surah-list-night
+shot 11-sources-tab-night
