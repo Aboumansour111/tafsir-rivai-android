@@ -3564,6 +3564,69 @@
    "persian_sha256_16": "47db5b30481f3f0e",
    "evidence": "qummi_round2 (docs/review/qummi_round2/): verbatim span of the Ghaemiyeh translation section of the same surah; strict review.py check passed for this block only and no other span passed for it; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
    "text": "وَ إِلَىٰ رَبِّكَ فَارْغَبْ\nامام صادق علیه السلام در معنای آیۀ ذیل فرمودند : فَإِذَا فَرَغْتَ هنگامی که از در نبوتت فارغ شدی فَانْصَب على علیه السلام را به ولايت منصوب كن وَ إِلَىٰ رَبِّكَ فَارْغَبْ و در آن به سوی پروردگارت مشتاق باش."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 9258,
+   "surah": 39,
+   "arabic_sha256_16": "4bc944af9cf5cd60",
+   "persian_sha256_16": "0622b75933b7f3e1",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V7 surah 39 block «24» second item = source line 5405 (same block as 9257); strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (سند با همسایه به همان اندازه جور است (1 در برابر 1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "علی بن ابراهیم: سپس خداوند متعال فرمود: «أَوْ تَقُولَ حِینَ تَرَی الْعَذَابَ لَوْ أَنَّ لِی کَرَّةً»، خداوند به آنان پاسخ داد: «بَلَی قَدْ جَاءتْکَ آیَاتِی فَکَذَّبْتَ بِهَا» یعنی به نشانه های امامان علیه السلام «وَاسْتَکْبَرْتَ وَکُنتَ مِنَ الْکَافِرِینَ» یعنی کافر به خداوند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11651,
+   "surah": 89,
+   "arabic_sha256_16": "d0384480b212ae70",
+   "persian_sha256_16": "891422e1d5dc8a9e",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 89 block 1 item «2)» = source line 3507; strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (سند با همسایه به همان اندازه جور است (1 در برابر 1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "علی بن ابراهیم: خداوند متعال به پیامبرش صلی الله علیه و آله و سلم فرمود: «أَلَمْ تَرَ»، یعنی آیا ندانستی «کَیْفَ فَعَلَ رَبُّکَ بِعَادٍ * إِرَمَ ذَاتِ الْعِمَادِ * الَّتِی لَمْ یُخْلَقْ مِثْلُهَا فِی الْبِلَادِ»، سپس عاد در گذشت و خداوند قومش را با تندبادی توفنده به هلاکت رساند. کلام خداوند متعال: «وَثَمُودَ الَّذِینَ جَابُوا الصَّخْرَ بِالْوَادِ»، یعنی در کوه­ها کنده کاری می­کردند، «وَفِرْعَوْنَ ذِی الْأَوْتَادِ»، او خرگاه­ها را بر پا می­داشت و می­خواست به وسیله آن­ها به آسمان فراز شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11949,
+   "surah": 111,
+   "arabic_sha256_16": "e08989cc77bfee7c",
+   "persian_sha256_16": "6e061aa40ac7efdc",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 111 item «8.» = source line 4686; strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (واژه‌ی مشترک بدنه با عربی کم (1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "و در تفسیر خرگوشی، از ابن عباس، و ابن جبیر، و ابو مالک و در تفسیر ئعلبی، از بَراء بن عازب روایت شده است که وی گفت: آن گاه حضرت علی علیه السلام که کوچکترین فرد در میان آن قوم بود، عرض کرد: من، ای رسول خدا! پیامبر اکرم صلی الله علیه و آله و سلم فرمود: تو. از این رو حضرت علی علیه السلام وصیّ ایشان شد. آن قوم برخاستند و به ابوطالب می­گفتند: از پسرت اطاعت کن که او بر تو فرمان می­راند!"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11950,
+   "surah": 111,
+   "arabic_sha256_16": "10a9404061af31b9",
+   "persian_sha256_16": "dc2b14b186177554",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 111 item «9)» first paragraph = source lines 4687+4688 (footnote 3); strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (واژه‌ی مشترک بدنه با عربی کم (1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "و در تاریخ طبری و صفوه جرجانی آمده است: آن قوم شانه خالی کردند و حضرت امام علی علیه السلام عرض کرد: من، ای پیامبر خدا در این امر، وزیر تو هستم. آن گاه رسول خدا صلی الله علیه و آله و سلم دست بر گردن ایشان نهاد و فرمود: این مرد، برادر و وصیّ و جانشین من در میان شماست، پس سخن او را بشنوید و از او فرمان برید. آن قوم برخاستند و در حالی که می­خندیدند به ابوطالب گفتند: تو را فرمان داد که سخن پسرت را بشنوی و از او فرمان بری."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11953,
+   "surah": 111,
+   "arabic_sha256_16": "fff91413c3f1cf5d",
+   "persian_sha256_16": "99a401f7e8485198",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 111 item «9)» last paragraph = source line 4695 after footnote reference (1), to footnote (2); strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (واژه‌ی مشترک بدنه با عربی کم (2)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "و در حدیث ابو رافع آمده که ابو بکر به عباس گفت: تو را به خدا سوگند می­دهم، می دانی که رسول خدا صلی الله علیه و آله و سلم شما را گرد آورد و فرمود: ای پسران عبد المطّلب! خداوند هیچ پیامبری را برنیانگیخت جز آن که از خاندانش کسی را وزیر و برادر و وصیّ و جانشین او در میان خاندانش قرار داد. پس چه کسی بر می­خیزد و با من بیعت می­کند تا برادر و وزیر و وارث و وصیّ و جانشین من در میان خاندانم باشد؟ در آن هنگام علی علیه السلام بر آن چه با او شرط کرده بود، با ایشان بیعت کرد. اگر این سخن صحیح باشد، بدون شک، امامت او پس از پیامبر اکرم صلی الله علیه و آله و سلم واجب شده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11995,
+   "surah": 113,
+   "arabic_sha256_16": "9e8ebea4e270236d",
+   "persian_sha256_16": "6eef18ea8ac47d12",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 113 item «3)» = source line 4913 (Persian closes with the book's «سپس همان حدیث را تا به آخر ذکر کرده است», not in the Arabic data); strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (سند با همسایه به همان اندازه جور است (1 در برابر 1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "و از حضرت امام جعفر صادق علیه السلام روایت شده است که چون مردی از ایشان درباره معوّذتان پرسید و گفت: آیا این دو سوره از قرآن هستند؟ فرمود: بله، آن دو از قرآن هستند. آن مرد عرض کرد: در قرائت ابن مسعود و در مصحف او، این دو سوره از قرآن نیستند. فرمود: ابن مسعود اشتباه کرده – و یا فرمود: دروغ گفته- است. عرض کرد: پس من آن دو را در قرآن بخوانم ای پسر رسول خدا! فرمود: بله و آیا می­دانی معنای معوّذتان چیست و درباره چه نازل   شده­اند؟ لبید بن اعصم یهودی، رسول خدا صلی الله علیه و آله و سلم را جادو کرد. ابو بصیر به ایشان عرض کرد: آیا نزدیک بود و یا ممکن بود که سحر او در ایشان اثر کند؟ فرمود: بله، پیامبر اکرم صلی الله علیه و آله و سلم می­پنداشت که همبستری می­کند، حال آن که چنین نمی­کرد و می­خواست در را بگشاید، امّا آن را نمی­دید تا این که با دست خود آن را لمس می­کرد. جادو حقیقت دارد و تنها بر چشم و شرمگاه (فرج) چیره می­شود. جبرئیل علیه السلام نزد پیامبر اکرم صلی الله علیه و آله و سلم رسید و ایشان را از آن جادو با خبر ساخت. ایشان حضرت علی علیه السلام را فرا خواند و فرستاد تا آن را از چاه ذروان بیرون آورد. سپس همان حدیث را تا به آخر ذکر کرده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 11997,
+   "surah": 113,
+   "arabic_sha256_16": "6985489ebf5d20bf",
+   "persian_sha256_16": "b8da36562daf8d4f",
+   "evidence": "open_items_round2 (docs/review/open_items_round2/): owner delegated the decision 2026-12-14 23:43 («فرق نمیکنه، خودت تصمیم بگیر»); Qaemiyeh V9 surah 113 item «6)» = source line 4920; strict review.py check fails only because the chain is one name or none, shared with a neighbour, or the body shares few words after translation (سند با همسایه به همان اندازه جور است (1 در برابر 1)); whole Arabic and Persian read by hand: same narration, start and end agree, nothing missing",
+   "text": "و حضرت امام جعفر صادق علیه السلام فرمود: هر که این سوره را در هر شبی از شب­های ماه رمضان در نمازی مستحب یا واجب بخواند، همچون کسی باشد که در مکّه روزه گرفته و به اذن خداوند متعال ثواب کسی که حج گزارده و عمره به جای آورده از برای او باشد."
   }
  ]
 }
