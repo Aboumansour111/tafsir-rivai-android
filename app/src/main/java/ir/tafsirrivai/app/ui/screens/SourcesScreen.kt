@@ -53,6 +53,7 @@ private val FontLicenses = listOf(
 private data class SourcesData(
     val tafsirs: List<Pair<String, Int>>,
     val translations: List<QuranDb.TranslationSourceInfo>,
+    val quranTranslations: List<QuranDb.QuranTranslationInfo> = emptyList(),
 )
 
 /** زبانه‌ی «منابع»: متن قرآن، تفاسیر، فضایل، ترجمه‌ها و مجوز فونت‌ها. */
@@ -63,7 +64,12 @@ fun SourcesScreen(bottomPadding: Dp) {
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val data by produceState<SourcesData?>(null) {
         value = withContext(Dispatchers.IO) {
-            runCatching { SourcesData(QuranDb.tafsirCounts(context), QuranDb.translationSources(context)) }
+            runCatching {
+                SourcesData(
+                    QuranDb.tafsirCounts(context), QuranDb.translationSources(context),
+                    runCatching { QuranDb.quranTranslationSources(context) }.getOrDefault(emptyList()),
+                )
+            }
                 .getOrDefault(SourcesData(emptyList(), emptyList()))
         }
     }
@@ -90,6 +96,19 @@ fun SourcesScreen(bottomPadding: Dp) {
                 body = "متن قرآن کریم از پروژه‌ی Tanzil (مجوز Creative Commons Attribution 3.0)، بدون هیچ تغییری؛ «عثمانی» یعنی املای قرآنی (رسم‌الخط مصحف عثمانی) مطابق مصحف مدینه. شماره‌ی صفحه‌ها مطابق مصحف ۶۰۴ صفحه‌ای مدینه به خط عثمان طه است (داده‌ی صفحه‌ها از همان Tanzil). متن با قلم Amiri Quran نمایش داده می‌شود، نه دست‌خط عثمان طه. جستجو از متن ساده‌ی همان پروژه استفاده می‌کند.",
                 url = "https://tanzil.net",
             )
+        }
+        data?.quranTranslations.orEmpty().forEachIndexed { i, qt ->
+            item(key = "qtr-$i") {
+                SourceCard(
+                    label = "ترجمه‌ی فارسی قرآن",
+                    title = "${qt.nameFa} — Tanzil.net",
+                    body = "ترجمه‌ی ${qt.translatorFa}، برای ${qt.ayahCount.toFaGrouped()} آیه، کلمه‌به‌کلمه و بدون هیچ تغییری از ${qt.viaFa}" +
+                        (if (qt.lastUpdate.isNotBlank()) " (به‌روزرسانی Tanzil: ${qt.lastUpdate})" else "") +
+                        ". شرایط Tanzil: ترجمه‌ها فقط برای استفاده‌ی غیرتجاری‌اند و برای هر استفاده‌ی دیگر اجازه‌ی مترجم یا ناشر لازم است؛ " +
+                        "هیچ ترجمه‌ای جایگزین متن قرآن نیست. با دکمه‌ی «ترجمه» بالای صفحه‌ی خواندن روشن و خاموش می‌شود.",
+                    url = qt.url,
+                )
+            }
         }
         item(key = "tafsir") {
             val b = counts["البرهان"]
