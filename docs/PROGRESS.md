@@ -223,3 +223,5 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
   - فضایل (۳۴۵/۵۱۳) و البرهان جلد ۹: راه قطعی و امن تازه‌ای پیدا نشد؛ علت کنار رفتن‌ها بررسی محتوای سخت‌گیر و داده‌ی عربی ناقص است.
   - 20dde32 — `tools/make_review_lists.py` + `docs/review/` (فایل‌های تازه): `burhan_rejected.tsv` (۱٬۰۲۸)، `virtues_rejected.tsv` (۱۶۸)، `burhan_long_ratio.tsv` (۹۹ از ۳٬۸۵۴ پذیرفته، نسبت فارسی/عربی > ۴)، README. بدون تغییر داده. CI android 49252579268 ✅، build-db 49252579259 ✅.
   - رابط کاربری تغییری نکرد.
+  - cb992ed — PROGRESS (فقط docs). 4f1a2d7 — versionCode 3 / versionName 0.3.0 (CI android 49252931379 ✅).
+  - release 0.3.0: اجرای 49253210473 ✅ روی 4f1a2d7. APK امضاشده 13,233,809 بایت (۱۲٫۶ مگ)، SHA-256 `e031c78e5fba1de32a57ad50ba88fe0f61f55fda12dc7237c1f38b5701a8716c`؛ «0.3.0» در manifest دیده شد. اسکرین‌شات دوباره گرفته نشد (UI تغییر نکرده). روی گوشی واقعی آزمایش نشده.
