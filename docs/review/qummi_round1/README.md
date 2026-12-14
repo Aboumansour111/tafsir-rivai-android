@@ -1,9 +1,9 @@
 # fa.qummi — explicit whitelist, round 1 (2026-12-14)
 
 Owner's permission (2026-12-14 22:18 Tehran): the explicit `review_whitelist.tsv` /
-`manual_pairs.json` mechanism may be used for Tafsir al-Qummi too. build_db change: 06f54fc
+`manual_pairs.json` mechanism may be used for Tafsir al-Qummi too. build_db change: 9b98518
 (source `qummi`; id = the narration row of the al-Qummi block; same id + surah + SHA-256 prefix of
-both texts lock as for al-Burhan; the content check itself is unchanged). Tests: b5daacb.
+both texts lock as for al-Burhan; the content check itself is unchanged). Tests: 54cb445.
 
 Review: `review_qummi.py` runs the unchanged strict `check()` of `docs/review/owner_delegated/review.py`
 on every fa.qummi JSON row that build_db's content check rejects (138). Arabic = the whole block,
