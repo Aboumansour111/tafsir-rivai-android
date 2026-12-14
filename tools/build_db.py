@@ -18,6 +18,7 @@ Usage:
 default OUTPUT = app/src/main/assets/quran.db
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -43,6 +44,10 @@ BURHAN_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_fa.json")
 QUMMI_FA_JSON = os.path.join(ROOT, "tools", "data", "qummi_fa.json")
 # Persian translation of al-Burhan «فضلها» (tools/extract_burhan_virtues_fa.py); committed JSON.
 VIRTUES_FA_JSON = os.path.join(ROOT, "tools", "data", "burhan_virtues_fa.json")
+# Explicit whitelist (decided by review, reasons in docs/review/owner_delegated_review.tsv):
+# a fa.burhan / «فضلها» row that fails the content check is admitted only when its
+# source, id, surah (seq) and the hashes of its Arabic and Persian texts are listed here.
+WHITELIST_TSV = os.path.join(ROOT, "tools", "data", "review_whitelist.tsv")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -491,17 +496,21 @@ def read_tanzil_txt(cache, name):
     return ayahs
 
 
-def load_virtue_translations(db, path, tr_id=1):
+def load_virtue_translations(db, path, tr_id=1, whitelist=None):
     """Persian «فضلها» rows (surah, seq) → surah_virtue of al-Burhan, verbatim, with the
-    same content check as load_translations, compared within the surah's virtues."""
-    st = {"rows": 0, "matched": 0, "rejected_content": 0, "unmatched": 0}
+    same content check as load_translations, compared within the surah's virtues.
+    A row failing the check is admitted only if it is in [whitelist]["fadail"] (exact match)."""
+    st = {"rows": 0, "matched": 0, "rejected_content": 0, "unmatched": 0, "whitelisted": 0}
+    wl = whitelist or {}
     if not path or not os.path.exists(path):
         return st
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     by_surah = {}
+    vtext = {}
     for vid, sid, seq, text in db.execute("SELECT id, surah_id, seq, text FROM surah_virtue ORDER BY surah_id, seq"):
         by_surah.setdefault(sid, []).append((vid, seq, _content_tokens(text)))
+        vtext[vid] = text
     for r in rows:
         st["rows"] += 1
         items = by_surah.get(r["surah"], [])
@@ -514,8 +523,11 @@ def load_virtue_translations(db, path, tr_id=1):
         me = _overlap(ft, items[k][2])
         others = [_overlap(ft, it[2]) for j, it in enumerate(items) if j != k]
         if not (me > 0 and me >= max(others, default=0.0)):
-            st["rejected_content"] += 1
-            continue
+            vid = items[k][0]
+            if not _whitelisted(wl, "fadail", vid, r["surah"], r["seq"], vtext[vid], r["text"].strip()):
+                st["rejected_content"] += 1
+                continue
+            st["whitelisted"] += 1
         db.execute("INSERT INTO surah_virtue_translation VALUES(?,?,?)", (items[k][0], tr_id, r["text"].strip()))
         st["matched"] += 1
     return st
@@ -581,6 +593,33 @@ def load_virtues(db, path):
     return st
 
 
+def _sha16(s):
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
+
+
+def load_whitelist(path=WHITELIST_TSV):
+    """{source: {id: (surah, seq, arabic_sha16, persian_sha16)}} from the explicit whitelist."""
+    wl = {"burhan": {}, "fadail": {}}
+    if not path or not os.path.exists(path):
+        return wl
+    with open(path, encoding="utf-8") as f:
+        lines = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
+    head = lines[0].split("\t")
+    if head != ["source", "id", "surah", "seq", "arabic_sha256_16", "persian_sha256_16"]:
+        raise SystemExit("whitelist: bad header")
+    for ln in lines[1:]:
+        src, i, surah, seq, ash, psh = ln.split("\t")
+        if src not in wl or int(i) in wl[src]:
+            raise SystemExit("whitelist: bad or duplicate row " + ln)
+        wl[src][int(i)] = (int(surah), int(seq) if seq else None, ash, psh)
+    return wl
+
+
+def _whitelisted(wl, src, i, surah, seq, arabic, persian):
+    e = wl.get(src, {}).get(i)
+    return bool(e) and e == (surah, seq, _sha16(arabic), _sha16(persian))
+
+
 _VERIFY_STOP = None
 
 
@@ -604,7 +643,8 @@ def _overlap(a, b):
     return len(a & b) / min(len(a), len(b)) if a and b else 0.0
 
 
-def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id=1, whole_block=False):
+def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id=1, whole_block=False,
+                      whitelist=None):
     """Attach Persian translations to narration rows.
 
     A JSON row (surah, block_index, num_global, num_local) is matched to the
@@ -620,7 +660,11 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
     share at least one; otherwise the row is left out (stats: rejected_content).
 
     [whole_block] (Tafsir al-Qummi): every block is one narration row without
-    a marker; a JSON row (surah, block_index) goes to that row. Same content check."""
+    a marker; a JSON row (surah, block_index) goes to that row. Same content check.
+
+    [whitelist] (fa.burhan only): a row failing the content check is admitted only if
+    its narration id, surah and the hashes of the Arabic and Persian texts are in
+    whitelist["burhan"] (tools/data/review_whitelist.tsv); the check is not loosened."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     src = data["source"]
@@ -653,7 +697,9 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
                   if j != i and order[j][1] == order[i][1]]
         return me > 0 and me >= max(others, default=0.0)
 
-    st = {"rows": 0, "matched": 0, "unmatched": 0, "duplicates": 0, "rejected_content": 0, "per_surah": {}}
+    st = {"rows": 0, "matched": 0, "unmatched": 0, "duplicates": 0, "rejected_content": 0, "whitelisted": 0,
+          "per_surah": {}}
+    wl = whitelist or {}
     unmatched = []
     used = set()
     for r in data["rows"]:
@@ -682,8 +728,11 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan", tr_id
             unmatched.append(f'dup {r["surah"]}/{r["block_index"]}/{r["num_global"]}')
             continue
         if not content_ok(nid, text):
-            st["rejected_content"] += 1
-            continue
+            i = pos[nid]
+            if not _whitelisted(wl, "burhan", nid, order[i][1], None, order[i][2], text):
+                st["rejected_content"] += 1
+                continue
+            st["whitelisted"] += 1
         used.add(nid)
         db.execute("INSERT INTO narration_translation VALUES(?,?,?)", (nid, tr_id, text))
         st["matched"] += 1
@@ -806,8 +855,10 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     # «فضلها» (virtues of the surah), al-Burhan only: Tafsir al-Qummi has no
     # such section (checked: no «من قرأ هذه السورة/سورة» anywhere in ar.qummi).
     stats["virtues"] = load_virtues(db, virtues_json)
-    stats["translations"] = load_translations(db, translations_json)
-    stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON)
+    wl = load_whitelist()
+    stats["whitelist_rows"] = {k: len(v) for k, v in wl.items()}
+    stats["translations"] = load_translations(db, translations_json, whitelist=wl)
+    stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON, whitelist=wl)
     if qummi_json and os.path.exists(qummi_json):
         stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
                                                         tr_id=2, whole_block=True)
