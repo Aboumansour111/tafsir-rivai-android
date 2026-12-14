@@ -13,3 +13,8 @@ blacklisted before; left alone), 9720, 9795, 10159, 10409, 11519.
 339 added verbatim to tools/data/manual_pairs.json (id, surah and both hashes pinned).
 extract_burhan_fa and build_db unchanged. DB: +339, 0 changed/removed. fa.burhan 8,041 → 8,380.
 Decisions: `unaligned_round2_decisions.tsv`.
+
+## Pass 2 (pool = every Persian item, from JSON or not, whose text is not yet in the DB)
+27 pairs after the same uniqueness/order rules; read by hand: 15 added
+(1112, 1930, 6102, 6312, 6313, 6596, 6987, 8259, 8260, 8764, 8770, 9177, 9779, 9780, 11412);
+12 rejected (different chain start, Imam named differently, extra «مثل همین روایت» line, Arabic cut).
