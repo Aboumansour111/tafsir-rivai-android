@@ -90,6 +90,35 @@ FADL_HEAD = re.compile(r"^(?:فضیلت|فضیلت و ثواب|فضلیت)")
 ARABIC_MARKS = re.compile(r"[\u064B-\u0652\u0670]")
 
 
+# Owner's permission 2026-12-14 23:01: these old rows (docs/review/burhan_parser_diag/
+# old_rows_swallowing.tsv) end with the next narration's translation or a footnote line
+# «n) n- …». Each is replaced by the V2 row of the SAME narration, only if the V2 text is a
+# strict prefix of the old text (the swallowed tail is cut, nothing else changes) and the old
+# text still has the listed SHA-256 prefix; otherwise the extraction stops.
+# Key: (surah, block_index, num_global, num_local, sha16 of the old text). Review:
+# docs/review/swallowing_fix/.
+SWALLOW_CUTS = {
+    (3, 29, 1722, 6, "33e1d2a40746baa1"),  # narration 1530
+    (4, 53, None, 7, "c68477d220846a30"),  # narration 2501 (in DB)
+    (5, 16, None, 1, "4198f13efed91fb0"),  # narration 2848 (in DB)
+    (9, 25, None, 20, "c2683059c63f464d"),  # narration 4485 (in DB)
+    (10, 5, 4850, 3, "8f983da7dbd37105"),  # narration 4767
+    (17, 46, 6566, 1, "baa9ae9ee4c509f7"),  # narration 6483 (in DB)
+    (18, 10, 6697, 1, "6780150e06bcee89"),  # narration 6613 (in DB)
+    (18, 10, 6700, 4, "b745a5c6b6db9ab9"),  # narration 6616 (in DB)
+    (18, 14, 6724, 18, "8c371657a4e5ba0a"),  # narration 6643
+    (18, 15, 6753, 5, "4436ae7d795233a6"),  # narration 6652 (in DB)
+    (18, 19, 6813, 2, "32f5e61afd9ca350"),  # narration 6687 (in DB)
+    (19, 1, 6847, 12, "284621cae13ced3f"),  # narration 6720
+    (20, 25, 7062, 2, "3be0151fb0b0f860"),  # narration 6940 (in DB)
+    (20, 26, 7065, 2, "8abf200debd68cce"),  # narration 6944
+    (20, 28, 7093, 11, "f566c622c0c9701f"),  # narration 6974
+    (26, 1, 7876, 5, "e7ad024c700303cd"),  # narration 7837
+    (26, 20, 7967, 2, "9463b1f995e9fa23"),  # narration 7936 (in DB)
+    (29, 11, 8310, 8, "2f5d06fffc83cb4b"),  # narration 8289 (in DB)
+}
+
+
 def html_to_lines(path):
     s = open(path, encoding="utf-8").read()
     s = re.sub(r"(?is)<(script|style).*?</\1>", "", s)
@@ -663,6 +692,24 @@ def merge_v2_rows(old, new, keys, log, manual=(set(), set())):
     return out
 
 
+def apply_swallow_cuts(rows, v2, keys, log, hits):
+    """Cut the listed old rows (SWALLOW_CUTS) to the V2 text of the same narration."""
+    out = []
+    for r in rows:
+        k = (r["surah"], r["block_index"], r["num_global"], r["num_local"], build_db._sha16(r["text"]))
+        if k not in SWALLOW_CUTS:
+            out.append(r)
+            continue
+        p = row_pos(r, keys)
+        cand = [n for n in v2 if p is not None and row_pos(n, keys) == p]
+        if len(cand) != 1 or not (r["text"].startswith(cand[0]["text"]) and len(cand[0]["text"]) < len(r["text"])):
+            raise SystemExit(f"swallow cut {k}: no V2 prefix")
+        hits.add(k)
+        log.append(f'{r["surah"]}: swallow cut {r["num_global"]}/{r["num_local"]} ({len(r["text"])} -> {len(cand[0]["text"])} chars)')
+        out.append(dict(r, text=cand[0]["text"]))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", action="append", required=True)
@@ -672,6 +719,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     log, rows, stats = [], [], {}
     manual = manual_pair_keys()
+    cut_hits = set()
     for h in a.html:
         lines = html_to_lines(h)
         fa = persian_runs(lines, build_db.NAMES_FA, log)
@@ -687,11 +735,14 @@ def main(argv=None):
                 fa_v2 = persian_runs(lines, build_db.NAMES_FA, [], v2=True)
             if s in fa_v2:
                 ar2 = arabic_runs(a.burhan_cache, s, v2=True)
-                got = merge_v2_rows(got, align(ar2, fa_v2[s], s, []), block_keys(a.burhan_cache, s), log,
-                                    manual)
+                v2rows, keys = align(ar2, fa_v2[s], s, []), block_keys(a.burhan_cache, s)
+                got = apply_swallow_cuts(got, v2rows, keys, log, cut_hits)
+                got = merge_v2_rows(got, v2rows, keys, log, manual)
             rows += got
             stats[s] = {"arabic": sum(len(r) for r in ar), "persian": sum(len(r) for r in fa[s]),
                         "aligned": len(got)}
+    if cut_hits != SWALLOW_CUTS:
+        raise SystemExit(f"swallow cuts not applied: {sorted(SWALLOW_CUTS - cut_hits, key=str)}")
     # keep source order (already surah → run → narration); no re-sorting
     doc = {"source": {
         "title_fa": "ترجمه تفسیر روایی البرهان",

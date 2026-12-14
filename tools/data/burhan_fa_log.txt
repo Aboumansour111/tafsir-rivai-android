@@ -774,6 +774,7 @@
 3: content-aligned ar block 82 narr. 11 ↔ fa item 13 of gap (position between anchors)
 3: content-aligned ar block 82 narr. 12 ↔ fa item 14 of gap (position between anchors)
 3: arabic run #69: narr. [4, 3, 4, 13] have no reliable translation
+3: swallow cut 1722/6 (14384 -> 8257 chars)
 3: v2 added block 29 narr. pos 7 (global 1723, local 7)
 3: v2 added block 29 narr. pos 8 (global 1724, local 8)
 3: v2 added block 29 narr. pos 9 (global 1725, local 9)
@@ -1033,6 +1034,7 @@
 4: content-aligned ar block 79 narr. 1 ↔ fa item 2 of gap (anchor)
 4: content-aligned ar block 84 narr. 1 ↔ fa item 1 of gap (position between anchors)
 4: content-aligned ar block 89 narr. 1 ↔ fa item 3 of gap (chain-name anchor)
+4: swallow cut None/7 (163 -> 95 chars)
 4: v2 added block 0 narr. pos 1 (global None, local 1)
 4: v2 added block 0 narr. pos 3 (global None, local 3)
 4: v2 added block 0 narr. pos 4 (global None, local 4)
@@ -1444,6 +1446,7 @@
 5: content-aligned ar block 52 narr. 30 ↔ fa item 31 of gap (position between name anchors)
 5: content-aligned ar block 52 narr. 31 ↔ fa item 32 of gap (position between name anchors)
 5: arabic run #52: narr. [8, 17] have no reliable translation
+5: swallow cut None/1 (2491 -> 1423 chars)
 5: v2 added block 16 narr. pos 2 (global None, local 2)
 6: content pair ar block 4 narr. 1 dropped (Arabic without body, 1 shared chain names)
 6: content-aligned ar block 4 narr. 2 ↔ fa item 2 of gap (position between anchors)
@@ -1846,6 +1849,7 @@
 9: content-aligned ar block 59 narr. 10 ↔ fa item 10 of gap (position between name anchors)
 9: content-aligned ar block 59 narr. 11 ↔ fa item 11 of gap (position between name anchors)
 9: content-aligned ar block 59 narr. 12 ↔ fa item 12 of gap (chain-name anchor)
+9: swallow cut None/20 (702 -> 666 chars)
 9: v2 added block 11 narr. pos 9 (global None, local 9)
 9: v2 added block 11 narr. pos 10 (global None, local 10)
 10: run ar#3/fa#3 rejected (positional run without a matching name)
@@ -1935,6 +1939,7 @@
 10: content-aligned ar block 38 narr. 2 ↔ fa item 2 of gap (position between anchors)
 10: content-aligned ar block 38 narr. 2 ↔ fa item 3 of gap (position between anchors)
 10: arabic run #32: narr. [1] have no reliable translation
+10: swallow cut 4850/3 (2470 -> 2312 chars)
 10: v2 added block 5 narr. pos 1 (global 4848, local 1)
 10: v2 added block 5 narr. pos 2 (global 4849, local 2)
 10: v2 added block 5 narr. pos 4 (global 4851, local 4)
@@ -2536,6 +2541,7 @@
 17: content-aligned ar block 46 narr. 4 ↔ fa item 14 of gap (position between name anchors)
 17: arabic run #37: narr. [4] have no reliable translation
 17: arabic run #38: narr. [2, 5] have no reliable translation
+17: swallow cut 6566/1 (535 -> 247 chars)
 17: v2 added block 32 narr. pos 2 (global 6476, local 2)
 17: v2 added block 32 narr. pos 3 (global 6477, local 3)
 17: v2 added block 46 narr. pos 2 (global 6567, local 2)
@@ -2624,6 +2630,11 @@
 18: arabic run #13: narr. [3, 4] have no reliable translation
 18: arabic run #14: narr. [1, 2, 5, 7, 3] have no reliable translation
 18: arabic run #15: narr. [1, 5, 6, 7, 8, 9, 10] have no reliable translation
+18: swallow cut 6697/1 (1359 -> 917 chars)
+18: swallow cut 6700/4 (336 -> 301 chars)
+18: swallow cut 6724/18 (318 -> 159 chars)
+18: swallow cut 6753/5 (1714 -> 1056 chars)
+18: swallow cut 6813/2 (653 -> 402 chars)
 18: v2 added block 20 narr. pos 1 (global 6817, local 1)
 18: v2 added block 20 narr. pos 5 (global 6821, local 5)
 18: v2 added block 20 narr. pos 6 (global 6822, local 6)
@@ -2741,6 +2752,7 @@
 19: content-aligned ar block 17 narr. 22 ↔ fa item 23 of gap (position between name anchors)
 19: content-aligned ar block 17 narr. 23 ↔ fa item 24 of gap (chain-name anchor)
 19: arabic run #15: narr. [5] have no reliable translation
+19: swallow cut 6847/12 (598 -> 336 chars)
 19: v2 added block 1 narr. pos 13 (global 6848, local 13)
 20: run ar#2/fa#2 rejected (names differ at [0, 1, 2])
 20: run ar#8/fa#7 rejected (names differ at [0])
@@ -2821,6 +2833,9 @@
 20: arabic run #19: narr. [3, 6, 7, 8, 9, 10, 11, 13] have no reliable translation
 20: arabic run #20: narr. [1, 2, 3, 4, 5, 6] have no reliable translation
 20: arabic run #21: narr. [1, 2, 3, 4, 5, 6, 7, 8, 9, 12] have no reliable translation
+20: swallow cut 7062/2 (4024 -> 1601 chars)
+20: swallow cut 7065/2 (2353 -> 1268 chars)
+20: swallow cut 7093/11 (2986 -> 2708 chars)
 20: v2 added block 26 narr. pos 3 (global 7066, local 3)
 20: v2 added block 26 narr. pos 6 (global 7069, local 6)
 20: v2 added block 26 narr. pos 7 (global 7070, local 7)
@@ -3312,6 +3327,8 @@
 26: arabic run #11: narr. [1, 2, 9, 10, 11] have no reliable translation
 26: arabic run #13: narr. [3, 8, 9, 10, 11, 12] have no reliable translation
 26: arabic run #14: narr. [3, 4, 5] have no reliable translation
+26: swallow cut 7876/5 (2105 -> 1004 chars)
+26: swallow cut 7967/2 (683 -> 370 chars)
 26: v2 added block 1 narr. pos 1 (global 7872, local 1)
 26: v2 added block 1 narr. pos 2 (global 7873, local 2)
 26: v2 added block 1 narr. pos 6 (global 7877, local 6)
@@ -3495,6 +3512,7 @@
 29: arabic run #8: narr. [1, 2] have no reliable translation
 29: arabic run #9: narr. [1, 2] have no reliable translation
 29: arabic run #10: narr. [9] have no reliable translation
+29: swallow cut 8310/8 (553 -> 314 chars)
 29: v2 added block 6 narr. pos 1 (global 8266, local 1)
 29: v2 added block 6 narr. pos 2 (global 8267, local 2)
 29: v2 added block 6 narr. pos 3 (global 8268, local 3)
