@@ -166,14 +166,20 @@ object QuranDb {
         }
 
     /** [id] شناسه‌ی سراسری آیه (۱..۶۲۳۶)، [number] شماره در سوره. */
-    data class AyahItem(val id: Int, val number: Int, val text: String, val narrationCount: Int)
+    /** [page] صفحه‌ی مصحف مدینه (۱..۶۰۴، خط عثمان طه)؛ [pageEnd] = آخرین آیه‌ی آن صفحه. */
+    data class AyahItem(
+        val id: Int, val number: Int, val text: String, val narrationCount: Int,
+        val page: Int = 0, val pageEnd: Boolean = false,
+    )
 
     fun ayahs(context: Context, surahId: Int): List<AyahItem> =
         get(context).rawQuery(
-            "SELECT id, number, text, narration_count FROM ayah WHERE surah_id = ? ORDER BY number",
+            "SELECT id, number, text, narration_count, page, page_end FROM ayah WHERE surah_id = ? ORDER BY number",
             arrayOf(surahId.toString()),
         ).use { c ->
-            buildList { while (c.moveToNext()) add(AyahItem(c.getInt(0), c.getInt(1), c.getString(2), c.getInt(3))) }
+            buildList {
+                while (c.moveToNext()) add(AyahItem(c.getInt(0), c.getInt(1), c.getString(2), c.getInt(3), c.getInt(4), c.getInt(5) == 1))
+            }
         }
 
     /** یک ردیف جدول narration؛ [isHeading] برای سرفصل‌های «قوله تعالی…» البرهان. */

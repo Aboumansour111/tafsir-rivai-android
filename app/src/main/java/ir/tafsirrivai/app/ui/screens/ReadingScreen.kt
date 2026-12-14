@@ -188,6 +188,7 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                         selected = a.id == sheetAyahId,
                         onLongPress = { sheetAyahId = a.id },
                     )
+                    if (a.pageEnd) PageEndMark(a.page)
                 }
                 item(key = "end") { FlatRule(Modifier.padding(top = 24.dp)) }
             }
@@ -349,5 +350,24 @@ private fun ReadingTopBar(
             val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
             drawLine(c.tileTurquoise, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
         }
+    }
+}
+
+/** پایان صفحه‌ی مصحف مدینه (عثمان طه): خط مویی و «صفحه‌ی n» آرام در وسط؛ روی متن آیه نمی‌افتد. */
+@Composable
+private fun PageEndMark(page: Int) {
+    val c = TafsirTheme.colors
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f).height(Hairline).background(c.rule))
+        Text(
+            "صفحه‌ی ${page.toFaDigits()}",
+            style = TafsirTheme.type.narrationMarker,
+            color = c.inkFaint,
+            modifier = Modifier.padding(horizontal = 12.dp),
+        )
+        Box(Modifier.weight(1f).height(Hairline).background(c.rule))
     }
 }

@@ -52,6 +52,17 @@ def main(argv=None):
     check(one(db, "SELECT COUNT(*) FROM surah WHERE bismillah_prefixed=1") == 112,
           "112 surahs with basmala in ayah 1 text (not 1, 9)")
 
+    print("mushaf pages (Madani, 604):")
+    check(one(db, "SELECT MIN(page)||'-'||MAX(page)||'-'||COUNT(DISTINCT page) FROM ayah") == "1-604-604", "pages 1..604, all used")
+    check(one(db, "SELECT COUNT(*) FROM ayah WHERE page_end=1") == 604, "exactly one page_end per page")
+    check(one(db, "SELECT COUNT(*) FROM ayah a WHERE page_end=1 AND page != (SELECT MAX(page) FROM ayah b WHERE b.id<=a.id)") == 0, "page_end on the page's last ayah")
+    check(one(db, "SELECT COUNT(*) FROM ayah WHERE surah_id=1 AND page=1") == 7 and
+          one(db, "SELECT page_end FROM ayah WHERE surah_id=1 AND number=7") == 1, "al-Fatiha = page 1, ends at ayah 7")
+    check(one(db, "SELECT page FROM ayah WHERE surah_id=2 AND number=1") == 2 and
+          one(db, "SELECT page FROM ayah WHERE surah_id=2 AND number=6") == 3, "al-Baqara 1 → page 2, 6 → page 3")
+    check(one(db, "SELECT page FROM ayah WHERE id=6236") == 604, "an-Nas on page 604")
+    check(one(db, "SELECT COUNT(*) FROM ayah a JOIN ayah b ON b.id=a.id+1 WHERE b.page<a.page OR b.page>a.page+1") == 0, "pages never go back or skip")
+
     print("ayah_block / tafsir_block:")
     check(one(db, """SELECT COUNT(*) FROM ayah_block ab LEFT JOIN ayah a ON a.id=ab.ayah_id
                      WHERE a.id IS NULL""") == 0, "every ayah_block.ayah_id is a valid ayah")

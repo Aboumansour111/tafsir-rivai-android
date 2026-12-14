@@ -322,6 +322,8 @@ CREATE TABLE ayah(
   number INTEGER NOT NULL,
   text TEXT NOT NULL,               -- Tanzil Uthmani, unmodified
   narration_count INTEGER NOT NULL DEFAULT 0,
+  page INTEGER NOT NULL,            -- Madani mushaf page 1..604 (Tanzil quran-data.xml <pages>; Uthman Taha script)
+  page_end INTEGER NOT NULL DEFAULT 0, -- 1: last ayah on its page
   UNIQUE(surah_id, number)
 );
 CREATE TABLE tafsir_source(
@@ -416,6 +418,13 @@ def load_quran(cache):
     for s in root.find("suras").findall("sura"):
         suras.append({k: s.get(k) for k in ("index", "ayas", "start", "name", "tname", "type", "order")})
     return suras, read_tanzil_txt(cache, "quran-uthmani.txt"), read_tanzil_txt(cache, "quran-simple-clean.txt")
+
+
+def load_pages(cache):
+    """Page starts of the 604-page Madani mushaf: [(page, sura, aya)]."""
+    root = ET.parse(os.path.join(cache, "quran-data.xml")).getroot()
+    return [(int(p.get("index")), int(p.get("sura")), int(p.get("aya")))
+            for p in root.find("pages").findall("page")]
 
 
 def read_tanzil_txt(cache, name):
@@ -536,13 +545,24 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     db.executescript(SCHEMA)
     db.executescript(fts_sql(fts))
 
+    pages = load_pages(cache)
+    if len(pages) != 604 or pages[0] != (1, 1, 1):
+        raise SystemExit(f"unexpected Tanzil page data: {len(pages)} pages")
+    starts = {(s, a): p for p, s, a in pages}
+    page_of = []
+    cur = 0
+    for s, a, _ in ayahs:
+        cur = starts.get((s, a), cur)
+        page_of.append(cur)
     ayah_id = {}
     first_text = {}
     for i, (s, a, t) in enumerate(ayahs, 1):
         ayah_id[(s, a)] = i
         if a == 1:
             first_text[s] = t
-        db.execute("INSERT INTO ayah(id,surah_id,number,text) VALUES(?,?,?,?)", (i, s, a, t))
+        pg = page_of[i - 1]
+        end = 1 if i == len(ayahs) or page_of[i] != pg else 0
+        db.execute("INSERT INTO ayah(id,surah_id,number,text,page,page_end) VALUES(?,?,?,?,?,?)", (i, s, a, t, pg, end))
         # search index uses Tanzil «simple-clean» (no diacritics, plain spelling);
         # the displayed text stays the unmodified Uthmani text.
         db.execute("INSERT INTO ayah_fts(rowid,text) VALUES(?,?)", (i, normalize_search(clean[i - 1][2])))
@@ -640,12 +660,13 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
       SELECT COUNT(*) FROM surah_virtue v WHERE v.surah_id=surah.id);
     """)
     meta = {
-        "schema_version": "3",
+        "schema_version": "4",
         "built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fts_version": str(fts),
         "search_normalization": "remove harakat U+0610-061A,064B-065F,0670,06D6-06ED,0640; "
                                 "ٱأإآ->ا ىیئ->ي ک->ك ؤ->و ةۀ->ه ء->''",
         "quran_source": "Tanzil Quran Text (Uthmani), tanzil.net, CC BY 3.0 - unmodified; "
+                        "pages = Madani 604-page mushaf from Tanzil quran-data.xml; "
                         "ayah_fts indexed from Tanzil simple-clean",
         "tafsir_source": "github.com/narmafraz/ThaqalaynTafsirData (from altafsir.com, Aal al-Bayt Institute)",
         "virtues_source": "al-Burhan «فضلها» sections, tools/data/burhan_virtues.json "
