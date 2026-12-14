@@ -320,3 +320,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
   - 3d36883 — کامیت خالیِ تکراری (ابزار push همان کامیت ff23ad4 را یک بار دیگر بی‌تغییر فایل فرستاد؛ درخت یکسان، ۰ فایل). پاک نشد؛ ابزار محلی درست شد.
   - ff4e51c — manual_pairs: ۱۶ جفت عینی fa.qummi از جستجوی سخت‌گیر روی بندهای استفاده‌نشده‌ی ترجمه (۱۱٬۶۰۱ بازه، ۵۳ نامزد یکتا، **همه کامل دستی خوانده شد، ۳۷ رد**: بیشتر چون به آیه‌ی بعدی می‌رسند یا بخشی از عربی را ندارند؛ سنجش سخت‌گیر برای قمی ضعیف است). docs/review/qummi_round2/ (README، decisions.tsv، passes.tsv، search_qummi.py). diff دیتابیس: فقط +۱۶ قمی، صفر تغییر/حذف. CI: build-db 49380278477 ✅ (قمی matched ۱٬۸۹۲، manual ۱۶)، android 49380278514 ✅.
   - پوشش: البرهان ۸٬۶۵۶ → **۸٬۶۶۰** از ۱۰٬۹۲۴؛ قمی ۱٬۸۷۶ → **۱٬۸۹۲** از ۲٬۵۶۵؛ فضایل ۳۷۱ از ۵۱۳ بی‌تغییر. build_db و بررسی محتوا و `_content_tokens` تغییر نکردند. ریلیز ساخته نشد (منتظر «ریلیز کن»). روی گوشی آزمایش نشده.
+
+## 2026-12-14 23:43–00:10 — owner-delegated decisions
+- df58ba0 (local fcc3242): manual_pairs +7 al-Burhan (9258, 11651, 11949, 11950, 11953, 11995, 11997), owner delegated («فرق نمیکنه، خودت تصمیم بگیر»); each read by hand; docs/review/open_items_round2. DB diff +7, 0 changed/removed, prior rows identical and in order; test_build_db ALL CHECKS PASSED. CI: build-db 49382875138 ✅, android 49382875337 ✅. fa.burhan 8,660 → 8,667.
+- b0fec6b (local): parser abridged-heading fix measured only, NOT applied (changes ~400 existing rows): docs/review/heading_fix_diag (8,667 → 8,811 if applied; 158 added, 14 removed, 402 tail cuts; blacklist/manual hashes 7113, 10332, 6686 would break). Needs owner's explicit permission.
+- Not touched: 8459, `_content_tokens`, release.
