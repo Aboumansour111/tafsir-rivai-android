@@ -21,4 +21,9 @@ assert d["stats"]["1"]["aligned"] == d["stats"]["1"]["arabic"] == 51, d["stats"]
 f1 = [r for r in rows if r["surah"] == 1]
 assert f1[0]["num_global"] == 256 and f1[0]["text"].startswith("علی بن ابراهیم بن هاشم"), f1[0]["text"][:40]
 assert f1[12]["num_global"] == 268 and f1[12]["text"].startswith("محمد بن یعقوب"), f1[12]["text"][:40]
+# volumes 2-9: positional alignment for blocks without numbers (surah 4 on)
+assert len(rows) >= 3900, len(rows)
+assert {r["surah"] for r in rows} >= set(range(1, 10)), "volumes 2-3 surahs missing"
+assert all(1 <= r["surah"] <= 114 for r in rows)
+assert all(r["num_global"] is not None or r["num_local"] >= 1 for r in rows)
 print("burhan_fa ok:", len(rows), "rows;", json.dumps(d["stats"], ensure_ascii=False))

@@ -151,10 +151,21 @@ def arabic_runs(cache, surah):
         if not paras or bi not in refs:
             continue
         items = build_db.split_inline_heading(build_db.split_numbered(paras))
+        # From surah 4 on, ThaqalaynTafsirData drops the numbers («- العياشي…»).
+        # A block with no numbers at all is one verse heading of the book, so its
+        # narrations are numbered 1..k by position (the translation restarts at 1
+        # under each heading too). Blocks with some numbers keep the strict rule.
+        unnumbered_block = all(it["num_local"] is None for it in items if it["marker"] is not None)
+        if unnumbered_block:
+            run = None
+        pos = 0
         for it in items:
             if it["marker"] is None:
                 continue  # headings / unnumbered text: never aligned
             n = it["num_local"]
+            if n is None and unnumbered_block:
+                pos += 1
+                n = pos
             if n is None:
                 run = None  # number missing → break the run
                 continue
@@ -162,7 +173,7 @@ def arabic_runs(cache, surah):
                 run = []
                 runs.append(run)
             run.append({"n": n, "block_index": bi, "num_global": it["num_global"],
-                        "text": it["text"]})
+                        "text": it["text"], "positional": unnumbered_block})
     return runs
 
 
@@ -170,6 +181,15 @@ def arabic_runs(cache, surah):
 NAMES = [("محمد بن يعقوب", "محمد بن یعقوب"), ("العياشي", "عیاشی"),
          ("علي بن إبراهيم", "علی بن ابراهیم"), ("ابن بابويه", "ابن بابویه"),
          ("الطبرسي", "طبرسی"), ("الشيخ", "شیخ"), ("سعد بن عبد الله", "سعد بن عبد الله")]
+
+
+def names_match(ar, fa):
+    """True when the Arabic and the Persian both start with the same known name."""
+    a = ar[:40]
+    f = norm_name(fa[:60]).replace("محمّد", "محمد")
+    ka = next((p for x, p in NAMES if x in a), None)
+    kf = next((p for _, p in NAMES if p in f), None)
+    return bool(ka and ka == kf)
 
 
 def names_agree(ar, fa):
@@ -212,9 +232,14 @@ def align(ar_runs, fa_runs, surah, log):
             ra, rf = ar_runs[blk.a + k], fa_runs[blk.b + k]
             ok_seq = numbering_ok(ra) and [i["n"] for i in rf] == list(range(1, len(rf) + 1))
             bad = [j for j, (x, y) in enumerate(zip(ra, rf)) if not names_agree(x["text"], y["text"])]
-            if not ok_seq or bad:
-                log.append(f"{surah}: run ar#{blk.a + k}/fa#{blk.b + k} rejected "
-                           f"({'numbering' if not ok_seq else 'names differ at ' + str(bad)})")
+            # positional runs (no numbers in the Arabic source) need positive
+            # evidence: at least one narration starting with the same known name
+            weak = any(x.get("positional") for x in ra) and not any(
+                names_match(x["text"], y["text"]) for x, y in zip(ra, rf))
+            if not ok_seq or bad or weak:
+                why = ("numbering" if not ok_seq else
+                       "names differ at " + str(bad) if bad else "positional run without a matching name")
+                log.append(f"{surah}: run ar#{blk.a + k}/fa#{blk.b + k} rejected ({why})")
                 continue
             matched.add(blk.a + k)
             for j, (x, y) in enumerate(zip(ra, rf)):

@@ -1,20 +1,29 @@
 2: run ar#1/fa#3 rejected (names differ at [0])
 2: run ar#18/fa#19 rejected (numbering)
-2: run ar#41/fa#43 rejected (numbering)
-2: run ar#67/fa#71 rejected (numbering)
-2: run ar#71/fa#79 rejected (names differ at [1])
-2: run ar#83/fa#104 rejected (names differ at [0, 4])
-2: run ar#96/fa#113 rejected (names differ at [2])
-2: run ar#97/fa#114 rejected (names differ at [1, 4])
-2: run ar#104/fa#122 rejected (names differ at [3])
-2: run ar#107/fa#125 rejected (names differ at [1, 2, 3, 4])
-2: run ar#110/fa#128 rejected (names differ at [2])
-2: run ar#116/fa#138 rejected (names differ at [0])
-2: run ar#124/fa#144 rejected (names differ at [7])
-2: run ar#127/fa#147 rejected (names differ at [1, 5])
-2: run ar#128/fa#148 rejected (names differ at [1, 2, 4])
-2: run ar#134/fa#157 rejected (names differ at [2])
-2: run ar#166/fa#173 rejected (names differ at [0, 1, 3, 11])
+2: run ar#40/fa#41 rejected (positional run without a matching name)
+2: run ar#42/fa#43 rejected (numbering)
+2: run ar#68/fa#71 rejected (numbering)
+2: run ar#73/fa#79 rejected (names differ at [1])
+2: run ar#84/fa#92 rejected (positional run without a matching name)
+2: run ar#88/fa#96 rejected (positional run without a matching name)
+2: run ar#90/fa#98 rejected (positional run without a matching name)
+2: run ar#92/fa#102 rejected (positional run without a matching name)
+2: run ar#94/fa#103 rejected (numbering)
+2: run ar#103/fa#113 rejected (names differ at [2])
+2: run ar#104/fa#114 rejected (names differ at [1, 4])
+2: run ar#109/fa#119 rejected (positional run without a matching name)
+2: run ar#112/fa#122 rejected (names differ at [3])
+2: run ar#115/fa#125 rejected (names differ at [1, 2, 3, 4])
+2: run ar#118/fa#128 rejected (names differ at [2])
+2: run ar#121/fa#131 rejected (positional run without a matching name)
+2: run ar#124/fa#134 rejected (positional run without a matching name)
+2: run ar#129/fa#139 rejected (positional run without a matching name)
+2: run ar#131/fa#141 rejected (positional run without a matching name)
+2: run ar#136/fa#144 rejected (names differ at [7])
+2: run ar#139/fa#147 rejected (names differ at [1, 5])
+2: run ar#140/fa#148 rejected (names differ at [1, 2, 4])
+2: run ar#146/fa#157 rejected (names differ at [2])
+2: run ar#179/fa#173 rejected (names differ at [0, 1, 3, 11])
 2: arabic run #0 (14 narr., global 310…323) has no reliable translation
 2: arabic run #1 (2 narr., global 324…325) has no reliable translation
 2: arabic run #2 (1 narr., global 326…326) has no reliable translation
@@ -24,67 +33,1054 @@
 2: arabic run #18 (16 narr., global 382…398) has no reliable translation
 2: arabic run #19 (15 narr., global 399…413) has no reliable translation
 2: arabic run #23 (1 narr., global 442…442) has no reliable translation
-2: arabic run #41 (2 narr., global 544…545) has no reliable translation
-2: arabic run #51 (2 narr., global 566…567) has no reliable translation
-2: arabic run #52 (4 narr., global 568…571) has no reliable translation
-2: arabic run #54 (2 narr., global 573…574) has no reliable translation
-2: arabic run #55 (4 narr., global 575…578) has no reliable translation
-2: arabic run #63 (1 narr., global 593…593) has no reliable translation
-2: arabic run #64 (9 narr., global 594…602) has no reliable translation
-2: arabic run #65 (21 narr., global 603…624) has no reliable translation
-2: arabic run #67 (13 narr., global 633…645) has no reliable translation
-2: arabic run #68 (6 narr., global 646…651) has no reliable translation
-2: arabic run #69 (11 narr., global 652…662) has no reliable translation
-2: arabic run #71 (11 narr., global 666…676) has no reliable translation
-2: arabic run #73 (4 narr., global 681…684) has no reliable translation
-2: arabic run #80 (8 narr., global 737…745) has no reliable translation
-2: arabic run #83 (10 narr., global 759…768) has no reliable translation
-2: arabic run #84 (2 narr., global 769…770) has no reliable translation
-2: arabic run #85 (9 narr., global 771…779) has no reliable translation
-2: arabic run #86 (4 narr., global 780…783) has no reliable translation
-2: arabic run #87 (5 narr., global 784…788) has no reliable translation
-2: arabic run #88 (11 narr., global 789…799) has no reliable translation
-2: arabic run #96 (6 narr., global 876…881) has no reliable translation
-2: arabic run #97 (14 narr., global 882…895) has no reliable translation
-2: arabic run #104 (4 narr., global 934…937) has no reliable translation
-2: arabic run #105 (25 narr., global 938…962) has no reliable translation
-2: arabic run #106 (30 narr., global 963…992) has no reliable translation
-2: arabic run #107 (21 narr., global 996…1016) has no reliable translation
-2: arabic run #110 (10 narr., global 1028…1037) has no reliable translation
-2: arabic run #116 (1 narr., global 1102…1102) has no reliable translation
-2: arabic run #117 (8 narr., global 1103…1110) has no reliable translation
-2: arabic run #120 (7 narr., global 1115…1121) has no reliable translation
-2: arabic run #121 (6 narr., global 1122…1127) has no reliable translation
-2: arabic run #122 (14 narr., global 1128…1141) has no reliable translation
-2: arabic run #124 (20 narr., global 1143…1162) has no reliable translation
-2: arabic run #127 (17 narr., global 1173…1189) has no reliable translation
-2: arabic run #128 (17 narr., global 1190…1206) has no reliable translation
-2: arabic run #129 (11 narr., global 1207…1217) has no reliable translation
-2: arabic run #131 (16 narr., global 1224…1239) has no reliable translation
-2: arabic run #132 (5 narr., global 1240…1244) has no reliable translation
-2: arabic run #133 (16 narr., global 1245…1260) has no reliable translation
-2: arabic run #134 (7 narr., global 1261…1267) has no reliable translation
-2: arabic run #140 (16 narr., global 1325…1340) has no reliable translation
-2: arabic run #141 (3 narr., global 1341…1343) has no reliable translation
-2: arabic run #142 (5 narr., global 1344…1348) has no reliable translation
-2: arabic run #143 (24 narr., global 1349…1372) has no reliable translation
-2: arabic run #148 (9 narr., global 1422…1430) has no reliable translation
-2: arabic run #149 (18 narr., global 1404…1421) has no reliable translation
-2: arabic run #150 (5 narr., global 1431…1435) has no reliable translation
-2: arabic run #151 (1 narr., global 1436…1436) has no reliable translation
-2: arabic run #152 (7 narr., global 1437…1443) has no reliable translation
-2: arabic run #153 (15 narr., global 1444…1458) has no reliable translation
-2: arabic run #154 (8 narr., global 1459…1466) has no reliable translation
-2: arabic run #155 (9 narr., global 1467…1475) has no reliable translation
-2: arabic run #156 (10 narr., global 1476…1485) has no reliable translation
-2: arabic run #157 (3 narr., global 1486…1488) has no reliable translation
-2: arabic run #158 (10 narr., global 1489…1498) has no reliable translation
-2: arabic run #159 (2 narr., global 1499…1500) has no reliable translation
-2: arabic run #160 (5 narr., global 1501…1505) has no reliable translation
-2: arabic run #161 (9 narr., global 1506…1514) has no reliable translation
-2: arabic run #162 (16 narr., global 1515…1530) has no reliable translation
-2: arabic run #163 (8 narr., global 1531…1538) has no reliable translation
-2: arabic run #164 (11 narr., global 1539…1549) has no reliable translation
-2: arabic run #166 (17 narr., global 1551…1567) has no reliable translation
-2: arabic run #167 (6 narr., global 1568…1573) has no reliable translation
-2: arabic run #168 (12 narr., global 1574…1585) has no reliable translation
+2: arabic run #40 (2 narr., global None…None) has no reliable translation
+2: arabic run #42 (2 narr., global 544…545) has no reliable translation
+2: arabic run #52 (2 narr., global 566…567) has no reliable translation
+2: arabic run #53 (4 narr., global 568…571) has no reliable translation
+2: arabic run #55 (2 narr., global 573…574) has no reliable translation
+2: arabic run #56 (4 narr., global 575…578) has no reliable translation
+2: arabic run #64 (1 narr., global 593…593) has no reliable translation
+2: arabic run #65 (9 narr., global 594…602) has no reliable translation
+2: arabic run #66 (21 narr., global 603…624) has no reliable translation
+2: arabic run #68 (13 narr., global 633…645) has no reliable translation
+2: arabic run #69 (6 narr., global 646…651) has no reliable translation
+2: arabic run #70 (11 narr., global 652…662) has no reliable translation
+2: arabic run #73 (11 narr., global 666…676) has no reliable translation
+2: arabic run #75 (4 narr., global 681…684) has no reliable translation
+2: arabic run #83 (8 narr., global 737…745) has no reliable translation
+2: arabic run #84 (2 narr., global None…None) has no reliable translation
+2: arabic run #87 (10 narr., global 759…768) has no reliable translation
+2: arabic run #88 (1 narr., global None…None) has no reliable translation
+2: arabic run #90 (3 narr., global None…None) has no reliable translation
+2: arabic run #92 (1 narr., global None…None) has no reliable translation
+2: arabic run #93 (4 narr., global 780…783) has no reliable translation
+2: arabic run #94 (6 narr., global None…788) has no reliable translation
+2: arabic run #95 (11 narr., global 789…799) has no reliable translation
+2: arabic run #103 (6 narr., global 876…881) has no reliable translation
+2: arabic run #104 (14 narr., global 882…895) has no reliable translation
+2: arabic run #109 (1 narr., global None…None) has no reliable translation
+2: arabic run #112 (4 narr., global 934…937) has no reliable translation
+2: arabic run #113 (25 narr., global 938…962) has no reliable translation
+2: arabic run #114 (30 narr., global 963…992) has no reliable translation
+2: arabic run #115 (21 narr., global 996…1016) has no reliable translation
+2: arabic run #118 (10 narr., global 1028…1037) has no reliable translation
+2: arabic run #121 (3 narr., global None…None) has no reliable translation
+2: arabic run #124 (1 narr., global None…None) has no reliable translation
+2: arabic run #126 (1 narr., global 1102…1102) has no reliable translation
+2: arabic run #127 (8 narr., global 1103…1110) has no reliable translation
+2: arabic run #129 (1 narr., global None…None) has no reliable translation
+2: arabic run #131 (1 narr., global None…None) has no reliable translation
+2: arabic run #132 (7 narr., global 1115…1121) has no reliable translation
+2: arabic run #133 (6 narr., global 1122…1127) has no reliable translation
+2: arabic run #134 (14 narr., global 1128…1141) has no reliable translation
+2: arabic run #136 (20 narr., global 1143…1162) has no reliable translation
+2: arabic run #139 (17 narr., global 1173…1189) has no reliable translation
+2: arabic run #140 (17 narr., global 1190…1206) has no reliable translation
+2: arabic run #141 (11 narr., global 1207…1217) has no reliable translation
+2: arabic run #143 (16 narr., global 1224…1239) has no reliable translation
+2: arabic run #144 (5 narr., global 1240…1244) has no reliable translation
+2: arabic run #145 (16 narr., global 1245…1260) has no reliable translation
+2: arabic run #146 (7 narr., global 1261…1267) has no reliable translation
+2: arabic run #152 (16 narr., global 1325…1340) has no reliable translation
+2: arabic run #153 (3 narr., global 1341…1343) has no reliable translation
+2: arabic run #154 (5 narr., global 1344…1348) has no reliable translation
+2: arabic run #155 (24 narr., global 1349…1372) has no reliable translation
+2: arabic run #157 (1 narr., global None…None) has no reliable translation
+2: arabic run #161 (9 narr., global 1422…1430) has no reliable translation
+2: arabic run #162 (18 narr., global 1404…1421) has no reliable translation
+2: arabic run #163 (5 narr., global 1431…1435) has no reliable translation
+2: arabic run #164 (1 narr., global 1436…1436) has no reliable translation
+2: arabic run #165 (7 narr., global 1437…1443) has no reliable translation
+2: arabic run #166 (15 narr., global 1444…1458) has no reliable translation
+2: arabic run #167 (8 narr., global 1459…1466) has no reliable translation
+2: arabic run #168 (9 narr., global 1467…1475) has no reliable translation
+2: arabic run #169 (10 narr., global 1476…1485) has no reliable translation
+2: arabic run #170 (3 narr., global 1486…1488) has no reliable translation
+2: arabic run #171 (10 narr., global 1489…1498) has no reliable translation
+2: arabic run #172 (2 narr., global 1499…1500) has no reliable translation
+2: arabic run #173 (5 narr., global 1501…1505) has no reliable translation
+2: arabic run #174 (9 narr., global 1506…1514) has no reliable translation
+2: arabic run #175 (16 narr., global 1515…1530) has no reliable translation
+2: arabic run #176 (8 narr., global 1531…1538) has no reliable translation
+2: arabic run #177 (11 narr., global 1539…1549) has no reliable translation
+2: arabic run #179 (17 narr., global 1551…1567) has no reliable translation
+2: arabic run #180 (6 narr., global 1568…1573) has no reliable translation
+2: arabic run #181 (12 narr., global 1574…1585) has no reliable translation
+3: run ar#1/fa#1 rejected (positional run without a matching name)
+3: run ar#8/fa#11 rejected (positional run without a matching name)
+3: run ar#12/fa#16 rejected (names differ at [1, 2])
+3: run ar#13/fa#17 rejected (positional run without a matching name)
+3: run ar#20/fa#22 rejected (positional run without a matching name)
+3: run ar#23/fa#24 rejected (names differ at [0])
+3: run ar#25/fa#27 rejected (names differ at [1, 2])
+3: run ar#33/fa#40 rejected (names differ at [2, 4])
+3: run ar#40/fa#49 rejected (positional run without a matching name)
+3: run ar#50/fa#61 rejected (positional run without a matching name)
+3: run ar#65/fa#82 rejected (names differ at [0, 1])
+3: arabic run #1 (1 narr., global None…None) has no reliable translation
+3: arabic run #3 (20 narr., global 1596…1615) has no reliable translation
+3: arabic run #6 (10 narr., global 1629…1638) has no reliable translation
+3: arabic run #8 (1 narr., global None…None) has no reliable translation
+3: arabic run #10 (3 narr., global 1645…1647) has no reliable translation
+3: arabic run #12 (10 narr., global 1649…1658) has no reliable translation
+3: arabic run #13 (1 narr., global None…None) has no reliable translation
+3: arabic run #14 (4 narr., global 1659…1662) has no reliable translation
+3: arabic run #15 (12 narr., global 1664…1675) has no reliable translation
+3: arabic run #16 (6 narr., global 1676…1681) has no reliable translation
+3: arabic run #17 (2 narr., global 1683…1684) has no reliable translation
+3: arabic run #20 (3 narr., global None…None) has no reliable translation
+3: arabic run #22 (5 narr., global None…1715) has no reliable translation
+3: arabic run #23 (1 narr., global 1716…1716) has no reliable translation
+3: arabic run #24 (17 narr., global 1717…1733) has no reliable translation
+3: arabic run #25 (3 narr., global 1734…1736) has no reliable translation
+3: arabic run #26 (9 narr., global 1738…1746) has no reliable translation
+3: arabic run #27 (14 narr., global None…1760) has no reliable translation
+3: arabic run #28 (3 narr., global 1762…1764) has no reliable translation
+3: arabic run #30 (8 narr., global 1775…1782) has no reliable translation
+3: arabic run #31 (3 narr., global 1784…1786) has no reliable translation
+3: arabic run #32 (5 narr., global 1794…1798) has no reliable translation
+3: arabic run #33 (7 narr., global 1799…1805) has no reliable translation
+3: arabic run #34 (28 narr., global 1807…1834) has no reliable translation
+3: arabic run #40 (1 narr., global None…None) has no reliable translation
+3: arabic run #43 (4 narr., global 1889…1895) has no reliable translation
+3: arabic run #44 (7 narr., global 1896…1902) has no reliable translation
+3: arabic run #45 (6 narr., global 1903…1908) has no reliable translation
+3: arabic run #50 (2 narr., global None…None) has no reliable translation
+3: arabic run #52 (4 narr., global 1927…1930) has no reliable translation
+3: arabic run #56 (7 narr., global 1948…1954) has no reliable translation
+3: arabic run #60 (1 narr., global 1971…1971) has no reliable translation
+3: arabic run #61 (8 narr., global 1972…1979) has no reliable translation
+3: arabic run #65 (7 narr., global 1991…1997) has no reliable translation
+3: arabic run #66 (7 narr., global 1998…2004) has no reliable translation
+3: arabic run #67 (8 narr., global 2005…2012) has no reliable translation
+3: arabic run #69 (15 narr., global 2016…2030) has no reliable translation
+4: run ar#12/fa#16 rejected (names differ at [2])
+4: run ar#20/fa#29 rejected (names differ at [1])
+4: run ar#34/fa#45 rejected (names differ at [5])
+4: run ar#41/fa#53 rejected (positional run without a matching name)
+4: run ar#48/fa#67 rejected (numbering)
+4: run ar#50/fa#70 rejected (names differ at [0])
+4: run ar#66/fa#83 rejected (positional run without a matching name)
+4: run ar#74/fa#91 rejected (positional run without a matching name)
+4: run ar#78/fa#95 rejected (positional run without a matching name)
+4: run ar#84/fa#101 rejected (positional run without a matching name)
+4: run ar#88/fa#105 rejected (positional run without a matching name)
+4: arabic run #0 (1 narr., global 2080…2080) has no reliable translation
+4: arabic run #1 (1 narr., global 2087…2087) has no reliable translation
+4: arabic run #2 (5 narr., global None…None) has no reliable translation
+4: arabic run #3 (1 narr., global 2100…2100) has no reliable translation
+4: arabic run #4 (6 narr., global None…None) has no reliable translation
+4: arabic run #8 (17 narr., global None…None) has no reliable translation
+4: arabic run #9 (25 narr., global None…None) has no reliable translation
+4: arabic run #10 (12 narr., global None…None) has no reliable translation
+4: arabic run #12 (14 narr., global None…None) has no reliable translation
+4: arabic run #15 (1 narr., global 2238…2238) has no reliable translation
+4: arabic run #16 (1 narr., global 2244…2244) has no reliable translation
+4: arabic run #19 (6 narr., global None…None) has no reliable translation
+4: arabic run #20 (12 narr., global None…None) has no reliable translation
+4: arabic run #23 (1 narr., global 2381…2381) has no reliable translation
+4: arabic run #24 (3 narr., global 2404…2406) has no reliable translation
+4: arabic run #29 (37 narr., global None…None) has no reliable translation
+4: arabic run #30 (14 narr., global None…None) has no reliable translation
+4: arabic run #31 (24 narr., global None…None) has no reliable translation
+4: arabic run #34 (19 narr., global None…None) has no reliable translation
+4: arabic run #39 (12 narr., global None…None) has no reliable translation
+4: arabic run #41 (1 narr., global None…None) has no reliable translation
+4: arabic run #42 (12 narr., global None…None) has no reliable translation
+4: arabic run #45 (23 narr., global None…None) has no reliable translation
+4: arabic run #46 (4 narr., global None…None) has no reliable translation
+4: arabic run #48 (1 narr., global 2650…2650) has no reliable translation
+4: arabic run #49 (27 narr., global None…None) has no reliable translation
+4: arabic run #50 (3 narr., global None…None) has no reliable translation
+4: arabic run #51 (1 narr., global 2704…2704) has no reliable translation
+4: arabic run #52 (1 narr., global 2723…2723) has no reliable translation
+4: arabic run #53 (1 narr., global None…None) has no reliable translation
+4: arabic run #54 (12 narr., global None…None) has no reliable translation
+4: arabic run #55 (4 narr., global None…None) has no reliable translation
+4: arabic run #56 (3 narr., global None…None) has no reliable translation
+4: arabic run #57 (8 narr., global None…None) has no reliable translation
+4: arabic run #61 (9 narr., global None…None) has no reliable translation
+4: arabic run #62 (4 narr., global None…None) has no reliable translation
+4: arabic run #66 (2 narr., global None…None) has no reliable translation
+4: arabic run #74 (1 narr., global None…None) has no reliable translation
+4: arabic run #78 (1 narr., global None…None) has no reliable translation
+4: arabic run #80 (1 narr., global None…None) has no reliable translation
+4: arabic run #84 (1 narr., global None…None) has no reliable translation
+4: arabic run #88 (1 narr., global None…None) has no reliable translation
+5: run ar#2/fa#7 rejected (names differ at [0, 1])
+5: run ar#12/fa#17 rejected (names differ at [1])
+5: run ar#16/fa#23 rejected (numbering)
+5: run ar#22/fa#31 rejected (names differ at [0, 2])
+5: run ar#26/fa#38 rejected (positional run without a matching name)
+5: run ar#32/fa#45 rejected (positional run without a matching name)
+5: run ar#33/fa#46 rejected (positional run without a matching name)
+5: run ar#34/fa#47 rejected (positional run without a matching name)
+5: run ar#47/fa#63 rejected (numbering)
+5: run ar#48/fa#64 rejected (names differ at [0, 1, 2, 3, 4])
+5: arabic run #0 (15 narr., global None…None) has no reliable translation
+5: arabic run #2 (17 narr., global None…None) has no reliable translation
+5: arabic run #3 (17 narr., global None…None) has no reliable translation
+5: arabic run #4 (24 narr., global None…None) has no reliable translation
+5: arabic run #5 (28 narr., global None…None) has no reliable translation
+5: arabic run #7 (16 narr., global None…None) has no reliable translation
+5: arabic run #8 (1 narr., global None…None) has no reliable translation
+5: arabic run #12 (2 narr., global None…None) has no reliable translation
+5: arabic run #13 (14 narr., global None…None) has no reliable translation
+5: arabic run #15 (13 narr., global None…None) has no reliable translation
+5: arabic run #16 (24 narr., global None…None) has no reliable translation
+5: arabic run #17 (6 narr., global None…None) has no reliable translation
+5: arabic run #20 (25 narr., global None…None) has no reliable translation
+5: arabic run #21 (12 narr., global None…None) has no reliable translation
+5: arabic run #22 (10 narr., global None…None) has no reliable translation
+5: arabic run #26 (2 narr., global None…None) has no reliable translation
+5: arabic run #30 (25 narr., global None…None) has no reliable translation
+5: arabic run #32 (1 narr., global None…None) has no reliable translation
+5: arabic run #33 (1 narr., global None…None) has no reliable translation
+5: arabic run #34 (2 narr., global None…None) has no reliable translation
+5: arabic run #36 (9 narr., global None…None) has no reliable translation
+5: arabic run #37 (6 narr., global None…None) has no reliable translation
+5: arabic run #47 (3 narr., global None…None) has no reliable translation
+5: arabic run #48 (22 narr., global None…None) has no reliable translation
+5: arabic run #49 (14 narr., global None…None) has no reliable translation
+5: arabic run #52 (31 narr., global None…None) has no reliable translation
+6: arabic run #4 (10 narr., global None…None) has no reliable translation
+6: arabic run #7 (1 narr., global 3442…3442) has no reliable translation
+6: arabic run #10 (1 narr., global None…None) has no reliable translation
+6: arabic run #11 (1 narr., global None…None) has no reliable translation
+6: arabic run #19 (1 narr., global 3488…3488) has no reliable translation
+6: arabic run #24 (4 narr., global None…None) has no reliable translation
+6: arabic run #27 (25 narr., global None…None) has no reliable translation
+6: arabic run #31 (9 narr., global None…None) has no reliable translation
+6: arabic run #32 (1 narr., global 3583…3583) has no reliable translation
+6: arabic run #33 (14 narr., global None…None) has no reliable translation
+6: arabic run #50 (17 narr., global None…None) has no reliable translation
+7: run ar#19/fa#20 rejected (positional run without a matching name)
+7: run ar#22/fa#23 rejected (positional run without a matching name)
+7: run ar#26/fa#27 rejected (positional run without a matching name)
+7: run ar#28/fa#29 rejected (positional run without a matching name)
+7: run ar#54/fa#55 rejected (positional run without a matching name)
+7: arabic run #8 (9 narr., global None…None) has no reliable translation
+7: arabic run #11 (6 narr., global None…None) has no reliable translation
+7: arabic run #13 (7 narr., global None…None) has no reliable translation
+7: arabic run #16 (5 narr., global None…None) has no reliable translation
+7: arabic run #19 (1 narr., global None…None) has no reliable translation
+7: arabic run #22 (1 narr., global None…None) has no reliable translation
+7: arabic run #23 (2 narr., global None…None) has no reliable translation
+7: arabic run #24 (2 narr., global None…None) has no reliable translation
+7: arabic run #26 (4 narr., global None…None) has no reliable translation
+7: arabic run #28 (1 narr., global None…None) has no reliable translation
+7: arabic run #35 (3 narr., global None…None) has no reliable translation
+7: arabic run #38 (11 narr., global None…None) has no reliable translation
+7: arabic run #51 (5 narr., global None…None) has no reliable translation
+7: arabic run #54 (1 narr., global None…None) has no reliable translation
+7: arabic run #56 (6 narr., global None…None) has no reliable translation
+7: arabic run #58 (10 narr., global None…None) has no reliable translation
+7: arabic run #64 (7 narr., global None…None) has no reliable translation
+8: run ar#29/fa#35 rejected (names differ at [0, 2])
+8: run ar#31/fa#36 rejected (names differ at [0, 4])
+8: arabic run #0 (48 narr., global None…None) has no reliable translation
+8: arabic run #7 (11 narr., global None…None) has no reliable translation
+8: arabic run #14 (6 narr., global None…None) has no reliable translation
+8: arabic run #29 (6 narr., global None…None) has no reliable translation
+8: arabic run #30 (2 narr., global None…None) has no reliable translation
+8: arabic run #31 (6 narr., global None…None) has no reliable translation
+8: arabic run #32 (1 narr., global None…None) has no reliable translation
+8: arabic run #33 (4 narr., global None…None) has no reliable translation
+8: arabic run #34 (5 narr., global None…None) has no reliable translation
+8: arabic run #35 (5 narr., global None…None) has no reliable translation
+9: run ar#10/fa#11 rejected (positional run without a matching name)
+9: run ar#17/fa#19 rejected (positional run without a matching name)
+9: run ar#36/fa#42 rejected (names differ at [0])
+9: run ar#37/fa#43 rejected (names differ at [0])
+9: run ar#38/fa#44 rejected (names differ at [0])
+9: run ar#45/fa#46 rejected (names differ at [2])
+9: run ar#61/fa#61 rejected (numbering)
+9: arabic run #9 (12 narr., global None…None) has no reliable translation
+9: arabic run #10 (2 narr., global None…None) has no reliable translation
+9: arabic run #16 (10 narr., global None…None) has no reliable translation
+9: arabic run #17 (1 narr., global None…None) has no reliable translation
+9: arabic run #18 (13 narr., global None…None) has no reliable translation
+9: arabic run #25 (35 narr., global None…None) has no reliable translation
+9: arabic run #29 (3 narr., global None…None) has no reliable translation
+9: arabic run #35 (11 narr., global None…None) has no reliable translation
+9: arabic run #36 (5 narr., global None…None) has no reliable translation
+9: arabic run #37 (1 narr., global None…None) has no reliable translation
+9: arabic run #38 (2 narr., global None…None) has no reliable translation
+9: arabic run #39 (2 narr., global None…None) has no reliable translation
+9: arabic run #40 (4 narr., global None…None) has no reliable translation
+9: arabic run #41 (1 narr., global None…None) has no reliable translation
+9: arabic run #42 (2 narr., global None…None) has no reliable translation
+9: arabic run #44 (9 narr., global None…None) has no reliable translation
+9: arabic run #45 (10 narr., global None…None) has no reliable translation
+9: arabic run #58 (12 narr., global None…None) has no reliable translation
+9: arabic run #59 (3 narr., global None…None) has no reliable translation
+9: arabic run #60 (3 narr., global None…None) has no reliable translation
+9: arabic run #61 (5 narr., global None…None) has no reliable translation
+10: run ar#3/fa#3 rejected (positional run without a matching name)
+10: run ar#5/fa#7 rejected (names differ at [0, 1, 2])
+10: run ar#7/fa#9 rejected (names differ at [0])
+10: run ar#25/fa#27 rejected (names differ at [3])
+10: run ar#28/fa#29 rejected (positional run without a matching name)
+10: arabic run #0 (9 narr., global 4830…4838) has no reliable translation
+10: arabic run #3 (1 narr., global None…None) has no reliable translation
+10: arabic run #5 (6 narr., global 4848…4853) has no reliable translation
+10: arabic run #6 (7 narr., global 4854…4860) has no reliable translation
+10: arabic run #7 (1 narr., global 4861…4861) has no reliable translation
+10: arabic run #8 (4 narr., global 4862…4865) has no reliable translation
+10: arabic run #11 (9 narr., global 4872…4880) has no reliable translation
+10: arabic run #17 (8 narr., global 4905…4912) has no reliable translation
+10: arabic run #20 (17 narr., global 4923…4939) has no reliable translation
+10: arabic run #25 (7 narr., global 4953…4959) has no reliable translation
+10: arabic run #27 (8 narr., global 4967…4974) has no reliable translation
+10: arabic run #28 (1 narr., global None…None) has no reliable translation
+10: arabic run #29 (10 narr., global 4975…4984) has no reliable translation
+10: arabic run #32 (3 narr., global 4993…4995) has no reliable translation
+11: run ar#4/fa#4 rejected (names differ at [0])
+11: run ar#5/fa#5 rejected (names differ at [1, 2])
+11: run ar#7/fa#11 rejected (names differ at [0])
+11: run ar#12/fa#17 rejected (names differ at [0, 2])
+11: run ar#18/fa#24 rejected (positional run without a matching name)
+11: arabic run #1 (20 narr., global 5011…5030) has no reliable translation
+11: arabic run #3 (28 narr., global 5037…5064) has no reliable translation
+11: arabic run #4 (1 narr., global 5065…5065) has no reliable translation
+11: arabic run #5 (3 narr., global 5066…5068) has no reliable translation
+11: arabic run #7 (3 narr., global 5073…5075) has no reliable translation
+11: arabic run #8 (33 narr., global 5076…5108) has no reliable translation
+11: arabic run #12 (28 narr., global 5134…5161) has no reliable translation
+11: arabic run #17 (22 narr., global 5188…5209) has no reliable translation
+11: arabic run #18 (2 narr., global None…None) has no reliable translation
+11: arabic run #21 (1 narr., global 5220…5220) has no reliable translation
+12: run ar#7/fa#7 rejected (names differ at [13])
+12: arabic run #0 (27 narr., global 5227…5253) has no reliable translation
+12: arabic run #1 (7 narr., global 5270…5276) has no reliable translation
+12: arabic run #2 (23 narr., global 5277…5299) has no reliable translation
+12: arabic run #5 (28 narr., global 5334…5361) has no reliable translation
+12: arabic run #6 (13 narr., global 5391…5403) has no reliable translation
+12: arabic run #7 (16 narr., global 5404…5419) has no reliable translation
+12: arabic run #9 (2 narr., global 5421…5422) has no reliable translation
+12: arabic run #10 (5 narr., global 5424…5428) has no reliable translation
+13: run ar#15/fa#4 rejected (names differ at [0])
+13: arabic run #0 (4 narr., global 5434…5438) has no reliable translation
+13: arabic run #3 (28 narr., global 5444…5471) has no reliable translation
+13: arabic run #4 (7 narr., global 5472…5478) has no reliable translation
+13: arabic run #5 (7 narr., global 5479…5485) has no reliable translation
+13: arabic run #6 (7 narr., global 5486…5492) has no reliable translation
+13: arabic run #7 (11 narr., global 5493…5503) has no reliable translation
+13: arabic run #8 (3 narr., global 5504…5506) has no reliable translation
+13: arabic run #9 (3 narr., global 5507…5509) has no reliable translation
+13: arabic run #10 (5 narr., global 5511…5515) has no reliable translation
+13: arabic run #11 (7 narr., global 5516…5522) has no reliable translation
+13: arabic run #12 (26 narr., global 5523…5548) has no reliable translation
+13: arabic run #13 (3 narr., global 5549…5551) has no reliable translation
+13: arabic run #14 (9 narr., global 5552…5560) has no reliable translation
+13: arabic run #15 (1 narr., global None…None) has no reliable translation
+13: arabic run #16 (30 narr., global 5561…5591) has no reliable translation
+13: arabic run #17 (1 narr., global None…None) has no reliable translation
+13: arabic run #18 (2 narr., global 5592…5593) has no reliable translation
+13: arabic run #19 (7 narr., global 5594…5600) has no reliable translation
+13: arabic run #20 (6 narr., global 5601…5606) has no reliable translation
+13: arabic run #21 (27 narr., global 5607…5633) has no reliable translation
+13: arabic run #22 (6 narr., global 5634…5639) has no reliable translation
+13: arabic run #23 (25 narr., global 5640…5664) has no reliable translation
+14: run ar#4/fa#2 rejected (numbering)
+14: arabic run #0 (2 narr., global 5669…5670) has no reliable translation
+14: arabic run #1 (7 narr., global 5671…5677) has no reliable translation
+14: arabic run #2 (17 narr., global 5678…5694) has no reliable translation
+14: arabic run #4 (7 narr., global 5696…5702) has no reliable translation
+14: arabic run #11 (9 narr., global 5755…5763) has no reliable translation
+15: run ar#2/fa#4 rejected (names differ at [3, 4])
+15: run ar#7/fa#13 rejected (positional run without a matching name)
+15: run ar#8/fa#17 rejected (numbering)
+15: run ar#18/fa#28 rejected (positional run without a matching name)
+15: arabic run #2 (5 narr., global None…5818) has no reliable translation
+15: arabic run #3 (11 narr., global 5819…5830) has no reliable translation
+15: arabic run #4 (6 narr., global 5831…5836) has no reliable translation
+15: arabic run #5 (7 narr., global 5837…5843) has no reliable translation
+15: arabic run #7 (1 narr., global None…None) has no reliable translation
+15: arabic run #8 (9 narr., global 5871…5879) has no reliable translation
+15: arabic run #9 (8 narr., global 5880…5887) has no reliable translation
+15: arabic run #10 (10 narr., global None…5897) has no reliable translation
+15: arabic run #13 (2 narr., global 5925…5926) has no reliable translation
+15: arabic run #14 (13 narr., global 5927…5939) has no reliable translation
+15: arabic run #15 (6 narr., global 5940…5945) has no reliable translation
+15: arabic run #18 (1 narr., global None…None) has no reliable translation
+16: run ar#16/fa#20 rejected (names differ at [2])
+16: arabic run #1 (7 narr., global 5971…5977) has no reliable translation
+16: arabic run #4 (11 narr., global 5995…6005) has no reliable translation
+16: arabic run #6 (7 narr., global 6013…6019) has no reliable translation
+16: arabic run #16 (4 narr., global 6083…6086) has no reliable translation
+16: arabic run #17 (16 narr., global 6087…6102) has no reliable translation
+16: arabic run #20 (19 narr., global 6111…6129) has no reliable translation
+16: arabic run #23 (11 narr., global 6145…6155) has no reliable translation
+16: arabic run #25 (13 narr., global 6160…6172) has no reliable translation
+16: arabic run #26 (4 narr., global 6173…6176) has no reliable translation
+16: arabic run #27 (11 narr., global 6177…6187) has no reliable translation
+16: arabic run #30 (1 narr., global None…None) has no reliable translation
+17: run ar#10/fa#13 rejected (names differ at [8])
+17: arabic run #1 (12 narr., global 6198…6246) has no reliable translation
+17: arabic run #6 (9 narr., global 6276…6285) has no reliable translation
+17: arabic run #7 (5 narr., global 6286…6290) has no reliable translation
+17: arabic run #10 (9 narr., global 6307…6315) has no reliable translation
+17: arabic run #11 (19 narr., global 6316…6334) has no reliable translation
+17: arabic run #17 (13 narr., global 6380…6392) has no reliable translation
+17: arabic run #20 (7 narr., global None…6408) has no reliable translation
+17: arabic run #21 (17 narr., global 6409…6425) has no reliable translation
+17: arabic run #23 (4 narr., global 6440…6443) has no reliable translation
+17: arabic run #26 (10 narr., global 6475…6484) has no reliable translation
+17: arabic run #31 (3 narr., global 6523…6525) has no reliable translation
+17: arabic run #32 (7 narr., global 6526…6532) has no reliable translation
+17: arabic run #33 (10 narr., global 6533…6542) has no reliable translation
+17: arabic run #37 (9 narr., global 6556…6564) has no reliable translation
+17: arabic run #38 (5 narr., global 6566…6570) has no reliable translation
+18: run ar#2/fa#2 rejected (names differ at [5])
+18: run ar#3/fa#12 rejected (numbering)
+18: run ar#4/fa#17 rejected (names differ at [0, 1])
+18: run ar#10/fa#22 rejected (names differ at [0])
+18: arabic run #1 (21 narr., global 6616…6636) has no reliable translation
+18: arabic run #2 (17 narr., global 6639…6655) has no reliable translation
+18: arabic run #3 (1 narr., global 6657…6657) has no reliable translation
+18: arabic run #4 (2 narr., global 6658…6659) has no reliable translation
+18: arabic run #5 (8 narr., global 6660…6667) has no reliable translation
+18: arabic run #6 (13 narr., global 6669…6681) has no reliable translation
+18: arabic run #7 (10 narr., global 6682…6691) has no reliable translation
+18: arabic run #8 (5 narr., global 6692…6696) has no reliable translation
+18: arabic run #9 (7 narr., global 6697…6703) has no reliable translation
+18: arabic run #10 (3 narr., global 6704…6706) has no reliable translation
+18: arabic run #11 (21 narr., global 6707…6727) has no reliable translation
+18: arabic run #12 (25 narr., global 6749…6773) has no reliable translation
+18: arabic run #13 (6 narr., global 6800…6805) has no reliable translation
+18: arabic run #14 (10 narr., global 6806…6816) has no reliable translation
+18: arabic run #15 (12 narr., global 6817…6828) has no reliable translation
+19: run ar#2/fa#2 rejected (positional run without a matching name)
+19: run ar#10/fa#11 rejected (positional run without a matching name)
+19: run ar#12/fa#13 rejected (names differ at [7])
+19: arabic run #1 (19 narr., global 6836…6854) has no reliable translation
+19: arabic run #2 (1 narr., global None…None) has no reliable translation
+19: arabic run #6 (4 narr., global 6884…6887) has no reliable translation
+19: arabic run #10 (1 narr., global None…None) has no reliable translation
+19: arabic run #12 (10 narr., global 6908…6917) has no reliable translation
+19: arabic run #13 (4 narr., global 6918…6921) has no reliable translation
+19: arabic run #15 (23 narr., global 6924…6946) has no reliable translation
+20: run ar#2/fa#2 rejected (names differ at [0, 1, 2])
+20: run ar#8/fa#7 rejected (names differ at [0])
+20: run ar#9/fa#8 rejected (numbering)
+20: run ar#12/fa#16 rejected (positional run without a matching name)
+20: run ar#13/fa#17 rejected (names differ at [4])
+20: run ar#14/fa#21 rejected (numbering)
+20: arabic run #1 (12 narr., global 6970…6981) has no reliable translation
+20: arabic run #2 (3 narr., global 6982…6984) has no reliable translation
+20: arabic run #3 (20 narr., global 6985…7004) has no reliable translation
+20: arabic run #5 (3 narr., global 7007…7009) has no reliable translation
+20: arabic run #6 (4 narr., global 7010…7013) has no reliable translation
+20: arabic run #7 (4 narr., global 7014…7017) has no reliable translation
+20: arabic run #8 (1 narr., global 7018…7018) has no reliable translation
+20: arabic run #9 (3 narr., global 7019…7022) has no reliable translation
+20: arabic run #12 (1 narr., global None…None) has no reliable translation
+20: arabic run #13 (7 narr., global 7037…7043) has no reliable translation
+20: arabic run #14 (4 narr., global 7044…7047) has no reliable translation
+20: arabic run #15 (1 narr., global 7048…7048) has no reliable translation
+20: arabic run #16 (5 narr., global 7049…7053) has no reliable translation
+20: arabic run #17 (7 narr., global 7054…7060) has no reliable translation
+20: arabic run #18 (3 narr., global 7061…7063) has no reliable translation
+20: arabic run #19 (13 narr., global 7064…7076) has no reliable translation
+20: arabic run #20 (6 narr., global 7077…7082) has no reliable translation
+20: arabic run #21 (12 narr., global 7083…7094) has no reliable translation
+21: run ar#5/fa#2 rejected (numbering)
+21: run ar#6/fa#3 rejected (numbering)
+21: run ar#8/fa#6 rejected (names differ at [0])
+21: arabic run #1 (5 narr., global 7101…7105) has no reliable translation
+21: arabic run #2 (1 narr., global 7106…7106) has no reliable translation
+21: arabic run #3 (5 narr., global 7107…7111) has no reliable translation
+21: arabic run #4 (2 narr., global 7112…7113) has no reliable translation
+21: arabic run #5 (4 narr., global 7114…7117) has no reliable translation
+21: arabic run #6 (6 narr., global 7118…7123) has no reliable translation
+21: arabic run #7 (8 narr., global 7124…7131) has no reliable translation
+21: arabic run #8 (1 narr., global 7132…7132) has no reliable translation
+21: arabic run #9 (7 narr., global 7133…7139) has no reliable translation
+21: arabic run #10 (3 narr., global 7140…7142) has no reliable translation
+21: arabic run #11 (2 narr., global 7143…7144) has no reliable translation
+21: arabic run #12 (10 narr., global 7145…7154) has no reliable translation
+21: arabic run #13 (12 narr., global 7155…7166) has no reliable translation
+21: arabic run #14 (5 narr., global 7167…7171) has no reliable translation
+21: arabic run #15 (6 narr., global 7172…7177) has no reliable translation
+21: arabic run #16 (3 narr., global 7178…7180) has no reliable translation
+21: arabic run #17 (8 narr., global 7181…7188) has no reliable translation
+21: arabic run #18 (8 narr., global 7189…7196) has no reliable translation
+21: arabic run #19 (2 narr., global 7197…7198) has no reliable translation
+21: arabic run #20 (14 narr., global 7199…7212) has no reliable translation
+21: arabic run #21 (1 narr., global 7213…7213) has no reliable translation
+21: arabic run #22 (11 narr., global 7214…7224) has no reliable translation
+22: run ar#4/fa#4 rejected (positional run without a matching name)
+22: run ar#27/fa#37 rejected (names differ at [2])
+22: run ar#30/fa#39 rejected (names differ at [0])
+22: arabic run #4 (1 narr., global None…None) has no reliable translation
+22: arabic run #11 (4 narr., global 7277…7280) has no reliable translation
+22: arabic run #16 (5 narr., global 7330…7334) has no reliable translation
+22: arabic run #17 (11 narr., global 7335…7345) has no reliable translation
+22: arabic run #19 (11 narr., global 7350…7360) has no reliable translation
+22: arabic run #23 (2 narr., global None…None) has no reliable translation
+22: arabic run #27 (3 narr., global 7412…7414) has no reliable translation
+22: arabic run #28 (3 narr., global 7415…7417) has no reliable translation
+22: arabic run #29 (2 narr., global 7418…7419) has no reliable translation
+22: arabic run #30 (4 narr., global 7420…7423) has no reliable translation
+22: arabic run #31 (10 narr., global 7424…7433) has no reliable translation
+23: run ar#10/fa#14 rejected (names differ at [0])
+23: arabic run #0 (17 narr., global 7438…7454) has no reliable translation
+23: arabic run #5 (10 narr., global 7473…7482) has no reliable translation
+23: arabic run #6 (21 narr., global 7483…7503) has no reliable translation
+23: arabic run #10 (2 narr., global 7517…7518) has no reliable translation
+23: arabic run #11 (3 narr., global 7519…7521) has no reliable translation
+23: arabic run #15 (2 narr., global 7542…7543) has no reliable translation
+24: run ar#2/fa#2 rejected (names differ at [2])
+24: run ar#9/fa#11 rejected (names differ at [1])
+24: run ar#26/fa#31 rejected (names differ at [1, 3])
+24: arabic run #0 (2 narr., global 7548…7549) has no reliable translation
+24: arabic run #1 (8 narr., global 7550…7557) has no reliable translation
+24: arabic run #2 (5 narr., global 7558…7562) has no reliable translation
+24: arabic run #4 (9 narr., global 7568…7576) has no reliable translation
+24: arabic run #8 (11 narr., global 7588…7598) has no reliable translation
+24: arabic run #9 (11 narr., global 7599…7609) has no reliable translation
+24: arabic run #12 (10 narr., global 7615…7624) has no reliable translation
+24: arabic run #13 (19 narr., global 7625…7643) has no reliable translation
+24: arabic run #20 (7 narr., global 7685…7691) has no reliable translation
+24: arabic run #23 (12 narr., global 7694…7706) has no reliable translation
+24: arabic run #26 (8 narr., global 7712…7719) has no reliable translation
+24: arabic run #27 (8 narr., global 7720…7728) has no reliable translation
+25: run ar#0/fa#0 rejected (numbering)
+25: run ar#6/fa#3 rejected (names differ at [2])
+25: run ar#14/fa#4 rejected (names differ at [1])
+25: run ar#15/fa#5 rejected (names differ at [1])
+25: run ar#18/fa#10 rejected (positional run without a matching name)
+25: run ar#26/fa#29 rejected (names differ at [1, 2])
+25: run ar#28/fa#35 rejected (numbering)
+25: arabic run #0 (2 narr., global 7741…7743) has no reliable translation
+25: arabic run #3 (1 narr., global 7750…7750) has no reliable translation
+25: arabic run #4 (5 narr., global 7751…7755) has no reliable translation
+25: arabic run #5 (1 narr., global 7756…7756) has no reliable translation
+25: arabic run #6 (4 narr., global None…7759) has no reliable translation
+25: arabic run #7 (10 narr., global 7760…7770) has no reliable translation
+25: arabic run #8 (1 narr., global 7771…7771) has no reliable translation
+25: arabic run #9 (3 narr., global 7772…7774) has no reliable translation
+25: arabic run #10 (12 narr., global 7775…7786) has no reliable translation
+25: arabic run #11 (1 narr., global 7787…7787) has no reliable translation
+25: arabic run #12 (3 narr., global None…7788) has no reliable translation
+25: arabic run #13 (1 narr., global 7789…7789) has no reliable translation
+25: arabic run #14 (3 narr., global 7790…7792) has no reliable translation
+25: arabic run #15 (2 narr., global 7793…7794) has no reliable translation
+25: arabic run #16 (3 narr., global 7795…7797) has no reliable translation
+25: arabic run #18 (1 narr., global None…None) has no reliable translation
+25: arabic run #19 (14 narr., global None…7811) has no reliable translation
+25: arabic run #20 (3 narr., global 7812…7814) has no reliable translation
+25: arabic run #21 (3 narr., global 7815…7817) has no reliable translation
+25: arabic run #22 (7 narr., global 7818…7824) has no reliable translation
+25: arabic run #23 (8 narr., global 7825…7832) has no reliable translation
+25: arabic run #24 (13 narr., global 7833…7845) has no reliable translation
+25: arabic run #26 (8 narr., global 7852…7859) has no reliable translation
+25: arabic run #27 (2 narr., global 7860…7861) has no reliable translation
+25: arabic run #28 (3 narr., global 7862…7864) has no reliable translation
+26: run ar#3/fa#3 rejected (names differ at [0])
+26: run ar#6/fa#9 rejected (numbering)
+26: run ar#11/fa#15 rejected (numbering)
+26: arabic run #0 (3 narr., global 7869…7871) has no reliable translation
+26: arabic run #1 (12 narr., global 7872…7883) has no reliable translation
+26: arabic run #2 (7 narr., global 7884…7890) has no reliable translation
+26: arabic run #3 (2 narr., global 7891…7892) has no reliable translation
+26: arabic run #4 (5 narr., global 7893…7897) has no reliable translation
+26: arabic run #5 (20 narr., global 7898…7917) has no reliable translation
+26: arabic run #6 (2 narr., global 7918…7919) has no reliable translation
+26: arabic run #7 (5 narr., global 7920…7924) has no reliable translation
+26: arabic run #8 (12 narr., global 7925…7936) has no reliable translation
+26: arabic run #9 (2 narr., global 7937…7938) has no reliable translation
+26: arabic run #10 (2 narr., global 7939…7940) has no reliable translation
+26: arabic run #11 (11 narr., global None…7952) has no reliable translation
+26: arabic run #12 (1 narr., global 7953…7953) has no reliable translation
+26: arabic run #13 (12 narr., global 7954…7965) has no reliable translation
+26: arabic run #14 (6 narr., global 7966…7971) has no reliable translation
+27: run ar#11/fa#9 rejected (names differ at [0])
+27: arabic run #5 (2 narr., global 7991…7992) has no reliable translation
+27: arabic run #6 (15 narr., global 7994…8008) has no reliable translation
+27: arabic run #9 (4 narr., global 8012…8015) has no reliable translation
+27: arabic run #10 (10 narr., global 8017…8026) has no reliable translation
+27: arabic run #11 (1 narr., global 8027…8027) has no reliable translation
+27: arabic run #15 (3 narr., global 8041…8043) has no reliable translation
+27: arabic run #16 (13 narr., global 8045…8057) has no reliable translation
+27: arabic run #17 (3 narr., global 8058…8060) has no reliable translation
+27: arabic run #18 (18 narr., global 8061…8078) has no reliable translation
+28: run ar#0/fa#1 rejected (names differ at [0, 1])
+28: run ar#6/fa#10 rejected (numbering)
+28: run ar#9/fa#18 rejected (names differ at [0])
+28: run ar#13/fa#21 rejected (names differ at [1])
+28: arabic run #0 (2 narr., global 8084…8085) has no reliable translation
+28: arabic run #1 (17 narr., global 8086…8102) has no reliable translation
+28: arabic run #3 (12 narr., global 8104…8115) has no reliable translation
+28: arabic run #6 (3 narr., global 8124…8127) has no reliable translation
+28: arabic run #8 (7 narr., global 8129…8135) has no reliable translation
+28: arabic run #9 (1 narr., global 8136…8136) has no reliable translation
+28: arabic run #10 (9 narr., global 8137…8145) has no reliable translation
+28: arabic run #11 (29 narr., global 8146…8175) has no reliable translation
+28: arabic run #13 (2 narr., global 8179…8180) has no reliable translation
+28: arabic run #14 (4 narr., global 8181…8184) has no reliable translation
+28: arabic run #15 (5 narr., global 8185…8189) has no reliable translation
+28: arabic run #18 (1 narr., global 8203…8203) has no reliable translation
+29: run ar#3/fa#3 rejected (names differ at [2])
+29: run ar#4/fa#6 rejected (numbering)
+29: run ar#5/fa#8 rejected (names differ at [1, 3, 4])
+29: arabic run #1 (15 narr., global 8239…8254) has no reliable translation
+29: arabic run #3 (3 narr., global 8258…8260) has no reliable translation
+29: arabic run #4 (5 narr., global 8261…8265) has no reliable translation
+29: arabic run #5 (6 narr., global 8266…8271) has no reliable translation
+29: arabic run #7 (6 narr., global 8275…8280) has no reliable translation
+29: arabic run #8 (2 narr., global 8281…8282) has no reliable translation
+29: arabic run #9 (20 narr., global 8283…8302) has no reliable translation
+29: arabic run #10 (9 narr., global 8303…8311) has no reliable translation
+30: run ar#8/fa#7 rejected (names differ at [2, 3, 4])
+30: run ar#9/fa#8 rejected (names differ at [0])
+30: run ar#10/fa#9 rejected (names differ at [0, 2])
+30: arabic run #4 (29 narr., global 8325…8353) has no reliable translation
+30: arabic run #5 (7 narr., global 8354…8360) has no reliable translation
+30: arabic run #6 (2 narr., global 8361…8362) has no reliable translation
+30: arabic run #7 (7 narr., global 8363…8369) has no reliable translation
+30: arabic run #8 (5 narr., global 8370…8374) has no reliable translation
+30: arabic run #9 (1 narr., global 8375…8375) has no reliable translation
+30: arabic run #10 (3 narr., global 8376…878) has no reliable translation
+31: run ar#5/fa#7 rejected (names differ at [0, 1, 2, 3])
+31: arabic run #0 (10 narr., global 8383…8392) has no reliable translation
+31: arabic run #3 (13 narr., global 8400…8415) has no reliable translation
+31: arabic run #5 (5 narr., global 8419…8423) has no reliable translation
+31: arabic run #6 (12 narr., global 8424…8435) has no reliable translation
+31: arabic run #7 (1 narr., global 8436…8436) has no reliable translation
+32: arabic run #0 (2 narr., global 8458…8459) has no reliable translation
+32: arabic run #1 (3 narr., global 8460…8462) has no reliable translation
+32: arabic run #3 (13 narr., global 8477…8489) has no reliable translation
+33: run ar#3/fa#0 rejected (names differ at [0])
+33: run ar#4/fa#1 rejected (numbering)
+33: run ar#15/fa#16 rejected (names differ at [0, 1, 9, 11, 12])
+33: run ar#17/fa#20 rejected (names differ at [0, 1])
+33: run ar#22/fa#22 rejected (names differ at [0])
+33: arabic run #0 (5 narr., global 8516…8520) has no reliable translation
+33: arabic run #1 (1 narr., global 8521…8521) has no reliable translation
+33: arabic run #2 (22 narr., global 8522…8544) has no reliable translation
+33: arabic run #3 (1 narr., global 8545…8545) has no reliable translation
+33: arabic run #4 (5 narr., global 8546…8551) has no reliable translation
+33: arabic run #9 (23 narr., global 8581…8603) has no reliable translation
+33: arabic run #12 (1 narr., global 8649…8649) has no reliable translation
+33: arabic run #15 (13 narr., global 8667…8679) has no reliable translation
+33: arabic run #16 (3 narr., global 8681…8683) has no reliable translation
+33: arabic run #17 (6 narr., global 8684…8689) has no reliable translation
+33: arabic run #19 (26 narr., global 8691…8716) has no reliable translation
+33: arabic run #20 (6 narr., global 8717…8722) has no reliable translation
+33: arabic run #21 (6 narr., global 8723…8728) has no reliable translation
+33: arabic run #22 (1 narr., global 8729…8729) has no reliable translation
+33: arabic run #23 (12 narr., global 8730…8741) has no reliable translation
+34: run ar#4/fa#4 rejected (names differ at [1])
+34: run ar#9/fa#12 rejected (names differ at [1, 3])
+34: arabic run #4 (13 narr., global 8763…8775) has no reliable translation
+34: arabic run #6 (4 narr., global 8780…8783) has no reliable translation
+34: arabic run #9 (4 narr., global 8788…8791) has no reliable translation
+34: arabic run #11 (5 narr., global 8794…8798) has no reliable translation
+34: arabic run #12 (3 narr., global 8799…8801) has no reliable translation
+35: run ar#2/fa#2 rejected (positional run without a matching name)
+35: run ar#5/fa#6 rejected (names differ at [2])
+35: arabic run #0 (7 narr., global 8815…8821) has no reliable translation
+35: arabic run #2 (1 narr., global None…None) has no reliable translation
+35: arabic run #4 (10 narr., global 8826…8835) has no reliable translation
+35: arabic run #5 (6 narr., global 8836…8841) has no reliable translation
+35: arabic run #7 (7 narr., global 8844…8850) has no reliable translation
+36: run ar#3/fa#3 rejected (positional run without a matching name)
+36: run ar#5/fa#12 rejected (numbering)
+36: run ar#6/fa#13 rejected (names differ at [1, 2])
+36: arabic run #0 (21 narr., global 8889…8910) has no reliable translation
+36: arabic run #3 (1 narr., global None…None) has no reliable translation
+36: arabic run #4 (3 narr., global 8920…8922) has no reliable translation
+36: arabic run #5 (4 narr., global 8923…8926) has no reliable translation
+36: arabic run #6 (3 narr., global 8927…8929) has no reliable translation
+36: arabic run #7 (1 narr., global 8930…8930) has no reliable translation
+36: arabic run #8 (7 narr., global None…8936) has no reliable translation
+36: arabic run #9 (2 narr., global 8937…8938) has no reliable translation
+37: run ar#2/fa#2 rejected (names differ at [0, 1])
+37: arabic run #0 (7 narr., global 8958…8964) has no reliable translation
+37: arabic run #1 (17 narr., global 8965…8983) has no reliable translation
+37: arabic run #2 (2 narr., global 8984…8985) has no reliable translation
+37: arabic run #3 (4 narr., global 8986…8989) has no reliable translation
+37: arabic run #4 (6 narr., global 8990…8996) has no reliable translation
+37: arabic run #5 (8 narr., global 8997…9004) has no reliable translation
+37: arabic run #6 (2 narr., global 9005…9006) has no reliable translation
+37: arabic run #7 (2 narr., global 9007…9008) has no reliable translation
+37: arabic run #8 (15 narr., global 9009…9023) has no reliable translation
+37: arabic run #9 (2 narr., global 9025…9026) has no reliable translation
+37: arabic run #10 (12 narr., global 9028…9039) has no reliable translation
+37: arabic run #11 (4 narr., global 9040…9043) has no reliable translation
+37: arabic run #12 (17 narr., global 9044…9060) has no reliable translation
+37: arabic run #13 (1 narr., global 9061…9061) has no reliable translation
+38: arabic run #0 (10 narr., global 9066…9075) has no reliable translation
+38: arabic run #1 (9 narr., global 9076…9084) has no reliable translation
+38: arabic run #2 (2 narr., global 9085…9086) has no reliable translation
+38: arabic run #3 (4 narr., global 9087…9090) has no reliable translation
+38: arabic run #4 (4 narr., global 9092…9095) has no reliable translation
+38: arabic run #5 (12 narr., global 9096…9108) has no reliable translation
+38: arabic run #6 (11 narr., global 9109…9119) has no reliable translation
+38: arabic run #7 (8 narr., global 9124…9131) has no reliable translation
+38: arabic run #8 (10 narr., global 9132…9141) has no reliable translation
+38: arabic run #9 (4 narr., global 9142…9145) has no reliable translation
+38: arabic run #10 (5 narr., global 9146…9150) has no reliable translation
+39: run ar#10/fa#0 rejected (numbering)
+39: run ar#20/fa#1 rejected (positional run without a matching name)
+39: run ar#21/fa#2 rejected (numbering)
+39: run ar#25/fa#3 rejected (numbering)
+39: arabic run #0 (3 narr., global 9155…9157) has no reliable translation
+39: arabic run #1 (5 narr., global 9158…9162) has no reliable translation
+39: arabic run #2 (2 narr., global 9163…9164) has no reliable translation
+39: arabic run #3 (17 narr., global 9165…9181) has no reliable translation
+39: arabic run #4 (1 narr., global 9182…9182) has no reliable translation
+39: arabic run #5 (5 narr., global 9183…9187) has no reliable translation
+39: arabic run #6 (9 narr., global 9188…9196) has no reliable translation
+39: arabic run #7 (1 narr., global None…None) has no reliable translation
+39: arabic run #8 (2 narr., global 9197…9198) has no reliable translation
+39: arabic run #9 (1 narr., global 9199…9199) has no reliable translation
+39: arabic run #10 (4 narr., global 9200…9203) has no reliable translation
+39: arabic run #11 (12 narr., global 9204…9215) has no reliable translation
+39: arabic run #12 (12 narr., global 9216…9227) has no reliable translation
+39: arabic run #13 (1 narr., global 9228…9228) has no reliable translation
+39: arabic run #14 (2 narr., global 9229…9230) has no reliable translation
+39: arabic run #15 (6 narr., global 9231…9237) has no reliable translation
+39: arabic run #16 (7 narr., global 9238…9244) has no reliable translation
+39: arabic run #17 (18 narr., global 9245…9262) has no reliable translation
+39: arabic run #18 (1 narr., global 9263…9263) has no reliable translation
+39: arabic run #19 (10 narr., global 9264…9273) has no reliable translation
+39: arabic run #20 (1 narr., global None…None) has no reliable translation
+39: arabic run #21 (3 narr., global 9274…9276) has no reliable translation
+39: arabic run #22 (6 narr., global 9277…9282) has no reliable translation
+39: arabic run #23 (6 narr., global 9283…9288) has no reliable translation
+39: arabic run #24 (4 narr., global 9289…9292) has no reliable translation
+39: arabic run #25 (2 narr., global 9293…9294) has no reliable translation
+39: arabic run #26 (8 narr., global 9295…9302) has no reliable translation
+fa: unknown surah heading «تفسیر سوره محمد صلی الله علیه و آله و سلم»
+fa: unknown surah heading «تفسیر سوره رحمن»
+fa: unknown surah heading «تفسیر سوره محمد صلی الله علیه و آله و سلم»
+fa: unknown surah heading «تفسیر سوره رحمن»
+40: run ar#4/fa#3 rejected (names differ at [0])
+40: run ar#10/fa#6 rejected (numbering)
+40: arabic run #0 (2 narr., global 9307…9308) has no reliable translation
+40: arabic run #2 (2 narr., global 9333…9334) has no reliable translation
+40: arabic run #3 (5 narr., global 9335…9339) has no reliable translation
+40: arabic run #4 (1 narr., global 9340…9340) has no reliable translation
+40: arabic run #5 (5 narr., global 9341…9345) has no reliable translation
+40: arabic run #6 (6 narr., global 9346…9351) has no reliable translation
+40: arabic run #7 (4 narr., global 9352…9355) has no reliable translation
+40: arabic run #9 (5 narr., global 9357…9361) has no reliable translation
+40: arabic run #10 (4 narr., global 9362…9365) has no reliable translation
+40: arabic run #12 (6 narr., global 9368…9373) has no reliable translation
+40: arabic run #13 (9 narr., global 9374…9382) has no reliable translation
+40: arabic run #14 (3 narr., global 9383…9385) has no reliable translation
+40: arabic run #15 (4 narr., global 9386…9389) has no reliable translation
+40: arabic run #16 (4 narr., global 9390…9393) has no reliable translation
+41: run ar#0/fa#1 rejected (names differ at [1])
+41: run ar#1/fa#4 rejected (names differ at [0])
+41: run ar#10/fa#10 rejected (numbering)
+41: arabic run #0 (3 narr., global 9400…9402) has no reliable translation
+41: arabic run #1 (4 narr., global 9403…9406) has no reliable translation
+41: arabic run #2 (3 narr., global 9407…9409) has no reliable translation
+41: arabic run #3 (3 narr., global None…9410) has no reliable translation
+41: arabic run #4 (5 narr., global 9411…9415) has no reliable translation
+41: arabic run #7 (15 narr., global 9424…9438) has no reliable translation
+41: arabic run #8 (2 narr., global 9439…9440) has no reliable translation
+41: arabic run #9 (7 narr., global 9441…9447) has no reliable translation
+41: arabic run #10 (4 narr., global 9448…9451) has no reliable translation
+41: arabic run #11 (3 narr., global 9452…9454) has no reliable translation
+41: arabic run #12 (5 narr., global 9455…9459) has no reliable translation
+42: run ar#3/fa#5 rejected (names differ at [0])
+42: run ar#7/fa#6 rejected (names differ at [3])
+42: run ar#8/fa#7 rejected (positional run without a matching name)
+42: run ar#13/fa#13 rejected (names differ at [3])
+42: arabic run #0 (4 narr., global 9464…9467) has no reliable translation
+42: arabic run #1 (4 narr., global 9468…9471) has no reliable translation
+42: arabic run #2 (15 narr., global 9472…9487) has no reliable translation
+42: arabic run #3 (1 narr., global 9488…9488) has no reliable translation
+42: arabic run #4 (4 narr., global 9489…9492) has no reliable translation
+42: arabic run #5 (30 narr., global 9493…9522) has no reliable translation
+42: arabic run #6 (3 narr., global 9523…9525) has no reliable translation
+42: arabic run #7 (9 narr., global 9526…9534) has no reliable translation
+42: arabic run #8 (1 narr., global None…None) has no reliable translation
+42: arabic run #9 (3 narr., global 9535…9537) has no reliable translation
+42: arabic run #13 (12 narr., global 9550…9561) has no reliable translation
+43: run ar#3/fa#4 rejected (numbering)
+43: run ar#4/fa#5 rejected (names differ at [0])
+43: run ar#17/fa#20 rejected (names differ at [0, 1, 2])
+43: run ar#19/fa#22 rejected (names differ at [0, 1])
+43: arabic run #0 (10 narr., global 9564…9573) has no reliable translation
+43: arabic run #1 (6 narr., global 9574…9579) has no reliable translation
+43: arabic run #2 (3 narr., global 9580…9582) has no reliable translation
+43: arabic run #3 (14 narr., global 9583…9596) has no reliable translation
+43: arabic run #4 (3 narr., global 9597…9599) has no reliable translation
+43: arabic run #5 (3 narr., global 9600…9602) has no reliable translation
+43: arabic run #6 (13 narr., global 9603…9615) has no reliable translation
+43: arabic run #9 (3 narr., global 9643…9645) has no reliable translation
+43: arabic run #14 (4 narr., global 9663…9666) has no reliable translation
+43: arabic run #16 (6 narr., global 9670…9675) has no reliable translation
+43: arabic run #17 (5 narr., global 9677…9681) has no reliable translation
+43: arabic run #19 (2 narr., global 9685…9686) has no reliable translation
+44: arabic run #5 (5 narr., global 9720…9724) has no reliable translation
+45: run ar#7/fa#4 rejected (names differ at [0])
+45: arabic run #2 (1 narr., global 9734…9734) has no reliable translation
+45: arabic run #3 (4 narr., global 9735…9738) has no reliable translation
+45: arabic run #4 (3 narr., global 9739…9741) has no reliable translation
+45: arabic run #5 (5 narr., global 9742…9746) has no reliable translation
+45: arabic run #7 (1 narr., global 9751…9751) has no reliable translation
+46: run ar#1/fa#0 rejected (names differ at [0, 1])
+46: run ar#3/fa#5 rejected (numbering)
+46: arabic run #0 (2 narr., global 9758…9759) has no reliable translation
+46: arabic run #1 (3 narr., global 9760…9762) has no reliable translation
+46: arabic run #2 (4 narr., global 9763…9766) has no reliable translation
+46: arabic run #3 (10 narr., global 9767…9776) has no reliable translation
+46: arabic run #5 (10 narr., global 9781…9790) has no reliable translation
+46: arabic run #7 (2 narr., global 9794…9795) has no reliable translation
+46: arabic run #8 (8 narr., global 9796…9803) has no reliable translation
+48: arabic run #1 (6 narr., global 9899…9904) has no reliable translation
+48: arabic run #2 (6 narr., global 9905…9910) has no reliable translation
+48: arabic run #4 (7 narr., global 9915…9921) has no reliable translation
+48: arabic run #5 (1 narr., global 9922…9922) has no reliable translation
+48: arabic run #6 (4 narr., global 9923…9926) has no reliable translation
+49: arabic run #6 (1 narr., global 9966…9966) has no reliable translation
+49: arabic run #7 (15 narr., global 9967…9981) has no reliable translation
+49: arabic run #10 (5 narr., global 10014…10018) has no reliable translation
+50: run ar#2/fa#2 rejected (names differ at [1, 2, 3])
+50: run ar#10/fa#9 rejected (names differ at [0])
+50: run ar#12/fa#11 rejected (names differ at [0])
+50: arabic run #2 (8 narr., global 10030…10037) has no reliable translation
+50: arabic run #5 (24 narr., global 10041…10064) has no reliable translation
+50: arabic run #6 (1 narr., global 10065…10065) has no reliable translation
+50: arabic run #7 (20 narr., global 10066…10085) has no reliable translation
+50: arabic run #8 (2 narr., global 10086…10087) has no reliable translation
+50: arabic run #9 (7 narr., global 10088…10094) has no reliable translation
+50: arabic run #10 (1 narr., global None…None) has no reliable translation
+50: arabic run #12 (1 narr., global None…None) has no reliable translation
+50: arabic run #13 (6 narr., global 10096…10101) has no reliable translation
+51: arabic run #2 (1 narr., global 10116…10116) has no reliable translation
+51: arabic run #3 (9 narr., global 10117…10125) has no reliable translation
+52: run ar#0/fa#1 rejected (names differ at [2])
+52: arabic run #0 (3 narr., global 10157…10159) has no reliable translation
+52: arabic run #1 (13 narr., global 10160…10172) has no reliable translation
+52: arabic run #2 (1 narr., global None…None) has no reliable translation
+52: arabic run #3 (2 narr., global 10173…10174) has no reliable translation
+53: run ar#5/fa#3 rejected (names differ at [2])
+53: run ar#8/fa#7 rejected (numbering)
+53: arabic run #0 (25 narr., global 10183…10207) has no reliable translation
+53: arabic run #1 (2 narr., global None…None) has no reliable translation
+53: arabic run #2 (1 narr., global None…None) has no reliable translation
+53: arabic run #5 (6 narr., global 10235…10240) has no reliable translation
+53: arabic run #7 (3 narr., global 10244…10246) has no reliable translation
+53: arabic run #8 (8 narr., global 10247…10255) has no reliable translation
+54: run ar#2/fa#3 rejected (names differ at [0])
+54: run ar#3/fa#4 rejected (names differ at [0])
+54: arabic run #0 (8 narr., global 10260…10267) has no reliable translation
+54: arabic run #1 (2 narr., global 10268…10269) has no reliable translation
+54: arabic run #2 (1 narr., global 10270…10270) has no reliable translation
+54: arabic run #3 (2 narr., global None…10271) has no reliable translation
+54: arabic run #4 (1 narr., global None…None) has no reliable translation
+54: arabic run #5 (3 narr., global 10272…10274) has no reliable translation
+54: arabic run #6 (12 narr., global 10275…10286) has no reliable translation
+56: run ar#0/fa#2 rejected (numbering)
+56: arabic run #0 (6 narr., global 10371…10376) has no reliable translation
+56: arabic run #1 (9 narr., global 10378…10386) has no reliable translation
+56: arabic run #2 (5 narr., global 10387…10391) has no reliable translation
+56: arabic run #3 (1 narr., global 10392…10392) has no reliable translation
+56: arabic run #4 (3 narr., global None…10395) has no reliable translation
+56: arabic run #5 (7 narr., global 10396…10402) has no reliable translation
+56: arabic run #8 (1 narr., global 10420…10420) has no reliable translation
+56: arabic run #9 (7 narr., global 10422…10428) has no reliable translation
+56: arabic run #14 (5 narr., global 10442…10446) has no reliable translation
+57: run ar#0/fa#7 rejected (names differ at [0, 1, 6])
+57: run ar#1/fa#8 rejected (names differ at [0])
+57: run ar#9/fa#11 rejected (numbering)
+57: arabic run #0 (7 narr., global 10462…10468) has no reliable translation
+57: arabic run #1 (3 narr., global 10469…10471) has no reliable translation
+57: arabic run #3 (3 narr., global 10481…10483) has no reliable translation
+57: arabic run #4 (7 narr., global 10484…10490) has no reliable translation
+57: arabic run #5 (7 narr., global 10491…10497) has no reliable translation
+57: arabic run #6 (3 narr., global 10498…10500) has no reliable translation
+57: arabic run #7 (18 narr., global 10501…10518) has no reliable translation
+57: arabic run #8 (3 narr., global 10519…10521) has no reliable translation
+57: arabic run #9 (1 narr., global 10523…10523) has no reliable translation
+57: arabic run #10 (7 narr., global 10524…10530) has no reliable translation
+57: arabic run #11 (2 narr., global 10531…10532) has no reliable translation
+57: arabic run #12 (2 narr., global 10534…10535) has no reliable translation
+57: arabic run #13 (2 narr., global 10536…10537) has no reliable translation
+57: arabic run #14 (6 narr., global 10538…10543) has no reliable translation
+57: arabic run #15 (1 narr., global 10545…10545) has no reliable translation
+58: run ar#0/fa#0 rejected (names differ at [3])
+58: arabic run #0 (5 narr., global 10549…10553) has no reliable translation
+58: arabic run #1 (5 narr., global 10554…10558) has no reliable translation
+58: arabic run #3 (1 narr., global 10561…10561) has no reliable translation
+58: arabic run #4 (7 narr., global 10563…10569) has no reliable translation
+58: arabic run #5 (6 narr., global 10570…10575) has no reliable translation
+58: arabic run #6 (8 narr., global 10576…10583) has no reliable translation
+58: arabic run #7 (2 narr., global 10584…10585) has no reliable translation
+58: arabic run #8 (9 narr., global 10586…10594) has no reliable translation
+58: arabic run #9 (2 narr., global 10595…10596) has no reliable translation
+59: arabic run #0 (2 narr., global 10601…10602) has no reliable translation
+59: arabic run #1 (6 narr., global 10603…10608) has no reliable translation
+59: arabic run #2 (12 narr., global 10610…10621) has no reliable translation
+59: arabic run #5 (1 narr., global 10633…10633) has no reliable translation
+59: arabic run #6 (6 narr., global 10634…10639) has no reliable translation
+59: arabic run #7 (10 narr., global 10640…10649) has no reliable translation
+60: run ar#0/fa#0 rejected (numbering)
+60: arabic run #0 (1 narr., global 10654…10654) has no reliable translation
+60: arabic run #1 (2 narr., global 10655…10656) has no reliable translation
+60: arabic run #2 (3 narr., global 10657…10659) has no reliable translation
+60: arabic run #3 (6 narr., global 10660…10665) has no reliable translation
+61: run ar#1/fa#1 rejected (numbering)
+61: arabic run #0 (2 narr., global 10682…10683) has no reliable translation
+61: arabic run #1 (6 narr., global 10684…10689) has no reliable translation
+61: arabic run #2 (2 narr., global 10690…10691) has no reliable translation
+61: arabic run #3 (4 narr., global 10692…10695) has no reliable translation
+61: arabic run #4 (5 narr., global 10696…10700) has no reliable translation
+61: arabic run #5 (4 narr., global 10702…10705) has no reliable translation
+61: arabic run #6 (3 narr., global 10706…10708) has no reliable translation
+fa: unknown surah heading «تفسیر سوره انشراح»
+fa: unknown surah heading «تفسیر سوره زلزال»
+fa: unknown surah heading «تفسیر سوره انشراح»
+fa: unknown surah heading «تفسیر سوره زلزال»
+62: arabic run #0 (9 narr., global 10714…10722) has no reliable translation
+62: arabic run #2 (4 narr., global 10724…10727) has no reliable translation
+62: arabic run #3 (18 narr., global 10728…10745) has no reliable translation
+63: arabic run #1 (2 narr., global 10754…10755) has no reliable translation
+64: run ar#2/fa#8 rejected (names differ at [1])
+64: arabic run #2 (5 narr., global 10779…10783) has no reliable translation
+64: arabic run #3 (1 narr., global 10784…10784) has no reliable translation
+64: arabic run #4 (3 narr., global 10785…10787) has no reliable translation
+64: arabic run #5 (7 narr., global 10788…10794) has no reliable translation
+64: arabic run #6 (9 narr., global 10795…10803) has no reliable translation
+65: run ar#1/fa#2 rejected (names differ at [1])
+65: arabic run #1 (3 narr., global 10826…10828) has no reliable translation
+65: arabic run #2 (7 narr., global 10829…10835) has no reliable translation
+65: arabic run #3 (10 narr., global 10836…10846) has no reliable translation
+65: arabic run #4 (3 narr., global 10847…10849) has no reliable translation
+65: arabic run #5 (3 narr., global 10850…10852) has no reliable translation
+66: arabic run #0 (18 narr., global 10856…10873) has no reliable translation
+66: arabic run #1 (8 narr., global 10874…10881) has no reliable translation
+66: arabic run #2 (8 narr., global 10882…10889) has no reliable translation
+66: arabic run #3 (5 narr., global 10890…10894) has no reliable translation
+66: arabic run #4 (2 narr., global 10895…10896) has no reliable translation
+66: arabic run #5 (6 narr., global 10897…10902) has no reliable translation
+67: arabic run #0 (4 narr., global 10908…10911) has no reliable translation
+67: arabic run #1 (2 narr., global 10912…10913) has no reliable translation
+67: arabic run #2 (4 narr., global 10914…10918) has no reliable translation
+67: arabic run #3 (5 narr., global 10919…10923) has no reliable translation
+67: arabic run #4 (10 narr., global 10924…10933) has no reliable translation
+67: arabic run #5 (3 narr., global 10934…10936) has no reliable translation
+68: run ar#6/fa#2 rejected (names differ at [0, 1])
+68: arabic run #0 (8 narr., global 10948…10955) has no reliable translation
+68: arabic run #1 (2 narr., global 10957…10958) has no reliable translation
+68: arabic run #2 (6 narr., global 10959…10964) has no reliable translation
+68: arabic run #3 (12 narr., global 10965…10976) has no reliable translation
+68: arabic run #4 (4 narr., global 10977…10980) has no reliable translation
+68: arabic run #5 (7 narr., global 10981…10987) has no reliable translation
+68: arabic run #6 (3 narr., global 10988…10990) has no reliable translation
+68: arabic run #7 (3 narr., global 10991…10993) has no reliable translation
+69: run ar#8/fa#0 rejected (numbering)
+69: arabic run #0 (2 narr., global 10998…10999) has no reliable translation
+69: arabic run #1 (4 narr., global 11000…11003) has no reliable translation
+69: arabic run #2 (17 narr., global 11004…11020) has no reliable translation
+69: arabic run #3 (8 narr., global 11021…11028) has no reliable translation
+69: arabic run #4 (14 narr., global 11029…11042) has no reliable translation
+69: arabic run #5 (1 narr., global 11043…11043) has no reliable translation
+69: arabic run #6 (4 narr., global 11044…11047) has no reliable translation
+69: arabic run #7 (1 narr., global 11048…11048) has no reliable translation
+69: arabic run #8 (3 narr., global 11049…11051) has no reliable translation
+70: arabic run #0 (19 narr., global 11056…11074) has no reliable translation
+70: arabic run #1 (2 narr., global 11075…11076) has no reliable translation
+70: arabic run #2 (5 narr., global 11077…11081) has no reliable translation
+70: arabic run #3 (8 narr., global 11082…11089) has no reliable translation
+70: arabic run #4 (2 narr., global 11090…11091) has no reliable translation
+70: arabic run #5 (4 narr., global 11092…11095) has no reliable translation
+70: arabic run #6 (2 narr., global 11096…11097) has no reliable translation
+71: arabic run #0 (1 narr., global 11101…11101) has no reliable translation
+71: arabic run #1 (2 narr., global 11102…11103) has no reliable translation
+71: arabic run #2 (12 narr., global 11104…11115) has no reliable translation
+71: arabic run #3 (4 narr., global 11116…11119) has no reliable translation
+72: arabic run #0 (3 narr., global 11124…11126) has no reliable translation
+72: arabic run #1 (25 narr., global 11127…11151) has no reliable translation
+73: run ar#0/fa#1 rejected (names differ at [1])
+73: arabic run #0 (2 narr., global 11156…11157) has no reliable translation
+73: arabic run #1 (13 narr., global 11158…11170) has no reliable translation
+73: arabic run #2 (6 narr., global 11171…11176) has no reliable translation
+73: arabic run #3 (2 narr., global 11177…11178) has no reliable translation
+74: run ar#0/fa#0 rejected (numbering)
+74: arabic run #0 (11 narr., global 11183…11193) has no reliable translation
+74: arabic run #1 (7 narr., global 11194…11200) has no reliable translation
+74: arabic run #2 (5 narr., global 11201…11205) has no reliable translation
+74: arabic run #3 (16 narr., global 11206…11221) has no reliable translation
+75: run ar#1/fa#1 rejected (names differ at [2])
+75: arabic run #0 (3 narr., global 11226…11228) has no reliable translation
+75: arabic run #1 (8 narr., global 11229…11236) has no reliable translation
+75: arabic run #2 (8 narr., global 11237…11244) has no reliable translation
+75: arabic run #3 (8 narr., global 11245…11252) has no reliable translation
+76: arabic run #0 (11 narr., global 11257…11267) has no reliable translation
+76: arabic run #1 (15 narr., global 11268…11282) has no reliable translation
+76: arabic run #2 (1 narr., global 11283…11283) has no reliable translation
+76: arabic run #3 (6 narr., global 11284…11289) has no reliable translation
+77: arabic run #0 (10 narr., global 11294…11303) has no reliable translation
+77: arabic run #1 (3 narr., global 11304…11306) has no reliable translation
+77: arabic run #2 (3 narr., global 11307…11309) has no reliable translation
+78: arabic run #0 (10 narr., global 11314…11323) has no reliable translation
+78: arabic run #1 (1 narr., global 11324…11324) has no reliable translation
+78: arabic run #2 (6 narr., global 11325…11330) has no reliable translation
+78: arabic run #3 (5 narr., global 11331…11335) has no reliable translation
+78: arabic run #4 (7 narr., global 11336…11342) has no reliable translation
+78: arabic run #5 (4 narr., global 11343…11346) has no reliable translation
+79: arabic run #0 (8 narr., global 11351…11358) has no reliable translation
+79: arabic run #1 (4 narr., global 11359…11362) has no reliable translation
+79: arabic run #2 (7 narr., global 11363…11369) has no reliable translation
+79: arabic run #3 (4 narr., global 11370…11373) has no reliable translation
+79: arabic run #4 (2 narr., global 11374…11375) has no reliable translation
+80: run ar#0/fa#0 rejected (numbering)
+80: arabic run #0 (2 narr., global 11380…11381) has no reliable translation
+80: arabic run #1 (7 narr., global 11382…11388) has no reliable translation
+80: arabic run #2 (6 narr., global 11389…11394) has no reliable translation
+80: arabic run #3 (5 narr., global 11395…11399) has no reliable translation
+81: run ar#2/fa#1 rejected (numbering)
+81: arabic run #0 (18 narr., global 11402…11419) has no reliable translation
+81: arabic run #1 (2 narr., global 11420…11421) has no reliable translation
+81: arabic run #2 (14 narr., global None…None) has no reliable translation
+82: run ar#0/fa#0 rejected (numbering)
+82: arabic run #0 (1 narr., global None…None) has no reliable translation
+82: arabic run #1 (5 narr., global None…None) has no reliable translation
+83: arabic run #0 (6 narr., global None…None) has no reliable translation
+83: arabic run #1 (17 narr., global None…None) has no reliable translation
+83: arabic run #2 (12 narr., global None…None) has no reliable translation
+85: arabic run #0 (1 narr., global None…None) has no reliable translation
+85: arabic run #1 (8 narr., global None…None) has no reliable translation
+85: arabic run #2 (2 narr., global None…None) has no reliable translation
+85: arabic run #3 (4 narr., global None…None) has no reliable translation
+88: arabic run #0 (9 narr., global None…None) has no reliable translation
+88: arabic run #1 (15 narr., global None…None) has no reliable translation
+89: arabic run #0 (6 narr., global None…None) has no reliable translation
+89: arabic run #1 (3 narr., global None…None) has no reliable translation
+89: arabic run #2 (13 narr., global None…None) has no reliable translation
+89: arabic run #3 (2 narr., global None…None) has no reliable translation
+89: arabic run #4 (6 narr., global None…None) has no reliable translation
+90: arabic run #0 (34 narr., global None…None) has no reliable translation
+91: arabic run #0 (17 narr., global None…None) has no reliable translation
+92: arabic run #0 (4 narr., global None…None) has no reliable translation
+92: arabic run #1 (14 narr., global None…None) has no reliable translation
+93: arabic run #0 (9 narr., global None…None) has no reliable translation
+93: arabic run #1 (6 narr., global None…None) has no reliable translation
+95: arabic run #0 (10 narr., global None…None) has no reliable translation
+96: arabic run #0 (4 narr., global None…None) has no reliable translation
+97: arabic run #0 (15 narr., global None…None) has no reliable translation
+98: arabic run #0 (25 narr., global None…None) has no reliable translation
+100: arabic run #0 (6 narr., global None…None) has no reliable translation
+101: arabic run #0 (7 narr., global None…None) has no reliable translation
+102: arabic run #0 (25 narr., global None…None) has no reliable translation
+103: arabic run #0 (4 narr., global None…None) has no reliable translation
+104: arabic run #0 (4 narr., global None…None) has no reliable translation
+105: arabic run #0 (5 narr., global None…None) has no reliable translation
+106: arabic run #0 (1 narr., global None…None) has no reliable translation
+107: arabic run #0 (11 narr., global None…None) has no reliable translation
+108: arabic run #0 (19 narr., global None…None) has no reliable translation
+109: arabic run #0 (1 narr., global None…None) has no reliable translation
+110: arabic run #0 (5 narr., global None…None) has no reliable translation
+111: arabic run #0 (11 narr., global None…None) has no reliable translation
+112: arabic run #0 (24 narr., global None…None) has no reliable translation
+113: arabic run #0 (22 narr., global None…None) has no reliable translation
+114: arabic run #0 (14 narr., global None…None) has no reliable translation

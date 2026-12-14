@@ -468,8 +468,9 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
 
     A JSON row (surah, block_index, num_global, num_local) is matched to the
     narration of that al-Burhan block with the same global number; when the
-    global number is missing or repeated inside the block, the num_local-th
-    numbered narration of the block is used only if its number agrees.
+    global number is missing, a narration with the same local number is used;
+    in a block with no numbers at all (surah 4 on), the num_local-th
+    narration of the block (the extractor numbers such blocks by position).
     Unmatched rows are counted and listed, never guessed."""
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -493,8 +494,14 @@ def load_translations(db, path, code="fa.burhan", tafsir_code="ar.burhan"):
         hit = [c for c in cands if r["num_global"] is not None and c[1] == r["num_global"]]
         nid = hit[0][0] if len(hit) == 1 else None
         if nid is None and r["num_global"] is None:
-            loc = [c for c in cands if c[2] == r["num_local"] and c[1] is None]
-            nid = loc[0][0] if len(loc) == 1 else None
+            if cands and all(c[1] is None and c[2] is None for c in cands):
+                # block without any numbers (al-Burhan from surah 4 on in
+                # ThaqalaynTafsirData): num_local = position in the block
+                k = r["num_local"]
+                nid = cands[k - 1][0] if 1 <= k <= len(cands) else None
+            else:
+                loc = [c for c in cands if c[2] == r["num_local"] and c[1] is None]
+                nid = loc[0][0] if len(loc) == 1 else None
         text = r["text"].strip()
         if nid is None or not text:
             st["unmatched"] += 1
