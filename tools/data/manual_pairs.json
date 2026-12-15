@@ -10800,6 +10800,1329 @@
    "persian_sha256_16": "44a4c969f9f3bb5d",
    "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 49-51) continues on the same line with God arguing against dualism and quoting 'لا تتخذوا إلهين اثنين إنما هو إله واحد فإياي فارهبون' with its Persian meaning, matching 'احتج عز وجل على الثنوية فقال'; the slice runs to the end of the section.",
    "text": "آن گاه خداوند بر ثنویت احتجاج کرده و می فرماید: لا تَتَّخِذُوا الْهَيْنِ اثْنَيْنِ إِنَّنا هُوَ إِلهُ وَاحِدٌ فَإِيَّايَ فَارْهَبُونِ دو خدا را برنگزینید، همانا او خدایی یگانه است پس فقط از من بترسید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12921,
+   "surah": 16,
+   "arabic_sha256_16": "2ae4b4c81af1054c",
+   "persian_sha256_16": "243e8a65b3a9f673",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed gloss on 16:52: واصب = واجب, same as Arabic أي واجباً.",
+   "text": "وَلَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ وَ لَهُ الدِّينُ وَاصِباً مقصود از واصب یعنی واجب"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12922,
+   "surah": 16,
+   "arabic_sha256_16": "421e7276c2dfcc94",
+   "persian_sha256_16": "607d7555063afcd4",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers ذكر تفضله, تجئرون gloss and النعمة هي الصحة والسعة والعافية in same order; تفزعون rendered loosely (ناله نموده) — minor translator wording.",
+   "text": "آن گاه فضل آن را ذکر کرده و می فرماید: وَ مَا بِكُمْ مِنْ نِعْمَةٍ فَمِنَ اللهِ ثُمَّ إِذَا مَسَّكُمُ الضُّرُّ فَإِلَيْهِ تَجْئرُونَ يعنى ناله نموده و بر می گردند. و مقصود از نعمت در این جا یعنی صحت و وسعت رزق و عافیت است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12923,
+   "surah": 16,
+   "arabic_sha256_16": "4ebff9cbee297b1f",
+   "persian_sha256_16": "13a697d340baef3e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Two printed sections cover v56 (Arabs' share for idols; تالله لتسئلن) and v57 (Quraysh: angels are God's daughters; يعني من البنين rendered «از فرزندان» — minor translator wording). Slices joined across the section break; following v58-59 material excluded.",
+   "text": "وَ يَجْعَلُونَ لِمَا لا يَعْلَمُونَ نَصِيباً مِمَّا رَزَقْنَاهُمْ قبلاً بیان کردیم که عرب برای بت هایشان سهمی از کشاورزی و شتران و گوسفندانشان قرار می دادند که خداوند این عمل آن ها را رد کرده و می فرماید: تَاللَّهِ لَتَسْئلُنَّ عَمَّا كُنتُمْ تَفْتَرُونَ به خدا سوگند به خاطر افتراهائی که می بندید مورد سؤال واقع می شوید.\nوَ يَجْعَلُونَ لِلّهِ البَنَاتِ سُبْحَانَهُ وَلَهُمْ مَا يَشْتَهُونَ می فرماید: قریش می گفتند که ملائکه دختران خدا هستند و آن ها را به خدا نسبت می دادند که خداوند عزیز می فرماید: وَ يَجْعَلُونَ لِلَّهِ الْبَنَاتِ سُبْحَانَهُ وَلَهُمْ مَا يَشْتَهُونَ، يعني از ،فرزندان"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12924,
+   "surah": 16,
+   "arabic_sha256_16": "a6506535c5cc29e8",
+   "persian_sha256_16": "9e20e9890c6fff30",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers 58-59 quote, أي يستهين به rendered «به خواری و ذلت نگاهداری نمایند», and أم يدسه في التراب gloss; ends before v61 material.",
+   "text": "وَإِذَا بُشِّرَ أَحَدُهُمْ بِالأُنثى ظَلَّ وَجْهُهُ مُسْوَدًا وَ هُوَ كَظِيمٌ * يَتَوَارَى مِنَ الْقَوْمِ مِنْ سُوءِ مَا بُشِّرَ بِهِ أَيُمْسِكُهُ عَلى هُونٍ يعنى به خواری و ذلت نگاهداری نمایند.\nأَمْ يَدُسُّهُ فِي التَّرَابِ أَلا سَاءَ مَا يَحْكُمُونَ یا زنده به خاکش نماید؟ آگاه باشید که آن ها به حکم می کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12929,
+   "surah": 16,
+   "arabic_sha256_16": "6c8ded93b80de3af",
+   "persian_sha256_16": "b65b7de564b7717c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: وحي إلهام gloss, then Imam Sadiq: نحن النحل, من الجبال = Arabs as Shia, من الشجر = non-Arabs, مما يعرشون = الموالي rendered «بردگان» (minor). Isnad shortened in print, speaker unchanged. Slice ends before the يخرج من بطونها gloss (12930).",
+   "text": "وَ أَوْحَى رَبُّكَ إِلَى النَّحْلِ می فرماید: منظور از وحی الهام است که زنبور از همه شکوفه ها و گل ها می گیرد و آن گاه آن را عسل می کند.\nامام صادق علیه السلام در تفسیر جمله وَأَوْحَى رَبُّكَ إِلَى النَّحْلِ فرموده: مقصود از نحل مائیم که خدا بدان وحی نموده است و معنای أَنِ اتَّخِذِي مِنَ الْجِبَالِ بُيُوتاً امر به ما است که از عرب برای خود شیعه (پیروانی) بگیریم و من الشجر می گوید از عجم نیز بگیریم وَمِمَّا يَعْرِشُونَ می گوید از بردگان هم بگیریم"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12930,
+   "surah": 16,
+   "arabic_sha256_16": "05e335a1329e8d94",
+   "persian_sha256_16": "a76a13e9ad72daa7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed gloss: شراب مختلف ألوانه = العلم الذي يخرج منا إليكم, same content.",
+   "text": "و مقصود از يَخْرُجُ مِنْ بُطُونِهَا شَرَابٌ مُخْتَلِفٌ أَلْوَانُهُ شرابی که از شکم زنبور بیرون می آید و دارای الوان مختلفی است علمی است که از ما به سوی شما ترشح می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12934,
+   "surah": 16,
+   "arabic_sha256_16": "3df20456a747d21d",
+   "persian_sha256_16": "40c7a013c1bd3235",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: لا يقدر على شيء = لا يتزوج ولا يطلق, exact match.",
+   "text": "ضَرَبَ اللهُ مَثَلاً عَبْداً مَمْلُوكاً لا يَقْدِرُ عَلَى شَيْءٍ یعنی قادر به ازدواج و طلاق نیستند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12935,
+   "surah": 16,
+   "arabic_sha256_16": "a1eb0db3c1e45a0b",
+   "persian_sha256_16": "c1b947f4e6b951e0",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: ضرب مثلاً في الكفار, كيف يستوي, الذي يأمر بالعدل = Amir al-Mu'minin and the Imams; same content and ending.",
+   "text": "سپس خداوند دربارۀ کفار مثال زده و می فرماید: وَ ضَرَبَ الله مَثَلاً رَجُلَيْنِ أَحَدُهُمَا أَبْكَمُ لا يَقْدِرُ عَلَى شَيْءٍ وَ هُوَ كَلٌّ عَلَى مَوْلاهُ أَيْنَمَا يُوَجِّهُهُ لا يَأْتِ بِخَيْرٍ هَلْ يَسْتَوِي هُوَ وَ مَنْ يَأْمُرُ بِالْعَدْلِ وَ هُوَ عَلَى صِرَاطٍ مُسْتَقِيمٍ يعنى چگونه این با آن مساوی باشد آن کسانی که به عدل امر می کنند اميرالمومنين علیه السلام و ائمه هدی علیهم السلام می باشند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12950,
+   "surah": 16,
+   "arabic_sha256_16": "47d91908ad2efca1",
+   "persian_sha256_16": "d7c1455e26aec720",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: إذا نسخت آية قالوا لرسول الله أنت مفتر, same content; the extracted book text has a duplicated garbled fragment («تو همیشه افترا د: تو همیشه افترا مراهی بندی») — extraction noise, content certain. Slice ends before God's reply (next narration).",
+   "text": "وَإِذَا بَدَّلْنَا آيَةٌ مَكَانَ آيَةٍ وَاللهُ أَعْلَمُ بِمَا يُنَزِّلُ قَالُوا إِنَّمَا أَنْتَ مُفْتَرٍ می فرماید: هنگامی که آیه ای (عذابی) را نسخ کرده و به آیه دیگری تبدیل نمودیم.\nبه رسول خدا صلی الله علیه و آله گفتند: تو همیشه افترا د: تو همیشه افترا مراهی بندی"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12958,
+   "surah": 16,
+   "arabic_sha256_16": "ace9c9f070efbff3",
+   "persian_sha256_16": "e1c337c0edcca59b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers all three glosses: حنيفاً أي طاهراً, اجتباه أي اختاره, صراط مستقيم = الطريق الواضح. Slice ends before ثم أوحينا (12959).",
+   "text": "إنَّ إِبْرَاهِيمَ كَانَ أُمَّةٌ قاتِاً لِلَّهِ حَنِيفاً که مراد از حنیف طاهر و پاکیزه است.\nاجْتَباهُ یعنی او را اختیار کرد.\nوَ هَدَاهُ إِلَى صِرَاطٍ مُسْتَقِیم می فرماید به سوی طریق واضح و روشن"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12959,
+   "surah": 16,
+   "arabic_sha256_16": "c0a80f6688103591",
+   "persian_sha256_16": "d31bf7cce47ce74d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: الحنفية العشر, five in body (غسل، طهور، تقليم الأظفار، حلق الشعر، الختان) and five in head (طم الشعر، أخذ الشارب، إعفاء اللحى، السواك، الخلال), لم تنسخ إلى يوم القيامة — all ten present, same ending.",
+   "text": "آن گاه به پیامبرش می فرماید: ثُمَّ أَوْحَيْنَا إِلَيْكَ أَنِ اتَّبِعْ مِلَّةَ إِبْرَاهِيمَ حَنِيفاً كه مراد از حنفیه که ابراهیم علیه السلام آورد ده چیز بود که پنج تای آن در بدن و پنج تای دیگرش در سر می باشد آن چه که در بدن است عبارتند از: غسل جنابت تطهیر با ،آب ناخن ،گرفتن زدودن موهای زائد بدن و ختنه کردن می باشد؛ اما آن چه در سر است عبارتند از کوتاه کردن ،مو گرفتن شارب، گذاشتن ریش مسواک کردن و خلال نمودن که این سنت حضرت ابراهیم علیه السلام تا روز قیامت است و منسوخ نمی شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12970,
+   "surah": 17,
+   "arabic_sha256_16": "7d00510c9fa30fdd",
+   "persian_sha256_16": "7b639c219b5362d8",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: يهدي أي يبين (آشکار می کند), المؤمنين يعني آل محمد, then الذين يعملون الصالحات quote. Slice ends before عطف على بني أمية (12971).",
+   "text": "إِنَّ هَذَا الْقُرْآنَ يَهْدِي یعنی آشکار می کند.\nلِلَّتِي هِيَ أَقْوَمُ وَ يُبَشِّرُ الْمُؤْمِنِينَ يعنى آل محمد صلی اللّه علیه و آله و سلم\nالَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْراً كبيراً"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12971,
+   "surah": 17,
+   "arabic_sha256_16": "80dc1610f23a873e",
+   "persian_sha256_16": "99bbd8a4482cbe4d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: عطف على بني أمية + verse 17:10 with its Persian rendering; same content.",
+   "text": "آن گاه بر بنی امیه عطف کرده و می فرماید: وَ أَنَّ الَّذِينَ لَا يُؤْمِنُونَ بِالْآخِرَةِ أَعْتَدْنَا لَهُمْ عَذَاباً أَلِيماً و كسانى که به آخرت ایمان نمی آورند، عذاب دردناکی را برای آن ها آماده ساخته ایم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12979,
+   "surah": 17,
+   "arabic_sha256_16": "5509bc3cc333a722",
+   "persian_sha256_16": "18d961cc195539e8",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: أي في النار, مخاطبة للنبي والمعنى للناس, and Imam Sadiq's بإياك أعني واسمعي يا جارة with Persian proverb; same content and ending.",
+   "text": "لا تَجْعَلْ مَعَ اللّهِ إِلَهاً آخَرَ فَتَقْعُدَ مَنْمُوماً مَخْذُولاً یعنی در آتش جهنم. که خطاب به پیامبر اکرم صلی اللّه علیه و آله و سلم بوده و مقصود آن مردم است.\nو آن فرمایش امام صادق علیه السلام است که می فرماید: خداوند پیامبرش را مبعوث کرد بِإِیَّاکِ أَعْنِی وَ اِسْمَعِی یَا جَارَهُ «دخترم به تو می گویم، عروسم تو بشنو»."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12980,
+   "surah": 17,
+   "arabic_sha256_16": "bd54dd2768bdaae0",
+   "persian_sha256_16": "be8b3cbf44fbfc0b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers all four glosses: لو علم شيئاً أقل من أف لقاله, لا تنهرهما أي لا تخاصمهما, وفي حديث آخر أفاً (rendered loosely), قولاً كريماً أي حسناً (با نیکی سخن بگو). Slice ends before v24 material.",
+   "text": "وَ قَضَى رَبُّكَ أَلا تَعْبُدُوا إِلَّا إِيَّاهُ وَ بِالْوَالِدَيْنِ إِحْسَاناً إِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ أَحَدُهُما أَوْ كِلاهُمَا فَلا تَقُلْ لَهُمَا أُفٍّ می فرماید: اگر خداوند چیزی کم تر از أف را می دانست همان را می فرمود.\nوَلا تَنْهَرْهُمَا یعنی با پدر و مادر دشمنی و مخاصمه مکن.\nو در حدیث دیگری می فرماید: اُف بعد از اُفى مگو یعنی به آن دو اف مگو و کوچک ترین اهانتی منما.\nوَ قُلْ لَهُمَا قَوْلاً كَرِيماً یعنی با آن ها با نیکی سخن بگو."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12986,
+   "surah": 17,
+   "arabic_sha256_16": "195a9d8fd4e428d8",
+   "persian_sha256_16": "3f213668e20ee305",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: فإنه محكم, Abu al-Jarud from Imam Baqir (معصية ومقتاً فإن الله يمقته ويبغضه), وساء سبيلاً وهو أشد النار عذاباً والزنا من أكبر الكبائر. Slice ends before v33 quote.",
+   "text": "وَلا تَقْرَبُوا الزِّنَى إِنَّهُ كَانَ فَاحِشَةً وَ سَاءَ سَبِيلاً این آیه از محکمات است.\nابی الجارود روایت می کند که امام باقر علیه السلام در تفسير آيۀ وَلا تَقْرَبُوا الزِّني إِنَّهُ كَانَ فَاحِشَةً فرمود: عمل زنا معصیت است و آن عمل را دشمن بدارید زیرا خداوند آن عمل را به شدّت دشمن می دارد.\nوَ سَاءَ سَبِيلاً که زنا کار در شدید ترین عذاب آتش جهنم قرار می گیرد و زنا از بزرگ ترین گناهان کبیره است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12987,
+   "surah": 17,
+   "arabic_sha256_16": "fe1e95288acddec0",
+   "persian_sha256_16": "a0cd542637050e02",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: سلطاناً أي سلطاناً على القاتل; إنه كان منصوراً يعني ينصر ولد المقتول على القاتل (بچه for ولد, minor).",
+   "text": "وَلا تَقْتُلُوا النَّفْسَ الَّتِي حَرَّمَ اللّهُ إِلا بِالْحَقِّ وَ مَنْ قُتِلَ مَظْلُوماً فَقَدْ جَعَلْنَا لِوَلِيّه سُلطاناً یعنی او را بر قاتل مسلط می کنیم.\nفَلا يُسْرِفْ فِي الْقَتْلِ إِنَّهُ كَانَ مَنْصُوراً یعنی بچۀ مقتول را بر قاتل یاری می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12990,
+   "surah": 17,
+   "arabic_sha256_16": "2a271c4c614680b9",
+   "persian_sha256_16": "4c72fa6c0e501c73",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers the whole narration: لا ترم أحداً gloss (translator renders it «پیروی مکن» — discrepancy noted; the following slander hadith carries the accusation sense), من بهت مؤمناً hadith with طينة خبال, Ali b. Ibrahim أي لا تقل, and يسأل السمع والبصر والفؤاد. Slice ends before the separate four-questions hadith.",
+   "text": "وَلا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ می فرماید: احدی را از آن چه که به آن علم نداری پیروی مکن.\nرسول خدا صلی اللّه علیه و آله و سلم فرمود: هر کس به مردی مؤمن و یا زنی مؤمنه تهمت بزند خداوند او را در طینت خبال (چرکی که از عورت زنان بد کار بیرون آید) نگه می دارد تا از عهده آن چه که گفته بر آید.\nوَلا تَقْفُ مَا لَيْسَ لَکَ بِهِ عِلمٌ یعنی بر آن چه را که نمی دانی آن را مگو.\nإِنَّ السَّمْعَ وَ الْبَصَرَ وَ الْفُؤَادَ كُلُّ أُولَئِكَ كَانَ عَنْهُ مَسْؤُلاً می فرماید: از گوش بدان چه که شنیده و از چشم بدان چه که دیده و از قلب بدان چه که اعتقاد به آن داشته سؤال می کنند و مورد باز خواست قرار می گیرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12994,
+   "surah": 17,
+   "arabic_sha256_16": "d3814c078ea9fc6a",
+   "persian_sha256_16": "a1ffef82f440cfec",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: إذا سمعوا القرآن ينفروا عنه ويكذبوه, same content.",
+   "text": "وَ مَا يَزِيدُهُمْ إِلاّ نُفُوراً می فرماید: زمانی که قرآن را شنیدند از آن نفرت بر دل گرفتند و تکذیبش کردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12995,
+   "surah": 17,
+   "arabic_sha256_16": "e6828f96046c6684",
+   "persian_sha256_16": "5b67846fa94f0d3b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: احتج على الكفار الذين يعبدون الأوثان, قل لهم يا محمد + verse, لو كانت الأصنام آلهة لصعدوا إلى العرش. Slice ends before سبحانه وتعالى (12996).",
+   "text": "آن گاه خداوند با کفاری که بت می پرستیدند احتجاج کرده و می فرماید: ای محمد به آن ها بگو: لَوْ كَانَ مَعَهُ آلِهَةٌ كَمَا يَقُولُونَ إذاً لاَبتَغَوا إِلى ذِي الْعَرْشِ سَبِیلاً اگر بت ها هم چنان که گمان می کنید خدا بودند به عرش می رفتند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12996,
+   "surah": 17,
+   "arabic_sha256_16": "c2632d70b9f146ca",
+   "persian_sha256_16": "e60b9a49c089ad2e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: قال الله لذلك {سبحانه وتعالى عما يقولون علواً كبيراً} with Persian rendering; same content.",
+   "text": "آن گاه خداوند فرمود: سُبْحَانَهُ وَ تَعَالَى عَمَّا يَقُولُونَ عُلُوًّا كَبِيراً خداوند پاک و منزه است از آن چه که آن ها می گویند و بسیار برتر و منزه تر می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13014,
+   "surah": 17,
+   "arabic_sha256_16": "79ae443b5786cd22",
+   "persian_sha256_16": "d2200083d2a17c2d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: verses 74-75 + من يوم الموت إلى أن تقوم الساعة, exact match.",
+   "text": "سپس فرمود: وَ لَوْلا أَنْ تَبَّتْنَاكَ لَقَدْ كِدْتَ تَرْكَنُ إِلَيْهِمْ شَيْئاً قَلِيلاً * إِذاً لأنقناكَ ضِعْفَ الْحَيَاةِ وَ ضِعْفَ الْمَمَاتِ از روز مرگ تا روزی که قیامت بر پا می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13030,
+   "surah": 17,
+   "arabic_sha256_16": "7a76e4e9a8883c89",
+   "persian_sha256_16": "22e764aa7dfe4de8",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: يا محمد قل آمنوا به, الذين أوتوا العلم يعني من أهل الكتاب الذين آمنوا برسول الله, يخرون للأذقان قال الوجه (با صورت سجده می کنند). Slice ends before ويقولون سبحان ربنا (13031).",
+   "text": "سپس فرمود: ای محمد بگو: قُلْ آمِنُوا بِهِ أَوْ لَا تُؤْمِنُوا إِنَّ الَّذِينَ أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ يعنی از اهل کتابی که به رسول خدا صلی اللّه علیه و آله و سلم ایمان آورده اند.\nإذا يُتْلَى عَلَيْهِمْ يَخِرُّونَ لِلْأَذْقَانِ سُجَّداً می فرماید: با صورت سجده می کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13031,
+   "surah": 17,
+   "arabic_sha256_16": "db108dedf0beded9",
+   "persian_sha256_16": "e94934b273c33529",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: verses 108-109 + وهم قوم من أهل الكتاب آمنوا بالله, exact match.",
+   "text": "وَ يَقُولُونَ سُبْحَانَ رَبَّنَا إِنْ كَانَ وَعْدُ رَبِّنَا لَمَفْعُولاً وَ يَخِرُّونَ لِلْأَذْقَانِ يَبْكُونَ وَ يَزِيدُهُمْ خُشُوعاً و آن ها گروهی از اهل کتاب بودند که به خداوند ایمان آوردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13032,
+   "surah": 17,
+   "arabic_sha256_16": "4c46d0c352fc5526",
+   "persian_sha256_16": "da8e74d2ec3a8e8b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers both Ishaq b. Ammar reports from Imam Sadiq (الجهر/التخافت definitions, واقرأ ما بين ذلك), the sore-between-eyes question (شعره، حاجبه الأيمن/الأيسر rendered پیشانی، ذقنه with يخرون للأذقان proof), and Imam Baqir's الإجهار/الإخفاف definitions (إلا يسيراً rendered loosely). Isnad shortened in print; speakers unchanged.",
+   "text": "اسحاق بن عمار روایت می کند که امام صادق علیه السلام در تفسیر آیۀ وَلا تَجْهَرْ بِصَلاتِكَ وَلا تُخَافِتْ بِها می فرماید: مراد از جهر بلند کردن صداست و مراد از تخافت پائین بودن صداست بطوری که با گوش شنیده نشود و نمازت را در بین این دو حالت بخوان.\nاسحاق بن عمار روایت می کند که امام صادق علیه السلام در تفسیر آیۀ وَلا تَجْهَرْ بِصَلَاتِكَ وَلا تُخَافِتْ بِها فرمودند: جهر بلند کردن صداست و مراد از تخافت طوری است که خود انسان هم صدای خودش را نشنود.\nراوی گوید، عرض کردم: مردی است که در میان دو چشمش زخم دارد و نمی تواند سجده کند باید چکار کند؟\nامام علیه السلام فرمودند: از طرف رستن گاه مویش سجده کند و اگر قادر نبود که از آن سمت سجده کند به سمت راست پیشانیاش سجده کند و اگر آن را هم نتوانست بر سمت چپ پیشانی اش سجده کند و اگر هیچ کدام را نتوانست با چانه اش سجده نماید.\nعرض کردم: با چانه اش؟\nامام علیه السلام فرمودند: بله! آیا قرآن نخوانده ای که خداوند متعال می فرماید: يَخِرُّونَ لِلأَذْقَانِ سُجَّداً سجده کنان بر روی زمین می افتادند.\nروایت شده که امام باقر علیه السلام در تفسیر آیۀ وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِها فرمودند: اجهار آن است که صدایت را طوری بلند کنی تا کسی که از تو دور است آن را بشنود و اخفات آن است که کسی صدای تو را نشنود مگر آن که خیلی به تو نزدیک باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13048,
+   "surah": 18,
+   "arabic_sha256_16": "a2fa957777088da6",
+   "persian_sha256_16": "0cbd25e4ca99841f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: Imam Sadiq نزلت هذه الآية هكذا, الحق يعني ولاية علي, للظالمين آل محمد, المهل الذي يبقى في أصل الزيت (المغلي dropped — minor), يشوي الوجوه بئس الشراب وساءت مرتفقاً with Persian rendering. Ali b. Ibrahim frame omitted in print; saying's speaker unchanged.",
+   "text": "وَ قُلِ الْحَقُّ مِنْ رَبِّكُمْ فَمَنْ شَاءَ فَلْيُؤْمِنْ وَ مَنْ شَاءَ فَلْيَكْفُرُ إِنَّا أَعْتَدْنَا لِلظَّالِمِينَ ناراً أَحَاطَ بِهِمْ سُرَادِقُهَا\nامام صادق علیه السلام می فرماید: این آیه این چنین نازل شده است: وَ قُلِ الْحَقُّ مِنْ رَبِّكُمْ يعني ولاية علي علیه السلام فَمَنْ شَاءَ فَلْيُؤْمِنْ وَ مَنْ شَاءَ فَلْيَكْفُرْ إِنَّا أَعْتَدْنَا لِلظَّالِمِينَ آل محمد ناراً أَحَاطَ بِهِمْ سُرَادِقُها که حق را که ولایت علی علیه السلام است را بگو که هر کس خواست ایمان می آورد و هر کس خواست کفر می ورزد که همانا ما برای\nستم کاران به آل محمد علیهم السلام آتشی آماده کرده ایم که شعله هایش از هر طرف بر آن ها احاطه دارد.\nناراً أَحَاطَ بِهِمْ سُرَادِقُهَا وَ إِنْ يَسْتَغِيثُوا يُغَاتُوا بِمَاءٍ كَالْمُهْلِ می فرماید: المهل آن چیزی را گویند که در ته روغن زیتون مانده باشد. يَشوِي الْوُجُوهَ بِئْسَ الشَّرَابُ وَ سَاءَتْ مُرْتَفَقاً که صورت های آن ها را می سوزاند، و چه بد نوشیدنی است، و چه بد جایگاهی است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13100,
+   "surah": 20,
+   "arabic_sha256_16": "7a9b60bf15b61f0e",
+   "persian_sha256_16": "dfc5092e90c7f1fa",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: رجع موسى كما حكى الله إلى قومه غضبان أسفاً + his words of 20:86 in Persian (with a «(ده روز)» gloss added by translator). Slice ends before رمى بالألواح (13102).",
+   "text": "موسی بنا بر حکایت خداوند عزوجل با خشم و تاسف به میان قوم خود برگشت و به ایشان فرمود: مگر پروردگار تان وعده ای نیکو به شما نداد؟ آیا\nصرفا به خاطر این که (ده روز) باز گشت من به تأخیر افتاد از راه خدا منحرف شدید یا آن که می خواستید عذابی از پروردگار تان بر شما نازل گردد و بدین جهت وعده مرا تخلف کردید؟"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13101,
+   "surah": 20,
+   "arabic_sha256_16": "9264c0fadf99909d",
+   "persian_sha256_16": "00e1bc75d456d7c7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers Harun's words and the people's reply, فهموا بهارون حتى هرب, تم ميقات موسى أربعين ليلة, يوم عشرة من ذي الحجة والألواح (أحكام السير rendered «احکام اخلاقی» — minor), إنا قد فتنا قومك... وعبدوا العجل وله خوار, and Moses' question فالخوار ممن؟ with the answer أحببت أن أزيدهم فتنة.",
+   "text": "هارون بنا بر حکایت قرآن به آن ها فرمود: يَا قَوْمِ إِنَّمَا فُتِنْتُمْ بِهِ وَ إِنَّ رَبَّكُمْ الرَّحْمَنُ فَاتَّبِعُونِي وَ أَطِيعُوا أَمْرِي * قَالُوا لَنْ نَبْرَحَ عَلَيْهِ عَاكِفِينَ حَتَّى يَرْجِعَ إِلَيْنَا مُوسیٰ ای قوم، همانا شما به وسیلۀ این گوساله مورد آزمایش واقع شده اید، و همانا پروردگار تان خداوند رحمان است، پس از من پیروی کنید و از فرمانم اطاعت نمائید. قوم گفتند: ما هم چنان در اطراف این گوساله می گردیم و آن را پرستش می کنیم تا موسی به سوی ما باز گردد.\nبعد از این گفت و شنود مردم تصمیم گرفتند هارون را به قتل برسانند که هارون از میان ایشان بگریخت، در همین هنگام بود که میقات موسی (چهل روزش) تمام شد.\nروز دهم ذی الحجه خدای تعالی الواح را که تورات در آن قرار داشت و مشتمل بر احکام اخلاقی و داستان ها بود نازل کرد، و به موسی وحی کرد که ما قوم تو را بعد از آمدنت آزمودیم و سامری آنان را گم راه کرد، و گوساله ای را که صدای گوساله داشت پرستیدند.\nموسی پرسید: پروردگارا گوساله را سامری ساخت، صدا را چه کسی به آن داد.\nفرمود: صدا را من دادم ای موسی، چون دیدم مرا با یک گوساله عوض کردند خواستم به عنوان مجازات آزمایش شان را دشوار تر کنم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13102,
+   "surah": 20,
+   "arabic_sha256_16": "c46b500f229c60b3",
+   "persian_sha256_16": "c08346230e6b7d23",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed covers رمى بالألواح وأخذ بلحية أخيه ورأسه, Harun's answer, Bani Israil's answer with glosses (ما خالفناك, التراب الذي جاء به السامري طرحناه في جوفه), ثم أخرج السامري العجل وله خوار, ما خطبك يا سامري, بصرت بما لم يبصروا (من تحت حافر رمكة جبرائيل; في البحر dropped — minor), فنبذتها أي أمسكتها, سولت لي نفسي أي زينت, فأحرقه بالنار وألقاه في البحر. Slice ends before اذهب فإن لك في الحياة أن تقول لا مساس material.",
+   "text": "آن گاه الواح را از شدت خشم به زمین زد و ریش و موی سر برادرش را گرفته کشید، و گفت: چرا وقتی دیدی گم راه می شوند مرا متابعت نکردی آیا تو هم از دستور من سر بر تافتی؟\nهارون بنا بر حکایت خداوند گفت: ای پسر مادرم ریش و موی سر مرا مگير، من ترسیدم بگویی تو میان بنی اسرائيل تفرقه افکندی و رعایت فرمان مرا نکردی.\nبنى اسرائیل در پاسخ وی گفتند: ما به اختیار خودمان از وعده تو تخلف نکردیم، و لیکن زیور آلات قبط یان را با خود حمل می کردیم، پس آن ها را انداختیم و آن خاکی را که سامری با خود داشت در داخل آن ریختیم، آن گاه سامری گوساله ای ساخت که دارای صدا بود.\nموسی گفت: ای سامری تو چرا این کار را کردی و چنین امری بزرگ پدید آوردی؟\nسامری گفت: من چیزی دیدم که آنان ندیدند، نا گزیر مشتی از اثر رسول گرفتم، (یعنی از زیر پای اسب جبرئیل خاکی بر داشتم)، و آن را در گوساله فلزی که درست کرده بودم ریختم، (یعنی در آن نگه داری کردم) و این عمل را نفسم در نظرم زیبا جلوه داد.\nپس موسی گوساله را بیرون آورده با آتش سوزاند و خاکسترش را به دريا بیفکند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13105,
+   "surah": 20,
+   "arabic_sha256_16": "84f57da8d97d3b7f",
+   "persian_sha256_16": "8c625d0cd7a6d5bd",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: يوم القيامة يشير بعضهم إلى بعض أنهم لم يلبثوا إلا عشراً, same content. Slice ends before نحن أعلم (13106).",
+   "text": "يَتَخَافَتُونَ بَيْنَهُمْ می فرماید: روز قیامت بعضی از آن ها به بعضی دیگر اشاره می کنند و می گویند بیش از ده روز توقف نکردیم"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13106,
+   "surah": 20,
+   "arabic_sha256_16": "b379681f66d0a584",
+   "persian_sha256_16": "3f8764838c73c58a",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: أمثلهم طريقة قال أعلمهم وأصلحهم يقولون إن لبثتم إلا يوماً, same content.",
+   "text": "خداوند می فرماید: نَحْنُ أَعْلَمُ بِمَا يَقُولُونَ إِذْ يَقُولُ أَمْثَلُهُمْ طَرِیقةً فرد دانا تر و صالح تر آنان می گوید: بیش از یک روز مکث نکردید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13121,
+   "surah": 21,
+   "arabic_sha256_16": "42b5cdcb4dc61d90",
+   "persian_sha256_16": "c739d0bc1a6eeca5",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: قربت القيامة والساعة والحساب (الساعة folded into قیامت — minor). Slice ends before ما يأتيهم من ذكر material.",
+   "text": "اقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَ هُمْ فِي غَفْلَةٍ مُعْرِضُونَ یعنی قیامت و روز حساب رسی مردم نزدیک شده است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13130,
+   "surah": 21,
+   "arabic_sha256_16": "ef3e64c76615ebf2",
+   "persian_sha256_16": "39b81fb9bffcf4b7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: فإنه رد على الثنوية, exact match.",
+   "text": "لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللّهُ لَفَسَدَنا این آیه رد بر ثنویت «دو تا بودن خدا» است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13131,
+   "surah": 21,
+   "arabic_sha256_16": "cb183e0618f5318d",
+   "persian_sha256_16": "ebcd87e50e6876d6",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: قطع عز وجل حجة الخلق فقال {لا يسئل عما يفعل وهم يسئلون} with Persian rendering; same content.",
+   "text": "سپس خداوند عزوجل حجت خلق را قطع کرده و می فرماید: لا يُسْئَلُ عَمَّا يَفْعَلُ وَ هُمْ يُسْتَلُونَ آن چه که انجام می دهد مورد سؤال واقع نمی شود، و لكن آن ها (مردم) از کردار شان مورد سؤال واقع می شوند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13213,
+   "surah": 23,
+   "arabic_sha256_16": "4d64d64c354bbe3a",
+   "persian_sha256_16": "66f2ac424285e78a",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: الربوة الحيرة وذات قرار ومعين أي الكوفة, exact match. Slice ends before يا أيها الرسل (13214).",
+   "text": "وَ جَعَلْنَا ابْنَ مَرْيَمَ وَ أَمَّهُ آيَةٌ - تا - وَ مَعِينٍ می فرماید: که مراد از ربوه شهر حیره و مراد از ذات قرار و معین شهر کوفه می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13214,
+   "surah": 23,
+   "arabic_sha256_16": "8dd97b6c4451d40b",
+   "persian_sha256_16": "df018f2934f8d202",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed: خاطب الله الرسل فقال {يا أيها الرسل كلوا من الطيبات... أمة واحدة} قال على مذهب واحد, same content.",
+   "text": "سپس خداوند رسول را مورد خطاب قرار داده و می فرمايد: يَا أَيُّهَا الرُّسُلُ كُلُوا مِنَ الطَّيِّبَاتِ وَ اعْمَلُوا صَالِحاً - تا - أُمَّةً وَاحِدَةً یعنی بر یک مذهب هستند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13216,
+   "surah": 23,
+   "arabic_sha256_16": "5cb89a4be84f6d18",
+   "persian_sha256_16": "fec714c3657aab1b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: God addresses His Prophet, فذرهم يا محمد / في غمرتهم أي سكرتهم وشكهم / حتى حين; printed adds only the translator's gloss 'تا زمانی که مرگ شان فرا برسد'.",
+   "text": "سپس خداوند پیامبرش را مورد خطاب قرار داده و می فرماید: فَذَرْهُم یعنی ای محمد آن ها را رها کن.\nفِي غَمْرَتِهِمْ یعنی در مستی و شک شان.\nحَتَّى حِينٍ تا زمانی که مرگ شان فرا برسد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13217,
+   "surah": 23,
+   "arabic_sha256_16": "c6bc3eb660e2593f",
+   "persian_sha256_16": "f8e874a8f9e422b1",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss on 55-56: أيحسبون يا محمد / إنما نمدهم به من مال وبنين / لا يشعرون إن ذلك شر لهم.",
+   "text": "سپس خداوند عزوجل می فرماید: أَ يَحْسَبُونَ اى محمد آیا آن ها می پندارند أَنَّمَا نُمِدُّهُمْ بِهِ مِنْ مَالٍ وَ بَنِینَ یعنی کافران مال و فرزند را برای خودشان خیر می بینند. آن ها شعور ندارند بلکه آن دو شری برای آن هاست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13218,
+   "surah": 23,
+   "arabic_sha256_16": "f61418e687a566cc",
+   "persian_sha256_16": "4ad99179acc6e09c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: ذكر من يريد بهم الخير; يؤتون ما آتوا = عبادت و طاعت; وقلوبهم وجلة أي خائفة; إنهم إلى ربهم راجعون.",
+   "text": "سپس خداوند عزوجل کسی را که از مال و فرزند خیری را اراده می کند ذکر کرده و می فرماید: إِنَّ الَّذِينَ هُمْ مِنْ خَشْيَةِ رَبِّهِمْ مُشْفِقُونَ - تا - يُؤْتُونَ مَا آتَوا یعنی عبادت و طاعت خدا را به جا می آورند.\nوَ قُلُوبُهُمْ وَ جِلَةٌ یعنی در قلب های شان ترسی نهفته است که مراد از وجله ترس است أَنَّهُمْ إِلَى رَبِّهِمْ رَاجِعُونَ که آن ها سر انجام به سوی پروردگار شان بر می گردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13226,
+   "surah": 23,
+   "arabic_sha256_16": "3b38f5e1dfe10a85",
+   "persian_sha256_16": "9118cc7510e407a5",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: حكى الله قول الدهرية {قالوا أإذا متنا... أساطير الأولين} يعني أكاذيب الأولين.",
+   "text": "خداوند عزوجل گفتار دهریون را نقل کرده و می فرماید: قَالُوا أَ إِذا مِتنا وَ كنا تُرَاباً وَ عِظَاماً أَ إِنَّا لَمَبْعُوثُونَ - تا - أَسَاطِيرُ الْأَوَّلِينَ یعنی دروغ گو های پیشینیان است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13233,
+   "surah": 23,
+   "arabic_sha256_16": "a9d6c3a5d85d9b64",
+   "persian_sha256_16": "f0bdef83647dfe8a",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss on غلبت علينا شقوتنا (knew when they saw the hereafter, knowledge then useless) ending at their words ربنا أخرجنا منها فإن عدنا فإنا ظالمون; next printed words belong to 13234.",
+   "text": "غَلَبَتْ عَلَيْنَا شِقْوَتُنا بدرستی که آن ها هنگامی که آخرت را دیدند علم پیدا می کنند ولی شقاوت برای آن ها نوشته شده است و در آن حال می دانند که علم شان نفعی به حال آن ها ندارد.\nگفتند: رَبَّنَا أَخْرِجْنَا مِنْهَا فَإِنْ عُدْنَا فَإِنَّا ظَالِمُونَ"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13234,
+   "surah": 23,
+   "arabic_sha256_16": "7ab0455407cf399b",
+   "persian_sha256_16": "794152bc7eac3555",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {قال اخسؤا فيها ولا تكلمون} فبلغني والله أعلم أنهم تداركوا بعضهم على بعض سبعين عاماً حتى انتهوا إلى قعر جهنم.",
+   "text": "قَالَ اخْسَؤُا فِيهَا وَلا تُكَلِّمُونِ و به من رسیده است - که خدا آگاه است - که آن ها بعضی برای بعض دیگری هفتاد سال را تدارک دیده اند تا این که به قعر جهنم می رسند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13276,
+   "surah": 25,
+   "arabic_sha256_16": "670ce12fb57b2f8c",
+   "persian_sha256_16": "b0e546ac32f8464d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu al-Jarud / Imam Baqir narration on 25:24: shadow of three branches, entering fire in groups at midday, people of paradise given dwellings at midday; printed renders فيحسبون أنها الجنة loosely, a minor translator discrepancy.",
+   "text": "ابي الجارود روایت می کند که امام محمد باقر علیه السلام در تفسير آيۀ أَصْحَابُ الْجَنَّةِ يَوْمَئِذٍ خَيْرٌ مُسْتَقَرًّا وَ أَحْسَنُ مَقِيلاً فرمودند: به خدا سوگند به ما رسیده اهل آتش قبل از این که وارد آتش جهنم گردند به آن ها گفته می شود: به سایۀ سه شعبه از دود آتش وارد شوید. پس بهشت را از آن ها باز می دارند سپس گروه گروه آن ها را وارد آتش جهنم می کنند و آن در نیم روز می باشد و آن گاه توجه به اهل بهشت می شود و منازل آن ها با تحفه هایش که بدان اشتیاق دارند در نیم روز اعطاء می گردد و آن قول الهی است که می فرماید: أَصْحَابُ الْجَنَّةِ يَوْمَئِذٍ خَيْرٌ مُسْتَقَرًّا وَ أَحْسَنُ مَقِيلاً اهل بهشت در آن روز جایگاه شان از همه بهتر، و خواب گاه شان نیکو تر است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13294,
+   "surah": 25,
+   "arabic_sha256_16": "5c5b39f012a01304",
+   "persian_sha256_16": "58336b8217b36236",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Both Arabic units present in print: اثام واد من أودية جهنم من صفر مذاب فيه من عبد غير الله وقاتل النفس والزناة (printed omits only the unclear variant phrase قدامها خدة), and Ali ibn Ibrahim's وادياً يقال له آثام; joined across the intervening 69-72 glosses. Printed sentence 'و در آنجا عذاب شان دو چندان می شود' belongs to the next narration and is excluded.",
+   "text": "وَ الَّذِينَ لا يَدْعُونَ مَعَ اللَّهِ إِلَهَا آخَرَ وَلَا يَقْتُلُونَ النَّفْسَ الَّتِي حَرَّمَ اللّهُ إِلاّ بِالْحَقِّ وَلا يَزْنُونَ وَ مَنْ يَفْعَلْ ذَلِكَ يَلْقَ أَثاماً می فرمایند: اثام درّه ای از درّه های جهنّم است که از مس گداخته می باشد، و جای کسی است که غیر خدای تعالی را پرستیده است، و کسی که نفسی را که خدا ریختن خونش را حرام کرده کشته است، و زنا کاران در آنجایند.\nوَ الَّذِينَ لَا يَدْعُونَ مَعَ اللَّهِ إِلَهَا آخَرَ - تا - يَلْقَ أَثاماً می فرماید: در جهنم درّه ای به نام أثام است سپس خداوند عزوجل استثنا قرار داده و می فرماید: إِلاّ مَنْ تَابَ وَ آمَنَ وَ عَمِلَ عَمَلاً صَالِحاً فَأُولَئِكَ يُبَدِّلُ اللّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ. مگر کسانی که توبه کنند، و عمل صالح انجام دهند، پس این ها هستند که خداوند گناهان شان را به حسنات و نیکی مبدل می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13295,
+   "surah": 25,
+   "arabic_sha256_16": "ec9a2a184f65c30a",
+   "persian_sha256_16": "c2c9775f60812a35",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same sequence: يضاعف له العذاب... لا يعود إلى شيء من ذلك بالإخلاص ونية صادقة; then the exception إلا من تاب...; then Imam Reza's narration of the believer's record (sins seen first, then good deeds, God orders sins turned to good deeds). Printed drops only the isnad أبي عن جعفر وإبراهيم; narrator Imam Reza identical.",
+   "text": "و يُضَاعَفْ لَهُ الْعَذَابُ - تا - فَإِنَّهُ يَتُوبُ إِلَى اللّهِ مَتَاباً می فرماید: یعنی دیگر به سوی گناه بر نمی گردند، و با اخلاص و نیت صادق توبه می کنند.\nسپس خداوند عزوجل استثنا قرار داده و می فرماید: إِلاّ مَنْ تَابَ وَ آمَنَ وَ عَمِلَ عَمَلاً صَالِحاً فَأُولَئِكَ يُبَدِّلُ اللّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ. مگر کسانی که توبه کنند، و عمل صالح انجام دهند، پس این ها هستند که خداوند گناهان شان را به حسنات و نیکی مبدل می کند.\nامام رضا علیه السلام می فرمایند: هنگامی که روز قیامت می شود خداوند شخص مؤمن را در مقابل خویش نگه می دارد و اعمالش را بر او عرضه می دارد و او در نامۀ اعمالش می نگرد و اول چیزی که در آن می بیند گناهانش است که با دیدن آن رنگش متغییر می گردد و بدنش به لرزه در می آید، سپس خداوند حسناتش را بر او عرضه می دارد که با دیدن آن خوشحال و شادمان می شود، پس خداوند عزوجل می فرماید: سیئات او را به حسنات تبدیل کنید و برای مردم ظاهر نمائید. مردم با دیدن نامۀ اعمال مومن می گویند: آیا او حتی یک سیئه و گناه در نامۀ اعمالش نداشت و این فرمایش الهی است که می فرماید: يُبَدِّلُ اللّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ خداوند سيئات آن ها را به حسنات تبدیل نمود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13296,
+   "surah": 25,
+   "arabic_sha256_16": "057da4aad60d3462",
+   "persian_sha256_16": "dd254e7650235376",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same three glosses in Arabic order: الزور = الغناء ومجالس اللهو; الإسراف الإنفاق في المعصية ولم يقتروا لم يبخلوا عن حق الله; القوام العدل والإنفاق فيما أمر الله به (printed adds و لعب, minor). Printed lines joined in Arabic narration order (verse-72 gloss before verse-67 glosses, reverse of book order).",
+   "text": "وَ الَّذِينَ لا يَشْهَدُونَ الزُّورَ می فرماید: زور یعنی غناء و مجالس لهو و لعب.\nإِذا أَنْفَقُوا لَمْ يُسْرِفُوا وَ لَمْ يَقْتُرُوا اسراف به معنای انفاق در معصیت و در راه غير حق است.\nو در معنای اقتار در جمله وَ لَمْ يَقْتُرُوا می فرماید: یعنی در حق خدای عز و جل بخل روا نمی دارند.\nوَ كَانَ بَيْنَ ذلِكَ قَوَاماً قوام به معنای عدل و میانه روی در است، و آن عبارت است از انفاق در هر جایی که خدا دستور داده باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13303,
+   "surah": 26,
+   "arabic_sha256_16": "bcafea44f7146966",
+   "persian_sha256_16": "0e4955b0f0951180",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Pharaoh's words as quoted by God with both glosses: فعلت فعلتك أي قتلت الرجل; وأنت من الكافرين يعني كفرت نعمتي. Printed adds 'و فرار نمودی' from the following verse, a minor translator addition; speaker and content identical.",
+   "text": "فرعون گفت: أَلَمْ نُرَبِّكَ فِينَا وَلِيداً وَ لَبِثْتَ فِينَا مِنْ عُمُرِكَ سِنِينَ * وَ فَعَلْتَ فَعْلَتَكَ الَّتِي فَعَلْتَ وقتی که کودکی بیش نبودی آیا ما تو را تربیت نکردیم، ولی تو آن مرد را کشتی و فرار نمودی و تو از کسانی هستی که کفران نعمت نموده ای. و مقصود از وَ فَعَلْتَ فَعْلَتَكَ الَّتِي فَعَلْتَ یعنی آن مرد را کشتی وَ أَنْتَ مِنَ الْكَافِرِينَ یعنی کفران نعمت های مرا کردی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13304,
+   "surah": 26,
+   "arabic_sha256_16": "15c827a728ee10eb",
+   "persian_sha256_16": "1f0db86d6d7167f3",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Musa's reply {فعلتها إذاً وأنا من الضالين ففررت منكم لما خفتكم - إلى - أن عبدت بني إسرائيل} translated in full.",
+   "text": "موسى علیه السلام فرمود: فَعَلْتُها إِذا وَ أَنَا مِنَ الضَّالِّينَ * فَفَرَرْتُ مِنْكُمْ لَمَّا خِفْتُكُمْ - تا - أَنْ عَبَّدْتَ بَنِي إِسْرَائِيلَ هنگامی که آن عمل را بجا آوردم از عاقبت آن بی خبر بودم پس از ترس تو فرار کردم. پس خداوند به من علم و حکمت بخشید و مرا از پیامبران خویش قرار داد. و تو به خاطر این مرا تربیت نموده و بزرگ کردی که بنی اسرائیل را به بردگی و بندگی گرفته بودی و فرزندان ایشان را می کشتی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13305,
+   "surah": 26,
+   "arabic_sha256_16": "c164c6165a48f057",
+   "persian_sha256_16": "01ca61636e1c806e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال فرعون {وما رب العالمين} وإنما سأله عن كيفية الله.",
+   "text": "فرعون گفت: وَ ما رَبُّ الْعَالَمِینَ پروردگار عالمیان کیست؟ و چگونه است؟ و او از کیفیت خداوند سؤال کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13306,
+   "surah": 26,
+   "arabic_sha256_16": "5655a9c6c3c434e8",
+   "persian_sha256_16": "42245dd5626bfd4b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال موسى {رب السماوات والأرض وما بينهما إن كنتم موقنين}.",
+   "text": "موسى علیه السلام فرمود: رَبُّ السَّمَاوَاتِ وَ الْأَرْضِ وَ مَا بَيْنَهُمَا إِن كُنتُمْ مُوقِنِينَ او پروردگار آسمان ها و زمین و آن چه که میان آن هاست می باشد اگر اهل یقین و اعتقاد هستی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13307,
+   "surah": 26,
+   "arabic_sha256_16": "54167ddbf22c6725",
+   "persian_sha256_16": "c483a490914967b3",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال فرعون متعجباً لأصحابه {ألا تستمعون} أسأله عن الكيفية فيجيبني عن الصفات.",
+   "text": "فرعون با تعجب به یارانش گفت: أَ لا تَسْتَمِعُونَ آیا می شنوید، من از کیفیت پروردگار او سؤال می کنم و او از صفاتش به من می گوید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13308,
+   "surah": 26,
+   "arabic_sha256_16": "0a14f984351452ef",
+   "persian_sha256_16": "b8baacf59bbe6d74",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال لموسى {لئن اتخذت إلهاً غيري لأجعلنك من المسجونين}.",
+   "text": "فرعون به موسى علیه السلام گفت: لَئِنِ اتَّخَذْتَ إِلَهَا غَيْرِي لَأَجْعَلَنَّكَ مِنَ الْمَسْجُونِينَ اگر خدائی به غیر از من بپذیری تو را به زندان می اندازم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13310,
+   "surah": 26,
+   "arabic_sha256_16": "cd3ab50eb9226b5c",
+   "persian_sha256_16": "f7cd4241cdbf0509",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: Pharaoh to the chiefs {إن هذا لساحر عليم... لميقات يوم معلوم}; Pharaoh and Haman had learned magic and Pharaoh claimed lordship by it; gatherers sent through Egypt's cities, 1000 magicians chosen to 100 then 80; magicians ask their reward if they prevail.",
+   "text": "فرعون گفت: لِلْمَلإ آن هائی که حَوْلَهُ إِنَّ هَذَا لَسَاحِرٌ عَلِيمٌ يُرِيدُ أَنْ يُخْرِجَكُمْ مِنْ أَرْضِكُمْ بِسِحْرِهِ فَمَا ذَا تَأْمُرُونَ - تا - لِمِيقَاتِ يَوْمٍ مَعْلُومٍ فرعون به اطرافیانش گفت: این ساحری ماهر و داناست. که می خواهد شما را به وسیلهٔ سحرش از سر زمین تان بیرون کند، شما چه می گویید؟ گفتند: او و برادرش را زمانی مهلت ده، و مامورانی را برای جمع کردن مردم به شهر ها بفرست. تا ساحران ماهر و زبر دست را به نزدت بیاورند. پس ساحران را برای روز مشخصی گرد هم آوردند.\nچون فرعون و هامان خود از سحر و جادوگری بهره مند بوده و به وسیلهٔ سحر شان بر مردم ادعای خدائی می کردند برای غلبۀ به موسی به تمام شهر های مصر مامور فرستادند و ساحرین مشهور آن زمان را به دربار فرعون حاضر نمودند بیش از هزار نفر ساحر حضور پیدا کردند و فرعون از بین آن ها صد نفر و از آن صد نفر هشتاد نفر برجسته ترین آن ها را برگزید آن ها به فرعون گفتند: بدان و آگاه باش در دنیا مانند ما ساحری وجود ندارد اگر بر موسی غلبه کنیم چه پاداش و اجری به ما می دهی؟"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13311,
+   "surah": 26,
+   "arabic_sha256_16": "1d8b790a6615585f",
+   "persian_sha256_16": "fab6aee8fb2050a7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {إنكم إذاً لمن المقربين} أشارككم في ملكي; magicians' condition and Pharaoh's reply; the festival day, the 80-cubit iron-and-steel dome, Pharaoh and Haman seated, Musa looking to the sky, magicians' words and {إما أن تلقي وإما أن نكون نحن الملقين}.",
+   "text": "فرعون گفت: شما را در ادارۀ کشور خویش شریک و سهیم می سازم.\nساحران به فرعون گفتند: ما برای ابطال سحر موسی آن چه قدرت و توانائی داریم بکار می بندیم ولی اگر باز موسی بر ما تفوق و برتری پیدا کند معلوم خواهد شد که آن چه می کند صورت سحر و حیله ندارد و معجزه ای از طرف خدا می باشد و به ناچار به او ایمان می آوریم.\nفرعون گفت: اگر چنین شود من نیز رسالت موسی را تصدیق خواهم کرد و شما باید تمام نیروی علمی و حیلۀ جادوئی خود را برای غلبۀ بر موسی بکار برید.\nامام صادق علیه السلام می فرماید: روز موعود روز عیدی بود، چون روز بر آمد فرعون مردم و ساحران را جمع کرد، و قبّه ای را نیز برای او درست کرده بودند که ارتفاعش هشتاد زراع بود و آن را با آهن و فولاد صیقل داده پوشانده بودند، هنگامی که خورشید بر می آمد از انعکاس نور خورشید از فولاد و نیز از شعاع آفتاب کسی را یارای نگاه کردن به قصر نبود. فرعون و هامان آمدند و بر آن قصر نشستند و نظاره گر موسی و ساحران شدند. موسی علیه السلام به سوی آسمان نظر انداخت. ساحران به فرعون گفتند: ما مردی را می بینیم که به آسمان نظر می کند و سحر ما هرگز به آسمان نمی رسد و ما ضامن هستیم که سحر های زمینی را دفع نمائیم.\nپس به موسی علیه السلام گفتند: إِمَّا أَنْ تُلْقِيَ وَ إِمَّا أَنْ نَكُونَ نَحْنُ الْمُلْقِينَ اول تو می اندازی یا ما بیندازیم؟"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13312,
+   "surah": 26,
+   "arabic_sha256_16": "a66e447c50108dea",
+   "persian_sha256_16": "d22d5ee78659d1ca",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: ropes and staffs become like serpents; {بعزة فرعون إنا لنحن الغالبون}; Musa's fear and the call {لا تخف إنك أنت الأعلى...}; the dragon swallows the magicians' gear, 10,000 die in the rout, Pharaoh and Haman soil themselves, hair whitens, they faint; {خذها ولا تخف سنعيدها سيرتها الأولى}; Musa wraps his cloak on his hand and takes it. Printed omits only 'melted like lead' detail.",
+   "text": "موسى علیه السلام به آن ها فرمود: اَلقُوا مَا أَنْتُمْ مُلْقُونَ * فَأَلْقَوْا حِبَالَهُمْ وَ عِصِيَّهُمْ شما آن چه را که می خواهید بیندازید. پس ساحران ریسمان ها و عصا های خودشان را بر روی زمین انداختند و آن ها مثل مار و اژدها شده و به حرکت درآمدند و ساحران گفتند: بِعِزَّةِ فِرْعَوْنَ إِنَّا لَنَحْنُ الْغَالِبُونَ به عزت فرعون سوگند ما پیروز می شویم.\nموسى علیه السلام در نفس خود احساس ترس کرد، پس ندا آمد: لا تَخَفْ إِنَّكَ أَنتَ الْأَعْلَى * وَ أَلْقِ مَا فِي يَمِينِكَ تَلْقَفْ مَا صَنَعُوا إِنَّمَا صَنَعُوا كَيْدُ سَاحِرٍ وَلَا يُفْلِحُ السَّاحِرُ حَيْثُ أَتى مترس! بدرستی که تو بالا تر از آن هائی و آن چه که در دست راست داری بر زمین بینداز تا سحر ساحران را ببلعد و از بین ببرد، چرا که کار آن ها سحر و جادوگری است و ساحران بر تو پیروز نمی شوند.\nپس موسی علیه السلام عصایش را بر زمین انداخت که آن عصا مانند اژدهائی عظیم شد و به حرکت درآمد سرش را بلند کرد و دهانش را باز نمود و کام بالایش را بر بالای قصر فرعون و کام پائینش را بر زیر قصر فرعون گذاشت. سپس برگشت و همۀ عصا ها و ریسمان های ساحران را بلعید و بر همۀ آن ها غالب گشت. مردم هنگامی که آن جریان را دیدند که تا حال چشمی مانند آن را ندیده بود و هیچ وصف کننده ای مانند آن را وصف نکرده بود منهزم گشته و رو به فرار گذاشتند و ده هزار نفر از مرد و زن و کودک در هنگام فرار در زیر دست و پا مُردند. فرعون و هامان از ترس لباس های شان را خراب کردند و از هول آن مو های سر شان سفید گشت و بی هوش شدند. و موسی علیه السلام نيز با مردم شروع به فرار نمود.\nدر این هنگام ندا آمد: خُذْهَا وَ لا تَخَفْ سَنُعِيدُهَا سِيرَتَهَا الْأُولى اى موسی! آن را بگیر و مترس که ما آن را به حالت اولش بر می گردانیم.\nموسی برگشت،عبای خود را دور دستش پیچید و سپس آن را در دهان اژدها کرد که نا گاه همان عصا شد که قبلاً بود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13313,
+   "surah": 26,
+   "arabic_sha256_16": "26c1c4989b37e6cf",
+   "persian_sha256_16": "dffebdc64b36b56b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: كان كما قال الله {فألقي السحرة ساجدين} لما رأوا ذلك. Their following words belong to 13314.",
+   "text": "خداوند می فرماید: فَأُلْقِيَ السَّحَرَةُ سَاجِدِینَ که تمام جادوگران با دیدن آن به سجده افتادند و گفتند: آمَنَّا بِرَبِّ الْعَالَمِينَ * رَبِّ مُوسى وَ هَارُونَ ما به خداوند جهانیان ایمان آوردیم که همان خداوند موسی و هارون است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13314,
+   "surah": 26,
+   "arabic_sha256_16": "9c13e6d60af2c238",
+   "persian_sha256_16": "ff2b138ad2785061",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {قالوا آمنا برب العالمين رب موسى وهارون} فغضب فرعون عند ذلك غضباً شديداً. Slice ends mid-sentence before Pharaoh's speech (13315).",
+   "text": "و گفتند: آمَنَّا بِرَبِّ الْعَالَمِينَ * رَبِّ مُوسى وَ هَارُونَ ما به خداوند جهانیان ایمان آوردیم که همان خداوند موسی و هارون است.\nفرعون با دیدن حالت جادوگران به شدت خشمگین شد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13315,
+   "surah": 26,
+   "arabic_sha256_16": "b701a0bbf2d69358",
+   "persian_sha256_16": "8b3f8d327b48b388",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {آمنتم له قبل أن آذن لكم إنه لكبيركم} يعني موسى {الذي علمكم السحر... ولأصلبنكم أجمعين}.",
+   "text": "گفت: آمَنْتُمْ لَهُ قَبْلَ أَنْ آذَنَ لَكُمْ إِنَّهُ لَكَبِيرُكُمْ به او ایمان آوردید قبل از این که من به شما اجازه بدهم حتماً موسی در سحر و جادوگری استاد و بزرگ شماست. الَّذِي عَلَّمَكُمُ السِّحْرَ فَلَسَوْفَ تَعْلَمُونَ لَأُقَطِّعَنَّ أَيْدِيَكُمْ وَ أَرْجُلَكُمْ مِنْ خِلافٍ وَ لَأُصَلِّبتَكُمْ أجمَعِین که جادوگری را به شما آموخته است، پس به زودی خواهید دانست مسلماً دست ها و پا های شما را یکی از راست و یکی از چپ قطع خواهم کرد، و يقيناً همۀ شما را به دار خواهم آویخت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13316,
+   "surah": 26,
+   "arabic_sha256_16": "a31a9a222132ca0d",
+   "persian_sha256_16": "a9e75c89624bf207",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {لا ضير إنا إلى ربنا منقلبون... أن كنا أول المؤمنين}; Pharaoh imprisoned the believers until God sent flood, locusts, lice, frogs and blood, then released them.",
+   "text": "گفتند: لا ضَيْرَ إِنَّا إِلَى رَبِّنَا مُنْقَلِبُونَ * إِنَّا نَطْمَعُ أَنْ يَغْفِرَ لَنَا رَبُّنَا خَطَايَانَا أَنْ كُنَّا أَوَّلَ الْمُؤْمِنِينَ در این شکنجه و عذاب هیچ زیان و باکی بر ما نیست، یقیناً ما به سوی پروردگار مان باز می گردیم. قطعاً ما امیدواریم که چون نخستین ایمان آورندگان از این قوم بودیم، پروردگار مان خطا های ما را بیامرزد.\nفرعون ایمان آورندگان به خدای موسی را حبس نمود تا این که خداوند عذاب طوفان و ملخ و شپش و قورباغه و خون را بر آن ها نازل فرمود پس فرعون همۀ آن ها را آزاد کرد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13317,
+   "surah": 26,
+   "arabic_sha256_16": "1ecf94d9e4410b87",
+   "persian_sha256_16": "f52d634eca517ff2",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: فأوحى الله إلى موسى {أن أسر بعبادي إنكم متبعون} فخرج موسى ببني إسرائيل ليقطع بهم البحر.",
+   "text": "و خداوند به موسى علیه السلام وحى نمود: أَنْ أَسْرِ بِعِبَادِي إِنَّكُمْ مُتَّبَعُونَ بندگان مرا شبانه از شهر مصر بیرون ببر که دشمنان شما را تعقیب خواهند کرد.\nموسى علیه السلام بنى اسرائیل را برداشت و به کنار دریای نیل آمد تا از دریا بگذرد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13318,
+   "surah": 26,
+   "arabic_sha256_16": "dc5608bdf4931be9",
+   "persian_sha256_16": "5ea24171c4bd0664",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu al-Jarud / Imam Baqir gloss: {لشرذمة قليلون} عصبة قليلة; {وإنا لجميع حاذرون} مؤدون في الأداة الشاك في السلاح.",
+   "text": "ابى الجارود روایت کرد که امام باقر علیه السلام در تفسیر آیۀ لَشِرْذِمَةٌ قَلِيلُونَ فرمود: یعنی بنی اسرائیل گروهی اندک هستند و دربارۀ وَ إِنَّا لَجَمِيع حاذِرُونَ فرمود: مستعّد و با قوّه و اسلحه پوشیده است فرعون گفت ما دارای اسلحه و مهمّات جنگی می باشیم و آنان فاقد آن هستند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13319,
+   "surah": 26,
+   "arabic_sha256_16": "0f414546a57e58d2",
+   "persian_sha256_16": "569811b4c7ea4d46",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: Pharaoh's vanguard 600,000 and himself with 1,000,000; {فأخرجناهم من جنات وعيون... فأتبعوهم مشرقين}; {قال أصحاب موسى إنا لمدركون}; {كلا إن معي ربي سيهدين} أي سينجيني. Printed compresses the opening gathering clause only.",
+   "text": "چون فرعون خبر دار شد، لشکر خود را آماده ساخت و ششصد هزار نفر را جلو تر فرستاد و خودش با یک میلیون نفر در عقب لشکر حرکت کرد خداوند می فرماید: فَأَخْرَجْنَاهُمْ مِنْ جَنَّاتٍ وَ عُيُونٍ * وَ كُنُوزِ وَ مَقَامٍ كَرِيمٍ * كَذَلِكَ وَ أَوْرَثْنَاهَا بَنِي إِسْرَائِيلَ * فَأَتْبَعُوهُمْ مُشْرِقِینَ پس ما آنان را که به دنبال بنى اسرائيل رفته بودند از باغ ها و چشمه سار ها - که نعمت های ما در سر زمین مصر بود - و از گنج ها و مکان های نیکو و قصر های با شکوه بیرون کردیم. این گونه نعمت های خود را از چنگ آنان بیرون آوردیم و آن ها را به بنی اسرائیل به میراث دادیم. فرعونیان هنگام طلوع آفتاب آنان را دنبال کردند.\nهنگامی که موسی علیه السلام به دریا نزدیک شد فرعون نیز به نزدیک ایشان رسید. اصحاب موسی علیه السلام گفتند: إِنَّا لَمُدْرَكُونَ آن ها به ما رسیدند.\nموسى علیه السلام فرمود: كَلأَ إِنَّ مَعِي رَبِّي سَيَهْدِينِ آن ها به ما نمی رسند چرا که پروردگارم با من است و ما را نجات می دهد. که مراد از سَيَهْدِینِ یعنی به زودی مرا نجات می دهد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13328,
+   "surah": 26,
+   "arabic_sha256_16": "c4f6cd4d41aaf943",
+   "persian_sha256_16": "c63aa29d56f1d860",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu al-Jarud / Imam Baqir gloss: {الفلك المشحون} المجهز الذي قد فرغ منه ولم يبق إلا رفعه.",
+   "text": "أبي الجارود روایت می کند که امام باقر علیه السلام در تفسیر آیۀ الْفُلْكِ الْمَشْحُونِ فرمود: یعنی مجهز و آماده، که همه کار هایش تمام شده بود، و دیگر هیچ کاری نداشت، جز این که روی آب بیفتد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13329,
+   "surah": 26,
+   "arabic_sha256_16": "e657ce07df2a1761",
+   "persian_sha256_16": "3f58e149d6715b45",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Imam Baqir gloss: {بكل ريع} يعني بكل طريق; {آية} والآية علي.",
+   "text": "بِكُلِّ رِيعٍ\nامام باقر علیه السلام می فرماید: بکل ریع یعنی به هر راهی نشانه ای است؛ و مراد از آيَةً على علیه السلام است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13330,
+   "surah": 26,
+   "arabic_sha256_16": "a77d4ec12b6ca96e",
+   "persian_sha256_16": "9213fd7779380f7e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: {وإذا بطشتم بطشتم جبارين} تقتلون بالغضب من غير استحقاق.",
+   "text": "وَ إِذَا بَطَشْتُمْ بَطَشْتُمْ جَبَّارِینَ می فرماید: یک دیگر را به خاطر خشم و غضب و بدون هیچ گناه می کشید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13347,
+   "surah": 27,
+   "arabic_sha256_16": "ac5be8ede5ce0666",
+   "persian_sha256_16": "6d8205b26483905e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال له سليمان أين كنت قال {أحطت بما لم تحط به وجئتك من سبأ بنبأ يقين} أي بخبر صحيح; gloss joined across the intervening 13348 material.",
+   "text": "زمان زیادی نگذشت که هد هد آمد. سلیمان علیه السلام از او پرسید: کجا بودی؟\nهد هد گفت: أَحَطتُ بِمَا لَمْ تُحِطْ بِهِ وَ جِئْتُكَ مِنْ سَبَإٍ بِنَبَإِ يَقِينِ\nمقصود از بنباء یقین خبری صحیح است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13349,
+   "surah": 27,
+   "arabic_sha256_16": "d2453d576165633c",
+   "persian_sha256_16": "a732f923b3214189",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same quoted words {وجدتها وقومها يسجدون للشمس من دون الله - إلى - فهم لا يهتدون} translated in full.",
+   "text": "وَجَدْتُها وَ قَوْمَهَا يَسْجُدُونَ لِلشَّمْسِ مِنْ دُونِ اللَّهِ - تا - فَهُمْ لايَهْتَدُونَ دیدم که او و قومش خورشید را سجده می کنند بدون آن که خداوند را عبادت نمایند، شیطان اعمال زشت شان را برای آن ها زیبا جلوه داده است و از راه حق منحرف شان نموده که آن ها هدایت نمی یابند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13351,
+   "surah": 27,
+   "arabic_sha256_16": "c640f8e56d34534a",
+   "persian_sha256_16": "c902e253560fbb6c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {سننظر أصدقت أم كنت من الكاذبين - إلى - ماذا يرجعون}; hoopoe: she is in an impregnable fortress on a great throne; Sulayman: drop the letter over her dome; hoopoe drops it in her lap; she gathers her troops. Printed omits only فارتاعت (her fright).",
+   "text": "سلیمان گفت: سَنَنْظُرُ أَصَدَقْتَ أَمْ كُنْتَ مِنَ الْكَاذِبِينَ - تا - مَا ذَا يَرْجِعُونَ به زودی خواهم دانست که راست می گوئی یا دروغ، این نامه مرا برای او ببر و آن را به سوی او بینداز و از نظر آن ها پنهان شو و ببین که بعد از خواندن نامۀ من چه می کنند؟\nهدهد گفت: او در دژی محکم و بر تختی بزرگ است.\nسليمان گفت: نامه را از بالای قبۀ قصرش بینداز.\nهد هد رفت و نامه را به دامن پادشاه انداخت. پادشاه با دیدن نامه لشگرش را جمع کرد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13352,
+   "surah": 27,
+   "arabic_sha256_16": "54d7c1fc81ac9c8b",
+   "persian_sha256_16": "c30fced9f91c565d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قالت لهم كما حكى الله {يا أيها الملأ إني ألقي إلي كتاب كريم} أي مختوم; gloss joined across the letter's following lines.",
+   "text": "و به آن ها گفت: يَا أَيُّهَا الْمَلَأُ إِنِّي أُلْقِيَ إِلَيَّ كِتَابٌ كَرِيمٌ\nمراد از کِتابٌ کَرِیمٌ یعنی نامه ای مهر و موم شده برای من انداخته اند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13353,
+   "surah": 27,
+   "arabic_sha256_16": "da789c91c6bcf436",
+   "persian_sha256_16": "cff215b129644e1c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {إنه من سليمان وإنه بسم الله الرحمن الرحيم ألا تعلوا علي وأتوني مسلمين} أي لا تتكبروا علي.",
+   "text": "إِنَّهُ مِنْ سُلَيْمَانَ وَ إِنَّهُ بِسْمِ اللّهِ الرَّحْمَنِ الرَّحِيمِ أَلاّ تَعْلُوا عَلَيَّ وَ أُتُونِي مُسْلِمِينَ اى بزرگان لشگر من! نامه ای مُهر و موم شده به سوی من انداخته شده است که آن نامه از جانب سلیمان است. و در آن نامه نوشته شده است: «بسم اللّه الرحمن الرحيم بر من كبر و تکبر مورزید، اسلام آورده به سوی من بیائید.»\nمراد از أَلاّ تَعْلُوا عَلَيَّ یعنی در مقابل من تكبر مورزید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13354,
+   "surah": 27,
+   "arabic_sha256_16": "6872f783a642845f",
+   "persian_sha256_16": "04744e9cca95e657",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same sequence: {يا أيها الملأ أفتوني في أمري...}; {نحن أولوا قوة...}; {إن الملوك إذا دخلوا قرية أفسدوها...}; God: {وكذلك يفعلون}; her reasoning (prophet vs worldly king), the box with the great jewel, 'pierce it without iron or fire', Sulayman's worm threads it through. Printed says 'pierce this box' for 'pierce this jewel', a minor translator slip.",
+   "text": "سپس رو به سوی اطرافیان کرد و گفت: يَا أَيُّهَا الْمَلَأُ أَفْتُونِي فِي أَمْرِي مَا كُنتُ قَاطِعَةً أَمْراً حَتَّى تَشْهَدُونِ ای بزرگان لشگرم! به من بگوئید که در این امر چه بکنم؛ که من هیچ امری را بدون مشورت شما انجام نداده ام.\nآن ها گفتند: نَحْنُ أُولُوا قُوَّةٍ وَ أُولُوا بَأْسٍ شَدِيدٍ وَ الْأَمْرُ إِلَيْكِ فَانْظُرِي مَا ذَا تَأْمُرِينَ ما صاحب قوت و قدرت و دارای جنگ جویان توانا هستیم و لیکن اختیار با شماست که صلح کنیم و تسلیم شویم و یا جنگ نمائیم؛ هر چه دستور فرمائی.\nبلقیس گفت: إِنَّ الْمُلُوكَ إِذَا دَخَلُوا قَرْيَةً أَفْسَدُوهَا وَ جَعَلُوا أَعِزَّةَ أَهْلِها أَذِلَّةَ پادشاهان زمانی که وارد شهری می شوند آن را از بین می برند و عزیزان و بزرگان را خوار و ذلیل می گردانند.\nو خداوند می فرماید: وَ كَذَلِكَ يَفْعَلُونَ عادت پادشاهان این چنین است و آن ها همین کار را می کنند.\nو بلقيس ادامه داد: چنان که ادعا کرده است صاحب نامه پیامبری از سوی خداست و ما طاقت رو به رو شدن با او را نداریم چرا که نمی توان بر خداوند پیروز شد. و لیکن به زودی هدیّه ای برای او می فرستم که اگر او پادشاه بود به دنیا میل کرده و آن را قبول می کند که در این صورت می دانیم که او قدرت مقابله و جنگیدن با ما را ندارد.\nپس هدایای گران بهائی را با حُقّه ای که در آن گوهر بزرگ گران بهائی بود فرستاد و به فرستاده اش گفت: به او بگو که این حُقّه را بدون آتش و آهن سوراخ کند.\nفرستاده آن را نزد سلیمان علیه السلام آورد و پیام بلقیس را به آن حضرت داد. سلیمان به کرمی از لشگریان خود دستور داد که نخی را بر دهان گرفته و آن را سوراخ کند. آن کرم هم نخ را بر دهان گرفته از یک طرف گوهر وارد شد و از طرف دیگر بیرون آمد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13355,
+   "surah": 27,
+   "arabic_sha256_16": "5d769fa9bba19d91",
+   "persian_sha256_16": "7ef081b7f7cc1785",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: قال سليمان لرسولها {فما آتاني الله خير مما آتاكم... فلنأتينهم بجنود لا قبل لهم بها} أي لا طاقة لهم بها {ولنخرجنهم منها أذلة وهم صاغرون}.",
+   "text": "و بعد سلیمان به فرستادۀ بلقیس فرمود:فَما آتانِيَ اللّهُ خَيْرٌ مِمَّا آتَاكُمْ بَلْ أَنتُمْ بِهَدِيَّتِكُمْ تَفْرَحُونَ ارْجِعْ إِلَيْهِمْ فَلَنَأْتِيَنَّهُمْ بِجُنُودٍ لَا قِبَلَ\nلَهُمْ بِهَا وَ لَنُخْرِجَنَّهُمْ مِنْهَا أَذِلَّةً وَ هُمْ صَاغِرُونَ آن چه که خداوند به من داده بهتر است از آن چه که شما ها برای من آورده اید، شما ها به هدیّه های تان شاد و خرّم هستید، برگرد که ما نیز با لشگری می آئیم که ایشان تاب و قدرت مقابله با ما را نخواهند داشت و ایشان را از شهر شان با ذلّت و خواری بیرون خواهیم کرد.\nلأ قِبَلَ لَهُمْ بِها می فرماید: یعنی آن ها هیچ طاقت مقاومتی در برابر آن نخواهند داشت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13357,
+   "surah": 27,
+   "arabic_sha256_16": "1eb2273426e63f8f",
+   "persian_sha256_16": "bd6e76881f21bbdd",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Both units: Asif {أنا آتيك به قبل أن يرتد إليك طرفك}, calls God by the Greatest Name, throne emerges from under Sulayman's kursi; Sulayman's {ليبلوني أأشكر} لما أتاني من الملك {أم أكفر} إذا رأيت من هو أدون مني أفضل مني علماً فعزم الله له على الشكر (printed renders the last clause as his thanking, minor).",
+   "text": "آصف بن برخیا وزیر سلیمان علیه السلام گفت: أَنَا آتِيكَ بِهِ قَبْلَ أَنْ يَرْتَدَّ إِلَيْكَ طَرْفُكَ قبل از این که چشم بر هم بزنی آن را در نزد تو حاضر می کنم.\nپس آصف خداوند را به اسم اعظم خواند و تخت بلقیس را از زیر کرسی سلیمان بیرون آورد.\nو سلیمان گفت: لِيَبْلُوَنِي أَ أَشْكُرُ این نعمت ها از جانب پروردگار به من داده شده است تا خداوند مرا بیازماید آیا حمد و سپاس او را بجا می آورم أَم أَكْفُرُ يا كفران و نا سپاسی می کنم. هنگامی که دیدم کسی که از من از لحاظ پست و مقام پائین تر است و اما علمش از من بیش تر است، پس خداوند را به خاطر آن شکر و سپاس گفتم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13358,
+   "surah": 27,
+   "arabic_sha256_16": "d6d408246677be02",
+   "persian_sha256_16": "5c89a98ba540b503",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {نكروا لها عرشها} أي غيروه {ننظر أتهتدي أم تكون من الذين لا يهتدون فلما جاءت قيل أهكذا عرشك قالت كأنه هو}; Sulayman had ordered a glass house built for her over water. Slice ends before the صرح entry (13359).",
+   "text": "سلیمان چون تخت بلقیس را دید فرمود: نَکِّرُوا لَها عَرْشَهَا تَنْظُرْ أَتَهْتَدِي أَمْ تَكُونُ مِنَ الَّذِينَ لا يَهْتَدُونَ ظاهر تخت را تغییر دهید تا\nببینم آیا می داند که آن تخت اوست که هدایت بیابد یا نفهمیده و جزء کسانی است که هدایت نمی یابند.\nمراد از نَكِّرُوا لَها عَرْشَها یعنی تخت او را تغییر دهید.\nچون بلقیس به نزد سلیمان علیه السلام آمد به او گفتند: فَلَمَّا جَاءَتْ قِيلَ أَهْكَذَا عَرْشُكِ قَالَتْ كَأَنَّهُ هُوَ آیا این عرش و تخت توست؟ بلقیس گفت: مثل این که خودش است.\nو قبل از این که بلقیس بیاید حضرت سلیمان علیه السلام دستور داده بود که خانه ای شیشه ای بر روی آب برای او بسازند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13359,
+   "surah": 27,
+   "arabic_sha256_16": "eb903eaf2b0b1e06",
+   "persian_sha256_16": "3cb8a86a7fa06347",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same: {قيل لها ادخلي الصرح}, she thinks it water, bares her legs, much hair; {إنه صرح ممرد من قوارير قالت رب إني ظلمت نفسي وأسلمت مع سليمان لله رب العالمين}; Sulayman marries Bilqis bint al-Sharh al-Himyariyya; devils make baths and nura, and water-mills; Imam Sadiq's narration of Sulayman's languages (Persian in war, Roman with officials, Syriac/Nabataean with wives, Arabic in prayer, Hebrew for delegations).",
+   "text": "که چون آمد به او گفتند: قِیلَ لَهَا ادْخُلِي الصَّرْحَ وارد قصر شو.\nبلقیس گمان کرد که داخل آن آب است و لذا دامن لباس هایش را بالا کشید بطوری که ساق هایش نمایان شد که دارای موی زیادی بود.\nبه او گفته شد: إِنَّهُ صَرْحٌ مُمَرَّدُ مِنْ قَوارِیرَ این عرصه ای نرم است که از شیشه ساخته شده است و آب نیست.\nبلقیس گفت: رَبِّ إِنِّي ظَلَمْتُ نَفْسِي وَ أَسْلَمْتُ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ الْعَالَمِينَ پروردگارا! همانا بر خود ستم کرده ام. به سلیمان ایمان آورده و مسلمان شدم به خاطر خداوندی که پروردگار عالمیان است.\nپس سليمان علیه السلام بلقیس را که دختر شرح حمیریه بود را به عقد خود در آورد و به شیاطین دستور داد که چیزی درست کنند تا مو های زائد او را از بین ببرد. شیاطین نیز برای بلقیس حمام ها ساخته و نوره را برای او درست کردند. پس حمام و نوره از آن چیز هائی است که شیاطین برای بلقیس درست کردند و هم چنین آسیابی که با آب می چرخد در همان زمان ساخته شد.\nاز حضرت امام صادق علیه السلام روایت شده که فرمودند: به سلیمان بن داود علیه السلام با علم و دانشش، شناخت به هر زبانی، شناخت لغات، زبان پرندگان، چهار پایان و درّندگان عنایت شده بود.\nهر وقت برای جنگ می رفت به فارسی صحبت می کرد و زمانی که بین کارگران و لشگریان و میان مردم خود راه می رفت رومی صحبت می کرد و هر وقت با زنانش خلوت می نمود سریانی و نبطی حرف می زد و هنگامی که در محراب عبادتش به مناجات با خداوند متعال بر می خاست به زبان عربی مناجات می کرد و زمانی که برای قضاوت می نشست با زبان عبری به قضاوت می پرداخت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13383,
+   "surah": 28,
+   "arabic_sha256_16": "bfc43357439358d3",
+   "persian_sha256_16": "9cec17532803e858",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed section verses=[32,33] (the book section carrying the Qasas 7-33 commentary, attached in this chunk to items 13389-13396) contains this narration verbatim in sequence: Asiya says {عسى أن ينفعنا أو نتخذه ولدا وهم لا يشعرون} with rendering including «او را نکشید» (=لا تقتله) and «هیچ خبر نداشتند که این کودک موسی است» (=أنه موسى); Pharaoh had no child and orders a wet-nurse; women whose children had been killed are brought and Moses drinks from none; ends with {وحرمنا عليه المراضع من قبل} and its rendering, exactly the Arabic ending. Slice starts at «آسیه گفت:» (preceding clause belongs to previous narration) and ends at the end of the verse-12 line.",
+   "text": "آسیه گفت: عَسَى أَنْ يَنْفَعَنَا أَوْ نَتَّخِذَهُ وَلَداً وَ هُمْ لا يَشْعُرُونَ او را نکشید شاید به ما سود ببخشد، و یا اصلا او را پسر خود بگیریم، و هیچ خبر نداشتند که این کودک موسی است.\nفرعون بچه ای نداشت، گفت: زنی بیاورید تا به او شیر بدهد و بزرگش کند. زنانی را که بچه های شان را کشته بودند آوردند ولی موسی از شیر هیچ کدام آن ها نخورد خداوند می فرماید: وَ حَرَّمْنَا عَلَيْهِ الْمَرَاضِعَ مِنْ قَبْلُ و ما از قبل شیر تمام زنان شیر ده را بر او حرام کردیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13384,
+   "surah": 28,
+   "arabic_sha256_16": "a112e302d744f176",
+   "persian_sha256_16": "252956774da95efe",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same printed section verses=[32,33]: news reaches Moses mother, she grieves and weeps, {وأصبح فؤاد أم موسى فارغا} glossed «نزدیک بود که جریان را به فرعون بگوید یا از غصه بمیرد» (=كادت أن تخبر بخبره أو تموت), she holds herself, {لولا أن ربطنا على قلبها لتكون من المؤمنين وقالت لأخته} glossed as Moses sister following the ark from the shore and watching from afar (=قصيه أي اتبعيه، فبصرت به عن جنب أي عن بعد), {وهم لا يشعرون} glossed, ending «هنگامی که موسی از پستان هیچ زنی شیر نخورد فرعون به شدت غمگین شد» (=فلما لم يقبل موسى ثدي أحد من النساء اغتم فرعون غما شديدا). Slice ends at that clause; the sister speech that follows begins narration 13385.",
+   "text": "به مادرش خبر رسید که فرعون بچه را از دریا گرفته است، غمگین شده و گریه کرد خداوند می فرماید: وَ أَصْبَحَ فُؤادُ أُمِّ مُوسى فَارِغاً یعنی نزدیک بود که جریان را به فرعون بگوید یا از غصه بمیرد اما خودش را نگه داشت که خداوند می فرماید: لَوْ لا أَنْ رَبَطْنَا عَلَى قَلْبِهَا لِتَكُونَ مِنَ الْمُؤْمِنِينَ وَ قَالَتْ لِأُخْتِهِ که ضمیر لاخته به موسی بر می گردد یعنی خواهر موسی از کنار دریا تابوت موسی را دنبال می کرد و از دور او را می پائید و مراد از فَبَصُرَتْ بِهِ عَنْ جُنُبِ یعنی از دور.\nوَ هُمْ لا يَشْعُرُونَ یعنی فرعونیان او را نمی شناختند که خواهر موسی است.\nهنگامی که موسی از پستان هیچ زنی شیر نخورد فرعون به شدت غمگین شد،"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13385,
+   "surah": 28,
+   "arabic_sha256_16": "48d16275a1bc40ad",
+   "persian_sha256_16": "be3b6bd4d82e2d16",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same printed section verses=[32,33]: the sister says {هل أدلكم على أهل بيت يكفلونه لكم وهم له ناصحون} with rendering; Pharaoh says yes; the mother is brought, Moses takes her breast and drinks; Pharaoh and his wife rejoice and honor the mother (=ففرح فرعون وأهله أكرموا أمه), exactly the Arabic ending. Slice starts at the sister speech and ends at «مادر موسی را گرامی داشتند»; the following «و به او گفتند: تربیت او را برای ما بر عهده بگیر» begins the next narration.",
+   "text": "خواهر موسی گفت: هَلْ أَدُلُّكُمْ عَلَى أَهْلِ بَيْتٍ يَكْفُلُونَهُ لَكُمْ وَ هُمْ لَهُ ناصِحُونَ پس خواهر موسی گفت: آیا می خواهید شما را به خانوده ای راهنمائی کنم تا کفالت این نوزاد را بر عهده بگیرند و برای او خیر خواه باشند؟\nفرعون گفت: بله. پس مادر موسی را به نزد فرعون آورد چون موسی پستان مادر را در دهان گرفت شروع به خوردن شیر کرد پس فرعون و زنش خوشحال شده و مادر موسی را گرامی داشتند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13388,
+   "surah": 28,
+   "arabic_sha256_16": "5ba956088474db88",
+   "persian_sha256_16": "5160e3ddc2d4a5dc",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same printed section verses=[32,33], end of the Musa-Pharaoh story: the believer sends word to Moses {إن الملأ يأتمرون بك ليقتلوك فاخرج إني لك من الناصحين فخرج منها} (printed quote misprints ليقتلوك as ليقتلون, minor) with rendering; then «با حال ترسان و از این که هر لحظه مأموران فرعون از راه می رسند، به جانب چپ و راست خود نگاه می کرد و بیرون می رفت» (=خائفا يترقب، يلتفت عن يمنة ويسرة) and {رب نجني من القوم الظالمين} with rendering, exactly the Arabic ending. Slice ends at the end of the section line, before the «داستان موسی و شعیب» heading.",
+   "text": "در این هنگام مؤمن آل فرعون برای موسی علیه السلام پیغام فرستاد: إِنَّ الْمَلَأُ يَأْتَمِرُونَ بِكَ لِيَقْتُلُونَ فَاخْرُجْ إِنِّي لَكَ مِنَ النَّاصِحِينَ فَخَرَجَ مِنْهَا بزرگان قوم فرعون تصمیم گرفته اند که تو را بکشند پس از این جا بیرون برو که من خیر خواه تو هستم. و موسی علیه السلام با حال ترسان و از این که هر لحظه مأموران فرعون از راه می رسند، به جانب چپ و راست خود نگاه می کرد و بیرون می رفت و می گفت: رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ پروردگارا مرا از این قوم ستم کار نجات بده."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13389,
+   "surah": 28,
+   "arabic_sha256_16": "f159d431778708ec",
+   "persian_sha256_16": "b9a5eea56c1556c9",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed passage under the heading 'داستان موسی و شعیب' matches this Arabic one-to-one: opening journey to Madyan three days away, arrival at the well, Moses sitting aside having eaten nothing for three days, the two girls with their sheep not approaching the well, their reply with the verse 'لا نسقي حتى يصدر الرعاء وأبونا شيخ كبير', Moses' pity, the bucket that ten men drew, his drawing one bucket for those at the well and one for Shu'ayb's daughters and watering their sheep at the end. Minor translator expansions (e.g. rendering the bucket request as asking permission) do not drop or alter any part of the Arabic.",
+   "text": "موسی علیه السلام به سوی مدین که سه روز راه فاصله داشت رفت چون به دروازۀ مدین رسید چاهی را دید که مردم گوسفندان و چهار پایان شان را از آن چاه آب می دادند. در گوشه ای نشست و این در حالی بود که سه روز چیزی نخورده بود. دو دختر را دید که در کناری ایستاده اند و هم راه آن ها گوسفندانی است، امّا نزدیک چاه نمی روند. از آن ها پرسید: شما چرا نزدیک نمی روید و گوسفندان تان را آب نمی دهید؟\nآن دو دختر گفتند: لأنَسْقِي حَتَّى يُصْدِرَ الرِّعَاءُ وَ أَبُونَا شَيْخُ كَبِيرٌ ما آن قدر منتظر می مانیم تا آب دهندگان بر گردند، و پدر ما پیر مردی است و ما برای آب دادن گوسفندان آمده ایم.\nموسى علیه السلام دلش به حال آن ها سوخت، لذا نزدیک چاه رفت و به کسی که بالای چاه بود فرمود: اجازه بدهید که یک سطل برای خود و یک سطل برای شما آب بکشم. و این در حالی بود که آن سطل را ده مرد از چاه بیرون می کشیدند. امّا موسی به تنهائی یک سطل برای آن مرد و یک سطل نیز برای دختران شعیب علیه السلام از چاه آب کشید و گوسفندان آن ها را سیراب نمود"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13391,
+   "surah": 28,
+   "arabic_sha256_16": "4005a457cbb09fcc",
+   "persian_sha256_16": "3e873f9f3811da8f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (verses [32,33], long Musa narrative) begins «شعیب به یکی از دخترانش گفت: برو او را پیدا کن» and follows the Arabic in order: Shuaib sends a daughter to fetch Musa for his wage, she comes modestly and delivers the invitation quote, Musa rises with her, wind makes her form visible, Musa tells her to walk behind and guide him by throwing a stone because his people do not look at women's backs, he enters upon Shuaib and tells his story, and Shuaib says «لا تخف نجوت من القوم الظالمين». Slice ends at «نجات یافتی.», immediately before the daughter's hire proposal (13392). Translator expansions (wind/clothes wording) are minor; no content omitted.",
+   "text": "شعیب به یکی از دخترانش گفت: برو او را پیدا کن و به نزد من بیاور تا مزد کارش را بدهم.\nدختر نیز با شرم و حیاء به دنبال موسی رفت و خود را به او رسانید و گفت: إِنَّ أَبِي يَدْعُوكَ لِيَجْزِيَكَ أَجْرَ مَا سَقَيْتَ لَنَا پدرم تو را خواسته تا مزد آب دادن گوسفندان را به تو پرداخت نماید.\nموسی علیه السلام بلند شد و با آن دختر به طرف خانۀ شعیب علیه السلام به راه افتاد، چون باد می آمد و لباس های آن دختر را گاهی به بدنش می چسباند و آن ور و این ور می کرد و حجم بدنش نمایان می شد، لذا موسی علیه السلام به او گفت: تو پشت سر من بیا و مرا با انداختن سنگ راهنمائی نما؛ چرا که من از قومی هستم که از پشت سر زنان راه نمی روند و به عقب زنان نگاه نمی کنند.\nچون موسی علیه السلام بر شعیب وارد شد داستانش را برای او بیان کرد شعیب علیه السلام به او گفت: لا تَخَفْ نَجَوْتَ مِنَ الْقَوْمِ الظَّالِمِينَ نترس که از دست قوم ستم کار نجات یافتی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13392,
+   "surah": 28,
+   "arabic_sha256_16": "69980a27783a5712",
+   "persian_sha256_16": "6952bde07f806794",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same next section, immediately after 13391: «یکی از دختران شعیب گفت: يا أبت استأجره...» with Persian, Shuaib asks how she knew his trustworthiness when his strength (drawing the bucket alone) was seen, and she answers citing his instruction to walk behind and guide him from behind because his people do not look at women's backs, concluding «من از این جا امین بودنش را دانستم» (= فهذه أمانته). Same speaker, opening, content and ending as the Arabic.",
+   "text": "یکی از دختران شعیب گفت: یا أَبَتِ اسْتَأْجِرْهُ إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الأمِينُ ای پدر او را اجیر کن، که او بهترین کسی است که اجیر کرده ای که هم قوی است و هم امین.\nشعیب به او گفت: قدرت او را دیدی که به تنهائی سطل را از چاه بیرون می کشید، امین بودنش را از کجا دانستی؟\nدختر گفت: از آنجا که به من گفت تو از پشت سر من بیا و از همان پشت سر مرا راهنمائی کن که ما از قومی هستیم که به پشت زنان نگاه نمی کنیم و پشت سر آن ها راه نمی رویم و من از این جا امین بودنش را دانستم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13393,
+   "surah": 28,
+   "arabic_sha256_16": "842700fe856aa20f",
+   "persian_sha256_16": "167558d5e6cde461",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same next section: «شعيب به موسى گفت:» followed by the full quoted verse 27 and its Persian rendering (marriage to one of the two daughters, eight years' service, ten if he completes it voluntarily, no hardship intended, «ستجدني إن شاء الله من الصالحين»). This is exactly the single-sentence Arabic narration «قال له شعيب {...}». Slice ends at «صالحین خواهی یافت.», before Musa's reply «ذلك بيني وبينك».",
+   "text": "شعيب به موسى گفت: إِنِّي أُرِيدُ أَنْ أُنكِحَكَ إِحْدَى ابْنَتَيَّ هَاتَيْنِ عَلَى أَنْ تَأْجُرَنِي ثَمَانِيَ حِجَجٍ فَإِنْ أَتْمَمْتَ عَشْراً فَمِنْ عِنْدِكَ وَ مَا أُرِيدُ أَنْ أَشُقَّ عَلَيْكَ سَتَجِدُنِي إِنْ شَاءَ اللّهُ مِنَ الصَّالِحِينَ من می خواهم که یکی از این دو دختر را به ازدواج تو در بیاورم به شرط این که (مهرش) هشت سال برای من کار کنی، و اگر هم خواستی آن را ده سال انجام بده که اختیار با توست، و من نمی خواهم که بر تو سخت بگیرم، که ان شاء اللّه به زودی مرا از صالحین خواهی یافت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13395,
+   "surah": 28,
+   "arabic_sha256_16": "1dbeebeed80e2d8d",
+   "persian_sha256_16": "5096629470fbef34",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same next section: «چنان که خداوند متعال می فرماید:» (= كما قال الله) with the verse-29 quote and Persian, then Musa goes toward the fire, sees a tree with fire flaming on it, approaches to take a brand, the fire moves toward him, he fears and flees and the fire returns to the tree; he approaches again, the action is repeated three times, on the third he flees and does not return to the fire (= ولم يعقب أي لم يرجع), and God calls him. Slice ends at «خداوند او را ندا داد:», immediately before the «أن يا موسى» verse opening 13396. The repeated approaches are compressed but the threefold count, sequence and outcome are preserved; no substantive element omitted.",
+   "text": "چنان که خداوند متعال می فرماید: فَلَمَّا قضى مُوسَى الْأَجَلَ وَ سَارَ بِأَهْلِهِ آنَسَ مِنْ جَانِبِ الطُّورِ نَاراً قَالَ لِأَهْلِهِ امْكُتُوا إِنِّي آنَسْتُ نَاراً لَعَلي آتِيكُمْ مِنْهَا بِخَبَرٍ أَوْ جَدْوَةٍ مِنَ النَّارِ لَعَلَّكُمْ تَصْطَلُونَ چون موسی مدت شرط شده را به پایان رساند و با اهل بیت خود به سوی وطن به راه افتاد از جانب کوه طور آتشی را دید، به اهلش گفت: این جا بمانید، آتشی را دیده ام می روم تا خبری از آن بگیرم و یا آتش برای شما بیاورم، شاید که گرم شوید.\nپس به سوی آتش رفت، درختی را دید که آتش از آن شعله ور بود، به سوی آتش رفت تا شعله ای از آن بردارد، آتش به سوی او حرکت کرد، موسی\nترسید و فرار کرد، آتش به سوی درخت برگشت. موسی چون دید که آتش به سوی درخت برگشته است دوباره به سوی آتش رفت، آتش دوباره به سوی او حرکت نمود، موسی باز فرار کرد ؛تا این که سه بار این عمل تکرار شد و دفعۀ سوم موسی فرار کرد و به سوی آتش بر نگشت. در این هنگام که موسی از برداشتن آتش مأیوس شده بود، خداوند او را ندا داد:"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13396,
+   "surah": 28,
+   "arabic_sha256_16": "b9e2d46bc6571eb6",
+   "persian_sha256_16": "0979c244232871e0",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same next section: the «أن يا موسى إني أنا الله رب العالمين» quote with Persian, Musa asks for proof, God asks what is in his right hand, he answers «این عصای من است», God tells him to cast it, he casts it and it becomes a snake, and Musa fears it and flees. Slice ends at «فرار کرد.», before «خداوند او را خطاب کرد: لا تخف...» which begins the next narration. Only the minor descriptive detail «تسعى» is not separately rendered; speaker, content and ending match.",
+   "text": "أَنْ يَا مُوسَى إِنِّي أَنَّا اللّهُ رَبُّ الْعَالَمِينَ ای موسی! من هستم آن خداوندی که پروردگار عالمیان است.\nموسی علیه السلام گفت: چه دلیلی بر آن هست؟\nخداوند فرمود: ای موسی! چه در دست راست داری؟\nموسی: این عصای من است.\nخداوند: ای موسی! آن را بینداز.\nموسی علیه السلام چون آن عصا را انداخت، ماری شد، موسی از آن ترسید و فرار کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13410,
+   "surah": 28,
+   "arabic_sha256_16": "04857d5912aac753",
+   "persian_sha256_16": "6eba603882156351",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses [68,69]): the quoted verse «وربك يخلق ما يشاء ويختار ما كان لهم الخيرة» followed by «می فرماید: این خدا است که امام را اختیار می کند، و مردم این حق را ندارند که امام اختیار کنند», exactly «قال يختار الله الإمام وليس لهم أن يختاروا». Slice ends at «اختیار کنند.», before «سپس خداوند می فرماید» introducing the verse-69 gloss (next narration).",
+   "text": "وَ رَبُّكَ يَخْلُقُ مَا يَشَاءُ وَ يَخْتَارُ مَا كَانَ لَهُمُ الْخِيَرَةُ می فرماید: این خدا است که امام را اختیار می کند، و مردم این حق را ندارند که امام اختیار کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13411,
+   "surah": 28,
+   "arabic_sha256_16": "cb640597d6bc43e2",
+   "persian_sha256_16": "44319400764de88d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 68-69) translates this narration one-to-one: verse 69 quoted, then 'مردم عزمی بر اختیار امام ندارند و خداوند آن را قبلاً به پیامبرش خبر داده بود' renders 'ما عزموا عليه من الاختيار وأخبر الله نبيه قبل ذلك' (translator reads the choice clause against v.68 'ما كان لهم الخيرة'); same opening verse, content and ending.",
+   "text": "سپس خداوند می فرماید: وَ رَبُّكَ يَعْلَمُ مَا تُکِنُّ صُدُورُهُمْ وَ ما يُعْلِنُونَ مردم عزمی بر اختیار امام ندارند و خداوند آن را قبلاً به پیامبرش خبر داده بود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13413,
+   "surah": 28,
+   "arabic_sha256_16": "1741a4064a6183b2",
+   "persian_sha256_16": "516e8990c715d73b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (verses 76-82, 'داستان قارون') translates this narration one-to-one: verse 76 quoted, 'عصبه از ده تا نوزده نفر را گویند' = 'العصبة ما بين العشرة إلى تسعة عشر', then the strong group and Qarun's treasury keys. Minor translator discrepancy: print renders the keys clause as 'نمی توانستند حمل و نقل کنند' (following the verse's لتنوء) where the Arabic narration says 'كان يحمل'; same narration, numbers and ending.",
+   "text": "إِنَّ قَارُونَ كَانَ مِنْ قَوْمٍ مُوسَى فَبَغِى عَلَيْهِمْ وَ آتَيْنَاهُ مِنَ الْكُنُوزِ مَا إِنَّ مَفَاتِحَهُ لتَنُوا بِالْعُصْبَةِ أُولِي الْقُوَّةِ عصبه از ده تا نوزده نفر را گویند. می فرماید: کلید گنجینه های قارون را جمعی نیرومند نمی توانستند حمل و نقل کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13426,
+   "surah": 29,
+   "arabic_sha256_16": "68d3e0d0f7883e71",
+   "persian_sha256_16": "a2ca149a79fd7581",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 16-24) translates this narration one-to-one: verses 16-17 quoted with gloss 'یعنی قادر به گفتن دروغ هستید' = 'أي تقدرون كذباً', then verse 17 second half quoted, ending 'خداوند داستان ابراهیم علیه السلام را قطع کرده' = 'وانقطع خبر إبراهيم'. Slice ends at that clause; the following 'و امت محمد...' begins narration 13427.",
+   "text": "وَ إِبْرَاهِيمَ إِذْ قَالَ لِقَوْمِهِ اعْبُدُوا اللَّهَ وَ اتَّقُوهُ ذَلِكُمْ خَيْرٌ لَكُمْ إِن كُنتُمْ تَعْلَمُونَ * إِنَّمَا تَعْبُدُونَ مِنْ دُونِ اللَّهِ أَوْثَانَاً وَ تَخْلُقُونَ إِفكاً یعنی قادر به گفتن دروغ هستید.\nإِنَّ الَّذِينَ تَعْبُدُونَ مِنْ دُونِ اللَّهِ لا يَمْلِكُونَ لَكُمْ رِزْقاً فَابْتَغُوا عِنْدَ اللّهِ الرّزْق وَ اعْبُدُوهُ وَ اشْكُرُوا لَهُ إِلَيْهِ تُرْجَعُونَ خداوند داستان ابراهیم علیه السلام را قطع کرده"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13427,
+   "surah": 29,
+   "arabic_sha256_16": "a5132f15d869c418",
+   "persian_sha256_16": "1040e24ff0d559c0",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section continues one-to-one: 'و امت محمد... را مورد خطاب داده و فرمود' = 'خاطب الله أمة محمد فقال', verse range 18-23 quoted with '- تا -' for 'إلى قوله', followed by the printed Persian rendering of those verses. Slice starts right after 13426's 'قطع کرده' and ends before 'سپس آن را بر داستان ابراهیم عطف نموده' (next narration).",
+   "text": "و امت محمد صلی اللّه علیه و آله و سلم را مورد خطاب داده و فرمود: إِنْ تُكَذِّبُوا فَقَدْ كَذَّبَ أُمَمٌ مِنْ قَبْلِكُمْ وَ مَا عَلَى الرَّسُولِ إِلاَّ الْبَلَاغُ الْمُبِينُ - تا - أُولَئِكَ يَئِسُوا مِنْ رَحْمَتِي وَ أُولَئِكَ لَهُمْ عَذَابٌ أَلِيمٌ و اگر تکذیب کنید چیز عجیبی نیست، زیرا امت های قبل از شما هم (پیامبران شان را) تکذیب می کردند، و وظیفهٔ رسول جز ابلاغ آشکار نیست. آیا ندیدند که خداوند چگونه خلق را ایجاد کرد، سپس باز می گرداند؟ همانا این کار برای خداوند آسان است. بگو: در زمین سیر کنید، و بنگرید که خداوند چگونه آفرینش را ایجاد کرده است؟ سپس خداوند جهان آخرت را ایجاد خواهد کرد، همانا خداوند بر هر چیزی تواناست. خداوند هر کسی را که بخواهد عذاب می کند، و هر کسی را که بخواهد مورد رحمت خویش قرار می دهد، و شما به سوی او باز می گردید. و شما عاجز بوده و هرگز نمی توانید در زمین و آسمان از تحت قدرتاو خارج شوید، و برای شما به غیر از خداوند هیچ یار و یاوری نیست. و کسانی که به آیات خداوند و لقای او کافر شدند، آن ها از رحمت من مأیوس هستند، و برای آن ها عذاب دردناکی است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13433,
+   "surah": 29,
+   "arabic_sha256_16": "d2cc8de7afd0012a",
+   "persian_sha256_16": "901702a774fedab6",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 41-45) translates this narration one-to-one: 'خداوند مثالی زده برای کسانی که غیر از خداوند را اولیای خویش می گیرند و فرمود' + verse 41, the spider's web on the cave door where the Prophet was, 'سست ترین خانه هاست', ending 'هم چنین است کسی که غیر از خداوند را اولیاء خویش قرار بدهد' = 'فكذلك من اتخذ من دون الله أولياء'. Slice ends before 'و سپس فرمود' (narration 13434).",
+   "text": "خداوند مثالی زده برای کسانی که غیر از خداوند را اولیای خویش می گیرند و فرمود: مَثَلُ الَّذِينَ اتَّخَذُوا مِنْ دُونِ اللّهِ أَوْلِيَاءَ كَمَثَلِ الْعَنْكَبوتِ اتَّخَذَتْ بَيْناً و آن تار عنکبوتی است که بر در غاری که پیامبر صلی اللّه علیه و آله و سلم در آن بود تنیده شد که آن سست ترین خانه هاست و هم چنین است کسی که غیر از خداوند را اولیاء خویش قرار بدهد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13434,
+   "surah": 29,
+   "arabic_sha256_16": "227007ee195dc1ea",
+   "persian_sha256_16": "282a98eba17eeb14",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section translates this narration exactly: 'و سپس فرمود' + verse 43 quoted, glossed 'يعنى آل محمد علیهم السلام' = 'يعني آل محمد عليهم السلام'.",
+   "text": "و سپس فرمود: وَ تِلْكَ الأَمْثالُ نَضْرِبُها لِلنَّاسِ وَ مَا يَعْقِلُها إلاَّ الْعَالِمُونَ يعنى آل محمد علیهم السلام."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13435,
+   "surah": 29,
+   "arabic_sha256_16": "a79329ba0b8d6efc",
+   "persian_sha256_16": "1faad04639a6c9cb",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section translates both parts one-to-one: 'سپس پیامبرش را مورد خطاب قرار داده و فرمود' + verse 45 first part, then 'کسی که نماز او را از فحشاء و منکرات باز ندارد نمازش جز دوری از خداوند چیز دیگری را زیاد نمی کند' = 'من لم تنهه الصلاة... لم يزدد من الله إلا بعداً'; second line: Abu al-Jarud from Imam al-Baqir on 'و لذكر الله أكبر' with the same gloss and closing 'فاذكروني أذكركم' rendering.",
+   "text": "سپس پیامبرش را مورد خطاب قرار داده و فرمود: وَ اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَ أَقِمِ الصَّلاةَ إِنَّ الصَّلاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَ الْمُنْكَرِ کسی که نماز او را از فحشاء و منکرات باز ندارد نمازش جز دوری از خداوند چیز دیگری را زیاد نمی کند.\nابى الجارود روایت کند که امام باقر علیه السلام در تفسير آيۀ وَ لَذِكْرُ اللّهِ أَكْبَرُ فرمود: یعنی، این که خدا به یاد نماز گزاران است و این مهم تر است از این که نماز گزاران به یاد او باشند، مگر نشنیدی که فرمود: فَاذْكُرُونِي أَذْكُرْكُمْ مرا به یاد آورید تا شما را به یاد آورم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13459,
+   "surah": 30,
+   "arabic_sha256_16": "7ecb9e3721bf09a3",
+   "persian_sha256_16": "709ae8ada5c0b73d",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verse 41) translates this narration one-to-one: verse quoted, then corruption on land = rain withheld destroying animals and likewise destruction of sea creatures; Imam Sadiq: sea creatures live by rain, when rain is withheld corruption appears on land and sea, and that is when sins abound; Maysar asks Imam Baqir about the verse and he answers: by God, it was the day the Ansar said 'a man from us and a man from you'. Isnad is shortened to Maysar (the book's norm) and the translator adds small explanatory phrases (rain withheld causing corruption; 'to take the caliphate'), but no part of the Arabic is missing and narrator, opening and ending match.",
+   "text": "ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَ الْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ می فرماید: فساد در خشکی به نیامدن باران است، که باعث تباهی حیوانات می شود و هم چنین فساد در دریا که آن هم با نیامدن باران و هلاک جنبندگان دریاست.\nامام صادق علیه السلام فرمود: زندگی حیوانات دریا به باران است پس زمانی که باران نیاید فساد در بیابان و دریا ظاهر می گردد و هنگامی که گناهان و معصیت زیاد شود باران نمی آید و باعث فساد بسیار می شود.\nمیسر گوید از امام باقر علیه السلام از معنای آیۀ ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَ الْبَحْرِ بِما كَسَبَتْ أَيْدِي النَّاسِ سؤال کردم فرمود: به خدا سوگند آن روزی است که انصار گفتند مردی از ما و مردی هم از شما برای به دست گرفتن خلافت باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13466,
+   "surah": 31,
+   "arabic_sha256_16": "403eedcf50485d83",
+   "persian_sha256_16": "eac6502ed02fd7a4",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 1-7), last three lines, translates this narration one-to-one: لهو الحديث = singing, wine-drinking and all diversions; ليضل عن سبيل الله glossed as diverting people from God's path by those diversions; Abu al-Jarud from Imam Baqir: the verse was revealed about Nadr b. Harith b. Alqama b. Kalda of Banu Abd al-Dar b. Qusayy, who used to recite people's tales and poems to the Meccans (= وكان النضر راوياً لأحاديث الناس وأشعارهم). Slice ends at 'می خواند' exactly where the Arabic ends; the following printed clause (Nadr's claim about Muhammad and the verse-7 quotation) lies beyond this narration's ending.",
+   "text": "وَ مِنَ النَّاسِ مَنْ يَشْتَرِي لَهْوَ الْحَدِيثِ می فرماید: مراد از لهو الحدیث غنا، شرب خمر و همۀ لهو و لعب ها می باشد.\nلِيُضِلَّ عَنْ سَبِيلِ اللَّهِ بِغَيْرِ عِلْمٍ می فرماید: مردم را به وسیلۀ آن لهو و لعب ها از مسیر الهی منحرف می کنند.\nابي الجارود روایت کرده که امام باقر علیه السلام در معنای آیۀ وَ مِنَ النَّاسِ مَنْ يَشْتَرِي لَهْوَ الْحَدِيثِ ... فرمود: این آیه دربارهٔ نضر بن حارث بن علقمه بن کلده از قبیلۀ بنى عبد الدار بن قصى نازل شده است. نضر داستان ها و اشعار دیگر مردمان را برای مردم مکه می خواند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13467,
+   "surah": 31,
+   "arabic_sha256_16": "3768f95ce8508d9a",
+   "persian_sha256_16": "585a1c7c1de09a93",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 1-7), end of the Abu al-Jarud paragraph: 'که خداوند دربارۀ آن می فرماید' followed by verse 7 in Arabic and its Persian rendering, matching Arabic 'يقول الله عز وجل: {وإذا تتلى عليه آياتنا ولى مستكبراً كأن لم يسمعها كأن في أذنيه وقراً فبشره بعذاب أليم}' in opening, content and ending. Slice starts at that clause; the preceding printed clause about Nadr's claim is intervening material with no counterpart in this Arabic. Minor discrepancies only: printed adds 'دربارۀ آن' and misprints وقراً as قُرَأَ.",
+   "text": "که خداوند دربارۀ آن می فرماید وَ إِذَا تُتْلَى عَلَيْهِ آيَاتُنَا وَلَى مُسْتَكْبِراً كَأَنْ لَمْ يَسْمَعْهَا كَأَنَّ فِي أُذُنَيْهِ وَ قُرَأَ فَبَشِّرْهُ بِعَذَابٍ ألِيمٍ و هنگامی که آیات ما بر او خوانده می شود با تکبر و غرور روی بر می گرداند مانند این که آن را نمی شنود ، و گویی گوش هایش سنگین (کر) است ، پس او را به عذابی دردناک بشارت بده."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13513,
+   "surah": 33,
+   "arabic_sha256_16": "61b6d21666b7e0f5",
+   "persian_sha256_16": "ba68c90aa2f1c49e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (verses [37]; text covers verses 36-37), Abu al-Jarud paragraph, translates this narration one-to-one: Abu al-Jarud from Imam Baqir on وما كان لمؤمن ولا مؤمنة; the Prophet proposes Zaynab bint Jahsh al-Asadiyya of Banu Asad b. Khuzayma, his cousin, for Zayd b. Haritha; she asks for respite to consult; the verse is revealed; she submits ('امر و اختیار من به دست شماست') and is married to Zayd; after a time they dispute and come to the Prophet, who looks at her and marvels at her beauty (فأعجبته); Zayd asks leave to divorce her for her pride and hurtful tongue; the Prophet says: fear God, keep her and treat her kindly. Slice ends at 'نیکوئی کن' where the Arabic ends (وأحسن إليها); the following 'اما زید او را طلاق داد...' begins the next narration's material. Only minor paraphrases (ما شاء الله rendered 'مدتی', زوجك rendered 'او را').",
+   "text": "ابي الجارود روایت می کند که امام باقر علیه السلام در معنای آیه وَ مَا كَانَ لِمُؤْمِ وَلا مُؤْمِنَةٍ إِذَا قَضَى اللَّهُ وَ رَسُولُهُ أَمْراً أَنْ يَكُونَ لَهُمُ الْخِيَرَةُ مِنْ أَمْرِهِمْ فرمودند: سبب نزول آیه این بود که رسول خدا صلی الله علیه و آله زینب دختر جحش اسدی از قبیلهٔ بنی اسد بن خزیمه که دختر عمه آن حضرت بود را برای زید بن حارثه خواستگاری کرد، زینب :گفت ای رسول خدا صلی الله علیه و آله به من مهلت دهید تا مشورتی بکنم که این آیه نازل شد: وَمَا كَانَ لِمُؤْمِنٍ وَلا مُؤْمِنَةٍ إِذا قَضَى الله وَ رَسُولُهُ أَمْراً أَنْ يَكُونَ لَهُمُ الْخِيَرَةُ و برای هیچ مرد و زن مؤمنی هنگامی که خداوند و رسولش امری را لازم بدانند حق ندارد اختیاری داشته باشد.\nزينب بعد از نزول این آیه گفت: ای رسول خدا امر و اختیار من به دست شماست و راضی به همسری زید شد و حضرت او را به عقد زید درآورد زینب مدتی در عقد زید بود تا آن که روزی آن ها با یکدیگر در امری از امور نزاع\nکردند و به خدمت حضرت محمد صلی الله علیه و آله آمدند و چون نظر حضرت به زینب افتاد از حسن او تعجب ،کرد زید گفت ای رسول خدا به من اذن ده تا زینب را طلاق دهم بواسطه آن که او با من تکبر می کند و همیشه مرا با زبان می رنجاند.\nرسول خدا صلی الله علیه و آله فرمود: از خداوند بترس او را نگهدار و با او نیکوئی کن"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13529,
+   "surah": 33,
+   "arabic_sha256_16": "9641a522648a9106",
+   "persian_sha256_16": "4268614bbd66f0cd",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (verses 71-73) carries the line quoting the verse followed by «سدید به معنای صحیح می باشد», exactly the Arabic gloss أي: صحيحاً on قولاً سديداً. Same author-voice gloss (Ali ibn Ibrahim), same content and ending; nothing missing.",
+   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلاً سَدِيداً سدید به معنای صحیح می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13530,
+   "surah": 33,
+   "arabic_sha256_16": "5c4e9df816e7113b",
+   "persian_sha256_16": "abf428e2b3069cd7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 71-73): Abu Basir narrates from Imam al-Sadiq the verse with the insertion فى ولاية على و الائمة علیهم السلام من بعده between ومن يطع الله ورسوله and فقد فاز فوزاً عظيماً, then the Persian explanation of obedience regarding the wilaya of Ali and the Imams after him, closing «به خدا سوگند این آیه اینچنین نازل شده است» = هكذا نزلت والله. Translator abridges the isnad to Abu Basir (intermediate transmitters omitted, as usual in this translation); narrator, Imam, matn and ending all match.",
+   "text": "ابوبصیر روایت می کند که امام صادق علیه السلام در تفسیر این آیه فرمودند: وَ مَنْ يُطِعِ اللَّهَ وَ رَسُولَهُ - فى ولاية على و الائمة علیهم السلام من بعده - فَقَدْ فَازَ فَوْزاً عظيماً یعنی هر کس دربارۀ ولایت حضرت علی علیه السلام و ائمه بعد از آن حضرت از خداوند و رسول او اطاعت کند به رستگاری عظیمی می رسد\nبه خدا سوگند این آیه اینچنین نازل شده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13547,
+   "surah": 34,
+   "arabic_sha256_16": "19179728cf2bca20",
+   "persian_sha256_16": "716d1b9aca8c8496",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (verses 33-37) opens with the four lines translating this narration in order: God recounts to His Prophet the words of the unbelievers of Quraysh and others; the first quote glossed «از کتاب پیامبران» = من كتب الأنبياء; the second quote with «و آن ها بزرگانشان بودند» = وهم الرؤساء; لولا أنتم...أنحن صددناكم عن الهدى glossed «که آن بیان است» = وهو البيان; closing بل كنتم مجرمين. All four quotes and all three glosses present; same content and ending.",
+   "text": "خداوند برای پیامبرش گفتار کافران از قریش و دیگران را نقل کرده و می فرماید: وَقَالَ الَّذِينَ كَفَرُوا لَنْ نُؤْمِنَ بِهَذَا الْقُرْآنِ وَ لَا بِالَّذِي بَيْنَ يَدَيْهِ از کتاب پیامبران\nوَلَوْ تَرَىٰ إِذِ الظَّالِمُونَ مَوْقُوفُونَ عِنْدَ رَبِّهِمْ يَرْجِعُ بَعْضُهُمْ إِلَى بَعْضٍ الْقَوْلَ يَقُولُ الَّذِينَ اسْتُضْعِفُوا لِلَّذِينَ اسْتَكْبَرُوا و آن ها بزرگانشان بودند.\nلَوْ لا أَنتُمْ لَكُنَّا مُؤْمِنِينَ * قَالَ الَّذِينَ اسْتَكْبَرُوا لِلَّذِينَ اسْتُضْعِفُوا أَنَحْنُ صَدَدْنَاكُمْ عَنِ الْهُدى که آن بیان است.\nبَلْ كُنتُمْ مُجْرِمِينَ بلکه شماها مجرم بودید"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13548,
+   "surah": 34,
+   "arabic_sha256_16": "76350aea311b104e",
+   "persian_sha256_16": "d7f794c3f3b28781",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 33-37): «سپس می فرماید» plus the first quote glossed «یعنی شب و روز مكر و حیله می كردید» = يعني مكرتم بالليل والنهار; then وأسروا الندامة لما رأوا العذاب with the Imam's words that when they see God's wali (in bliss, while they are in the Fire) they hide their regret = يسرون الندامة في النار إذا رأوا ولي الله; then the question «ای فرزند رسول خدا این پوشاندن ندامت چه فایده ای به حال آنان دارد به این که در عذابند؟» and answer «از شماتت دشمنان کراهت دارند» = يكرهون شماتة الأعداء. Printed adds the small elaboration «در چه ناز و نعمت است»; speaker, content and ending match.",
+   "text": "سپس می فرماید: الَّذِينَ اسْتُضْعِفُوا لِلَّذِينَ اسْتَكْبَرُوا بَلْ مَكْرُ اللَّيْلِ وَالنَّهَارِ یعنی شب و روز مکر و حیله می کردید.\nوَ أَسَرُّوا النَّدَامَةَ لَمَّا رَأَوُا الْعَذَابَ\nمعصوم علیه السلام می فرماید: وقتی که ولی خدا را می بینند که در چه ناز و نعمت ،است و خود در آتش دوزخند ندامت خود را پنهان می دارند\nشخصی پرسید ای فرزند رسول خدا این پوشاندن ندامت چه فایده ای به\nحال آنان دارد به این که در عذابند؟\nفرمود از شماتت دشمنان کراهت دارند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13585,
+   "surah": 36,
+   "arabic_sha256_16": "c820b70372afd1d0",
+   "persian_sha256_16": "6c0cb82d78cf7efb",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verse 9): فَأَغْشَيْنَاهُمْ glossed «یعنی آن ها را نابینا کردیم» = فأعميناهم; Abu al-Jarud from Imam al-Baqir on the full verse, «هدایت را نمی بینند چون خدا گوش و چشم و دل و اعمالشان را از این که هدایت شوند گرفته است» = فهم لا يبصرون الهدى، أخذ الله سمعهم وأبصارهم وقلوبهم فأعماهم عن الهدى (printed adds «و اعمالشان»); then the whole Abu Jahl story: revelation about Abu Jahl ibn Hisham and men of his house, his oath to split the Prophet's head if he saw him praying, the stone, God fixing his hand at his neck so the stone would not turn, the stone falling on his return, the second kinsman hearing the recitation and fleeing in fear, ending «من ترسیدم نزدیکش شوم» = فخفت أن أتقدم. Printed renders العجل (calf) as «شتر نر» (male camel) — a translator discrepancy kept verbatim; narrator, story sequence and ending are the same.",
+   "text": "فَأَغْشَيْنَاهُمْ یعنی آن ها را نابینا کردیم.\nابي الجارود از امام باقر علیه السام در ذیل آیه وَ جَعَلْنَا مِنْ بَيْنِ أَيْدِيهِمْ سَدًّا وَ مِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لا يُبْصِرُونَ روایت می کند که فرمود: یعنی هدایت را نمی بینند چون خدا گوش و چشم و دل و اعمالشان را از این که هدایت شوند گرفته است.\nاین آیه درباره ابوجهل بن هشام و چند تن از خاندان وی نازل شده و جریان چنین بوده که رسول خدا صلی الله علیه و آله برخاست نماز بخواند، ابوجهل (لعنة الله عليه) هم سوگند خورده بود هر وقت او را دید نماز می خواند فرقش را ،بشکافد پس ابوجهل آمد در حالی که سنگی هم به دست داشت رسول خدا صلی الله علیه و آله را دید که مشغول نماز است هر چه دست بلند کرد تا سنگ را به طرف آن جناب پرتاب کند خدا دستش را در گردنش خشکانید و نتوانست پایین بیاورد و سنگ هم در دستش نمی چرخید ناگزیر به طرف اصحاب خود ،برگشت آن وقت سنگ از دستش افتاد بعد از او مردی دیگر برخاست که او نیز از فامیل های ابوجهل بود گفت من او را می کشم همین که نزدیکش ،شد گوش به قرائت او داد و دلش پر از ترس و وحشت شده و برگشت و به یاران خود گفت بین من و او چیزی به شکل «شتر نر» فاصله شد و با دم خود به من اعلام خطر کرد و من ترسیدم نزدیکش شوم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13611,
+   "surah": 36,
+   "arabic_sha256_16": "040d74e34ad17cdf",
+   "persian_sha256_16": "cb7fd1f018141a3c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 71-72) line: وَ ذَلَّلْناها لَهُمْ glossed «یعنی شتر با آن همه قدرت و بزرگی طفلی آن را میراند و به هر کجا که خواست می برد» = يعني الإبل مع قوتها وعظمها يسوقها الطفل (the camel, despite its strength and size, is driven by a child). Printed adds the small expansion «و به هر کجا که خواست می برد»; content complete, same ending.",
+   "text": "وَ ذَلَّلْناها لَهُمْ یعنی شتر با آن همه قدرت و بزرگی طفلی آن را میراند و به هر کجا که خواست می برد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13613,
+   "surah": 36,
+   "arabic_sha256_16": "92260623b4099071",
+   "persian_sha256_16": "f3844dfe03cda209",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Next section (labelled verses [77], text covering 74-77): Abu al-Jarud narrates from Imam al-Baqir on the quoted verses 74-75, «خدایان مشرکین توانایی یاری مشرکین را ندارند و مشرکین قشونی هستند برای خدایانی که روزی احضار می شوند» = لا يستطيعون الآلهة لهم نصراً وهم لهم أي للآلهة جند محضرون (the gods cannot help them; they are a host brought for the gods). Printed adds «روزی»; narrator, Imam, content and ending match.",
+   "text": "ابى الجارود روایت می کند که امام باقر علیه السلام در آیه وَاتَّخَذُوا مِنْ دُونِ اللّهِ آلِهَةً لَعَلَّهُمْ يُنْصَرُونَ * لَا يَسْتَطِيعُونَ نَصْرَهُمْ وَ هُمْ لَهُمْ جُنْدٌ مُحْضَرُونَ فرمودند: خدایان مشرکین توانایی یاری مشرکین را ندارند و مشرکین قشونی هستند برای خدایانی که روزی احضار می شوند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13614,
+   "surah": 36,
+   "arabic_sha256_16": "e601ead3300fba07",
+   "persian_sha256_16": "e6e5e0d071c04b0f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'next' section: 'سپس خداوند پیامبرش را مورد خطاب قرار داده و می فرماید: فَلا يَحْزُنُكَ...' with Persian rendering of the verse, matching Arabic 'ثم خاطب الله نبيه فقال: {فلا يحزنك قولهم...}' in opening, content and ending.",
+   "text": "سپس خداوند پیامبرش را مورد خطاب قرار داده و می فرماید: فَلا يَحْزُنُكَ قَوْلُهُمْ إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَ مَا يُعْلِنُونَ پس سخنان آن ها تو را محزون نکند همانا ما آن چه را که پنهان می کنند و آشکار می نمایند را می دانیم"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13616,
+   "surah": 36,
+   "arabic_sha256_16": "b9b3d42b129ddc1c",
+   "persian_sha256_16": "bbf36c0e5ad1fe8b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'touching' section (also printed_row): 'خداوند متعال می فرماید: ای محمد بگو: يُحْيِيهَا...' followed by the human-creation argument ending 'خداوند یکتا و قهار .است', matching Arabic opening, argument (not eternal, did not create himself, creator before creature, would repel afflictions/death) and ending.",
+   "text": "خداوند متعال می فرماید: ای محمد بگو: يُحْيِيهَا الَّذِي أَنْشَأَهَا أَوَّلَ مَرَّةٍ وَهُوَ بِكُلِّ خَلْقٍ عَلِیمٌ آن کسی او را زنده می کند که اول بار آن ها را ایجاد کرد و او به هر آفریده ای داناست.\nاگر انسان بر آفرینش خویش تفکری می کرد همان او را به سوی پروردگارش راهنمائی می نمود زیرا هر انسانی می داند که قدیم نیست چون خود و دیگر مخلوقات را می بیند که حادث هستند و نیز می داند که خود خودش را هم خلق نکرده است زیرا هر خالقی قبل از مخلوقش هست و اگر خودش را خلق کرده بود پس باید آفات و دردها و مرض ها و مرگ را باید از خود دور می کرد پس در این هنگام ثابت می شود که خالقی مدبر دارد که همان خداوند یکتا و قهار .است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13617,
+   "surah": 36,
+   "arabic_sha256_16": "f7c49f1ab625b786",
+   "persian_sha256_16": "7cd8bce20a0b42a2",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'touching' section: verse then 'درخت مَرْخ و غفار است که در سرزمین غرب می باشد پس هنگامی که می خواهند آتشی روشن کنند از چوب آن دو درخت بر می دارند و به هم می مالند و آتش از آن دو بوجود می آید', matching Arabic marakh/afar, western land, rubbing stick to kindle fire; clear boundary before next narration 'سپس خداوند عز و جل می فرماید'. Minor: printed 'غفار' for العفار.",
+   "text": "الَّذِي جَعَلَ لَكُمْ مِنَ الشَّجَرِ الْأَخْضَرِ نَاراً فَإِذَا أَنْتُمْ مِنْهُ تُوقِدُونَ که مراد از ،درخت درخت مَرْخ و غفار است که در سرزمین غرب می باشد پس هنگامی که می خواهند آتشی روشن کنند از چوب آن دو درخت بر می دارند و به هم می مالند و آتش از آن دو بوجود می آید"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13618,
+   "surah": 36,
+   "arabic_sha256_16": "a4327d2a86fb8801",
+   "persian_sha256_16": "cbabc7b516d5b4a0",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'touching' section: 'سپس خداوند عز و جل می فرماید: أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ - تا - كُنْ فَيَكُونُ خزائن الهى در کاف و نون (که همان کُن است) می باشد', matching Arabic verse span and 'خزائنه في كاف ونون'.",
+   "text": "سپس خداوند عز و جل می فرماید: أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِقَادِرٍ - تا - كُنْ فَيَكُونُ خزائن الهى در کاف و نون (که همان کُن است) می باشد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13657,
+   "surah": 37,
+   "arabic_sha256_16": "1ab915a9d179f731",
+   "persian_sha256_16": "c624f3fdf6a16193",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'touching' section (also printed_row): Yahya b. Muslim from Imam Sadiq on {وما منا إلا له مقام معلوم} revealed about Imams/legatees of Aal Muhammad, then Shahab b. Abd Rabbih from Imam Sadiq: tree of prophethood, mine of message, angels' passage, lights in ranks around Throne, as-saffun/al-musabbihun, covenant fidelity/breach — matching both Arabic narrations, speakers and ending.",
+   "text": "یحیی بن مسلم گوید از امام صادق علیه السلام شنیدم که در تفسیر آیه وَ ما مِنا إلا لَهُ مَقام مَعْلُومٌ فرمودند: این آیه درباره ائمه و اوصیاء از آل محمد صلی الله علیه و آله نازل شده است.\nشهاب بن عبد ربه گوید شنیدم که امام صادق علیه السلام می فرمود: ای شهاب ما شجره نبوت و معدن رسالت و محل رفت و آمد ملائکه هستیم و عهد و پیمان ،خدائیم ما ودیعه های خدا و حجت اوییم ما صفوف نورانی در اطراف عرش بودیم و خدا را تسبیح می کردیم و اهل آسمان از تسبیح ما تسبیح می گفتند تا این که به سوی زمین آمدیم تسبیح گفتیم و اهل زمین نیز با تسبيح ما تسبيح می،گفتند ما صافون و مسبحون هستیم هر کس به عهد و پیمان ما وفا کند به عهد و پیمان خداوند وفا کرده است و هر کس با ما پیمان شکنی کند با خدا پیمان شکنی کرده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13659,
+   "surah": 37,
+   "arabic_sha256_16": "d2d38751a30261f6",
+   "persian_sha256_16": "a86cb631caadce63",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Printed 'touching' section: Abu al-Jarud from Imam Baqir on {وإن كانوا ليقولون لو أن عندنا ذكراً من الأولين لكنا عباد الله المخلصين}: Quraysh unbelievers cursing Jews/Christians, swearing they would be sincere servants, then 'هنگامی که محمد... به او کافر شدند... فَسَوْفَ يَعْلَمُونَ و به زودی (کیفر خود را) خواهند دانست' — matching Arabic narrator, content and ending.",
+   "text": "ابي الجارود روایت می کند که امام باقر علیه السلام در ذيل آية وَ إِنْ كَانُوا لَيَقُولُونَ لَوْ أَنَّ عِنْدَنَا ذِكْراً مِنَ الْأَوَّلِينَ * لَكنَّا عِبَادَ اللَّهِ الْمُخْلَصِينَ فرمود: آن ها کفار قریش بودند که می گفتند که خداوند یهود و نصاری را بکشد که چگونه بر پیامبرانشان دروغ بستند بخدا سوگند اگر در نزد ما ذکری از اولین بود از بنده های مخلص خداوند می شدیم خداوند می فرماید: هنگامی که محمد صلی الله علیه و اله به سوی آن ها آمد به او کافر شدند که می فرماید: فَسَوْفَ يَعْلَمُونَ و به زودی (کیفر خود را) خواهند دانست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13665,
+   "surah": 38,
+   "arabic_sha256_16": "d042214f764299ab",
+   "persian_sha256_16": "fd49b4ab9531f367",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: verse quote then «نصیب و سهم ما را از عذاب» renders نصيبنا وصكنا من العذاب (صك rendered سهم). Certain match.",
+   "text": "وَ قَالُوا رَبَّنَا عَجِّلْ لَنَا قِطَّنَا قَبْلَ يَوْمِ الْحِسَابِ یعنی نصیب و سهم ما را از عذاب به ما بده."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13666,
+   "surah": 38,
+   "arabic_sha256_16": "f919360dfa683687",
+   "persian_sha256_16": "747bf3651edc2e7f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: لا يفيقون من العذاب rendered «از عذاب رهایی نمی یابند». Certain match.",
+   "text": "وَ مَا يَنْظُرُ هَؤُلاءِ الأَصَيْحَةٌ وَاحِدَةً مَا لَهَا مِنْ فَوَاقٍ یعنی از عذاب رهایی نمی یابند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13688,
+   "surah": 38,
+   "arabic_sha256_16": "da6210495762df23",
+   "persian_sha256_16": "813191987c7aff95",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu Basir / Imam Sadiq narration, same verse and closing أفترى الله يبعث الأشياء بيده. Translator discrepancy noted: printed drops the hypothetical لو...لم (states creation by hand affirmatively) and renders أفترى as «آیا نمی بینی»; identity certain.",
+   "text": "ابوبصیر روایت می کند که امام صادق علیه السلام فرمودند: خداوند همه آفریده هایش را به دست خویش ،آفرید به آدم محتاج نشد در حالی که آدم را نیز به دست خودش آفریده است و می فرماید: مَا مَنَعَكَ أَنْ تَسْجُدَ لِمَا خَلَقْتُ بِيَدَيَّ آیا نمی بینی که خداوند همۀ اشیاء را به دست خویش مبعوث می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13689,
+   "surah": 38,
+   "arabic_sha256_16": "7cbb7b387f476ab8",
+   "persian_sha256_16": "65ccb46bbfbf99af",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Ishaq ibn Hariz narration: same question, same ending chain (fire from tree, tree from clay). Translator paraphrase noted: Ishaq's answer «قد قال ذلك وذكره الله في كتابه» rendered as «می گویند که او از آتش خلق شده همان طور که از مضمون آیه استنباط می شود»; identity certain.",
+   "text": "خَلَقْتَنِي مِنْ نَارٍ وَ خَلَقْتَهُ مِنْ طِينِ\nاسحاق بن حریز گوید امام صادق علیه السلام فرمود: اصحاب شما درباره گفتار شیطان که گفت مرا از آتش و آدم را از گل آفریدی چه عقیده دارند؟\n:گفتم فدایت گردم می گویند که او از آتش خلق شده همان طور که از مضمون آیه استنباط می شود.\nفرمودند: بلی ملعون دروغ گفته ای اسحاق خداوند او را از گل آفریده است آن گاه گفت: خداوند می فرماید: الَّذِي جَعَلَ لَكُمْ مِنَ الشَّجَرِ الْأَخْضَرِ نَاراً فَإِذَا أَنْتُمْ مِنْهُ تُوقِدُونَ بدین طریق که او را از آتشی که از درخت سبز اقتباس شده بود آفرید و اصل درخت نیز از گل .است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13690,
+   "surah": 38,
+   "arabic_sha256_16": "07c7e8c23152338a",
+   "persian_sha256_16": "bc9ac3efd32a4d1b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same narration: يوم الوقت المعلوم = day the Prophet slaughters Iblis on the rock in Bayt al-Maqdis. Certain match.",
+   "text": "امام صادق علیه السلام در تفسير آية فَأَنْظِرْنِي إِلَى يَوْمِ يُبْعَثُونَ قَالَ فَإِنَّكَ مِنَ الْمُنظَرِينَ إِلَى يَوْمِ الْوَقْتِ الْمَعْلُومِ فرمود: مراد از یوم الوقت المعلوم روزی است که رسول خدا صلی علیه و آله او را بر روی صخره ای در بیت المقدس ذبح می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13709,
+   "surah": 39,
+   "arabic_sha256_16": "f5a2b231b6aa07cb",
+   "persian_sha256_16": "77495174e1d6588f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: enemies of Aal Muhammad, كذب على الله وكذب بالصدق explained as the truth and Amir al-Mu'minin's wilaya brought to the Prophet. Certain match.",
+   "text": "سپس خداوند دشمنان آل محمد علیهم السلام و کسی که بر خدا و رسولش دروغ بست و ادعای آن چیزی را کرد که برای او نبود را ذکر کرده و فرمود: فَمَنْ أَظْلَمُ مِمَّنْ كَذَبَ عَلَى اللهِ وَ كَذَّبَ بِالصِّدْقِ إِذْ جَاءَهُ یعنی به آن چه که از حق و ولايت اميرالمومنين على علیه السلام بر پیامبر صلی الله علیه و آله نازل شد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13718,
+   "surah": 39,
+   "arabic_sha256_16": "0d70bb26cfc3238e",
+   "persian_sha256_16": "62a7ff4a022277e5",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: جنب الله = the Imam, per Imam Sadiq «نحن جنب الله». Certain match.",
+   "text": "و دلیل بر آن این آیه است أَنْ تَقُولَ نَفْسُ يَا حَسْرَتي عَلَى مَا فَرَّطْتُ فِي جَنْبِ الله مراد از «جنب الله» امام است زیرا امام صادق علیه السلام فرمود: ما «جنب الله» .هستیم"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13728,
+   "surah": 39,
+   "arabic_sha256_16": "8601a3a1c97c75ca",
+   "persian_sha256_16": "300047ce9fbfa6d8",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same one-word gloss زمراً = جماعة. Certain match.",
+   "text": "وَ سِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَراً يعنى جماعت."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13729,
+   "surah": 39,
+   "arabic_sha256_16": "5c42e723aaca2f36",
+   "persian_sha256_16": "ff31960b5ab0a46b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss on طبتم (pure birth) plus Amir al-Mu'minin's saying on فلان وفلان and making the Shia halal. Certain match.",
+   "text": "حتَّى إذا جَاؤُهَا وَ فُتِحَتْ أَبْوَابُهَا وَ قَالَ لَهُمْ خَزَنَتُهَا سَلَامٌ عَلَيْكُمْ طِبْتُمْ یعنی موالید شما پاک است زیرا کسانی وارد بهشت می شوند که ولادتش پاک باشد فَادْخُلُوهَا خَالِدِينَ.\nامير المؤمنين على علیه السلام فرمود: فلانی و فلانی حق ما را غصب کردند و به وسیله آن کنیزان را خریدند و با زنان ازدواج نمودند آگاه باشید که ما شیعیانمان را در حلال قرار دادیم تا ولادتشان پاک باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13736,
+   "surah": 40,
+   "arabic_sha256_16": "d81dce11ca42f544",
+   "persian_sha256_16": "f8de8df707e6ce34",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: ربنا أمتنا اثنتين... إلى من سبيل, Imam Sadiq: this is about the raj'a. Certain match.",
+   "text": "رَبَّنَا أَمَتَنَا اثْنَتَيْنِ وَ أَحْيَيْتَنَا اثْنَتَيْنِ - تا - مِنْ سَبِيلٍ\nامام صادق علیه السلام فرمود این آیه درباره رجعت است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13737,
+   "surah": 40,
+   "arabic_sha256_16": "9962215203cd7c6a",
+   "persian_sha256_16": "ef291fb8ac3dfa42",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same two-part gloss: كفر = جحود, then Muhammad ibn Hamdan narration on wilaya. Certain match.",
+   "text": "ذلِكُمْ بِأَنَّهُ إِذا دُعِيَ اللهُ وَحْدَهُ كَفَرْتُمْ یعنی انکار کردید.\nوَإِنْ يُشْرَكَ بِهِ تُؤْمِنُوا کفر در اینجا به معنای انکار کردن است.\nهنگامی که گفته می شود خداوند یکی است کفر می ورزید و زمانی که برای خداوند شریکی قرار داده می شود ایمان می آورید.\nمحمد بن حمدان گوید امام صادق علیه السلام در ذيل آيه إذا دُعِيَ اللهُ وَحْدَهُ كَفَرْتُمْ وَ إِنْ يُشْرَكَ بِهِ تُؤْمِنُوا فَالْحُكْمُ لِلَّهِ الْعَلِيِّ الكَبِيرِ فرمود: اگر ذکر کرده می شد خدای تعالی یگانه و یکتا با ولایت کسی که خدای تعالی امر به ولایت او کرده آن را انکار می کردید و اگر برای خدا شریکی قرار داده می شد در حکم کسی که نیست او را ولایتی از جانب خدای تعالی ایمان می آوردید به این که او را ولایت از جانب الله .هست"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13738,
+   "surah": 40,
+   "arabic_sha256_16": "f7029ddc1c0b54a7",
+   "persian_sha256_16": "a7838e5a0e099689",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: آياته = the Imams God told His Prophet about. Certain match.",
+   "text": "هُوَ الَّذِي يُرِيكُمْ آيَاتِهِ یعنی ائمه ای که خداوند آن را بر رسولش خبر داده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13745,
+   "surah": 40,
+   "arabic_sha256_16": "ce9733ef4ec39edb",
+   "persian_sha256_16": "8ed74bcf5d82a897",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same narration: morning/evening presentation is in this world (no sun/moon in eternity), then the man's question and فهم من السعداء exchange, ending ويوم تقوم الساعة. Translator notes: ونيرانها dropped after جنان الخلد; explanatory clause added after فهم من السعداء. Identity certain.",
+   "text": "﴿النَّارُ يُعْرَضُونَ عَلَيْهَا غُدُوًّا وَ عَشِيًّا آن در دنیا قبل از قیامت است زیرا در قیامت شب و روزی ،نیست چون که شب و روز به خاطر وجود خورشید و ماه می باشد و در بهشت دائمی روشنائی خورشید و ماهی نیست.\nمردی به امام صادق علیه السلام عرض کرد: درباره النارُ يُعْرَضُونَ عَلَيْها غُدُوا وَ عَشِيًّا چه می فرمائید؟\nامام علیه السلام فرمودند مردم درباره آن چه می گویند؟\n:گفت می گویند که این عذاب در آتش دائمی است و آن ها در بین آن عذاب نمی شوند.\nامام علیه السلام فرمود: پس آن ها از سعادتمندان هستند که تا روز قیامت از عذاب خداوند راحت می باشند.\nسوال شد: فدایت !گردم! پس معنای آیه چیست؟\nفرمود: در واقع این (عذاب) در دنیاست اما درباره آتش جاودان خداوند می فرماید: وَ يَوْمَ تَقُومُ السَّاعَةُ أَدْخِلُوا آلَ فِرْعَوْنَ أَشَدَّ الْعَذَابِ و روزی که قیامت بر پا می شود (خطاب آید:) آل فرعون را به سخت ترین عذاب (جهنم) وارد کنید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13746,
+   "surah": 40,
+   "arabic_sha256_16": "cb7247ccf2e032b6",
+   "persian_sha256_16": "5b038ca2fbf84b3e",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit: God relates the speech of the people of the Fire, وإذ يتحاجون... إلى من النار (printed adds its verse translation). Certain match.",
+   "text": "خداوند گفتار اهل آتش را نقل کرده و می فرماید: وَ إِذْ يَتَحَاجُّونَ فِي النَّارِ فَيَقُولُ الضُّعَفاء لِلَّذِينَ اسْتَكْبَرُوا - تا - مِنَ النَّارِ و (بیاد بیاور) هنگامی که در آتش دوزخ با هم مجادله می کنند پس ضعیفان به مستکبران می گویند ما (در دنیا) از شما پیروی کردیم آیا شما امروز می توانید سهمی از آتش عذاب ما را بر عهده بگیرید؟"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13747,
+   "surah": 40,
+   "arabic_sha256_16": "bd54f302bc9791b7",
+   "persian_sha256_16": "6ffe805ff03f8c7a",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same reply unit فردوا عليهم فقالوا إنا كل فيها...; slice ends before the printed «- تا -» continuation into the next narration. Certain match.",
+   "text": "پس آن ها را رد کرده و می گویند: إِنَّا كُلَّ فِيهَا إِنَّ اللَّهَ قَدْ حَكَمَ بَيْنَ الْعِبَادِ"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13748,
+   "surah": 40,
+   "arabic_sha256_16": "45e121002d1a0a3f",
+   "persian_sha256_16": "5f3910d7507afb88",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: وما دعاء الكافرين إلا في ضلال أي في بطلان. Certain match.",
+   "text": "وَ مَا دُعَاءُ الْكَافِرِينَ إِلا فِي ضَلالٍ یعنی دعای کافران در بطلان است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13759,
+   "surah": 41,
+   "arabic_sha256_16": "dbc13bcd6983eecd",
+   "persian_sha256_16": "b6a407d1f4f04d78",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: تنزيل من الرحمن الرحيم is ابتداء/مبتدا. Slice ends at مبتدا; printed continuation (فصلت آياته as خبر) belongs to the next unit. Certain match.",
+   "text": "حم * تَنْزِيلٌ مِنَ الرَّحْمَنِ الرَّحِيمِ که آیه تَنْزِيلٌ مِنَ الرَّحْمَنِ الرَّحِيمِ مبتدا"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13761,
+   "surah": 41,
+   "arabic_sha256_16": "aad89cc1a0a6d1d1",
+   "persian_sha256_16": "4fda0e4798a185b0",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same four glosses (بشيراً ونذيراً, فأعرض أكثرهم, أكنة = غشاوة, تدعونا إلى ما لا نفهمه ولا نعقله). Slice ends before the next narration (إنما أنا بشر). Book typo «أوَ نَذِيراً» kept verbatim. Certain match.",
+   "text": "بشيراً وَنَذِيراً أوَ نَذِيراً یعنی به مومنین بشارت می دهد و ظالمین را انذار می کند.\nفَأَعْرَضَ أَكْثَرُهُمْ يعنى بيشترشان از قرآن روی گردانیدند.\nهُمْ لا يَسْمَعُونَ * وَقَالُوا قُلُوبُنَا فِي أَكِنَّةٍ که اکنه به معنای غشاوه یعنی قلب های ما از شنیدن سخنان حق در پرده است.\nمِمَّا تَدْعُونَا إِلَيْهِ وَ فِي آذَائِنَا وَقْرٌ وَ مِنْ بَيْنِنا وَ بَيْتِكَ حِجَابٌ فَاعْمَلُ إِنَّنا عامِلُونَ یعنی ما را به سوی چیزی دعوت می کند که نه آن را می فهمیم و نه عقل ما بدان می رسد"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13762,
+   "surah": 41,
+   "arabic_sha256_16": "5cbe2b74c9dc2608",
+   "persian_sha256_16": "577599216802b638",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit: إنما أنا بشر... فاستقيموا إليه أي أجيبوه, وويل للمشركين = those who confessed Islam and associated in deeds, وما يؤمن أكثرهم... ending فسماهم الله مشركين. Certain match.",
+   "text": "پس خداوند فرمود به آن ها بگو: إِنَّمَا أَنَا بَشَرٌ مِثْلُكُمْ يُوحَى إِلَيَّ - تا - فَاسْتَقِيمُوا إِلَيْهِ یعنی او را اجابت کنید. )﴿وَ وَيْلٌ لِلْمُشْرِکین که مراد از مشرکین کسانی هستند که اقرار به اسلام و مسلمانی کرده ولی در عمل شرک ورزیدند و آن مطابق با این آیه است که خداوند می فرماید: وَ مَا يُؤْمِنُ أَكْثَرُهُمْ بِاللهِ إِلا وَ هُمْ مُشْرِكُونَ يعنى به وسيلة ،اعمال زیرا هنگامی که به چیزی امر می شدند به خلاف آن چه خداوند فرموده عمل می کردند پس خداوند آن ها را مشرک نامید"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13763,
+   "surah": 41,
+   "arabic_sha256_16": "22030e18600afb0c",
+   "persian_sha256_16": "8c20218200a59a8c",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit: من لم يدفع الزكاة فهو كافر, then Aban ibn Taghlib narration (أشركوا بالإمام الأول... افترض عليهم الفرائض). Certain match.",
+   "text": "الَّذِينَ* لا يُؤْتُونَ الزَّكَاةَ وَهُمْ بِالآخِرَةِ هُمْ كَافِرُونَ یعنی کسی که زکات ندهد او کافر است؟\nابان بن تغلب گوید امام صادق علیه السلام به من فرمود: ای ابان آیا دیده ای که خداوند عز و جل از مشرکین زکات اموالشان را طلب کند با آن که ایشان در شرک خود باقی باشند؟ آن جا که می فرماید: وَ وَيْلٌ لِلْمُشْرِكِينَ * الَّذِينَ لا يُؤْتُونَ الزَّكَاةَ وَ هُمْ بِالْآخِرَةِ هُمْ كَافِرُونَ\nعرض کردم فدایت گردم آن چگونه است برایم تفسیر فرما؟\nفرمود: وای بر حال مشرکان آن هایی که بر امام اول مشرک و بر ائمه دیگر کافر گشتند؛ ای ابان همانا خداوند بندگان را به سوی ایمان دعوت می کند پس چون به خدا و رسولش ایمان آوردند و اجبات بر آن ها واجب می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13765,
+   "surah": 41,
+   "arabic_sha256_16": "93e175ac09bebc23",
+   "persian_sha256_16": "2e4fc322de9b3758",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: يومين = two times, beginning of creation and its end. Certain match.",
+   "text": "سپس خداوند پیامبرش را مورد خطاب قرار داده و فرمود: ای محمد به آن ها بگو: أَ إِنَّكُمْ لَتَكْفُرُونَ بِالَّذِي خَلَقَ الْأَرْضَ فِي يَوْمَيْنِ كه معنى يومين یعنی دو وقت که یکی ابتداء خلقت و دیگری انقضاء آن است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13776,
+   "surah": 41,
+   "arabic_sha256_16": "9b0378ec8288cee6",
+   "persian_sha256_16": "52c53c534b5b8056",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same four glosses (قرناء, ما بين أيديهم, ما خلفهم, وحق عليهم القول = العذاب). Translator note: الأردياء rendered loosely («یاوران او خواهند بود»). Identity certain.",
+   "text": "وَ قَيَّصْنَا لَهُمْ قُرَناءَ یعنی شیاطینی از جن و انس یاوران او خواهند بود.\nفَزَيَّنُوا لَهُمْ مَا بَيْنَ أَيْدِيهِمْ یعنی آن چه که انجام داده بودند آن را شیاطین برای آن ها زینت دادند.\nوَ مَا خَلْفَهُمْ یعنی به آن ها گفتند که عقب شما همه دروغ و باطل است.\nوَ حَقَّ عَلَيْهِمُ الْقَوْلُ یعنی عذاب الهی بر آن ها محقق شد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13777,
+   "surah": 41,
+   "arabic_sha256_16": "808b9fbbc81af198",
+   "persian_sha256_16": "c197b7600fa7665f",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: تصيرونه سخرية ولغواً rendered «قرآن را به سخره و مسخره بگیرید». Certain match.",
+   "text": "وَ قَالَ الَّذِينَ كَفَرُوا لَا تَسْمَعُوا لِهَذَا الْقُرْآنِ وَالْغَوْا فِيهِ لَعَلَّكُمْ تَغْلِبُونَ یعنی قرآن را به سخره و مسخره بگیرید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13780,
+   "surah": 41,
+   "arabic_sha256_16": "97a7db5f160c8035",
+   "persian_sha256_16": "210c3a27081c805b",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Ibn Sinan narration (the Prophet, Amir al-Mu'minin, al-Hasan and al-Husayn attend the dying loyalist). DB Arabic ends at «لحارث الهمداني:»; slice ends at «حارث همدانی است», excluding the printed Harith saying that follows (next unit). Translator paraphrase of يراهم بحيث يسوؤه noted.",
+   "text": "ابن سنان روایت می کند که امام صادق علیه السلام فرمود: کسی از دوستان ما که دشمنان ما را دشمن داشته باشد نمی میرد مگر آن که پیغمبر اکرم صلی الله علیه و آله و امير المؤمنين علیه السلام و امام حسن علیه السلام و امام حسین علیه السلام در بالین و بستر مرگ أو حاضر می شوند و او را بشارت دهند و اگر آن شخص از دوستان ما نباشد او را به وضع بدی خبر می دهند.\nو دلیل بر آن فرمایش امیرالمومنین علیه السلام به حارث همدانی است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13806,
+   "surah": 42,
+   "arabic_sha256_16": "9b6b86d3f299c045",
+   "persian_sha256_16": "9cdf5689ddef8005",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: الكلمة = the Imam, وجعلها كلمة باقية = الإمامة, الظالمين = those who wronged this Word, لهم عذاب أليم. Certain match.",
+   "text": "وَلَوْ لَا كَلِمَةُ الْفَصْلِ لَقُضِيَ بَيْنَهُمْ مراد از کلمه امام است و دلیل بر آن آیه ذیل می باشد: وَ جَعَلَهَا كَلِمَةٌ باقِيَةً فِي عَقِبِهِ لَعَلَّهُمْ يَرْجِعُونَ يعنى امامت.\nوَ إِنَّ الظَّالِمِینَ یعنی آن هایی که بر این کلمه (امام) ظلم کردند.\nلَهُمْ عَذَابٌ أَلِيمٌ برای آن ها عذاب دردناکی است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13813,
+   "surah": 42,
+   "arabic_sha256_16": "77b328bfbe1126b9",
+   "persian_sha256_16": "da99b4ffe0687847",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu Ja'far narration: كظم الغيظ (heart filled with security and faith on Resurrection Day) and ملك النفس at desire/fear/anger (body forbidden to the Fire). Certain match.",
+   "text": "امام باقر علیه السلام فرمود هر کس خشمش را بخورد در حالی که توان ابراز خشم خویش را دارد خداوند قلبش را در روز قیامت در امن و ایمان دارد.\nو باز فرمود: هر کس در هنگام رغبت و واهمه و خشم مالک نفسش شود.\nخداوند بدنش را بر آتش جهنم حرام می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13815,
+   "surah": 42,
+   "arabic_sha256_16": "964abb43f18a8899",
+   "persian_sha256_16": "573dba23c4488169",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: إذا بغي عليهم ينتصرون, a licence whose holder may act or leave. Translator expansion noted (ترك rendered as ببخشد plus جزا داده می شود). Slice ends before the next narration (وجزاء سيئة). Identity certain.",
+   "text": "وَ الَّذِينَ إِذَا أَصَابَهُمُ الْبَغْيُ هُمْ يَنتَصِرُونَ یعنی هنگامی که بر آن ها ستمی می شود انتقام می گیرند و این اجازه بر ستم دیده است که اختیار دارد اگر خواست انتقام بگیرد و اگر خواست ببخشد و اگر خواست بر آن جزا داده می شود"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13816,
+   "surah": 42,
+   "arabic_sha256_16": "628b0fe83d665936",
+   "persian_sha256_16": "c10a643310d1fe45",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit joined across the printed verse translations 41-46 at clear boundaries: وجزاء سيئة (لا تعتدي ولا تجازي بأكثر), فمن عفا وأصلح, وترى الظالمين آل محمد حقهم, هل إلى مرد من سبيل أي إلى الدنيا. Certain match.",
+   "text": "وَ جَزَاءُ سَيِّئَةِ سَيِّئَةٌ مِثْلُها یعنی بیش از حد وَ ستمی که بر تو وارد شده انتقام مگیر؛ سپس فرمود: فَمَنْ عَفَا وَ أَصْلَحَ فَأَجْرُهُ عَلَى الله پس کسی که ببخشد و اصلاح نماید پس اجرش بر خداوند است.\nوَ تَرَى الظَّالِمِینَ ستمکاران را می بینی که بر حق آل محمد علیه السلام ستم کرده اند.\nولَمَّا رَأَوُا الْعَذَابَ يَقُولُونَ هَلْ إِلَى مَرَةٍ مِنْ سَبِيلٍ یعنی آیا راهی برای برگشت به سوی دنیا هست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13845,
+   "surah": 43,
+   "arabic_sha256_16": "895698f02a729592",
+   "persian_sha256_16": "bf942b2454d812af",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same Abu Hamza al-Thumali / Imam al-Baqir narration: حتى إذا جاءنا يعني فلاناً وفلاناً... لن ينفعكم اليوم إذ ظلمتم آل محمد حقهم أنكم في العذاب مشتركون. Translator note: هاتان الآيتان rendered singular «این آیه». Identity certain.",
+   "text": "ابی حمزه ثمالی روایت کند که امام باقر علیه السلام فرمود: این آیه این چنین نازل شده است. حَتَّى إذا جاءَنا يعنى فلاني و فلانی که یکی از آن ها به دیگری هنگامی که می بیند گوید: يَا لَيْتَ بَيْنِي وَ بَيْنَكَ بُعْدَ الْمَشْرِقَيْنِ فَبِئْسَ الْقَرِينُ اى کاش میان من و تو فاصله ای به اندازۀ مشرق و مغرب بود که چه بد همنشینی بودی پس خداوند به پیامبرش فرمود: به فلانی و فلانی و پیروان آن ها بگو لَنْ يَنْفَعَكُمُ الْيَوْمَ إِذْ ظَلَمْتُمْ یعنی کسانی که بر حق آل محمد ستم کردند أَنَّكُمْ فِي الْعَذَابِ مُشْتَرِكُونَ و امروز در عذاب دوزخ شریک هستید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13847,
+   "surah": 43,
+   "arabic_sha256_16": "58dcd61957939c1b",
+   "persian_sha256_16": "7cd7e27debf80836",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit: verse heading, then ثم أوحى الله إلى نبيه {فاستمسك...} يعني إنك على ولاية علي وعلي هو الصراط المستقيم, joined across intervening narrations 13845/13846 at clear boundaries. Book's duplicated fragment «فاستمسك بالذي فاستمسك بالذي... -در على» kept verbatim. Certain match.",
+   "text": "فَاسْتَمْسِك بِالَّذِي أُوحِيَ إِلَيْكَ إِنَّكَ عَلَى صِرَاطٍ مُسْتَقِيمٍ\nسپس خداوند به پیامبرش وحی نمود: فَاسْتَمْسِك بِالَّذِي فَاسْتَمْسِكْ بِالَّذِي أُوحِيَ إِلَيْكَ -در على علیه السلام إِنَّكَ عَلَى صِرَاطٍ مُسْتَقِيم یعنی بدرستی که تو بر ولایت علی هستی و علی همان صراط مستقیم است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13866,
+   "surah": 43,
+   "arabic_sha256_16": "53de7f3ffa68ec4e",
+   "persian_sha256_16": "403976c5e600d023",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same unit: هو إله في السماء والأرض, then Abu Usama narration (Imam prostrated/lowered his head, saying God is my God, God of heavens and earth). Oaths والله compressed by translator. Certain match.",
+   "text": "وَ هُوَ الَّذِي فِي السَّمَاءِ إِلَهُ وَ فِي الْأَرْضِ إِلهُ او خدای آسمان ها و زمين است.\nابی اسامه گوید از امام صادق علیه السلام دربارۀ آية وَ هُوَ الَّذِي فِي السَّمَاءِ إِلهُ وَ فِي الْأَرْضِ إِلهُ سوال کردم دیدم آن حضرت تواضع نموده و سر مبارک را فرو آورد و فرمود: خدای عزوجل همان خدای من است و خدای آسمان ها و زمین همان خداوند عزوجل است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13867,
+   "surah": 43,
+   "arabic_sha256_16": "158fc4d290aa05b3",
+   "persian_sha256_16": "61178ef65e694cbd",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: هم الذين قد عبدوا في الدنيا لا يملكون الشفاعة لمن عبدهم. Certain match.",
+   "text": "وَلا يَمْلِكُ الَّذِينَ يَدْعُونَ مِنْ دُونِهِ الشَّفَاعَةَ منظور کسانیست که مردمی در دنیا آن ها را می پرستیدند و در قیامت نمی توانند پرستندگان خود را شفاعت کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13872,
+   "surah": 44,
+   "arabic_sha256_16": "1ef67a38de053679",
+   "persian_sha256_16": "e8eb1c2d02af50e8",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: فارتقب أي اصبر; يوم تأتي السماء بدخان مبين = when they come out of the graves in the raj'a. Certain match.",
+   "text": "فَارْتَقِبْ یعنی صبر کن.\nيَوْمَ تَأْتِي السَّمَاءُ بِدُخَانٍ مُبِينٍ اين زمانی است که اهل رجعت از قبرها بیرون بیایند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13873,
+   "surah": 44,
+   "arabic_sha256_16": "59b954608d8967fc",
+   "persian_sha256_16": "e9db9ebf78153fba",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: يغشى الناس كلهم الظلمة فيقولون هذا عذاب أليم ربنا اكشف عنا العذاب إنا مؤمنون (printed adds verse translation). Certain match.",
+   "text": "يَغْشَى النَّاسَ در آن روز تمامی مردم در ظلمت فرو می روند و می گویند: هذا عَذَابٌ أَلِيمٌ رَبَّنَا اكْشِفْ عَنَّا الْعَذَابَ إِنَّا مُؤْمِنُونَ اين عذاب دردناکی است پروردگارا این عذاب را از ما بر طرف کن که ما دارای ایمانیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13874,
+   "surah": 44,
+   "arabic_sha256_16": "9a8dc17116e29ebf",
+   "persian_sha256_16": "017810ffba8f9ba7",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: قال الله رداً عليهم أنى لهم الذكرى في ذلك اليوم; وقد جاءهم رسول مبين أي رسول قد تبين لهم (rendered «روشن گر»). Certain match.",
+   "text": "خداوند در رد آن ها فرمود: أَنَّى لَهُمُ الذِّكْرى در آن روز.\nوَ قَدْ جَاءَهُمْ رَسُولٌ مُبِينٌ یعنی رسولی که برای آن ها روشن گر است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13875,
+   "surah": 44,
+   "arabic_sha256_16": "7bebe801936833e4",
+   "persian_sha256_16": "8bbc6bee51bc5fc9",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: they said it when revelation descended and the swoon took him, فقالوا هو مجنون. Certain match.",
+   "text": "ثُمَّ تَوَلَّوْا عَنْهُ وَ قَالُوا مُعَلَّمٌ مَجْنُونٌ هنگامی که بر رسول خدا صلی الله علیه و آله وحی نازل می شد و بیهوشی به آن حضرت دست می داد کافران :گفتند او مجنون (جن زده) است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13876,
+   "surah": 44,
+   "arabic_sha256_16": "50f53873b8afb6bd",
+   "persian_sha256_16": "90a846dbf98ef621",
+   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Same gloss: يعني إلى يوم القيامة; لو كان يوم تأتي السماء بدخان مبين في القيامة لم يقل إنكم عائدون لأنه ليس بعد الآخرة حالة يعودون إليها (closing clause rendered loosely). Certain match.",
+   "text": "إِنَّا كَاشِفُوا الْعَذَابِ قَلِيلاً إِنَّكُمْ عَائِدُونَ یعنی تا روز قیامت\nو اگر خداوند بگويد: يَوْمَ تَأْتِي السَّمَاءُ بِدُخَانٍ مُبِينٍ در روز قیامت نمی فرمود: إِنَّكُمْ عَائِدُونَ چون بعد از آخرت برگشتی نیست و در قیامت است که بر می گردند."
   }
  ]
 }
