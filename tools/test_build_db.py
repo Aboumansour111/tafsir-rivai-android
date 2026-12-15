@@ -207,13 +207,44 @@ def main(argv=None):
 
     print("Persian translation of «فضلها» (fa.burhan):")
     vfj = json.load(open(build_db.VIRTUES_FA_JSON, encoding="utf-8"))["rows"]
+    # owner's rule 2026-12-15: hand-verified printed virtue rows may also arrive as
+    # manual_pairs with source «virtue» (id = surah_virtue.id, same hash checks)
+    vman = [m for m in build_db.load_manual_pairs() if m["source"] == "virtue"]
     nv = one(db, "SELECT COUNT(*) FROM surah_virtue_translation")
-    check(150 <= nv <= len(vfj), f"virtue translations kept after content check ({nv}/{len(vfj)})")
+    check(150 <= nv <= len(vfj) + len(vman), f"virtue translations kept after content check ({nv}/{len(vfj)} + {len(vman)} manual)")
     check(one(db, "SELECT COUNT(*) FROM surah_virtue_translation WHERE source_id!=1 OR TRIM(text)='' OR text LIKE '%<%'") == 0,
           "virtue translations: fa.burhan, no empty / HTML")
-    vt = {r["text"].strip() for r in vfj}
+    for m in vman:
+        row = db.execute("""SELECT v.surah_id, v.text, t.text FROM surah_virtue_translation t
+                            JOIN surah_virtue v ON v.id=t.virtue_id
+                            WHERE t.source_id=1 AND v.id=?""", (m["narration_id"],)).fetchone()
+        check(row is not None and row[2] == m["text"]
+              and (row[0], build_db._sha16(row[1]), build_db._sha16(row[2]))
+              == (m["surah"], m["arabic_sha256_16"], m["persian_sha256_16"]),
+              f"virtue manual pair {m['narration_id']} stored verbatim with matching hashes")
+    vt = {r["text"].strip() for r in vfj} | {m["text"] for m in vman}
     check(sum(1 for (t,) in db.execute("SELECT text FROM surah_virtue_translation") if t not in vt) == 0,
           "virtue translation stored verbatim from burhan_virtues_fa.json")
+    # the virtue manual-pair path itself: a matching pair is stored, a hash mismatch stops the build
+    import sqlite3 as _sq
+    _t = _sq.connect(":memory:")
+    _t.executescript("CREATE TABLE surah_virtue(id INTEGER PRIMARY KEY, surah_id INT, seq INT, text TEXT);"
+                     "CREATE TABLE surah_virtue_translation(virtue_id INT, source_id INT, text TEXT);"
+                     "INSERT INTO surah_virtue VALUES(7, 36, 0, 'من قرأ يس كتب الله له');")
+    _good = {"source": "virtue", "narration_id": 7, "surah": 36,
+             "arabic_sha256_16": build_db._sha16("من قرأ يس كتب الله له"),
+             "persian_sha256_16": build_db._sha16("هر که یس بخواند"), "text": "هر که یس بخواند"}
+    _st = build_db.load_virtue_translations(_t, None, manual_pairs=[_good])
+    check(_st["manual"] == 1 and _t.execute("SELECT text FROM surah_virtue_translation WHERE virtue_id=7").fetchone()[0] == "هر که یس بخواند",
+          "virtue manual pair: matching pair stored")
+    _bad = dict(_good, narration_id=7, persian_sha256_16="0" * 16)
+    _t.execute("DELETE FROM surah_virtue_translation")
+    try:
+        build_db.load_virtue_translations(_t, None, manual_pairs=[_bad])
+        _stopped = False
+    except SystemExit:
+        _stopped = True
+    check(_stopped, "virtue manual pair: hash mismatch stops the build")
 
     print("Persian translation (fa.qummi):")
     qj = json.load(open(build_db.QUMMI_FA_JSON, encoding="utf-8"))

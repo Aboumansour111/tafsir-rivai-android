@@ -506,16 +506,19 @@ def read_tanzil_txt(cache, name):
     return ayahs
 
 
-def load_virtue_translations(db, path, tr_id=1, whitelist=None):
+def load_virtue_translations(db, path, tr_id=1, whitelist=None, manual_pairs=None):
     """Persian «فضلها» rows (surah, seq) → surah_virtue of al-Burhan, verbatim, with the
     same content check as load_translations, compared within the surah's virtues.
-    A row failing the check is admitted only if it is in [whitelist]["fadail"] (exact match)."""
-    st = {"rows": 0, "matched": 0, "rejected_content": 0, "unmatched": 0, "whitelisted": 0}
+    A row failing the check is admitted only if it is in [whitelist]["fadail"] (exact match).
+    [manual_pairs] with source «virtue» (owner's rule 2026-12-15): verbatim printed rows
+    verified by hand, added after the JSON rows only when the virtue has no translation
+    yet and id, surah and both hashes match; any mismatch stops the build."""
+    st = {"rows": 0, "matched": 0, "rejected_content": 0, "unmatched": 0, "whitelisted": 0, "manual": 0}
     wl = whitelist or {}
-    if not path or not os.path.exists(path):
-        return st
-    with open(path, encoding="utf-8") as f:
-        rows = json.load(f)["rows"]
+    rows = []
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)["rows"]
     by_surah = {}
     vtext = {}
     for vid, sid, seq, text in db.execute("SELECT id, surah_id, seq, text FROM surah_virtue ORDER BY surah_id, seq"):
@@ -540,6 +543,18 @@ def load_virtue_translations(db, path, tr_id=1, whitelist=None):
             st["whitelisted"] += 1
         db.execute("INSERT INTO surah_virtue_translation VALUES(?,?,?)", (items[k][0], tr_id, r["text"].strip()))
         st["matched"] += 1
+    have = {r[0] for r in db.execute("SELECT virtue_id FROM surah_virtue_translation")}
+    vsurah = {vid: sid for vid, sid, seq, text in
+              db.execute("SELECT id, surah_id, seq, text FROM surah_virtue")}
+    for m in manual_pairs or []:
+        vid, text = m["narration_id"], m["text"]
+        if (m["source"] != "virtue" or vid not in vtext or vid in have
+                or vsurah[vid] != m["surah"] or _sha16(vtext[vid]) != m["arabic_sha256_16"]
+                or _sha16(text) != m["persian_sha256_16"] or not text.strip() or text != text.strip()):
+            raise SystemExit(f"manual_pairs: virtue row {vid} does not match")
+        db.execute("INSERT INTO surah_virtue_translation VALUES(?,?,?)", (vid, tr_id, text))
+        have.add(vid)
+        st["manual"] += 1
     return st
 
 
@@ -688,8 +703,11 @@ def load_manual_pairs(path=MANUAL_PAIRS_JSON):
         return []
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
-    if len({r["narration_id"] for r in rows}) != len(rows):
-        raise SystemExit("manual_pairs: duplicate narration_id")
+    if len({(r["source"], r["narration_id"]) for r in rows}) != len(rows):
+        raise SystemExit("manual_pairs: duplicate (source, narration_id)")
+    unknown = sorted({r["source"] for r in rows} - {"burhan", "qummi", "virtue"})
+    if unknown:
+        raise SystemExit(f"manual_pairs: unknown source {unknown}")
     return rows
 
 
@@ -975,7 +993,8 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
     manual = load_manual_pairs()
     stats["translations"] = load_translations(db, translations_json, whitelist=wl, blacklist=load_blacklist(),
                                               manual_pairs=[m for m in manual if m["source"] == "burhan"])
-    stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON, whitelist=wl)
+    stats["virtue_translations"] = load_virtue_translations(db, VIRTUES_FA_JSON, whitelist=wl,
+                                                            manual_pairs=[m for m in manual if m["source"] == "virtue"])
     if qummi_json and os.path.exists(qummi_json):
         stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
                                                         tr_id=2, whole_block=True, whitelist=wl,
