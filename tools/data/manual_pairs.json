@@ -6759,6 +6759,357 @@
    "persian_sha256_16": "84423fa8e7e37585",
    "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V9 item (run 4, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (5 در برابر 5)); Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
    "text": "محمد بن یعقوب، از علی بن محمد، از برخی یاران ما، از ابن محبوب، از محمد بن فضیل، از ابو الحسن ماضی موسی بن جعفر علیه السلام نقل می‌کند: از ایشان درباره این سخن خداوند عزّ و جلّ پرسیدم: «إِنَّ هَذِهِ تَذْکِرَةٌ»، فرمود: منظور، ولایت است. عرض کردم: منظور از رحمت در این آیه: «یُدْخِلُ مَن یَشَاءُ فِی رَحْمَتِهِ» چیست؟ فرمود: ولایت ماست."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2430,
+   "surah": 4,
+   "arabic_sha256_16": "3e45d7fd33ee0013",
+   "persian_sha256_16": "eeb385e51f13088a",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (10 Arabic, 11 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "ابن سنان روایت کرده است که از امام صادق علیه السلام در باره مؤمنی که به عمد مؤمنی را می‌کشد، پرسیدم که توبه دارد؟ فرمود: اگر او را به خاطر ایمانش کشته باشد، توبه‌ای ندارد، ولی اگر او را روی خشم و یا به خاطر اسباب دنیوی دیگر کشته باشد، توبه او این است که قصاص شود و اگر اَحَدی از موضوع با خبر نباشد به سوی اولیاء مقتول برود و نزد آنان به قتل اقرار کند و اگر از او گذشتند و او را نکشتند، به آنان دیه بدهد و یک نسمه آزاد کند و دو ماه پی در پی را روزه بگیرد و شصت مسکین را به منظور توبه به درگاه خدا آزاد کند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2431,
+   "surah": 4,
+   "arabic_sha256_16": "7f8646763c3e35a0",
+   "persian_sha256_16": "70aff9340467334e",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (10 Arabic, 11 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "زرارة روایت کرده است که امام صادق علیه السلام فرمود: عمد آن است که قصد کشتن کسی را داشته باشی پس او را بکشی و به مثل آن نیز قصاص           شوی."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2502,
+   "surah": 4,
+   "arabic_sha256_16": "66634253663a8642",
+   "persian_sha256_16": "3c18f84688fb3392",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (8 Arabic, 9 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "در روایت عمربن صالح آمده که گفت: اولی و دومی و ابوعبیده بن جراح."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2754,
+   "surah": 5,
+   "arabic_sha256_16": "4df0d298c08635a3",
+   "persian_sha256_16": "c9c7333066680317",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "میسر بن ثوبان روایت کرده که شنیدم علی علیه السلام می‌گفت: کتاب بر پایپوش‌ها و چادر پیش است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2814,
+   "surah": 5,
+   "arabic_sha256_16": "f13ee882bc460fc7",
+   "persian_sha256_16": "fb2bd624c9b0b089",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "داوود رقی روایت کرده که گفت: شنیدم امام صادق علیه السلام می‌گوید: امام باقر علیه السلام می‌گفت: چه نیکو سرزمینی است شام و چه مردمان بدی دارد و چه بد سرزمینی است مصر. هان! که مصر، زندان کسی است که خدا بر وی خشم گرفته و پانهادن بنی اسرائیل به آن جز از سر خشم خدا و دست به گناه بردن ایشان در برابر امر خداوند نبود؛ چرا که فرماید: «یَا قَوْمِ ادْخُلُوا الأَرْضَ المُقَدَّسَةَ الَّتِی کَتَبَ اللّهُ» یعنی شام، و ایشان از پای نهادن به شام سرباز زدند و چهل سال در زمین مصر و بیابان‌های آن سرگردان شدند و پس از چهل سال وارد شدند و بیرون رفتن ایشان از مصر و ورود ایشان به شام، تنها پس از توبه آنان و رضایت الهی از ایشان بود. در ادامه فرمود: من بیزارم از خوردن غذایی که در سفال‌های آنان پخته شده و دوست ندارم که سرم را با گل آن بشویم تا مبادا خاک آن برایم ذلت به ارث گذارد و غیرتم را بر باد دهد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2868,
+   "surah": 5,
+   "arabic_sha256_16": "223decb493ddfed5",
+   "persian_sha256_16": "ca84f8b2a42154bb",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 6 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "در روایت ابی اسحاق مدائنی، از ابی الحسن الرضا علیه السلام آمده است که: و اگر رو سوی سرزمین شرک نهاد تا پای بدان نهد چه؟ فرمود: اهل آن به جنگ گرفته شوند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2900,
+   "surah": 5,
+   "arabic_sha256_16": "1936256310a0379d",
+   "persian_sha256_16": "c38e2d45663fbc03",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن یعقوب به نقل از تعدادی از یاران ما، از سهل بن زیاد، از احمد بن محمد، از ابن محبوب، از ابن رئاب، از عمار بن مروان نقل می‌کند: از امام محمد باقر علیه السلام در باره غلول (خیانت و دزدی) پرسیدم. ایشان فرمود: هر چه که به امام در آن خیانت شود و یا از او دزدیده شود، سُحت است و خوردن مال یتیم و مانند آن نیز سُحتْ می‌باشد و سحت انواع زیادی دارد، از جمله آن: دستمزد فاحشه‌ها، پولی که از فروش شراب یا نبید مست کننده به دست آید و ربا بعد از بینه (پس از این که حکم آشکار، آن را حرام دانست) و پذیرفتن رشوه در قضاوت که این مورد آخر، کفر به خداوند بزرگ و پیامبرش می‌باشد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3086,
+   "surah": 5,
+   "arabic_sha256_16": "e2aad7a8c348b9ee",
+   "persian_sha256_16": "17da09ec8a87c5fe",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 5 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "ابو خالد قَمّاط از امام جعفر صادق علیه السلام شنیده است که آن حضرت در باره کفّارة الیمین می‌فرماید: اگر کسی چیزی داشت که با آن اطعام کند، بر او واجب نیست که روزه بگیرد، به صورت هر کس یک مدّ، ده نفر را اطعام کند، و اگر چیزی برای اطعام کردن نداشت، سه روز روزه بگیرد یا یک بنده را آزاد کند یا این که بپوشاند و برای پوشاندن هر نفر، دو عدد لباس کافی است، یا این که ده نفر مسکین را اطعام کند. هر یک از این کارها را انجام دهد، از گردن او برداشته خواهد شد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3321,
+   "surah": 6,
+   "arabic_sha256_16": "6f2176d1416940e1",
+   "persian_sha256_16": "08a9c2d504df8fee",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "طبرسی می­گوید: «مِّن فَوْقِکُمْ» حاکمان ستمگر، «مِن تَحْتِ أَرْجُلِکُمْ» بردگان بد و بی‌خیر. طبرسی می­گوید: و این معنا و مضمون از امام صادق علیه السلام نقل شده است. «أَوْ یَلْبِسَکُمْ شِیَعاً» یعنی: به وسیله دشمنی و تعصبی که میان آنان می‌اندازد، به نزاع و کشمکش می‌پردازند و این همان معنایی است که از امام صادق علیه السلام روایت شده است. «وَیُذِیقَ بَعْضَکُم بَأْسَ بَعْضٍ» همسایگی بد. ـ گفت:ـ و این همان معنایی است که از امام صادق علیه السلام نقل شده است و مانند همین حدیث در «نهج‌البیان» از امام صادق علیه السلام روایت شده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3423,
+   "surah": 6,
+   "arabic_sha256_16": "e3891a968ec35dc5",
+   "persian_sha256_16": "bd699b981f203ab9",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; book has «امام علی» for أبو الحسن: kept verbatim",
+   "text": "از صفوان نقل شده است که گفت: در حالی که محمد بن خلف نشسته بود امام علی علیه السلام از من سئوال کرد و فرمود: آیا یحیی بن قاسم حَذاء مرده است؟ جواب دادم: بلی، زُرعَه نیز مرده است. پس فرمود: جعفر علیه السلام می‌گفت: «فَمُسْتَقَرٌّ وَمُسْتَوْدَعٌ»، مستقر عبارت است از گروهی از مردم که ایمان به آنان داده می‌شود و در دلشان ثابت می­گردد و مستودع، کسانی هستند که ایمان به آنان داده می­شود، ولی بعداً از آنان گرفته می‌شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3568,
+   "surah": 6,
+   "arabic_sha256_16": "0ba19e545f215e63",
+   "persian_sha256_16": "57cb4085a4ddb7f8",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن عیسی گفت: در روایت شریف، از محمد بن علی علیه السلام روایت شده است که ـ و من هرگز محمدی مانند وی ندیده‌ام  (یعنی پیرو دین محمد صلی الله علیه و آله و سلم)ـ فرمودند: منظور خدا از حسنه: ولایت ما اهل بیت و سیئه: دشمنی با ما اهل بیت است که سلام و درود خدا بر آنان باد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3768,
+   "surah": 7,
+   "arabic_sha256_16": "c05494fbec789c2e",
+   "persian_sha256_16": "e9cc7d3bac3d9ac5",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic cut at «:» (RATIO_TRUNCATED rule)",
+   "text": "از جابر بن عبدالله نقل شده است که گفت: رسول خدا صلی الله علیه و آله و سلم فرمودند: یکی از شدیدترین نگرانی­های من این است که امت من کار قوم لوط را انجام دهند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 3801,
+   "surah": 7,
+   "arabic_sha256_16": "a747b912d0b42edb",
+   "persian_sha256_16": "fee3f0764cd65b8d",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 5 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic also holds the next glued verse heading",
+   "text": "طبرسی: در باره معنای رجز، از امام صادق علیه السلام روایت کرد که به یخی سرخ رنگ مبتلا شدند که قبلاً آن را ندیده بودند. پس در نتیجه آن هلاک شدند و سخت در رنج و عذاب افتادند. زیرا به چیزهایی مبتلا شدند که قبلاً ندیده بودند. طبرسی نیز این داستان را در مجمع البیانذکر کرده است. و گفته است: این حدیث را علی بن ابراهیم با سند خود، از امام باقر علیه السلام و امام صادق علیهما السلام روایت کرده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 4254,
+   "surah": 8,
+   "arabic_sha256_16": "15c9684bfc59984d",
+   "persian_sha256_16": "c9cd62d9a17e6bd1",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 6 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic also holds the next glued verse heading",
+   "text": "طبرسی از امام باقر علیه السلام روایت کرده است که: آنان از طریق پیمان برادری از همدیگر ارث می‌بردند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 4497,
+   "surah": 9,
+   "arabic_sha256_16": "b59166ece84c1b33",
+   "persian_sha256_16": "9316025090b8e0b0",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; translator's own gloss at the end kept verbatim",
+   "text": "از عبد الرحمان بن حجاج  نقل شده است که: محمد بن خالد از امام صادق علیه السلام در باره صدقات پرسید، فرمود: آن را در میان کسانی که خدا تعیین کرده است تقسیم کنید و از آن، سهم بدهکارانی که ندای جاهلیت را دارند، داده نمی‌شود. عرض کردم: ندای جاهلیت چیست؟ فرمود: مردی که می‌گوید: ای آل بنی فلان! و سپس کشتار و خونریزی در میان آنان صورت می‌گیرد و این از سهم بدهکاران ادا نمی‌شود و کسانی که مهر زنان را بدهکارند و همچنین کسانی که به آن چه در مورد اموال مردم انجام دادند، اعتنایی نمی‌کنند؛ یعنی در مورد اموال مردم سهل انگاری کرده­اند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 4499,
+   "surah": 9,
+   "arabic_sha256_16": "901d4ffe33504371",
+   "persian_sha256_16": "c43230cb6eefe49b",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "حسن بن راشد می­گوید: از امام حسن عسگری علیه السلام در مدینه، در باره مردی که مالی را در راه خدا وصیت کند، سئوال کردم. فرمود: راه خدا، شیعه ما هستند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5176,
+   "surah": 12,
+   "arabic_sha256_16": "86db0bd10f4dbfcc",
+   "persian_sha256_16": "5e2f142e89f80a59",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (14 Arabic, 30 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "ابو جمیله از مردی از امام صادق علیه السلام نقل کرده است که فرمود: وقتی پیراهن یوسف را برای یعقوب آوردند گفت: خدایا! این چه گرگ مهربانی بوده که پیراهن را پاره نکرده است. امام علیه السلام فرمود: بر روی لباس، لکه خون وجود داشت."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5180,
+   "surah": 12,
+   "arabic_sha256_16": "f81b66686ac14061",
+   "persian_sha256_16": "7920253b87dc3947",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (14 Arabic, 30 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "عبد الله بن سلیمان از امام صادق علیه السلام روایت می کند که فرمود: یوسف نزد پدر و مادرش عزیز و گرامی بود، تا آن که به بردگی برده شد و به کمترین و نازل‌ترین قیمت فروخته شد؛ اما خداوند متعال از این امر دریغ نورزید که او را به جایی برساند که پادشاه شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5185,
+   "surah": 12,
+   "arabic_sha256_16": "f08564fb08451dbd",
+   "persian_sha256_16": "858f7e465b13ff08",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (14 Arabic, 30 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن قیس از امام صادق علیه السلام نقل کرده است که شنیدم امام می‌فرمود: زمانی که یوسف بند شلوارش را می‌گشود، تصویر یعقوب در حالی که انگشتش را می‌گزید در مقابلش مجسم شد که به او چنین می‌گفت: یوسف! و یوسف گریخت، سپس امام صادق علیه السلام فرمود: به خدا سوگند که من هرگز عورت پدرم را ندیده‌ام و پدرم هرگز عورت جدّم را ندیده است و جدّم نیز عورت پدرش را هرگز ندیده است- سپس امام فرمود: یوسف در حالی که انگشت خود را به دندان می‌گزید از جا جهید و گریخت و آب از انگشت شست پایش خارج شد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5187,
+   "surah": 12,
+   "arabic_sha256_16": "422fdeced83aaac0",
+   "persian_sha256_16": "e77a3c77aa33b457",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (14 Arabic, 30 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic cut at «:»",
+   "text": "عمر بن ابراهیم اوسی آورده است که از حضرت محمد رسول خدا صلّی الله علیه و آله روایت شده است که: مکر زنان از مکر شیطان بزرگ‌تر است؛ زیرا خداوند فرموده است: «إِنَّ کَیْدَ الشَّیْطَانِ کَانَ ضَعِیفًا»[نیرنگ شیطان (در نهایت) ضعیف است]"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6128,
+   "surah": 17,
+   "arabic_sha256_16": "4a5608e9a981fd41",
+   "persian_sha256_16": "be284bd6f9f9ebc8",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (3 Arabic, 39 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن حسن صفّار، از علی بن محمد بن سعید، از حَمدان بن سلیمان، از عبد الله بن محمد یَمانی، از مَنیع، از یونس، از صَبّاح مُزَنی، از امام صادق علیه السلام روایت کرده است که فرمود: پیامبر صلی الله علیه و آله صد و بیست بار به معراج رفت و هر بار خداوند، پیامبر را به ولایت علی علیه السلام و ائمّه بعد از او سفارش کرد، بیشتر از آن که او را به واجبات سفارش کند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6877,
+   "surah": 20,
+   "arabic_sha256_16": "567699a547302234",
+   "persian_sha256_16": "d7ba1dfc557c7c89",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (4 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن عباس از محمد بن حسن خثعمی، از عباد بن یعقوب، از علی بن هاشم، از عمر بن حارث، از عمران بن سلیمان، از حصین تغلبی، از اسماء بنت عمیس روایت کرده است که گفت: رسول خدا صلی الله علیه و آله و سلم را بر بالای کوه ثبیردیدم در حالی که می‌فرمود: ثبیر آگاه باش، ثبیر آگاه باش، پروردگارا! من نیز آن چه را که موسی برادرم از تو درخواست نمود، درخواست دارم؛ این که سینه ام را فراخ گردانی و امور را برای من آسان گردانی، گره از زبانم بگشایی تا کلام مرا بفهمند و برایم جانشین و وزیری از خانواده ام قرار دهی، برادرم علی علیه السلام را حامی و پشتیبان من قرار ده. او را در کارهایم شریک گردان تا بتوانم بسیار تو را تسبیح گفته و تو را فراوان یاد کنم. همانا تو بر ما ناظر و آگاهی."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7003,
+   "surah": 21,
+   "arabic_sha256_16": "40ece3828b0fcae0",
+   "persian_sha256_16": "c3d501e0e79ab82c",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "محمد بن یعقوب از علی بن ابراهیم، از پدرش از عباس بن عمرو فقیمی، از هشام بن حکم در حدیث زندیقی که نزد امام جعفر صادق علیه السلام  آمد، روایت می کند که ایشان به او فرمودند: سخن تو که مدعی هستی خدا دو تا است، از دو حالت خارج نیست؛ یا دو تا خدای قوی و قدیم هستند و یا ضعیف می باشند و یا یکی قوی و دیگری ضعیف می باشد. اگر هر دوی آنان قوی هستند، چرا یکی از آنها دیگری را کنار نمی زند و خود تدبیر امر را به تنهایی در دست نمی گیرد؟ و اگر بپنداری که یکی از آنها قوی است و دیگری ضعیف، ناتوانی خدای دومی ثابت می شود که خدا همان طور که ما می گوییم یکی است. اگر بگویی که خدا دو تا است؛ یا باید از هر نظر با هم همسان باشند و یا از هر جنبه ای با هم متفاوت باشند؛ در هر صورت، هنگامی که می بینیم انسان ها با نظم و ترتیب آفریده شده اند و آسمان در حرکت است و تدبیر امر یکی است، و شب و روز و خورشید و ماه هر یک کارشان را به درستی انجام می دهند، این درستی امور و تدابیر و یکپارچگی آنها بر این دلالت می کنند که مدبر امور یکی است. و همچنین ادعای دو خدایی، مستلزم این است که بین آنها شکافی باشد تا دو تا باشند و در این صورت شکاف بین آنها خود خدای سومی می گردد که از قدیم با آنها بوده و این امر مقتضی سه خدایی است و در عقیده سه خدایی نیز همان موضوع شکافی را که در دوخدایی بود، وجود دارد و بین آنها نیز شکافی است که از آن پنج خدا می سازد. به همین ترتیب عدد به سمت بی نهایت می رود و زیادتر می شود. هشام می گوید: یکی از سئوال های زندیق این بود که دلیل بر وجود خدا چیست؟ امام صادق علیه السلام پاسخ دادند: وجود افعال انجام شده (پیدایش) دلالت بر این می کند که سازنده ای آنها را به وجود آورده است. آیا نمی بینی که هرگاه به ساختمانی بزرگ می نگری، به این فکر می کنی که آن، سازنده ای دارد، هرچند که سازنده آن را نمی بینی و مشاهده نمی کنی؟ او گفت: او (سازنده) کیست؟ ایشان فرمودند: چیزی بر خلاف اشیاء دیگر، سعی کن از گفته ام معنایی درک کنی. او شئ است به معنای حقیقی شیء بودن، با این تفاوت که او نه جسم است و نه صورت است و نه حس و لمس می شود. با حواس پنج گانه نیز درک نمی گردد. وهم او را درک نمی کند و روزگار نیز از او نمی کاهد و زمان­ها نیز تغییری در او ایجاد نمی نماید."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7004,
+   "surah": 21,
+   "arabic_sha256_16": "1d0ac748341cb460",
+   "persian_sha256_16": "a86f8b2331e9dcce",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "ابن بابویه از محمد بن حسن بن احمد بن ولید که رحمت خدا بر او باد، از محمد بن حسن صفار، از احمد بن محمد بن عیسی، از محمد ابن ابی عمیر، از هشام بن حکم روایت می کند که به امام صادق علیه السلام گفتم: دلیل این که خدا یکی است، چیست؟ ایشان جواب دادند: پیوستگی تدابیر و کمال آفرینش، همان طور که خود خدا نیز بدان اشاره می کند: «لَوْ کَانَ فِیهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا»"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7007,
+   "surah": 21,
+   "arabic_sha256_16": "52ad25a200c4540c",
+   "persian_sha256_16": "17719c55f0c0ceed",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "و از ابن بابویه، از محمد بن حسن بن ولید که رحمت خدا بر او باد، از محمد بن حسن صفار، از علی بن اسماعیل، از حماد بن عیسی، از ابراهیم ابن عمر یمانی، از ابی طفیل، از ابی جعفر، از علی بن حسین علیه السلام روایت کرده که فرمودند: همانا خداوند عز و جل عرش را در چهار مرحله خلق کرد و قبل از آن تنها سه چیز آفریده بود، هوا و قلم و نور را، سپس از آن را از نورهای مختلفی به وجود آورد، و از جمله آن نورها، نور سبز است که رنگ­های سبز و زرد و سرخ و سفید از آن پدید آمده است و نور سفید، نور تمامی نورهاست که روشنایی صبح نیز از آن گرفته شده است. سپس عرش را هفتاد طبقه گرداند. استحکام هر طبقه ای از عرش، به مانند استحکام ابتدای عرش تا پایین ترین مکان آن می باشد و در هر طبقه ای فرشتگانی تسبیح  خدای عز و جل را می گویند و با آواهایی متفاوت و زبان­هایی مختلف به تقدیس او می پردازند و اگر به یکی از آن زبان­ها اجازه داده شود تا صدایش را به قسمت پایین خود برساند، کوه ها و شهر ها و دژها نابود می شوند و دریاها منفجر می گردند و هر آن چه در پایین آن فرشته قرار دارد، هلاک می شود. عرش هشت ستون دارد و هر ستونی را تعدادی بی شمار از فرشته که عددشان را تنها خدا می داند، حمل می کنند و در شب و روز خدا را تسبیح می گویند و از این کار خسته نمی شوند و اگر به اندازه یک چشم به هم زدن، احساسی از آن چه بالای عرش است، به چیزی منتقل شود، او احساس جبروت و کبریا و عظمت و پاکی و رحمت علم خداوند را در می یابد و هیچ گفته ای بالاتر از این وجود ندارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7011,
+   "surah": 21,
+   "arabic_sha256_16": "46979c665a25d37a",
+   "persian_sha256_16": "13bf15e6d9652987",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "طبرسی از امام جعفر صادق علیه السلام روایت می کند: منظور از «ذِکْرُ مَن مَّعِیَ» این است که ذکر هر کس که همراه اوست و هر آن چه موجود است و «ذکر من قبلی»  یعنی هر آن چه موجود بوده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7014,
+   "surah": 21,
+   "arabic_sha256_16": "41b3e005da9784d7",
+   "persian_sha256_16": "6b90d93be27db173",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; book has «امام جعفر صادق» for أبا جعفر: kept verbatim",
+   "text": "محمد بن عباس از محمد بن حسن بن علی بن مهزیار، از پدرش، از پدرش، از علی بن حدید، از منصور بن یونس، از ابو سفاتج، از جابر جعفی روایت می کند که از امام جعفر صادق علیه السلام شنیدم که می فرماید: «وَقَالُوا اتَّخَذَ الرَّحْمَنُ وَلَدًا سُبْحَانَهُ بَلْ عِبَادٌ مُّکْرَمُونَ» و با دست به سینه اش اشاره کرد و فرمود: «لَا یَسْبِقُونَهُ بِالْقَوْلِ وَهُم بِأَمْرِهِ یَعْمَلُونَ *یَعْلَمُ مَا بَیْنَ أَیْدِیهِمْ وَمَا خَلْفَهُمْ وَلَا یَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَی وَهُم مِّنْ خَشْیَتِهِ مُشْفِقُونَ»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7017,
+   "surah": 21,
+   "arabic_sha256_16": "e3230db5aceae299",
+   "persian_sha256_16": "c5271fd82db6949d",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Quran verses missing from the Arabic data mid-text only",
+   "text": "از ابن بابویه از احمد بن زیاد بن جعفر همدانی  که خدا از او خشنود باد، از علی بن ابراهیم بن هاشم، از پدرش، از محمد بن ابی عمیر روایت شده است که از امام موسی کاظم علیه السلام شنیدم که می فرمود: تنها کافران و منکران و گمراهان و مشرکان تا ابد در آتش قرار می گیرند، و هر مؤمنی که از گناهان کبیره اجتناب کند، در مورد گناهان صغیره از او سئوال نمی شود، چرا که خداوند تبارک و تعالی می فرماید: «إِن تَجْتَنِبُواْ کَبَآئِرَ مَا تُنْهَوْنَ عَنْهُ نُکَفِّرْ عَنکُمْ سَیِّئَاتِکُمْ وَنُدْخِلْکُم مُّدْخَلًا کَرِیمًا»  [ اگر از گناهان بزرگی که از آن(ها) نهی شده‌اید دوری گزینید، بدی­های شما را از شما می زداییم و شما را در جایگاهی ارجمند درمی‌آوریم]. سپس ایشان ادامه دادند: پدرم از پدرانش از امام علی علیه السلام روایت می کند که ایشان فرمودند: از رسول خدا صلی الله علیه وآله و سلم شنیده که می فرمود: همانا شفاعت من مخصوص کسانی از امتم می باشد که مرتکب گناهان کبیره شده اند، اما نیکوکاران امتم شامل آن نمی شوند. ابن ابی عمیر می گوید: من به ایشان گفتم: ای فرزند رسول خدا، چگونه شفاعت مخصوص افرادی است که مرتکب گناهان کبیره شده اند، حال آن که خداوند در قرآن می گوید: «وَلَا یَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَی» و هر کس که مرتکب گناه کبیره شود، خداوند از او راضی نخواهد بود؟ ایشان پاسخ دادند: ای ابا احمد! هر مؤمنی که مرتکب گناهی می شود، بعد از ارتکاب آن را بد می انگارد و پشیمان می شود و پیامبر صلی الله علیه وآله و سلم فرمودند: پشیمانی برای توبه کافی است. و همچنین امام علی علیه السلام فرمودند: هر کس که نیکی اش او را خوشحال سازد و بدی اش او را دلتنگ کند، او مؤمن است. بنابراین، هر کس که به خاطر گناهی که کرده، احساس پشیمانی نکند، مؤمن نیست، و شفاعت برایش واجب نمی گردد و از جمله ظالمان قرار می گیرد که خداوند در قرآن در مورد آنها می فرماید: «مَا لِلظَّالمینَ مِن حَمیمٍ وَ لا شَفیعٍ یُطاعُ » [برای ستمگران نه یاری است و نه شفاعتگری که مورد اطاعت باشد]. سپس گفتم: ای فرزند رسول خدا! چگونه کسی که از گناهی که انجام می­دهد، احساس پشیمانی نمی کند، مؤمن نیست؟ ایشان پاسخ دادند: ای ابا احمد! کسی که گناه کبیره ای انجام می دهد، از آن جایی که می داند به خاطر آن عقوبت خواهد شد، از انجام آن پشیمان می شود و هرگاه هم که پشیمان شود، توبه کار و مستحق شفاعت می باشد و اگر که از انجام آن پشیمان نشود، بر آن اصرار می ورزد و چنین شخصی بخشیده نمی شود؛ چرا که او به عقوبت گناهی که انجام می دهد، ایمان ندارد و اگر به آن ایمان داشت، پشیمان می شد. پیامبر صلی الله علیه وآله و سلم فرمودند: هیچ گناه کبیره ای با استغفار باقی نمی ماند و گناهان صغیره نیز با اصرار بر آن، تبدیل به کبیره می شوند. اما عبارت «وَلَا یَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَی» همانا شفاعت کنندگان، تنها شفاعت کسانی را می کنند که خداوند از دینشان خوشنود باشد و دین به معنای اقرار به پاداش نیکی و عقوبت بدی ها می باشد و هر کس که خداوند از دینش خشنود باشد، به خاطر آگاهی از این که در قیامت به خاطر انجام گناهان مجازات می شود، از انجام آن پشیمان می گردد.»"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7675,
+   "surah": 24,
+   "arabic_sha256_16": "f2fd8e6c319460cb",
+   "persian_sha256_16": "68da636d80873dcf",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic also holds the next glued verse heading",
+   "text": "کشف الغُمّه: عبدالله بن ولید گوید: روزی امام باقر علیه السلام به ما فرمودند: آیا کسی از شما دست در جیب دوستش می‌برد تا آن چه را می‌خواهد بردارد؟ عرض کردیم: نه. آن حضرت فرمود: آن گونه که گمان می‌برید، با هم برادر نیستید."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7786,
+   "surah": 25,
+   "arabic_sha256_16": "8267819f78091c37",
+   "persian_sha256_16": "32888c0a3883cdee",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (6 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; book has «امام حسین» for أبو عبد الله: kept verbatim",
+   "text": "طبرسی: در بیان معنای آیه «یَمْشُونَ عَلَی الْأَرْضِ»  از امام حسین علیه السلام روایت کرده است که  فرمود: این فردی است که فطرتا این چنین راه می رود و در راه رفتنش از خود تکلف به خرج نمی دهد و از سر غرور نیز گام برنمی‌دارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 7787,
+   "surah": 25,
+   "arabic_sha256_16": "9810dfe2d6fa0817",
+   "persian_sha256_16": "8905f41a929690f3",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (6 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "علی بن ابراهیم در روایت ابی جارود از امام جعفر علیه السلام روایت کرده است که در مورد آیه «ِانَّ عَذَابَهَا کَانَ غَرَامًا»  می فرماید که: «آن ملازم فرد است و از او جدا نمی شود»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8051,
+   "surah": 27,
+   "arabic_sha256_16": "82220ec1c0b46dce",
+   "persian_sha256_16": "985086f330da34ec",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "احمد بن محمد بن خالد برقی، از ابن فَضّال، از عاصِم بن حُمَید، از فُضَیل رَسّان، از ابو داود، از ابو عبد الله جدَلی روایت کرده است که: امیر المؤمنین علیه السلام به من فرمود: ای ابا عبد الله! آیا درباره حسنه‌ای که هر که آن را با خود آوَرَد، به وسیله آن از وحشت روز قیامت درامان خواهد بود و سیِّئه‌ای که هر کس آن را با خود آوَرَد، خداوند او را با صورت در آتش خواهد افکند، با تو سخن بگویم؟ عرض کردم: بلی. فرمود: آن حسنه، حُبّ ما و آن سیِّئه دشمنی با ماست."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8110,
+   "surah": 28,
+   "arabic_sha256_16": "2887d4a3a74c1029",
+   "persian_sha256_16": "22b5cd24c5ecbd5f",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (6 Arabic, 7 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "طبرسی گوید: در تفسیر از امام باقر علیه السلام روایت گردیده که آن حضرت فرمود: میان این دو کلمه چهل سال فاصله بود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8136,
+   "surah": 28,
+   "arabic_sha256_16": "0710372fafa7ab6c",
+   "persian_sha256_16": "0bd9538a367aff4e",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 6 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "طبرسی- در معنای آیه- گوید: معنای آن این است که: با مدارای با مردم، آزار آنها را از خود دور می‌کنند. راوی گوید: نظیر این روایت از امام صادق      علیه السلام روایت شده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8138,
+   "surah": 28,
+   "arabic_sha256_16": "59ee16ecd4f468d5",
+   "persian_sha256_16": "2ec0b503feaba1ff",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 6 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "و امام صادق علیه السلام می‌فرماید: ما بسیار شکیبا هستیم و شیعیان ما از ما شکیباترند؛ زیرا ما بر اموری صبر کردیم که می‌دانیم، اما آنها بر اموری صبر می‌کنند که نمی‌دانند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8139,
+   "surah": 28,
+   "arabic_sha256_16": "f44516b652b0d219",
+   "persian_sha256_16": "811c409efc70ff8b",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (5 Arabic, 6 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "سپس علی بن ابراهیم گوید: پدرم مرا از ابو عمیر، از جمیل، از امام صادق علیه السلام روایت کرده که آن حضرت فرمود: ما صبوریم و شیعیان ما از ما صبورترند؛ زیرا صبر ما از روی علم است و صبر آنها بر اموری است که برایشان مجهول است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 9002,
+   "surah": 37,
+   "arabic_sha256_16": "cff83499283e0faf",
+   "persian_sha256_16": "da299dd8df265126",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (3 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; translator's parenthetical kept verbatim",
+   "text": "از محمّد بن مسلم روایت شده است که وی گفت: از حضرت امام محمّد باقر علیه السلام پرسیدم: گوسفند ابراهیم علیه السلام چه رنگ داشت؟ ایشان فرمود: به رنگ سیاه آمیخته با سفید بود و شاخ داشت و از آسمان بر کوه جانب راست مسجد مِنی، در میان جمره وُسطَی، فرود آمد و در چمنزار راه می­رفت و از چمنزار می­خورد و به چمنزار می­نگریست و در چمنزار سرگین می­انداخت و در چمنزار پیشاب می­کرد (و هیچ کس آن را ندیده بود)."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 10599,
+   "surah": 57,
+   "arabic_sha256_16": "eedf658d4f3be788",
+   "persian_sha256_16": "870105b63816b9ab",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (3 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Quran verses missing from the Arabic data mid-text only",
+   "text": "محمد بن یعقوب: از محمد بن حسن و غیره، از سهل بن زیاد، از محمد بن عیسی و محمد بن یحیی، از محمد بن حسین، همگی از محمد بن سنان، از اسماعیل بن جابر و عبدالکریم بن عمرو، از عبدالحمید بن ابی دیلم، از امام صادق علیه السلام روایت کرد که فرمود: موسی علیه السلام به یوشع بن نون دستور داد و یوشع بن نون به فرزند هارون دستور داد، در حالی که نه به فرزندش و نه به فرزند موسی دستور نداده بود. یقیناً خداوند عز و جل بهترین‌هایی دارد و هر که را بخواهد، از هر کس که بخواهد انتخاب می‌کند. موسی علیه السلام و یوشع را به مسیح علیه السلام بشارت داد. هنگامی که خداوند عز و جل مسیح علیه السلام را مبعوث کرد، مسیح به آنان فرمود: یقینا پس از من پیامبری خواهد آمد که نامش احمد است و از فرزندان اسماعیل علیه السلام که تصدیق من و تصدیق شما و استدلال من و استدلال شما را می‌آورد و پس از آن در میان حواریون و در میان مستحفظین نیز این امر جاری است. خداوند عز و جل از این روی آنان را مستحفظین نامیده است که اسم اکبر (نام برتر) خداوند در میان آنان حفظ شده است و آن کتابی است که به وسیله آن به هر چیزی می‌توان علم داشت، همان که همراه با انبیا که درود خدا بر آنان باد بوده است. خداوند عز و جل می‌فرماید: «ولقَدْ أَرْسَلنَا رُسُلا مِّن قَبْلکَ»[و قطعا پیش از تو (نیز) رسولانی فرستادیم] و «وأَنزَلنَا مَعَهُمُ الکِتَابَ والمِیزَانَ»[و با آنها کتاب و ترازو را فرود آوردیم] کتاب، اسم اکبر است و آن چه با نام‌های کتاب تورات و انجیل و فرقان شناخته می‌شود، همین کتاب است. در آن، کتاب نوح علیه السلام است، کتاب صالح و شعیب و ابراهیم علیه السلام است. پس خداوند عز و جل فرمود: «إِنَّ هَذَا لفِی الصُّحُفِ الأُولی * صُحُفِ إِبْرَاهِیمَ ومُوسَی»[قطعا در صحیفه‌های گذشته این (معنی) هست * صحیفه‌های ابراهیم و موسی] صحف ابراهیم چیست؟ صحف ابراهیم اسم اکبر است و صحف موسی نیز اسم اکبر است. موضوع انتقال وصایت به‌طور پیوسته از عالمی به عالم دیگر ادامه داشت، تا این که آن را به محمد صلی الله علیه و آله و سلم رساندند. هنگامی که خداوند عز و جل محمد صلی الله علیه و آله و سلم را برانگیخت، باقی مانده مستحفظین تسلیم او شدند و بنی اسرائیل او را تکذیب کردند. پس او از خداوند عز و جل کمک خواست و در راهش مجاهدت کرد. سپس خداوند عز و جل بر او آ‌یه‌ای نازل کرد که ای محمد! فضیلت وصی خود را اعلام کن. پس پیامبر اکرم صلی الله علیه و آله و سلم فرمود: خدایا عرب‌ها مردمی ظالم هستند، کتابی نداشته‌اند، پیامبری به سویشان فرستاده نشده بود و از همین روست که فضیلت نبوت و شرف انبیا را نمی‌شناسند و اگر از فضل اهل بیتم برایشان بگویم، به من ایمان نخواهند آورد. پس خداوند عز و جل چنین فرمود: «ولاَ تَحْزَنْ عَلیْهِمْ»[و بر آنان اندوه مخور] «وقُل سَلامٌ فَسَوفَ یَعْلمُونَ»[و بگو: به سلامت، پس زودا که بدانند] پس برخی از فضایل وصی خود را یادآوری کرد، پس نفاق در قلب‌هایشان پدید آمد. رسول الله صلی الله علیه و آله و سلم این نفاق آنان و سخنانی را که می‌گفتند، دانست؛ پس خداوند عز و جل فرمود: «ولقَدْ نَعْلمُ أَنَّکَ یَضِیقُ صَدْرُکَ بِمَا یَقُولونَ»[و قطعا می‌دانیم که سینه تو از آن چه می‌گویند تنگ می‌شود] «فَإِنَّهُمْ لاَ یُکَذِّبُونَکَ ولکِنَّ الظَّالمِینَ بِآیَاتِ اللهِ یَجْحَدُونَ»[در واقع آنان تو را تکذیب نمی‌کنند، ولی ستمکاران آیات خدا را انکار می‌کنند] آنان بدون برهان آن را انکار می‌کنند. رسول خدا صلی الله علیه و آله و سلم با آنان انس می‌گرفت و در برابر برخی، از برخی دیگر کمک می‌گرفت و پیوسته از فضل جانشین خود برای آنان سخن می‌گفت: تا این که این سوره نازل شد. زمانی که به او خبر دادند باید دعوت حق را لبیک گوید و زمان وفات او فرا رسیده است، برای ایشان استدلال و اقامه دلیل کرد. پس خداوند عز و جل فرمود: «فَإِذَا فَرَغْتَ فَانصَبْ * وَإِلَی رَبِّکَ فَارْغَبْ»[پس چون فراغت یافتی به طاعت درکوش * و با اشتیاق به سوی پروردگارت روی آور]  هنگامی که فراغت یافتی، پرچمت را علم کن و جانشینت را معرفی کن، و فضل او را آشکارا بیان کن. پس رسول اکرم فرمود: هر کس من مولایش بودم، علی مولای اوست، خدایا دوستدار او را دوست بدار و با دشمن او دشمنی کن  ـ سه بار ـ پس فرمود: مردی را فرا می‌خوانم که خدا و رسولش را دوست دارد و خدا و رسولش نیز او را دوست دارند و از آنها روی برنمی‌گرداند، و فرّار نیست ـ حضرت با این کلمه، کسی را مدنظر داشت که [از جنگ] بازگشت و اصحاب خود را می‌ترساند و آنان نیز او را می‌ترساندند ـ فرمود: علی علیه السلام سرور مؤمنین است و فرمود: علی علیه السلام ستون دین است و فرمود: این همان کسی است که به خاطر حق با مردم می‌جنگد و فرمود: حق با علی علیه السلام است، با هر رویه‌ای که در پیش گیرد. و فرمود: من در میان شما دو امر را به جای می‌گذارم که اگر از این دو بهره گیرید، هرگز گمراه نخواهید شد: کتاب خداوند عز و جل و اهل بیتم. ای مردم! گوش فرا دهید که به گوش شما رساندم و تبلیغ کردم. شما در کنار حوض بر من وارد می‌شوید، در آن جا از اعمالتان در قبال ثقلین خواهم پرسید. ثقلین: کتاب خداوند عز و جل است و اهل بیت من. پس از آنها پیشی نگیرید که هلاک می‌شوید و به آنان نیاموزید چرا که آنان عالم‌تر از شما هستند. با کلام پیامبر صلی الله علیه و آله و سلم و کتابی که مردم آن را می‌خوانند. حجت بر آنان تمام شد (جای عذر و بهانه‌ای باقی نماند). رسول اکرم صلی الله علیه و آله و سلم پیوسته فضل اهل بیتش را که سلام و درود خدا بر آنان باد، بیان نموده و با قرآن برای آنان روشن می‌کرد: «إِنَّمَا یُرِیدُ اللهُ لیُذْهِبَ عَنکُمُ الرِّجْسَ أَهْل البَیْتِ ویُطَهِّرَکُمْ تَطْهِیرًا»[خدا فقط می‌خواهد آلودگی را از شما خاندان (پیامبر) بزداید و شما را پاک و پاکیزه گرداند] و خداوند عز و جل فرمود: «واعْلمُواْ أَنَّمَا غَنِمْتُم مِّن شَیْءٍ فَأَنَّ للهِ خُمُسَهُ وللرَّسُول ولذِی القُرْبَی»[و بدانید که هر چیزی را به غنیمت گرفتید، یک پنجم آن برای خدا و پیامبر و برای خویشاوندان است] پس خداوند عز و جل فرمود: «وآتِ ذَا القُرْبَی حَقَّهُ»[و حق خویشاوند را به او بده] که منظور از ذی‌القربی، علی علیه السلام است و علی علیه السلام حقش جانشینی بود که به او عطا شد و همچنین او اسم اکبر و میراث علم، و نشانه‌های علم نبوت بود. پس خداوند عز و جل فرمود: «قُل لا أَسْأَلکُمْ عَلیْهِ أَجْرًا إِلا المَودَّةَ فِی القُرْبَی»[بگو به ازای آن (رسالت) پاداشی از شما خواستار نیستم مگر دوستی در باره خویشاوندان] پس فرمود: «و اذا المودّة سئلت * بای ذنب قتلت» [و هنگامی که در باره مودت پرسیده شود که به کدامین گناه، کشته شد] می‌فرماید: در باره مودّتی از شما سئوال می‌کنم که فضل آن بر شما نازل شده است، مودت نزدیکانم، به کدامین گناه آنان را کشتید؟ خداوند عز و جل فرمود: «فَاسْأَلواْ أَهْل الذِّکْرِ إِن کُنتُمْ لاَ تَعْلمُونَ»[پس اگر نمی‌دانید از پژوهندگان کتاب­های آسمانی جویا شوید.] فرمود: کتاب، همان ذکر است، و اهل او آل محمد علیهم السلام هستند که خداوند عز و جل به پرسش از آنان دستور داد، نه از نادانان. و خداوند عز و جل قرآن را ذکر نامیده و فرموده است: «وأَنزَلنَا إِلیْکَ الذِّکْرَ لتُبَیِّنَ للنَّاسِ مَا نُزِّل إِلیْهِمْ ولعَلهُمْ یَتَفَکَّرُونَ»[و این قرآن را به سوی تو فرود آوردیم تا برای مردم آن چه را به سوی ایشان نازل شده است، توضیح دهی و امید که آنان بیندیشند] و خداوند عز و جل فرمود: «وإِنَّهُ لذِکْرٌ لکَ ولقَومِکَ وسَوفَ تُسْأَلونَ»[و به راستی که (قرآن) برای تو و برای قوم تو (مایه) تذکری است و به زودی (در مورد آن) پرسیده خواهید شد] و خداوند عز و جل فرمود: «أَطِیعُواْ اللهَ وأَطِیعُواْ الرَّسُول وأُولی الأَمْرِ مِنکُمْ»[خدا را اطاعت کنید و پیامبر و اولیای امر خود را (نیز) اطاعت کنید] و فرمود: «ولو رَدُّوهُ إِلی» [اگر آن را ارجاع دهند] به خداوند و به «الرَّسُول وإِلی أُولی الأَمْرِ مِنْهُمْ لعَلمَهُ الذِینَ یَسْتَنبِطُونَهُ مِنْهُمْ»[اگر آن را به پیامبر و اولیای امر خود ارجاع کنند، قطعا از میان آنان کسانی‌اند که (می‌توانند درست و نادرست) آن را دریابند] پس خداوند امر مردم را به اولی الامر یعنی کسانی که دستور به اطاعت از آنان و پیوستن به آنان را داد، ارجاع نمود. هنگامی که رسول الله صلی الله علیه و آله و سلم از حجة الوداع بازمی­گشت، جبرئیل علیه السلام بر او نازل شد و فرمود: «یَا أَیُّهَا الرَّسُول بَلغْ مَا أُنزِل إِلیْکَ مِن رَّبِّکَ وإِن لمْ تَفْعَل فَمَا بَلغْتَ رِسَالتَهُ واللهُ یَعْصِمُکَ مِنَ النَّاسِ إِنَّ اللهَ لاَ یَهْدِی القَومَ الکَافِرِینَ»[ای پیامبر! آن چه از جانب پروردگارت به سوی تو نازل شده ابلاغ کن و اگر نکنی پیامش را نرسانده‌ای و خدا تو را از (گزند) مردم نگاه می‌دارد. آری خدا گروه کافران را هدایت نمی‌کند] پس مردم را فرا خواند، آنان جمع شدند، دستور داد تا شاخه‌هایی را بیاورند و خارهای آن زمین را جارو زدند. سپس فرمود: ای مردم! مولای شما کیست و چه کسی از شما به خودتان شایسته‌تر است؟ گفتند: خدا و رسولش. فرمود: هر کس من مولایش بودم، پس علی مولای اوست. خدایا هر که علی را دوست دارد، دوست بدار و با هر کس با علی، دشمن است، دشمن باش. و سه بار کلام را تکرار کرد0 پس تیغ نفاق در قلوب مردم جای گرفت و گفتند: خداوند عز و جل هرگز این موضوع را بر محمد صلی الله علیه و آله و سلم نازل نکرده است، او از این طریق فقط می‌خواهد شأنپسر عموی خویش را بالا ببرد. زمانی که وارد مدینه شد، انصار به نزد او آمدند و گفتند: ای رسول خدا! خداوند عز و جل به ما نیکی کرده است و به وسیله تو و برانگیختن تو در میانمان، ما را گرامی داشت. خداوند دوستمان را شاد و دشمن ما را خوار و ذلیل کرد. گاهی گروه‌هایی (هیئت هایی) نزد شما می‌آیند و مالی نداری که به آنان عطا کنی، به همین سبب دشمن شما را شماتت می‌کند. دوست داریم یک سوم اموالمان را بردارید تا بتوانید به هیئتی که از مکه به نزد شما می‌آیند، چیزی عطا کنید. رسول خدا صلی الله علیه و آله و سلم پاسخ آنان را نداد و منتظر شد تا آیه‌ای از جانب پروردگارش بر او نازل شود. پس جبرئیل‌علیه السلام بر او نازل شد و فرمود: «قُل لا أَسْأَلکُمْ عَلیْهِ أَجْرًا إِلا المَودَّةَ فِی القُرْبَی»[بگو به ازای آن (رسالت) پاداشی از شما خواستار نیستم مگر دوستی در باره خویشاوندان] پیامبر اکرم اموال ایشان را قبول نکرد. پس منافقان گفتند: این موضوع بر محمد نازل نشده است و او فقط می‌خواهد زیر بغل (مقام و موقعیت) پسرعمویش را بالا ببرد و اهل بیت خود را بر دوش ما سوار کند. دیروز می‌گفت: هر کس من مولای او بودم، پس علی مولای اوست، و امروز می‌گوید: «قُل لا أَسْأَلکُمْ عَلیْهِ أَجْرًا إِلا المَودَّةَ فِی القُرْبَی» [بگو به ازای آن (رسالت) پاداشی از شما خواستار نیستم مگر دوستی در باره خویشاوندان]. سپس آیه خمس نازل شد. آنان گفتند: می‌خواهد اموال و غنیمت‌هایمان را به او ببخشیم. سپس جبرئیل علیه السلام بر او نازل شد و فرمود: ای محمد! نبوتت را به اتمام رساندی و زمان حیاتت در این دنیا را به پایان رسانده‌ای، پس اسم اکبر، وارث علم و نشانه‌های علم نبوت را نزد علی بگذار، زیرا من زمین را بدون عالم باقی نمی‌گذارم، آن که به واسطه او اطاعت و ولایت من شناخته می‌شود و آن عالم حجتی است برای کسانی که در فاصله زمانی بین مرگ یک پیامبر و بعثت پیامبر دیگر به دنیا می‌آیند. فرمود: پس نام اکبر، وارث علم و نشانه‌های علم نبوت را برای او به وصایت گذاشت و هزار کلمه و هزار باب را برای او به او وصیت کرد که هر کلمه و باب به روی هزار کلمه و باب باز می‌شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 10876,
+   "surah": 64,
+   "arabic_sha256_16": "e53f9a9df8971322",
+   "persian_sha256_16": "5ae04775c544586e",
+   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (1 Arabic, 5 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
+   "text": "ابن بابویه:  پدرم گفت: سعد بن عبد الله، از قاسم بن محمد اصفهانی، از سلیمان بن داود مِنقَری، از فُضَیل بن عِیاض نقل می‌کند که: امام جعفر صادق علیه السلام فرمود: می‌دانی شحیح کیست؟ عرض کردم: همان بخیل است، فرمود: شُحّ از بخل بدتر است، بخیل نسبت به آن چه در دست خویش است بخل می‌ورزد، ولی شحیح نسبت به آن چه در دست دیگران است حرص می‌ورزد و نسبت به آن چه در دست خودش است بخل می‌ورزد، تا آن جا که هر چیزی که در دست سایر مردم می‌بیند آرزوی داشتن آن را از راه حلال و یا حرام می‌کند، و سیر نمی‌شود و قانع نمی‌شود به آن چه که خداوند به او داده است."
   }
  ]
 }
