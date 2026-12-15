@@ -305,3 +305,10 @@ Gap method now run on every surah (rounds 5 and 6). fa.burhan 9,083 / 10,924, fa
 State: fa.burhan 9,083 / 10,924; fa.qummi 1,941 / 2,565; virtues 371 / 513 (11,395 / 14,002 = 81.4%).
 Done since last handoff: al-Qummi gap check (docs/review/qummi_round4, 0 usable); `_content_tokens` punctuation change measured and NOT applied (PROGRESS 08:15: +407 / −551 rows, virtues +41, net −103).
 Open: narration 8459 (Arabic in data is only the chain opener; Persian is the full hadith; currently kept); remaining Burhan gaps with unequal counts (merges/splits in the book; exact one-to-one only); release 0.3.5 / versionCode 8 only on the owner's «ریلیز کن», signing cert e112bfd4…a1d7.
+
+---
+## Handoff 2026-12-15 09:20 Tehran (after 0e1b930)
+State: fa.burhan 9,122 / 10,924; fa.qummi 1,941 / 2,565; virtues 371 / 513 (11,434 / 14,002 = 81.7%).
+Done: round 7 (docs/review/burhan_round7): unequal-count gaps, unique in-gap one-to-one candidates only, +39. Reproducing burhan_fa.json needs the manual_pairs.json of 0934570 (see README there).
+Left in unequal gaps: non-unique candidates (9), one order-conflict gap, strict/weak failures with a non-distinctive chain, and 46 narrations with no unused Persian item. One Persian item for two narrations stays forbidden.
+Open for the owner: narration 8459; `_content_tokens` (measured, rejected). Release 0.3.5 / versionCode 8 only on «ریلیز کن», cert e112bfd4…a1d7. 0934570 changed one existing row (surah 18, 6691). All earlier rules hold.

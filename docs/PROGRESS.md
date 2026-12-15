@@ -354,3 +354,9 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 
 ## 2026-12-15 08:15 Tehran — `_content_tokens` effect measured (no change made)
 - Trial (outside the repo): strip punctuation before tokenizing in `_content_tokens`. Against main (11,024 narration rows + 371 virtues): narration_translation +407 / −551 / 1 changed (burhan +394 −537, qummi +13 −14), 11 manual pairs collide with new automatic rows (9722, 11648, 11651, 1902, 1918, 2080, 2145, 2152, 2165, 2489, 3303); virtues 371 → 412. Net −103. Not applied; would need ~950 rows read by hand. Awaiting owner.
+
+## 2026-12-15 08:30–09:20 Tehran — al-Burhan round 7, unequal-count gaps (owner: «اره»)
+- Baseline at 52172f8: local build = main (fa.burhan 9,083, fa.qummi 1,941, virtues 371); test_build_db ALL CHECKS PASSED.
+- Reproduction note: a fresh extract_burhan_fa run gives 9,634 rows, not 9,650; the 16 missing V2 rows (surah 4/6) are skipped by `merge_v2_rows` because rounds 5/6 gave them manual pairs (same text, all in the DB). With manual_pairs.json of 0934570 the run reproduces burhan_fa.json byte for byte. Nothing changed (docs/review/burhan_round7/README.md).
+- 0e1b930 — manual_pairs: +39 fa.burhan pairs from gaps with unequal counts (130 gaps, 397 narrations). Only the single in-gap one-to-one candidate on both sides, order kept, strict pass or weak-only failure with a distinctive chain; 67 candidates, 20 already decided skipped, 47 read by hand: 39 accepted, 8 rejected. docs/review/burhan_round7/. DB diff +39 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED. CI: build-db 49467964887 ✅, android 49467964964 ✅.
+- Coverage: fa.burhan 9,083 → **9,122** of 10,924; fa.qummi 1,941; virtues 371 (11,434 / 14,002 = 81.7%). Reminder: 0934570 changed one existing row (surah 18, 6691, «1)» removed). Not touched: 8459, `_content_tokens`. No release built. Not tested on a phone.
