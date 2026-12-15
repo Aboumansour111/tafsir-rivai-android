@@ -499,3 +499,11 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - Qummi review totals: 431 of 498 machine rows converted to printed, 14 machine texts fixed (13 missing-sentence/isnad restorations, 1 pronoun, 13409 also added-content + leftover-arabic), 53 machine rows verified clean. Al-Qummi now: 2,498 printed + 67 machine = 2,565; pending 0.
 - DB diff vs Qummi batch B build: narration_translation +154 printed (source 2) / −154 machine (source 4) / 0 changed (counters fa.qummi 2344→2498, fa.mt.qummi 221→67); no narration left untranslated; test_build_db: ALL CHECKS PASSED.
 - Not touched: Arabic texts, printed JSONs, pre-existing manual_pairs rows, extract_* files, `_content_tokens`, narration 8459/2362/10099, versionCode/signing. No release. Not tested on a phone.
+
+## 2026-12-15 — Review step 1, Burhan batch A (chunks 2–6 of 18)
+
+- CI: Qummi batch B 03943e1 android 49507035829 ✅ / build-db 49507035769 ✅; Qummi batch C 887ab45 android 49507829833 ✅ / build-db 49507829653 ✅.
+- Burhan printed book (Nazemian/Ganjian/Khorsha, ghaemiyeh 502511–502519, 9 volumes) downloaded and extracted; all 9,650 burhan_fa.json rows verified verbatim in the book items, confirming the same source text.
+- This batch (Burhan machine rows in surahs 2–6): 430 machine→printed conversions (verbatim book slices added to manual_pairs.json as source burhan, each with evidence) and 17 machine texts fixed (wrong Imam names Baqir/Sadiq, leftover untranslated Arabic, corrupted characters, pronoun/speaker and negation errors, garbled phrases). One further reviewed row (2670) needed no change — its text was already clean.
+- DB diff vs Qummi batch C build: narration_translation +430 printed (source 1) / −430 machine (source 3) / 17 machine texts changed (counters fa.mt.burhan 1787→1357); no narration left untranslated; test_build_db: ALL CHECKS PASSED.
+- Not touched: Arabic texts, printed JSONs, pre-existing manual_pairs rows, extract_* files, `_content_tokens`, narration 8459/2362/10099, versionCode/signing. No release. Not tested on a phone.
