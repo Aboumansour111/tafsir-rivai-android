@@ -93,15 +93,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 11792,
-   "surah": 96,
-   "arabic_sha256_16": "3b9e3ea5de605e5f",
-   "persian_sha256_16": "c572e7ab9e3743b2",
-   "evidence": "V9 surah 96: Arabic in ThaqalaynTafsirData has the isnad only (no body); the Persian item has the identical isnad; extractor rejected it on length ratio",
-   "text": "علی بن ابراهیم، از احمد بن محمّد شیبانی، از محمّد بن احمد، از اسحاق بن محمّد، از محمّد بن علی، از عثمان بن یوسف، از عبد الله بن کیسان، از حضرت امام محمّد باقر علیه السلام روایت کرده است که ایشان فرمود: جبرئیل علیه السلام بر حضرت محمّد صلی الله علیه و آله و سلم نازل شد و عرض کرد: ای محمّد! بخوان. حضرت صلی الله علیه و آله و سلم فرمود: چه بخوانم؟ عرض کرد: «اقْرَأْ بِاسْمِ رَبِّکَ الَّذِی خَلَقَ» یعنی نور اقدم تو را پیش از اشیاء آفرید. «خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ» یعنی تو را از نطفه آفرید و حضرت علی علیه السلام را از تو جدا کرده و بیرون آورد «اقْرَأْ وَرَبُّکَ الْأَکْرَمُ، الَّذِی عَلَّمَ بِالْقَلَمِ» یعنی به حضرت امام علی بن ابی طالب علیه السلام آموخت «عَلَّمَ الْإِنسَانَ» برای تو از طریق کتابت به حضرت امام علی علیه السلام علم آموخت: «مَا لَمْ یَعْلَمْ» پیش از آن."
-  },
-  {
-   "source": "burhan",
    "narration_id": 11937,
    "surah": 110,
    "arabic_sha256_16": "012cabdfc4780231",
@@ -300,15 +291,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 746,
-   "surah": 2,
-   "arabic_sha256_16": "c1947bf48205e587",
-   "persian_sha256_16": "4c1b4be951cda8fb",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "محمد بن یعقوب، از علی بن ابراهیم، از پدرش، از ابن ابی عمیر و محمد بن اسماعیل، از فضل بن شاذان، از صفوان بن یحیی و ابن ابی عمیر، از معاویة بن عمار از امام صادق علیه السلام روایت می‌کند که فرمود: هنگامی که محرم شدی، تقوای الهی پیشه کن و خدا را بسیار یاد کن و جز برای سخن نیکو، زبان به سخن نگشا؛ چرا که کامل شدن حج و عمره، در این است که انسان، جز سخن نیکو نگوید و زبانش را حفظ کند؛ چنان که خداوند عز و جل می‌فرماید: «فَمَن فَرَضَ فِیهنَّ الْحَجَّ فَلاَ رَفَثَ وَلاَ فُسُوقَ وَلاَ جِدَالَ فِی الْحَجِّ». رفث، در آیه به معنای آمیزش و فسوق، به معنای دروغ و فحش و جدال به این معنا است که مرد بگوید: نه به خدا قسم یا آری، به خدا قسم. بدان که اگر مرد در حالی که محرم است، سه بار پشت سر همو در یک مکان، قسم بخورد، مجادله کرده است و باید قربانی کند و آن را صدقه دهد.  حضرت فرمود: از فخر و مباهات بپرهیز و با بازداشتن خود از معصیت‌های الهی، ورع پیشه کن؛ زیرا خداوند عز و جل می‌فرماید: «ثُمَّ لْیقْضُوا تَفَثَهمْ وَلْیوفُوا نُذُورَهمْ وَلْیطَّوَّفُوا بِالْبَیتِ الْعَتِیقِ» [سپس باید آلودگی خود را بزدایند و به نذرهای خود وفا کنند و بر گرد آن خانه کهن (=کعبه) طواف به جای آورند]. امام صادق علیه السلام فرمود: یکی از موارد چرک و آلودگی (که محرم باید آن را از خود بزداید)، این است که در حالت احرام، سخن زشتی را بگویی. پس اگر وارد مکه شوی و به دور کعبه، طواف انجام دهی و سخن نیکو بر زبان آوری، این عمل تو، کفاره آن سخن زشت، خواهد بود. راوی می‌گوید: از حضرت پرسیدم: اگر انسان بگوید: نه، به جان خودم یا آری، به جان خودم، از مصادیق جدال می‌باشد؟ حضرت پاسخ داد: آن، از مصادیق جدال نیست و جدال، تنها این است که مرد بگوید: نه، به خدا قسم یا آری، به خدا قسم."
-  },
-  {
-   "source": "burhan",
    "narration_id": 896,
    "surah": 2,
    "arabic_sha256_16": "eeb2f8e7d5762d34",
@@ -354,15 +336,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 1093,
-   "surah": 2,
-   "arabic_sha256_16": "cb824832c70463cd",
-   "persian_sha256_16": "6b12be6771157368",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "عیاشی، از زراره، از امام صادق علیه السلام نقل شده است: از امام پرسیدم: در مورد نماز «مواقفه» برایم شرح دهید؟ ایشان در پاسخ فرمودند: در صورتی که دشمنت منصف نباشدو اجازه نماز خواندن را ندهد، نماز را چه ایستاده و چه سواره به صورت اشاره می‌گزاری؛ چرا که خداوند می‌فرماید: «فَإنْ خِفْتُمْ فَرِجَالًا أَوْ رُکْبَانًا» در این حال، در رکوع می‌گویی: لَکَ رَکَعتُ وَ اَنتَ رَبِّی «فقط برای تو رکوع می‌کنم و تو پروردگار من هستی». و در سجود می‌گویی: لَکَ سَجَدتُ وَ اَنتَ رَبِّی «فقط برای تو سجده می‌کنم و تو پروردگار من هستی». به هر سو که مَرکبت قصد نماید؛ اما باید در هنگام تکبیر رو به سوی قبله کنی."
-  },
-  {
-   "source": "burhan",
    "narration_id": 1094,
    "surah": 2,
    "arabic_sha256_16": "cc53f8e2c02dc06b",
@@ -405,15 +378,6 @@
    "persian_sha256_16": "f2a7db5c39fa369c",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "محمد بن یعقوب، از حُمَید بن زیاد، از خشّاب، از ابن بَقّاح، از معاذ، از عمرو بن جمیع، در حدیثی مرفوع از علی بن حسین علیه السلام روایت کرد که فرمود: رسول خدا صلی الله علیه و آله فرمود: هر کس که چهار آیه اول سوره بقره، و آیة الکرسی و دو آیه بعد از آن، و سه آیه از آخر سوره بقره را بخواند، در خود و یا مال خود چیزی را که از آن اکراه دارد، نخواهد دید، و شیطان نزدیک او نمی‌شود و قرآن را فراموش نمی‌کند."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 1183,
-   "surah": 2,
-   "arabic_sha256_16": "4ddb9ec5414cac73",
-   "persian_sha256_16": "717a4233cdb11f75",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "وی روایت کرد از تعدادی از یارانمان، از احمد بن محمد، از حسن بن علی، از حسن بن جَهم، از ابراهیم بن مِهزَم، از مردی که شنید ابو عبد الله علیه السلام می‌فرمود: هر کس که آیة‌الکرسی را درهنگام خواب بخواند، به اذن خدا، هراسی از فلج شدن نخواهد داشت؛ و هر کس که آن را بعد از هر فریضه‌ای بخواند، هیچ موجود نیش داری به او آزار نخواهد رساند."
   },
   {
    "source": "burhan",
@@ -948,15 +912,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 2282,
-   "surah": 4,
-   "arabic_sha256_16": "9d57a316a0180eb5",
-   "persian_sha256_16": "100b33c80f94a578",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "و همچنین محمد بن یعقوب از علی بن ابراهیم، از پدرش، از ابن ابی عمیر، از ابن اذینه، از زراره یا برید چنین روایت کرده است که امام صادق علیه السلام فرمود: خداوند در قرآن، علی علیه السلام را مخاطب خود قرار داده است. گفتم: در کجای قرآن؟ فرمود: در آیه «وَلَوْ أَنَّهُمْ إِذ ظَّلَمُواْ أَنفُسَهُمْ جَآؤُوکَ فَاسْتَغْفَرُواْ اللّهَ وَاسْتَغْفَرَ لَهُمُ الرَّسُولُ لَوَجَدُواْ اللّهَ تَوَّابا رَّحِیمًا * فَلاَ وَرَبِّکَ لاَ یُؤْمِنُونَ حَتَّیَ یُحَکِّمُوکَ فِیمَا شَجَرَ بَیْنَهُمْ» یعنی پیمان بسته بودند که اگر محمد صلی الله علیه و آله از دنیا برود، دیگر امر خلافت را به بنی هاشم باز نگردانند. «ثُمَّ لاَ یَجِدُواْ فِی أَنفُسِهِمْ حَرَجًا مِّمَّا قَضَیْتَ» در باره آنها به قتل یا بخشش حکم کردی «وَیُسَلِّمُواْ تَسْلِیمًا»."
-  },
-  {
-   "source": "burhan",
    "narration_id": 2363,
    "surah": 4,
    "arabic_sha256_16": "26b4b519ea7e7112",
@@ -1137,30 +1092,12 @@
   },
   {
    "source": "burhan",
-   "narration_id": 2474,
-   "surah": 4,
-   "arabic_sha256_16": "92ac6bce3f56df40",
-   "persian_sha256_16": "6c99c7f15997aa4c",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "ابن بابویه در کتاب الفقیه با سند خود از عبدالرحمن بن ابی عبدالله، از امام صادق علیه السلام روایت کرده که فرمود: پیامبر در «غزوه ذات الرقاع»به امامت اصحاب خود ایستاد و یارانش را دو گروه کرد. گروهی را در برابر دشمن صف آرایی داد و گروهی در پشت وی، صف نماز بستند و پیامبر صلی الله علیه و آله تکبیر گفت و دیگران نیز به الله اکبر، قامت بستند و حضرت قرائت کرد و نمازگزاران گوش فرا دادند، پیامبر به رکوع رفت و نمازگزاران هم؛ پیامبر به سجده رفت و نمازگزارن هم؛ آن گاه رسول الله همچنان بر پای ایستاد و نمازگزاران خود یک رکعت نماز خواندند و آن گاه یک به یک (بر نبی و بر یکدیگر) سلام دادند و آن گاه به سمت گروه دیگر یاران رفته و به جای ایشان در برابر دشمن ایستادند و آن گروه پشت رسول الله صلی الله علیه و آله صف بستند و پیامبر، الله اکبر گفت و ایشان الله اکبر گفتند، آن گاه نبی قرائت کرد و ایشان گوش سپردند، پیامبر صلی الله علیه و آله و سلم به رکوع رفت و ایشان هم؛ پیامبر به سجده رفت و ایشان نیز و آن گاه رسول خدا صلی الله علیه و آله به تشهد نشست و سلام گفت و ایشان، خود رکعتی دیگر به جای آوردند و آن گاه یک به یک (بر نبی و بر یکدیگر) سلام گفتند. و خدای تعالی به نبی مکرم صلی الله علیه و آله خود فرموده است: «وَإِذَا کُنتَ فِیهِمْ فَأَقَمْتَ لَهُمُ الصَّلاَةَ فَلْتَقُمْ طَآئِفَةٌ مِّنْهُم مَّعکَ وَلْیَأْخُذُواْ أَسْلِحَتَهُمْ فَإِذَا سَجَدُواْ فَلْیَکُونُواْ مِن وَرَآئِکُمْ وَلْتَأْتِ طَآئِفَةٌ أُخْرَی لَمْ یُصَلُّواْ فَلْیُصَلُّواْ مَعکَ وَلْیَأْخُذُواْ حِذْرَهُمْ وَأَسْلِحَتَهُمْ وَدَّ الَّذِینَ کَفَرُواْ لَوْ تَغْفُلُونَ عنْ أَسْلِحَتِکُمْ وَأَمْتِعتِکُمْ فَیَمِیلُونَ علَیْکُم مَّیْلَةً وَاحِدَةً وَلاَ جُنَاحَ علَیْکُمْ إِن کَانَ بِکُمْ أَذًی مِّن مَّطَرٍ أَوْ کُنتُم مَّرْضَی أَن تَضَعواْ أَسْلِحَتَکُمْ وَخُذُواْ حِذْرَکُمْ إِنَّ اللّهَ أَعدَّ لِلْکَافِرِینَ عذَابا مُّهِینًا» و این نماز خوفی است که خداوند به رسول خود دستور برپا داشتن آن را داد."
-  },
-  {
-   "source": "burhan",
    "narration_id": 2477,
    "surah": 4,
    "arabic_sha256_16": "cb2480841ee9bb9c",
    "persian_sha256_16": "49f13889140c5536",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "عیاشی از ابان تغلب، از جعفر بن محمد علیهما السلام روایت کرده که فرمود: در نماز خوف مغرب باید که اصحاب را دو گروه نمود، گروهی در برابر دشمن و گروهی در صف نماز، آن گاه امام نماز می‌خواند و در رکعت دوم بر پای می‌ایستد و ایشان خود دو رکعت دیگر تمام می‌کنند و آن گاه نمازگزاران بر هم سلام می‌دهند و سپس گروه دوم آمده و امام دو رکعت دیگر را می‌خواند و ایشان خود یک رکعت دیگر را می‌خوانند و این گونه گروه اول یک قرائت (حمد و سوره) را حاضر بوده‌اند و گروه دوم نیز یک قرائت."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 2478,
-   "surah": 4,
-   "arabic_sha256_16": "56378c4b89f86acb",
-   "persian_sha256_16": "978431ebf12c81fc",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "زراره و محمد بن مسلم از امام صادق علیه السلام روایت می‌کنند که فرمود: اگر به هنگام خوف، وقت نماز مغرب فرا رسد، امام یاران را دو گروه نماید: گروهی در برابر دشمن و گروهی پشت سر وی؛ همان گونه که خداوند تبارک و تعالی فرموده است، آن گاه تکبیر گفته و نماز می‌خواند و چون از سجده اول برخاست،  همچنان بر پای می‌ایستد و کسانی که یک رکعت پشت سر وی خوانده‌اند، برای خود یک رکعت می‌خوانند و آن گاه بر هم سلام می‌دهند و به سوی گروه دیگر می‌روند و در جای ایشان می‌ایستند و آن گاه گروه دیگر می‌آیند و امام هنوز ایستاده است و ایشان الله اکبر می‌گویند و به نماز امام می‌پیوندند و امام یک رکعت ایشان را به امامت می‌ایستد و سلام می‌دهد تا بدین ترتیب گروه اول، استفتاح نماز با الله اکبر را همراه امام باشند و گروه دوم، سلام دادن را با امام همراه باشند و زمانی که امام سلام می‌دهد، گروه دوم برمی‌خیزند و خود یک رکعت دیگر نماز می‌خوانند و این گونه امام دو رکعت خوانده و هر یک از افراد نیز دو رکعت خوانده است، رکعتی در جماعت و رکعتی را فرادی. و اگر خوف شدیدتر از این بود، نظیر جنگ تن به تن، کشمکش، زد و خورد، و بالا گرفتن درگیری‌ها و کشتار، باید بدانیم که امیرالمؤمنین صلوات الله علیه در شب جنگ صفین که شب هریر یعنی زوزه سگ از شدت سرما بود، نماز ظهر و عصر و مغرب و عشاء را به هنگام هر نماز برپا نداشت، مگر تنها با لا اله الا الله و سبحان الله و الحمد لله و دعاء و همین نماز ایشان بود و امام امر به قضای نمازها نکردند و چون به هنگام خوف، وقت نماز مغرب فرا رسید، یاران را دو گروه کرد و یک گروه را دو رکعت به امامت ایستاد و آن گاه نشست و با دست خود، ایشان را اشارتی داد و آنان رکعت سوم را خود به جا آوردند و سلام دادند و برخاسته و به جای گروه دیگر ایستادند و آن گاه گروه دوم آمدند و امام برخاست و یک رکعت که در آن قرائت حمد و سوره نبود، ایشان را امامت کرد و سه رکعت خود را تکمیل نمود و بدین ترتیب، گروه اول، سه رکعت نماز خواندند که دو رکعت به جماعت بود و یک رکعت فرادی و گروه دوم، سه رکعت خواندند که یک رکعت جماعت بود و دو رکعت فرادی و گروه اول، آغاز نماز و تکبیره الاحرام را درک کردند و گروه دیگر سلام را با امام بودند."
   },
   {
    "source": "burhan",
@@ -1605,15 +1542,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 5283,
-   "surah": 12,
-   "arabic_sha256_16": "9a1991b9baeb8327",
-   "persian_sha256_16": "24fdcb302a58d540",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "ابن بابویه از محمد بن ابراهیم بن اسحاق طالقانی- که خدای از او خشنود باد- از احمد بن محمد بن سعید همدانی- از موالی بنی هاشم- از منذر بن محمد، از اسماعیل بن ابراهیم خزّاز، از اسماعیل بن فضل هاشمی نقل می‌کند که به امام باقر علیه السلام عرض کردم: از یعقوب برایم بگو، زمانی که پسرانش به او گفتند: «یَا أَبَانَا اسْتَغْفِرْ لَنَا ذُنُوبَنَا إِنَّا کُنَّا خَاطِئِینَ* قَالَ سَوْفَ أَسْتَغْفِرُ لَکُمْ رَبِّیَ» پس طلب بخشش برای آنها را به وقت دیگر مؤکول کرد. اما یوسف، هنگامی که برادرانش به او گفتند: «تَاللّهِ لَقَدْ آثَرَکَ اللّهُ عَلَیْنَا وَإِن کُنَّا لَخَاطِئِینَ* قَالَ لاَ تَثْرَیبَ عَلَیْکُمُ الْیَوْمَ یَغْفِرُ اللّهُ لَکُمْ وَهُوَ أَرْحَمُ الرَّاحِمِینَ»؟ امام پاسخ داد: زیرا که قلب جوانان، رقیق‌تر و مهربان‌تر از قلب پیران است و پسران یعقوب در حق یوسف، ستم و جنایت کرده بودند، اما ظلمی که در حق یعقوب کرده بودند، به خاطر ستمی بود که درباره یوسف روا داشتند. از این رو، یوسف در عفو آنها و در گذشتن از حق خویش، شتاب کرد، ولی یعقوب، طلب آمرزش برای آنان را به این خاطر به بعد مؤکول کرد که در گذشتن از آنان منوط به رضای کس دیگری بود؛ بنابراین طلب آمرزش برای فرزندان خود را تا سحر شب جمعه به تأخیر افکند."
-  },
-  {
-   "source": "burhan",
    "narration_id": 5320,
    "surah": 12,
    "arabic_sha256_16": "61d9238fdc8229e9",
@@ -1947,15 +1875,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 6567,
-   "surah": 18,
-   "arabic_sha256_16": "d41df6631b37a8ca",
-   "persian_sha256_16": "eb73e9c13a4ba88d",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "عیاشی از جابر نقل کرده است که از امام محمد باقر علیه السلام شنیدم: به خدا سوگند، یکی از ما اهل بیت، سیصد و نه سال بر زمین فرمانروایی می‌کند. عرض کردم: در چه زمانی؟ فرمود: پس از مرگ امام قائم علیه السلام. عرض کردم: امام قائم عجل الله تعالی فرجه الشریف از زمان قیام خویش چند سال زنده می‌ماند؟ فرمود: نوزده سال، از روز قیام تا روز مرگش. عرض کردم: آیا پس از مرگ قائم آشوب می‌شود؟ فرمود: آری، پنجاه سال آشوب می‌شود آن گاه مُنتَصِر ظهور می‌کند و برای او و یارانش خونخواهی می‌کند. سپس دست به کشتار و اسارت می‌زند تا جایی که گویند، اگر او از سلاله پیامبران بود این چنین مردم را نمی‌کشت. آن گاه همه مردم، اعم از سیاه و سفید علیه او بسیج می‌شوند تا این که او مجبور می‌شود به حرم خدا پناه جوید. پس وقتی سختی به او شدت می‌گیرد، منتصر می‌میرد و سفّاح به طرفداری از او ظهور می‌کند و تمام دشمنان ما را به قتل می‌رساند و فرمانروای تمام زمین می‌شود و خدای عز و جل کار او را به صلاح می‌آورد و سیصد و نه سال عمر می‌کند. آن گاه امام صادق علیه السلام فرمود: ای جابر! آیا می‌دانی منتصر و سفّاح کیانند؟ ای جابر منتصر همان حسین و سفّاح همان امیرالمؤمنین صلوات الله علیهما هستند."
-  },
-  {
-   "source": "burhan",
    "narration_id": 6570,
    "surah": 18,
    "arabic_sha256_16": "eedadd93b8335d6c",
@@ -2217,30 +2136,12 @@
   },
   {
    "source": "burhan",
-   "narration_id": 7791,
-   "surah": 25,
-   "arabic_sha256_16": "45b1fdb8637ecdd3",
-   "persian_sha256_16": "31266520036fbeb4",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "از محمد بن یعقوب، از برخی از یاران ما ،از احمد بن ابی عبدالله، از پدرش، از محمد بن عمرو، از عبدالله بن ابان روایت می کند که از امام علی علیه السلام در مورد خرج و نفقه عیال پرسیدم، ایشان پاسخ دادند: مقدار آن باید بین دو امر ناپسند یعنی اسراف و تنگ گرفتن باشد."
-  },
-  {
-   "source": "burhan",
    "narration_id": 7794,
    "surah": 25,
    "arabic_sha256_16": "0a0c3d234279f866",
    "persian_sha256_16": "81bedc2bbe0ce059",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "از جابر از امام باقر علیه السلام در مورد آیه «وَالَّذِینَ إِذَا أَنفَقُوا لَمْ یُسْرِفُوا وَلَمْ یَقْتُرُوا» روایت شده که اگر انسان زیاده روی کند، گناه است و اگر تنگ نیز بگیرد، مرتکب گناه شده است و «وَکَانَ بَیْنَ ذَلِکَ قَوَامًا» نیکی می باشد، پس باید آن  نیکی را که بین دو گناه است، انتخاب نمایی."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 7800,
-   "surah": 25,
-   "arabic_sha256_16": "41508f8e8dbc50eb",
-   "persian_sha256_16": "878672cffd8fb8c3",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "حسین بن سعید در کتاب زُهد از محمد بن عیسی، از عُمَر بن ابراهیم، از بیاع سابری، از حجر بن زائده، از مردی روایت می کند که به امام جعفر صادق علیه السلام گفتم: ای پسر رسول خدا، من خواسته ای دارم. سپس آن حضرت فرمودند: «در مکه مرا می بینی» من گفتم: ای فرزند رسول خدا صلی الله علیه و آله و سلم! من خواسته ای دارم. باز آن حضرت فرمودند: «در منی مرا می بینی» و من در جواب ایشان گفتم: ای فرزند رسول خدا صلی الله علیه و آله و سلم!  من خواسته ای دارم. آن حضرت فرمودند: «خواسته ات را بگو». گفتم: ای فرزند رسول خدا، من گناهی مرتکب شدم که بین من و پروردگارم می باشد و هیچ کس از آن مطلع نیست و بر من گران آمده است و شما را بزرگتر از آن می بینم که با آن به دیدارتان آیم. سپس آن حضرت فرمودند: در هنگام قیامت و زمانی که خداوند بنده اش را محاسبه می کند و او را بر تک تک گناهانش مطلع می گرداند، و سپس آنها را می بخشد، هیچ فرشته مقرب و پیامبری را از آن باخبر نمی سازد. عمر بن ابراهیم گفت: و چندین نفر به من روایت کرده اند که ایشان فرمودند: و آن دسته از گناهانی را که انسان دوست ندارد از آن آگاهی یابد، بر او پوشیده می گردد و به گناهانش گفته می شود: تبدیل به نیکی شو، و این معنای آیه «فَأُوْلَئِکَ یُبَدِّلُ اللَّهُ سَیِّئَاتِهِمْ حَسَنَاتٍ وَکَانَ اللَّهُ غَفُورًا رَّحِیمًا»."
   },
   {
    "source": "burhan",
@@ -2298,15 +2199,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 8041,
-   "surah": 27,
-   "arabic_sha256_16": "e7c7f7b3a9003882",
-   "persian_sha256_16": "36d2a2373c3b390f",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "محمد بن یعقوب از حسین بن محمد، از مُعلّی بن محمد، از محمد بن اوْرَمه و محمد بن عبد الله، از علی بن حَسّان، از عبد الرحمن بن کَثیر، از امام باقر علیه السلام روایت کرد که آن حضرت فرمود: ابو جعفر باقر علیه السلام فرموده است: ابو عبدالله جَدلی بر امیر المؤمنین علیه السلام وارد گشت، امام به وی فرمود: ای ابا عبدالله! دوست داری درباره آیه «مَن جَاء بِالْحَسَنَةِ فَلَهُ خَیْرٌ مِّنْهَا وَهُم مِّن فَزَعٍ یَوْمَئِذٍ آمِنُونَ * وَمَن جَاء بِالسَّیِّئَةِ فَکُبَّتْ وُجُوهُهُمْ فِی النَّارِ هَلْ تُجْزَوْنَ إِلَّا مَا کُنتُمْ تَعْمَلُونَ» تو را آگاه کنم؟ عرض کرد: بلی- ای امیر المؤمنین- قربانت گردم! فرمود: «حسنه» شناخت ولایت و محبت به ما اهل بیت است و «سیِّئه» انکار ولایت و کینه ورزیدن نسبت به ما اهل بیت است."
-  },
-  {
-   "source": "burhan",
    "narration_id": 8045,
    "surah": 27,
    "arabic_sha256_16": "0db31cb3e5be1b6f",
@@ -2358,15 +2250,6 @@
    "persian_sha256_16": "8fd74de59dd8e62a",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "ابن بابویه، از محمد بن احمد سِنانی، از محمد بن هارون صوفی، از عبید الله بن موسی حَبّال طبری، از محمد بن حسین خشّاب، از محمد بن مُحصِن، از یونس بن ظِبیان، از امام صادق علیه السلام روایت کرده است که: مردم به سه وجه خدای عزّ و جلّ را پرستش می‌کنند: یک طبقه به امید ثوابش وی را عبادت می‌کنند، این عبادت، عبادت حریصان است، اینان طمعکارانند؛ طبقه دوم خدا را از ترس دوزخ پرستش می‌کنند، این عبادت، عبادت بردگان است، اینان ترسویانند. اما من او را به خاطر عشقی که به وی دارم او را پرستش می‌کنم و این عبادت، عبادت بزرگواران است. اینان درامان‌اند، زیرا خداوند عزّ و جلّ می‌فرماید: «وَهُم مِّن فَزَعٍ یَوْمَئِذٍ آمِنُونَ» و نیز: «قُلْ إِن کُنتُمْ تُحِبُّونَ اللّهَ فَاتَّبِعُونِی یُحْبِبْکُمُ اللّهُ وَیَغْفِرْ لَکُمْ ذُنُوبَکُمْ»[بگو: اگر خدا را دوست دارید از من پیروی کنید تا خدا دوستتان بدارد و گناهان شما را بر شما ببخشاید و خداوند آمرزنده مهربان است] پس هر که خدای عزّ و جلّ را دوست داشت، خدای عزّ و جلّ نیز او را دوست می‌دارد و هر که خدای عزّ و جلّ دوستش بدارد، از ایمنان خواهد بود."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 8099,
-   "surah": 28,
-   "arabic_sha256_16": "eacdc88cdad6288d",
-   "persian_sha256_16": "04591486cd70f78a",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "طَبَرسی از ابو بصیر و او از امام صادق علیه السلام روایت کرده که آن حضرت فرمود: چون موسی مهلت را به پایان برد و با خانواده‌اش عازم بیت المقدس شد، هنگام شب راه را اشتباه رفت، سپس آتشی دید. پس به خانواده‌اش گفت: درنگ کنید، من آتشی دیدم."
   },
   {
    "source": "burhan",
@@ -2424,15 +2307,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 8124,
-   "surah": 28,
-   "arabic_sha256_16": "2198589c0b686660",
-   "persian_sha256_16": "5e4f625b15c21292",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "از او، از عبّاد بن سلیمان، از سعد بن سعد، از محمد بن فضیل، از امیر المؤمنین علیه السلام روایت کرده که درباره «وَمَنْ أَضَلُّ مِمَّنِ اتَّبَعَ هَوَاهُ بِغَیْرِ هُدًی مِّنَ اللَّهِ» فرمود: یعنی هوای نفس را دین خود قرار دهد، بدون راهنمایی ائمه هدی علیهم السلام ."
-  },
-  {
-   "source": "burhan",
    "narration_id": 8125,
    "surah": 28,
    "arabic_sha256_16": "9104fd093fa8bdbe",
@@ -2442,30 +2316,12 @@
   },
   {
    "source": "burhan",
-   "narration_id": 8126,
-   "surah": 28,
-   "arabic_sha256_16": "19cf1d29455268fd",
-   "persian_sha256_16": "352f84783dcded8f",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "محمد بن یعقوب از حسین بن محمد، از معلّی بن محمد، از محمد بن جمهور، از حمّاد بن عیسی، از عبد الله بن جُنْدُب روایت کرده که: از امیر المؤمنین علیه السلام درباره «وَلَقَدْ وَصَّلْنَا لَهُمُ الْقَوْلَ لَعَلَّهُمْ یَتَذَکَّرُونَ» پرسیدم. فرمود: منظور از یک امام به امام دیگر است."
-  },
-  {
-   "source": "burhan",
    "narration_id": 8127,
    "surah": 28,
    "arabic_sha256_16": "1d3f5b9251189845",
    "persian_sha256_16": "e1d78d68cf6a3d8b",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "علی بن ابراهیم از احمد بن ادریس، از احمد بن محمد، از معاویة بن حکیم، از احمد بن محمّد، از یونس بن یعقوب، از ابوعبد الله امام صادق علیه السلام روایت کرده که آن حضرت درباره مفهوم این آیه: «وَلَقَدْ وَصَّلْنَا لَهُمُ الْقَوْلَ لَعَلَّهُمْ یَتَذَکَّرُونَ» می‌فرماید: امامی بعد از امام دیگر است."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 8130,
-   "surah": 28,
-   "arabic_sha256_16": "16be587bcd4ce5f7",
-   "persian_sha256_16": "633acc79bbe5362e",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "ابن شهر آشوب از عبد الله بن جندب روایت کرده که: از امیر المؤمنین علیه السلام درباره «وَلَقَدْ وَصَّلْنَا لَهُمُ الْقَوْلَ» پرسیدم. فرمود: امامی بعد از امام دیگر است."
   },
   {
    "source": "burhan",
@@ -2637,15 +2493,6 @@
    "persian_sha256_16": "d8206debd70d4170",
    "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
    "text": "محمد بن یعقوب، از علی بن ابراهیم، از محمد بن عیسی، از یونس، از ابو بصیر، از امام باقر علیه السلام روایت می‌کند که فرمود: اگر وارثانی غیر از دایی و خاله نباشند، آن دو ارث می‌برند؛ زیرا خداوند می‌فرماید: «وَأُوْلُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَی بِبَعْضٍ فِی کِتَابِ اللَّهِ»."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 8575,
-   "surah": 33,
-   "arabic_sha256_16": "b853d3ab477b8e2a",
-   "persian_sha256_16": "df8fa27a78c08171",
-   "evidence": "round 2 global strict match (docs/review/unaligned_round2.md): Persian item never aligned by extract_burhan_fa, copied verbatim (extract_burhan_fa.persian_runs/clean_fa); strict review.py check passes for this narration only, order consistent; start/end read by hand",
-   "text": "ثعلبی، از ابو عبد الله، از ابو سعید احمد بن علی بن عمر بن حبش رازی، از احمد بن عبد الرحیم شامی ابو عبد الرحمن، از ابو کریب، از هشام، از یونس، از ابو اسحاق، از نُفَیع، از ابو داود، از ابو حمراء روایت کرده است که گفت: در مدینه نُه ماه اقامت کردم که به مانند یک روز بر من گذشت و رسول خدا صلی الله علیه و آله هر بامداد به در خانه علی و فاطمه علیهما السلام می‌آمد و می‌فرمود: بشتابید به سوی نماز! «إِنَّمَا یُرِیدُ اللَّهُ لِیُذْهِبَ عَنکُمُ الرِّجْسَ أَهْلَ الْبَیْتِ وَیُطَهِّرَکُمْ تَطْهِیرًا»."
   },
   {
    "source": "burhan",
@@ -4188,15 +4035,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 5282,
-   "surah": 12,
-   "arabic_sha256_16": "6ee3223568b10a41",
-   "persian_sha256_16": "a155bd422b5ddf87",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): rowless narration between two paired neighbours; the only unused Qaemiyeh V5 item of the same surah in that gap (run 4, item «28»), same count on both sides; strict review.py check passed; Arabic and Persian read by hand (chain, start and end agree, no neighbour text)",
-   "text": "و نیز از وی از گروهی از شیعیان از ابو مفضل، از احمد بن محمد بنعبد الخالق، از ابو همام ولید بن شجاع سکونی، از مَخلَد بن حسین، در مِصّیصه، از موسی بن سعید رَقاشی روایت کرده است که امام علیه السلام فرمود: وقتی یعقوب نزد یوسف آمد، یوسف همراه با کاروانی به استقبال یعقوب شتافت. در بین راه به زن عزیز که در غرفه خویش مشغول عبادت بود، برخورد کرد. آن زن همین که یوسف را دید، او را شناخت و با صدایی اندوهناک او را صدا زد و گفت: ای آن که بر ما می‌گذری! چه بسیار مرا اندوهگین و غمین ساختی. تقوا و پرهیز چه نیکوست! چه نیکو بردگان را آزاد ساختی! و تو ای گناه! چه زشت و قبیح منظری! ببین چگونه آزادگان را به ذلت و بردگی نشاندی!"
-  },
-  {
-   "source": "burhan",
    "narration_id": 6668,
    "surah": 18,
    "arabic_sha256_16": "6343f18be1336e77",
@@ -4476,15 +4314,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 2414,
-   "surah": 4,
-   "arabic_sha256_16": "f6bec146eee6aee8",
-   "persian_sha256_16": "42618034e9e0f3cc",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «20») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "عیاشی از ابن ابی عمیر، از یکی از یارانش روایت کرده که امام حسن یا امام حسین علیهما السلام فرمودند: هر چه از رویِ عمد باشد، قصاص دارد و غیر عمد آن است که یک چیز را قصد کنی و به چیز دیگر برخورد کند."
-  },
-  {
-   "source": "burhan",
    "narration_id": 2416,
    "surah": 4,
    "arabic_sha256_16": "4456bcf4aed6d7b4",
@@ -4545,24 +4374,6 @@
    "persian_sha256_16": "d6ec7b47f278d4f0",
    "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 63, item «6») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
    "text": "و هم او از علی بن ابراهیم، از پدرش، از ابن ابی عمیر، از جمیل، از زراره، از امام باقر علیه السلام روایت کرده که فرمود: مستضعفان: ایشانند که دست به چاره و ترفندی نتوانند برد و راه هدایت را نیز نیابند. فرمود: نه ترفند و راهکاری به سوی ایمان توانند یافت و نه توان کفر ورزیدن دارند. کودکان و زنان و مردان همپایه کودکان در عقل و خرد."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 2487,
-   "surah": 4,
-   "arabic_sha256_16": "99a4c94bcfed9273",
-   "persian_sha256_16": "5a36f45478c8ad96",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 67, item «14») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "زراره از امام صادق علیه السلام روایت کرده که ایشان در باره آیه «إِنَّ الصَّلاَةَ کَانَتْ علَی الْمُؤْمِنِینَ کِتَابا مَّوْقُوتًا» فرمود: اگر مقصود خدا این بود که نماز در وقتی است که در غیر آن قبول نمی‌گردد، آن گاه نماز، مصیبت بود، ولی هر گاه نماز را به جای آوری، نمازت ادااست."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 2489,
-   "surah": 4,
-   "arabic_sha256_16": "3fe8f141d417d345",
-   "persian_sha256_16": "8b52058de804bea9",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 67, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "زراره در روایتی دیگر از امام صادق علیه السلام در باره آیه «إِنَّ الصَّلاَةَ کَانَتْ علَی الْمُؤْمِنِینَ کِتَابا مَّوْقُوتًا» این گونه روایت کرده که حضرت فرمود: منظور از آن وجوب نماز بر مؤمنان است. نماز، وقت پایان پذیر ندارد و کسی که اول وقت نماز را ترک نماید، در حق آن فراموشکاری کرده است، ولی نماز (که وقت پایان پذیر ندارد) تباه شدن و تضییع (ارزش ادای اول وقت) دارد."
   },
   {
    "source": "burhan",
@@ -4665,15 +4476,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 5270,
-   "surah": 12,
-   "arabic_sha256_16": "5b01c55fdfd244e1",
-   "persian_sha256_16": "2a11a162be0cde72",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "ابن ابی عمیر از برخی از شیعیان در حدیثی مرفوع، چنین روایت می‌کند: یعقوب پیامبر به یوسف، چنین نامه نوشت: از یعقوب بن اسحاق ذبیح الله، ابن ابراهیم خلیل الله به عزیز مصر. اما بعد، ما خاندانی بلا دیده‌ایم که همواره، بلا و مصیبت، شتابان بر ما فرود می‌آ‌ید. جدّم ابراهیم به بلا گرفتار آمد و در آتش افکنده شد. آن گاه، پدرم اسحاق به بریدن سر مبتلا شد. من پسری داشتم که نور چشمانم بود و مایه شادمانی‌ام، من به فراق او گرفتار آمدم و گفتند: گرگ او را خورده است. پس به خاطر اندوه و گریه بر او چشمانم را از دست دادم. وی برادری داشت که بعد از یوسف، او مایه دلخوشی و سُرورم بود؛ اما تو او را به جرم دزدی به حبس انداختی و حال آن که ما خاندانی هستیم که هرگز دزدی نکرده‌ایم و حدیث دزدی ما را کسی نشنیده است. رأی تو راست؛ اگر خواستی بر من منت بگذار و او را از بندِ حبس آزاد کن. امام می‌فرماید: وقتی این نامه به دست یوسف رسید، آن را گشود و خواند و فریاد برآورد؛ سپس برخاست و به اندرونی رفت و آن را خواند و گریست. آن گاه، دست و روی را شست و نزد برادرانش بازگشت و به آنان گفت: «هَلْ عَلِمْتُم مَّا فَعَلْتُم بِیُوسُفَ وَأَخِیهِ إِذْ أَنتُمْ جَاهِلُونَ» و پیراهنش را که همان پیراهن ابراهیم بود به آنان داد. یعقوب در منطقه رمله بود، وقتی برادران با پیراهن یوسف از مصر به سوی یعقوب حرکت کردند، یعقوب گفت: «إِنِّی لَأَجِدُ رِیحَ یُوسُفَ لَوْلاَ أَن تُفَنِّدُونِ* قَالُواْ تَاللّهِ إِنَّکَ لَفِی ضَلاَلِکَ الْقَدِیمِ»."
-  },
-  {
-   "source": "burhan",
    "narration_id": 5277,
    "surah": 12,
    "arabic_sha256_16": "be693f7133410c86",
@@ -4764,15 +4566,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 6665,
-   "surah": 18,
-   "arabic_sha256_16": "70173157af786810",
-   "persian_sha256_16": "7a5773becfbce87f",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 15, item «18») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "از ابوبصیر از امام صادق علیه السلام روایت شده است: ذوالقرنین پیامبر نبود، بلکه او بنده صالحی بود که دوستدار خدا بود و خداوند نیز او را دوست داشت. برای خداوند خیرخواهی کرد و خداوند نیز برایش خیرخواهی کرد. قوم خود را به تقوای الهی دعوت کرد، اما به گوشه پیشانی اش ضربه زدند و او مدتی در بیهوشی بود و وقتی به هوش آمد به گوشه دیگرش ضربه زدند. در میان شما کسی مانند او وجود دارد. او در انتخاب بین دو ابر رام و سخت، مخیر شد و ابر رام را انتخاب کرد و بر آن سوار شد. او هر گاه در نزد قومی فرود می­آمد، فرستاده خویش به سوی آنان بود تا پیامبران تکذیب نشوند."
-  },
-  {
-   "source": "burhan",
    "narration_id": 6666,
    "surah": 18,
    "arabic_sha256_16": "25eb9efd2e82cc58",
@@ -4797,15 +4590,6 @@
    "persian_sha256_16": "a899d5d8d3e869bb",
    "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 10, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
    "text": "امام صادق علیه السلام در یکی از نامه‌های خود می‌فرماید: هرگز اتفاق نیفتاده که خداوند متعال پیامبرش را شاهد گرفته و از او طلب شهادت دادن کرده باشد مگر این که برادر، قرین، پسرعمّ و وصیّ او نیز حضور داشته و از هر دوی آنها پیمان گرفته باشد که درود خدا بر هر دوی آنها و بر ذرّیّه پاک آنها باد، درودی پیوسته تا به روز قیامت."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 8118,
-   "surah": 28,
-   "arabic_sha256_16": "b82e0ff75b36094b",
-   "persian_sha256_16": "d408ea59f908ebfa",
-   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 11, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
-   "text": "شیخ مفید در «الاختصاص» از حسن بن زیاد آدمی، از عروة بن یحیی، از ابو سعید مدائنی روایت کرده که: به امام صادق علیه السلام عرض کردم: معنای «وَمَا کُنتَ بِجَانِبِ الطُّورِ إِذْ نَادَیْنَا» چیست؟ فرمود: ای ابو سعید! نامه‌ای است که خداوند متعال دو هزار سال قبل از خلقت انسان بر روی برگی نوشته و آن را روی عرش خود و در کنار خویش قرار داده است - یا زیر تخت عرش خود- و در آن نوشته است: ای شیعیان آل محمد! پیش از آن که از من بخواهید به شما عطا کردم و پیش از آن که از من آمرزش طلب کنید، از شما درگذشتم؛ هر کدام از شما با ولایت محمد و آل محمد نزد من آید، با رحمت خودم او را در بهشتم ساکن می‌کنم."
   },
   {
    "source": "burhan",
@@ -5058,15 +4842,6 @@
    "persian_sha256_16": "5b96aaa2bdbb2459",
    "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V2 item (run 164, item «4») in the gap between two paired neighbours, same count on both sides; strict review.py check passed; Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
    "text": "وی همچنین از حمید بن زیاد، از ابن سماعه، از محمد بن زیاد، از عبد الله بن سنان و علی بن ابراهیم، از پدرش، از عثمان بن عیسی، از سماعه، و همگی از امام صادق علیه السلام در خصوص آیه:_ «وَلِلْمُطَلَّقَاتِ مَتَاعٌ بِالْمَعْرُوفِ حَقًّا عَلَی الْمُتَّقِینَ_» نقل می‌کنند: زن مطلقه را باید پس از پایان عده‌اش به نوعی بهره‌مند ساخت؛ توانگر به اندازه توان خود و تنگدست به اندازه وسع خود. سپس فرمودند: چگونه می‌توان وی را بهره‌مند ساخت در حالی که وی در دوره عده‌اش به سر می‌برد و هر دو به یکدیگر نیازمند هستند و خداوند هر  آن چه بخواهد میان آن دو به وجود می‌آورد. فرد توانگر همسرش را با اعطای یک برده و یا کنیز به وی بهره‌مند می‌سازد و شخص تنگدست وی را از گندم و کشمش و جامه و درهم، بهره‌مند می‌سازد. ایشان در ادامه فرمودند: امام حسن مجتبی  علیه السلام زنی را طلاق دادند و کنیزی را به وی اعطا نمود و ایشان هرگز زنی را طلاق نمی‌داد مگر آن که او را به نوعی بهره‌مند می‌ساخت. وی همچنین از حمید بن زیاد، از ابن سماعه، از محمد بن زیاد، از معاویة بن عمار، از قول امام صادق علیه السلام نقل می‌کند: امام حسن مجتبی علیه السلام زنان خویش را با کنیز، بهره‌مند می‌ساخت."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 1113,
-   "surah": 2,
-   "arabic_sha256_16": "e6801fb567b07a99",
-   "persian_sha256_16": "8cefe9cbdd780f5f",
-   "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V2 item (run 165, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check passed; Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
-   "text": "عیاشی، از حمران بن اعین، از امام صادق  علیه السلام در رابطه با آیه: «أَلَمْ‌تر إِلَی الَّذِینَ خَرَجُواْ مِن دِیارِهمْ وَهمْ أُلُوفٌ حَذَرَ الْمَوْتِ فَقَالَ لَهمُ اللّه مُوتُواْ ثُمَّ أَحْیاهمْ» به ایشان عرض کردم:   آیا خداوند آنها را زنده نمود تا مردم به آنها بنگرند، سپس آنها را در روز معینی میراند، سپس آنها را به دنیا بازگرداند تا در خانه‌ها ساکن شوند و بخورند و با زنان ازدواج نمایند؟ ایشان فرمود: خداوند آنها را بازگرداند تا این که در خانه‌ها ساکن شدند و خوردند و با زنان ازدواج کردند و تا زمانی که مشیت خداوند بود در آن حال باقی ماندند؛ سپس در زمان مشخصی از دنیا رفتند.این روایت را سعد بن عبد الله با استناد به حمران از امام صادق علیه السلام نقل می‌کند."
   },
   {
    "source": "burhan",
@@ -5508,15 +5283,6 @@
    "persian_sha256_16": "c2ad12b2d4dda72f",
    "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V3 item (run 35, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
    "text": "از ابوحمزه از امام باقر علیه السلام نقل شده است که فرمود: سه کَس هستند که خداوند در روز قیامت نه با آنها صحبت می‌کند و نه به آنها نگاه می­کند و نه آنها را می‌پذیرد و آنها دچار عذاب دردناک خواهند بود: پیرمرد زناکار، فقیر متکبّر و پادشاه ستمگر."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 1571,
-   "surah": 3,
-   "arabic_sha256_16": "4f606dc7ede9a52f",
-   "persian_sha256_16": "d589c036e86fb24a",
-   "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V3 item (run 35, item «10») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
-   "text": "از سکونی، از امام محمد باقر علیه السلام از پدرش امام زین العابدین علیه السلام نقل شده است که رسول خدا فرمود: سه دسته هستند که خداوند در روز قیامت به آنها نگاه نمی‌کند و آنها را پاک نمی‌پذیرد و آنها دچار عذاب دردناک می‌شوند: کسی که دامن تکبّر را به دنبال خود می‌کشد، کسی که کالای خود را با دروغ، آراسته جلوه دهد و مردی که با محبت از تو استقبال کند، ولی قلبش پر از کینه و غش باشد."
   },
   {
    "source": "burhan",
@@ -6159,15 +5925,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 7735,
-   "surah": 25,
-   "arabic_sha256_16": "e4a150a9b140481d",
-   "persian_sha256_16": "daf25627f6899f46",
-   "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V6 item (run 12, item «10») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
-   "text": "و گفته است که امام صادق  علیه السلام  می فرماید که اولی می گوید: یَا لَیْتَنِی اتَّخَذْتُ مَعَ الرَّسُولِ علیَّاً ولیَّاً یعنی ای کاش به همراه رسول صلی الله علیه و آله و سلم  علی علیه السلام را نیز ولی بر می گرفتم «یَا وَیْلَتَی لَیْتَنِی لَمْ أَتَّخِذْ فُلَانًا خَلِیلًا» و منظور از فلان در این جا دومی است، «لَقَدْ أَضَلَّنِی عَنِ الذِّکْرِ بَعْدَ إِذْ جَاءنِی» و فاعل جاءنی در این جا ولایت است یعنی بعد از این که ولایت سراغ من آمد و «وَکَانَ الشَّیْطَانُ» که منظور از شیطان نیز دومی است «ِللإِنسَانِ خَذُولًا»."
-  },
-  {
-   "source": "burhan",
    "narration_id": 7737,
    "surah": 25,
    "arabic_sha256_16": "c4c26d8b822a2f91",
@@ -6672,15 +6429,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 10784,
-   "surah": 62,
-   "arabic_sha256_16": "429e32555de2a8c0",
-   "persian_sha256_16": "7678bea9ffc198df",
-   "evidence": "burhan_round6 (docs/review/burhan_round6/): only unused Qaemiyeh V9 item (run 1, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, start and end agree, no neighbour text",
-   "text": "ابن بابویه می‌گوید: پدرم برای ما روایت کرد: از سعد بن عبد الله، از احمد بن محمد بن عیسی، از ابو عبد الله محمد بن خالد برقی، از جعفر بن محمد صوفی نقل می‌کند: از ابو جعفر محمد بن علی الرضا علیه السلام پرسیدم: ای فرزند رسول خدا! چرا پیامبر صلی الله علیه و آله اُمّی نامیده شد؟ فرمود: مردم چه می‌گویند: گفتم: آنها می­پندارند که پیامبر به دلیل آن که قادر به نوشتن نبود، امّی نامیده شد. ایشان فرمود: دروغ می‌گویند؛ لعنت خدا بر آنها باد! چگونه چنین چیزی ممکن است در حالی که خداوند در قرآن می‌فرماید: «هُوَ الَّذِی بَعَثَ فِی الْأُمِّیِّینَ رَسُولًا مِّنْهُمْ یَتْلُو عَلَیْهِمْ آیَاتِهِ وَیُزَکِّیهِمْ وَیُعَلِّمُهُمُ الْکِتَابَ وَالْحِکْمَةَ» چگونه می‌توانست چیزی را آموزش دهد که خود آن را فرا نگرفته است؟ به خدا قسم! رسول خدا صلی الله علیه و آله می‌خواند و به هفتاد و دو ـ و یا فرمود: به هفتاد و سه ـ زبان می­نوشت؛ ایشان به این دلیل امّی نامیده شد که از اهل مکه بود و مکه از «اُمّهات قُرَی» بود و این همان چیزی است که خداوند می‌فرماید: «لِتُنذِرَ أُمَّ الْقُرَی وَمَنْ حَوْلَهَا»-[برای این که (مردم) اُمّ القری (= مکه) و کسانی را که پیرامون آنند هشدار دهی]. محمد بن حسن صفار نیز در بصائر الدرجات چنین روایت کرده است: از احمد بن محمد بن عیسی، از ابو عبد الله برقی، از جعفر بن محمد صوفی نقل شده است که گفت: از محمد باقر علیه السلام سؤال کردم... و همین حدیث را ذکر کرد."
-  },
-  {
-   "source": "burhan",
    "narration_id": 10786,
    "surah": 62,
    "arabic_sha256_16": "12efcec93438736a",
@@ -6996,15 +6744,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 7014,
-   "surah": 21,
-   "arabic_sha256_16": "41b3e005da9784d7",
-   "persian_sha256_16": "6b90d93be27db173",
-   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (17 Arabic, 15 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check pass; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; book has «امام جعفر صادق» for أبا جعفر: kept verbatim",
-   "text": "محمد بن عباس از محمد بن حسن بن علی بن مهزیار، از پدرش، از پدرش، از علی بن حدید، از منصور بن یونس، از ابو سفاتج، از جابر جعفی روایت می کند که از امام جعفر صادق علیه السلام شنیدم که می فرماید: «وَقَالُوا اتَّخَذَ الرَّحْمَنُ وَلَدًا سُبْحَانَهُ بَلْ عِبَادٌ مُّکْرَمُونَ» و با دست به سینه اش اشاره کرد و فرمود: «لَا یَسْبِقُونَهُ بِالْقَوْلِ وَهُم بِأَمْرِهِ یَعْمَلُونَ *یَعْلَمُ مَا بَیْنَ أَیْدِیهِمْ وَمَا خَلْفَهُمْ وَلَا یَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَی وَهُم مِّنْ خَشْیَتِهِ مُشْفِقُونَ»."
-  },
-  {
-   "source": "burhan",
    "narration_id": 7017,
    "surah": 21,
    "arabic_sha256_16": "e3230db5aceae299",
@@ -7020,24 +6759,6 @@
    "persian_sha256_16": "68da636d80873dcf",
    "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (2 Arabic, 3 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; Arabic also holds the next glued verse heading",
    "text": "کشف الغُمّه: عبدالله بن ولید گوید: روزی امام باقر علیه السلام به ما فرمودند: آیا کسی از شما دست در جیب دوستش می‌برد تا آن چه را می‌خواهد بردارد؟ عرض کردیم: نه. آن حضرت فرمود: آن گونه که گمان می‌برید، با هم برادر نیستید."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 7786,
-   "surah": 25,
-   "arabic_sha256_16": "8267819f78091c37",
-   "persian_sha256_16": "32888c0a3883cdee",
-   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (6 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration; book has «امام حسین» for أبو عبد الله: kept verbatim",
-   "text": "طبرسی: در بیان معنای آیه «یَمْشُونَ عَلَی الْأَرْضِ»  از امام حسین علیه السلام روایت کرده است که  فرمود: این فردی است که فطرتا این چنین راه می رود و در راه رفتنش از خود تکلف به خرج نمی دهد و از سر غرور نیز گام برنمی‌دارد."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 7787,
-   "surah": 25,
-   "arabic_sha256_16": "9810dfe2d6fa0817",
-   "persian_sha256_16": "8905f41a929690f3",
-   "evidence": "burhan_round7 (docs/review/burhan_round7/): unequal-count gap (6 Arabic, 4 unused Persian items) between two paired neighbours; the only pair for both sides inside the gap, order kept; strict review.py check weak; Arabic and Persian read by hand: same narration, start and end agree, one Persian item for one narration",
-   "text": "علی بن ابراهیم در روایت ابی جارود از امام جعفر علیه السلام روایت کرده است که در مورد آیه «ِانَّ عَذَابَهَا کَانَ غَرَامًا»  می فرماید که: «آن ملازم فرد است و از او جدا نمی شود»."
   },
   {
    "source": "burhan",
@@ -7149,15 +6870,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 7097,
-   "surah": 21,
-   "arabic_sha256_16": "2a8909a9b670c4ae",
-   "persian_sha256_16": "d7dcdf09666636ef",
-   "evidence": "burhan_round7 part 2 (docs/review/burhan_round7/): unequal-count gap (28 Arabic, 24 unused Persian items) where the automatic pick was not unique or the gap order conflicted; strict review.py check weak; Arabic and Persian read by hand: same chain and narration, start and end agree, one Persian item for one narration; book's translation of the return rule kept verbatim",
-   "text": "یکی از معاصرین در کتابی که در مورد رجعت نوشته، از امام صادق علیه السلام در مورد آیه «وَحَرَامٌ عَلَی قَرْیَةٍ أَهْلَکْنَاهَا أَنَّهُمْ لَا یَرْجِعُونَ» روایت می کند: مردم هر روستایی را که خداوند آنان را با عذاب، هلاک نموده است، در قیامت بر می گردند؛ ولی در زمان رجعت باز نمی گردند، هر چند که ایمان خالصی داشته باشند. اما دیگران که با عذاب هلاک نشده اند، هر چند که کاملاً کافر بوده باشند، در زمان رجعت بر می گردند."
-  },
-  {
-   "source": "burhan",
    "narration_id": 7098,
    "surah": 21,
    "arabic_sha256_16": "7f1d1af00b75975a",
@@ -7191,24 +6903,6 @@
    "persian_sha256_16": "460582674183109f",
    "evidence": "burhan_round7 part 2 (docs/review/burhan_round7/): unequal-count gap (28 Arabic, 24 unused Persian items) where the automatic pick was not unique or the gap order conflicted; strict review.py check pass; Arabic and Persian read by hand: same chain and narration, start and end agree, one Persian item for one narration",
    "text": "و همچنین از محمد بن عباس از ابراهیم بن محمد بن سهل نیشابوری، از ربیع بن بزیع، از عبدالله بن عمر روایت می کند که فردی از بنی تیم به نام حسان بن راضیه، به عبدالله بن عمر گفت: ای اباعبدالرحمان! من دو نفر را دیدم که از علی علیه السلام و عثمان یاد نمودند و از آنان بدگویی کردند. سپس ابن عمر گفت: اگر آن دو را لعنت کرده باشند، خداوند بر آنان لعنت می فرستد. سپس گفت: وای بر شما ای اهالی عراق، چگونه فردی را که خانه اش با خانه رسول خدا صلی الله علیه و آله و سلم این قدر فاصله داشت، دشنام می دهید؟ و با دستش به خانه علی علیه السلام در مسجد اشاره می کرد. سپس گفت: قسم به پروردگار این حریم، او از جمله کسانی است که در خیر و نیکی از ما پیشی گرفته اند. منظور عبدالله بن عمر، علی بن ابی طالب علیه السلام بود."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 7106,
-   "surah": 21,
-   "arabic_sha256_16": "c295310b02a95f0a",
-   "persian_sha256_16": "10fde7b2df7c7b37",
-   "evidence": "burhan_round7 part 2 (docs/review/burhan_round7/): unequal-count gap (28 Arabic, 24 unused Persian items) where the automatic pick was not unique or the gap order conflicted; strict review.py check pass; Arabic and Persian read by hand: same chain and narration, start and end agree, one Persian item for one narration",
-   "text": "ابن بابویه، از محمد بن علی ماجیلویه، از جمیل بن دراج، از ابان بن تغلب، از امام جعفر صادق علیه السلام روایت می کند که ایشان فرمودند: خداوند در روز قیامت شیعیان ما را با وجود گناهان و عیب­های ایشان، روسفید و درخشان بر می انگیزاند و عیب­هایشان را می پوشاند و مکان های گذر را برایشان آسان می سازد و سختی ها را از آنان می زداید و آنان را سوار بر شترانی از یاقوت می کند که افسارهایی از نور دارند و در بهشت با آن به گردش می پردازند و برایشان سفره هایی چیده می شود و پیوسته از آن میل می کنند؛ حال آن که دیگر مردم مشغول حسابرسی هستند، و آیه «إِنَّ الَّذِینَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَی أُوْلَئِکَ عَنْهَا مُبْعَدُونَ *لَا یَسْمَعُونَ حَسِیسَهَا وَهُمْ فِی مَا اشْتَهَتْ أَنفُسُهُمْ خَالِدُونَ» بیانگر همین مطلب می باشد»."
-  },
-  {
-   "source": "burhan",
-   "narration_id": 7107,
-   "surah": 21,
-   "arabic_sha256_16": "8db31fb2f7ebc0f1",
-   "persian_sha256_16": "9d917da195bc51a0",
-   "evidence": "burhan_round7 part 2 (docs/review/burhan_round7/): unequal-count gap (28 Arabic, 24 unused Persian items) where the automatic pick was not unique or the gap order conflicted; strict review.py check pass; Arabic and Persian read by hand: same chain and narration, start and end agree, one Persian item for one narration",
-   "text": "ابن بابویه از پدرش از سعد بن عبدالله، از احمد بن محمد بن خالد، از قاسم بن یحیی، از جدش حسن بن راشد، از ابو عبدالله امام جعفر بن محمد، از پدرانش صلوات الله علیهم اجمعین از امیرالمؤمنین علیه السلام روایت می کند که ایشان فرمودند: رسول خدا صلی الله علیه و آله و سلم بر روی منبرش به من فرمود: ای علی! همانا خداوند به تو دوستی مسکینان و ناتوانان را بخشیده است و تو از این که آنان را برادر خود برگزیدی راضی هستی و آنان نیز از این که تو را امام خود انتخاب نموده اند، خشنود می باشند. حال خوشا به حال کسی که تو را دوست بدارد و در مورد تو به راستی سخن گوید و وای به حال کسی که کینه ات را به دل بگیرد و بر تو دروغ ببندد. ای علی! تو عَلم هدایت این امت هستی؛ هرکس تو را دوست  بدارد، رستگار می شود و هر کس کینه ات را به دل گیرد، نابود می گردد. ای علی! من شهر علمم و تو در آنی. آیا می توان جز از طریق در، وارد یک شهر شد؟ ای علی! تمامی دوستداران تو، توبه کار و پایدار می باشند و لباس هایی کهنه به تن دارند و اگر سوگندی بر خداوند یاد کنند، خداوند آن را اجابت می کند. ای علی! برادرانت همگی پاک و مطهر و دانا هستند و به خاطر تو دوست می دارند و کینه به دل می گیرند. آنها در نزد مردم حقیرند، اما جایگاهی والا در نزد خداوند دارند. ای علی! دوستدارانت در فردوس، همسایگان خداوند می باشند و به آن چه از پیش انجام داده اند، افسوس نمی خورند. ای علی! من دوست دوستانت و دشمن دشمنانت می باشم. ای علی! هرکس که تو را دوست بدارد، مرا دوست داشته است، و هر کس که تو را ناپسند بدارد، مرا ناپسند داشته است. ای علی! برادرانت لبانی خشک دارند که رهبانیت را از چهره هایشان در می یابی. ای علی! برادرانت در سه موضع خوشحال می باشند: هنگام خارج شدن روح از جسمشان، که من و تو شاهد آن خواهیم بود، و هنگام بازخواست در قبر و هنگام حادثه عظیم و بزرگ (قیامت) و هنگام عبور از پل صراط که در مورد ایمان انسان ها از آنان سئوال می شود، اما آنان (دشمنانت) نمی توانند جوابی بدهند. ای علی! جنگ با تو به سان جنگ با من است و دوستی و صلح با تو به مانند دوستی با من می باشد، و جنگ با من جنگ با خدا و دوستی من نیز دوستی با خدا است. پس هر کس با تو صلح پیشه کند، گویی با من مسالمت نموده و هر کس با من با مسالمت برخورد کند، گویی با خداوند، این رفتار را کرده است. ای علی! به برادرانت مژده بده که خداوند از آنان خشنود شده است؛ چرا که تو را رهبر آنان برگزیده و آنان تو را ولی خود انتخاب نموده اند. ای علی! تو امیر مؤمنان و سرآمد خوش سیمایان عزیز و شریفی. ای علی! شیعیانت برگزیدگان منند و اگر تو و شیعیانت نبودید، دینی برای خداوند تبارک و تعالی برقرار نمی گشت و اگر افرادی از شما بر روی زمین نمی بودند، آسمان، بارانی فرو نمی ریخت. ای علی! برای تو گنجی است در بهشت و تو ذو القرنینبهشت هستی و شیعیان تو با عنوان حزب خداوند شناخته می شوند. ای علی! تو و شیعیانت بر اساس عدل رفتار می کنید و برگزیدگان خداوند از میان بندگانش می باشید. ای علی! من اولین کسی هستم که خاک از سرم زدوده می شود (و از قبر بیرون می آیم) و تو در آن لحظه همراه من خواهی بود، و بعد از آن، دیگران از قبر بیرون می آیند. ای علی! تو و شیعیانت بر حوض، هر که را که بخواهید می نوشانید و هر که را ناپسند بدارید، از آن محروم می کنید و شمایان در روز ترس بزرگ، در زیر سایه عرش خدای رحمان خواهید بود؛ مردم هراسان و اندوهگین می گردند و شما هیچ دلهره و اندوهی ندارید، و این آیه در مورد شما نازل شده است: «إِنَّ الَّذِینَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَی أُوْلَئِکَ عَنْهَا مُبْعَدُونَ» و این آیه: «لَا یَحْزُنُهُمُ الْفَزَعُ الْأَکْبَرُ وَتَتَلَقَّاهُمُ الْمَلَائِکَةُ هَذَا یَوْمُکُمُ الَّذِی کُنتُمْ تُوعَدُونَ». ای علی! تو و شیعیانت در آن جایگاه مورد درخواست دیگران واقع می شوید و در بهشت ها از نعمت برخوردار می گردید. ای علی! همانا فرشتگان و نگهبانان بهشت مشتاق دیدار شما هستند و حمل کنندگان عرش و فرشتگان مقرب به شکلی خصوصی برایتان دعا می کنند و از خداوند برای دوستدارانتان درخواست بخشش می نمایند و با آمدن فردی از شما نزد آنان خوشحال می گردند، همان طور که خانواده یک فرد با بازگشتن او بعد از مدت زمانی طولانی خوشحال می شوند. ای علی! کارهای شیعیانت در هر جمعه بر من عرضه می شود، و من نیز با کارهای نیکویی که از آنها به من می رسد، خوشحال می شوم. ای علی! یاد تو در تورات و انجیل می باشد و از شیعیانت، قبل از این که به دنیا بیایند، به نیکی یاد شده است. حال با وجود علمت از تورات و انجیل و با وجود آگاهی ای که خداوند در شناخت کتاب های آسمانی به تو داده،از اهل انجیل و اهل کتاب در مورد «الیا» بپرس تا تو را از او باخبر سازند. همانا معتقدان به انجیل، الیا را گرامی می دارند و حال آن که او و شیعیان او را نمی شناسند و از آنان تنها بر اساس آن چه در کتاب­هایشان خوانده اند، آگاهی دارند. ای علی! همانا یاد یاران تو در آسمان بزرگتر و برتر از به نیکی یاد کردن زمینیان از آنان است، پس باید با آن خوشحال باشند و تلاششان را بیشتر کنند. ای علی! همانا روح شیعیانت در هنگام خواب و مرگ به آسمان می رود، و فرشتگان از سر شوق و به خاطر منزلت آنان در نزد خداوند عز و جل بدان می نگرند، همان طور که مردم به هلال ماه نگاه می کنند. ای علی! به یارانت که تو را می شناسند و از کارهایی که دشمنانتان انجام می دهند، اجتناب می ورزند، بگو که هیچ روز و شبی نیست که رحمت خداوند آنان را در برنگیرد، پس باید از پلیدی ها دوری کنند. ای علی! خداوند خشمگین می گردد نسبت به کسی که کینه آنان را به دل بگیرد و از آنان و تو تبری جوید و شما را به دیگری عوض کند و به دشمنتان متمایل شود و تو و شیعیانت را واگذارد و گمراهان را برای دوستی انتخاب نماید و دشمنی با تو و شیعیان تو را سر لوحه کار خود قرار دهد و اهل بیت تو صلوات الله علیهم اجمعین و دوستداران و یاری کنندگان و مریدان و کسانی را که جان و مالشان را در راهتان خرج کرده اند، ناپسند بدارد. ای علی! سلام مرا به آنان برسان؛ کسانی که من هیچ کدامشان را ندیده ام و آنان نیز مرا ندیده اند و می دانم که آنان برادران من خواهند بود و مشتاق دیدارشان خواهم بود. پس آنها باید علم من را به کسانی که در قرن های بعد از من می آیند برسانند و باید به ریسمان الهی چنگ بزنند و بدان پناه برند و با سرسختی تلاش نمایند. چرا که ما آنان را از هدایت به گمراهی نمی کشانیم. و نیز به آنان بگو که خدای عز و جل از آنان راضی است و او در برابر فرشتگانش بدانان فخر می فروشد و در هر روز جمعه با رحمت خویش بدانان می نگرد و به فرشتگان امر می کند که برایشان طلب آمرزش نمایند. ای علی! دست نکش از یاری کسانی که وقتی مطلع می شوند و می شنوند که من تو را دوست دارم، به خاطر دوستی من نسبت به تو، دوستدار تو می گردند و با آن، خود را به خداوند عز و جل نزدیک می گردانند و دوستی خالصشان را نثار تو می کنند و تو را بر پدران و برادران و فرزندان ترجیح می دهند و راه تو را انتخاب می نمایند، حال آن که در راه ما دچار سختی های فراوانی می گردند و در این حال، جز از یاری رساندن به ما و فدا کردن جان در راه ما کاری انجام نمی دهند و این با وجود آزار و اذیت و سخنان ناروا و درد و رنجی است که در اثر انجام این کارها بدان گرفتار می گردند. بنابراین، نسبت به آنها مهربان باش و به آنان خشنود باش، چرا که خداوند تبارک و تعالی با علم خود آنان را از میان همه مردم برگزیده است و آنان را از خاک ما آفریده است و راز ما را در سینه شان قرار داده و دل­های آنان را به شناخت حق ما همراه کرده است. سینه هایشان را گشاده کرده و آنان را چنگ زنندگان به ریسمانمان قرار داده است و با وجود این که نعمت های دنیایی از آنان زائل می شود، حاضر نمی شوند دشمن ما را بر ما ترجیح دهند، و خداوند یاری شان کرده و آنان را به راه راست کشانده و آنها به آن پناه برده اند. حال آن که دیگر مردم در گمراهی به سر می برند و در خواسته های خود پریشانند و از دیدن دلایل و حجت هایی که از نزد خداوند آمده است کورند، به طوری که در خشم خداوند، صبح را به شب و شب را به صبح می رسانند. اما شیعیان تو بر راه حق و راستی هستند و با دشمنانشان دوستی نمی کنند. نه دنیا از آنان است و نه آنان از دنیا. آنان چراغ های تاریکی اند، آنها چراغ های تاریکی اند."
   },
   {
    "source": "burhan",
@@ -8730,15 +8424,6 @@
    "persian_sha256_16": "ac446cd694a85fef",
    "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 89 virtue seq 2 (num 11585); verified same narration: Prophet; habitual reading → light on Qiyamah; written → blessed child (ولدا مباركا, unique to this row). Note: Arabic condition 'hang it on his wife' is rendered by translator as intercourse with wife, but narrator, opening, and blessed-child ending fix identity.",
    "text": "3. رسول خدا صلی الله علیه و آله و سلم فرمود: هر که این سوره را بخواند و به خواندن آن عادت کند، خداوند تبارک و تعالی در روز قیامت برای او نوری قرار می­دهد و هر که آن را بنویسد و با همسر خود بیامیزد، خداوند فرزندی فرخنده به وی عطا می­کند."
-  },
-  {
-   "source": "virtue",
-   "narration_id": 386,
-   "surah": 89,
-   "arabic_sha256_16": "4269cb68bacb4cd9",
-   "persian_sha256_16": "38f56c471d08d0df",
-   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 89 virtue seq 3 (num 11586); verified same narration: Sadiq content (narrator line omitted in print); read at dawn → safe from everything till next dawn; hung on waist then intercourse → child delighting eye and rejoicing him.",
-   "text": "4. هر که این سوره را به هنگام طلوع سپیده دم بخواند، تا طلوع سپیده دم روز بعد از همه چیز در امان است. هر که آن را بنویسد و به کمر خود بیاویزد و سپس با همسرش بیامیزد، خداوند عزّ و جلّ، فرزندی را بهره او می­گرداند که نور چشم او باشد و با دیدن او شاد شود."
   },
   {
    "source": "virtue",
@@ -10389,15 +10074,6 @@
   },
   {
    "source": "qummi",
-   "narration_id": 12585,
-   "surah": 8,
-   "arabic_sha256_16": "029ca473a7aae75e",
-   "persian_sha256_16": "0ed7a6459f0792c2",
-   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. گفتار «غفرانك اللهم»، نزول آیه ۳۳ و پایانِ قصد قتل و بیرون کردن رسول خدا از مکه در چاپ با همان ترتیب و محتوا آمده است.",
-   "text": "سپس خداوند این آیه را نازل فرمود: وَ مَا كَانَ اللهُ لِيُعَذِّبَهُمْ وَأَنْتَ فِيهِمْ وَ مَا كَانَ اللهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ در این هنگام: گفت خدایا او را بیامرز. هنگامی که تصمیم به قتل رسول خدا صلی الله علیه و آله گرفتند و آن حضرت را از مکه بیرون کردند"
-  },
-  {
-   "source": "qummi",
    "narration_id": 12586,
    "surah": 8,
    "arabic_sha256_16": "972a6c14f755583a",
@@ -10575,15 +10251,6 @@
    "persian_sha256_16": "2cec78f450d042ca",
    "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 51-53), final line: 'ويستنبئونك ای محمد اهل مکه دربارۀ علی علیه السلام از تو سؤال می کنند که آیا او به حق امام است بگو آری به خدا سوگند که او امام است', rendering {ويستنبئونك} يا محمد أهل مكة في علي {أحق هو} أي إمام {قل إي وربي إنه لحق} إمام in full; same content and ending.",
    "text": "وَ يَسْتَنبِئونَک ای محمد اهل مکه دربارۀ علی علیه السلام از تو سؤال می کنند که آیا او به حق امام ،است بگو آری به خدا سوگند که او امام است"
-  },
-  {
-   "source": "qummi",
-   "narration_id": 12704,
-   "surah": 10,
-   "arabic_sha256_16": "9eb451c7ddb8556a",
-   "persian_sha256_16": "b994d92949ec3e11",
-   "evidence": "printed Qummi translation (Jaber Rezvani, ghaemiyeh 507274); review round 2026-12-15 MT→printed conversion. Touching section (verses 55-58) quotes ألا إن لله ما في السماوات والأرض ألا إن وعد الله حق ولكن أكثرهم لا يعلمون هو يحيي ويميت وإليه ترجعون and closes 'این آیات از محکمات است' = فإنه محكم. Printed omits only the editorial transition رجع إلى رواية علي بن إبراهيم بن هاشم قال (attribution lead-in to the next narration); the narration's matn (verse + محكم gloss) is complete with the same opening and ending.",
-   "text": "ألا إِنَّ لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ أَلا إِنَّ وَعْدَ اللهِ حَقٌّ وَلَكِنَّ أَكْثَرَهُمْ لا يَعْلَمُونَ هُوَ يُحْيِي وَ يُمِيتُ وَإِلَيْهِ تُرْجَعُونَ این آیات از محکمات است."
   },
   {
    "source": "qummi",
@@ -17346,15 +17013,6 @@
   },
   {
    "source": "burhan",
-   "narration_id": 3358,
-   "surah": 6,
-   "arabic_sha256_16": "5bdf61bf37df4553",
-   "persian_sha256_16": "b32c4a17922a92b5",
-   "evidence": "printed Burhan translation (Nazemian/Ganjian/Khorsha, ghaemiyeh 502511); review round 2026-12-15 MT→printed conversion. Ibn al-Farisi Rawdat al-Wa'izin narration (printed head: از ابو عمرو و ابو سعید خدری; مجاهد dropped in print) — slice begins at و علمتم أن موسى بن عمران كان فرعون في طلبه يبقر بطون النساء الحوامل ويذبح الأطفال, mother commanded to cast him in the ark, لا تحزني إن الله رادني إليك, سبعين يوما / سبعة أشهر, Jesus speaking at birth, خلقني وعليا من نور واحد split between Abd Allah and Abu Talib, Gabriel at Ali's birth, Fatima bint Asad, Ali reading the scrolls of Adam, Torah, Zabur, Gospel and Quran, eleven Imams, ending Adam seeing the names written in light on the leg of the Throne ولا خلقتك يا آدم. Printed adds the Ta-Ha verse ولتصنع على عيني... فرجعناك إلى أمك where the Arabic item jumps via [مريم: 26], compresses ثم نقلنا إلى أصلاب الرجال وأرحام النساء, and reads صحیفه‌های موسی for صحف نوح; slice stops before the continuation on Adam's repentance.",
-   "text": "و شما دانسته‌اید که فرعون، موسی بن عمران علیه السلام را تعقیب می‌کرد و شکم مادران آبستن را می‌شکافت و بچه‌ها را می‌کشت تا موسی علیه السلام را بکشد. پس زمانی که مادرش او را زایید، به او دستور داده شد که او را بردارد و در تابوت بگذارد و تابوت را به دریا بیندازد. او در حالت سرگردانی باقی ماند تا این که موسی علیه السلام با او حرف زد و گفت: مادر، مرا در تابوت بگذار و تابوت را در دریا بینداز. مادرش در حالی که از سخن گفتن او به وحشت افتاده بود گفت: پسرم، می‌ترسم غرق شوی. به او گفت: نترس، خدا مرا به تو برخواهد گرداند. پس آن چه را به او دستور داده شد، انجام داد و موسی در تابوتی که در دریا افتاده بود، باقی ماند تا این که دریا او را به ساحل انداخت و او سالم به مادرش برگردانده شد، در حالی که هیچ غذایی نخورده و هیچ نوشیدنی ننوشیده بود و در پناه (خدا) بود. ـ روایت شده است که مدت باقی ماندن او در تابوت، هفتاد روز بود و روایت شده است که هفت ماه بود ـ و خداوند عز و جل در مورد بچگی و طفولیت حضرت موسی علیه السلام چنین فرموده است: «وَلِتُصْنَعَ عَلَی عَیْنِی * إِذْ تَمْشِی أُخْتُکَ فَتَقُولُ هَلْ أَدُلُّکُمْ عَلَی مَن یَکْفُلُهُ فَرَجَعْنَاکَ إِلَی أُمِّکَ کَیْ تَقَرَّ عَیْنُهَا وَلَا تَحْزَنَ»[تا زیر نظر من پرورش یابی. * آن گاه که خواهر تو می‌رفت و می‌گفت: آیا شما را بر کسی که عهده‌دار او گردد، دلالت کنم؟ پس تو را به سوی مادرت بازگردانیدیم تا دیده‌اش روشن شود و غم نخورد]. و همچنین داستان عیسی بن مریم را که خدا در باره‌اش چنین فرمود: «فَنَادَاهَا مِن تَحْتِهَا أَلَّا تَحْزَنِی قَدْ جَعَلَ رَبُّکِ تَحْتَکِ سَرِیّاً»[پس از زیر (پای) او (فرشته) وی را ندا داد که غم مدار، پروردگارت زیر (پای) تو چشمه آبی پدید آورده] تا «إنسِیّاً» و در هنگام ولادت با مادرش سخن گفت و در موقع اشاره مادر به وی گفت: «قَالُوا کَیْفَ نُکَلِّمُ مَن کَانَ فِی الْمَهْدِ صَبِیّاً * قَالَ إِنِّی عَبْدُ اللَّهِ آتَانِیَ الْکِتَابَ وَجَعَلَنِی نَبِیّاً * وَجَعَلَنِی مُبَارَکاً»[گفتند: چگونه با کسی که در گهواره (و) کودک است، سخن بگوییم؟ * (کودک) گفت: منم بنده خدا. به من کتاب داده و مرا پیامبر قرار داده است. * و هر جا که باشم مرا با برکت ساخته] تا آخر آیه. پس در هنگام ولادتش، سخن گفت و کتاب و پیامبری به وی اعطا شد و به نماز و زکات، در روز سوم از ولادتش، سفارش شده بود و در روز دوم ولادت با آنان سخن گفت.و همه شما می‌دانید که خدای عز و جل من و علی علیه السلام را از یک نور آفریده است و ما در پشت آدم در حال تسبیح خدای عز و جل بودیم و تا روزگار عبدالمطلب، صدای تسبیح ما در هر عصر و دورانی، در پشت­ها و شکم­ها شنیده می‌شد و نور ما در چهره پدران و مادران ما نمایان می‌شد، تا جایی که نام­های ما بر روی پیشانیشان به صورت نور نوشته و آشکار بود. سپس نور ما جدا شد و نصف آن در عبدالله و نصف دیگرش در عمویم ابوطالب قرار گرفت و تسبیح ما از پشت آنان شنیده می‌شد و هنگامی که پدر و عمویم در مجلسی از مجالس قریش حضور می‌یافتند، نور من از پشت پدرم و نور علی از پشت پدرش نمایان بود، تا این که از پشت پدران ما و شکم­های مادرانمان خارج شدیم. حبیب من جبرئیل در هنگام ولادت علی علیه السلام فرود آمد و به من گفت: ای حبیب خدا! خدا به تو سلام می‌رساند و ولادت برادرت علی علیه السلام را به تو تبریک می‌گوید و می‌فرماید: این وقت ظهور و آشکار شدن نبوت تو است و زمان آشکار کردن وحی و پرده برداشتن از رسالت تو است و من به وسیله برادر، وزیر، شبیه و خلیفه تو و کسی که پشت تو را به وسیله او محکم و استوار گردانیدم و نامت را با او بالا بردم، تو را تأیید کرده­ام. پس با شتاب برخاستم و فاطمه بنت اسد، مادر علی علیه السلام را دیدم که زایمان او نزدیک بود. او در میان زنان بود و قابله‌ها دور وی را گرفته بودند. آن گاه، حبیب من جبریل گفت: ای محمد! پوششی میان او و خویش بینداز و هنگامی که علی علیه السلام را می‌زاید، او را بگیر. پس آن چه را به آن امر شدم، انجام دادم. سپس به من گفت: ای محّمد! دستت را دراز کن، زیرا که او به منزله دست راست تو است (یاور تو است). پس من دستم را به سوی مادرش دراز کردم و ناگهان علی علیه السلام به طرف دستان من متمایل شد و دست راستش را در گوش راستش گذاشته و اذان گفت و طبق آیین حنیفیت (آیین ابراهیم علیه السلام) اقامه خواند و به وحدانیت خدای عز و جل و به پیامبری من شهادت داد. آن گاه به سوی من خم شده و گفت: درود بر تو ای رسول خدا! برادرم، بخوانم؟ پس گفتم: بخوان، قسم به آن که جان من در دست او است، با صحفی (کتاب­های آسمانی) که خدای عز و جل بر آدم علیه السلام و شیث مسؤلیت آن را به عهده گرفته بود، شروع کرد و آن را از نخستین تا آخرین حرفش خواند، تا جایی که اگر شیث حضور داشت، اقرار می‌کرد که او (یعنی علی علیه السلام) بهتر از او حفظ کرده است. سپس صحیفه‌های موسی و صحیفه‌های ابراهیم و  تورات موسی علیه السلام را تلاوت کرد، به طوری که اگر موسی حاضر بود، اقرار می‌کرد که بهتر از او حفظ کرده است. سپس زبور داود علیه السلام را خواند تا جایی که اگر داود حضور داشت، اعتراف می‌کرد که بهتر از او حفظ کرده است. سپس انجیل عیسی علیه السلام را طوری تلاوت کرد که اگر عیسی علیه السلام حضور داشت، اذعان می‌کرد که بهتر از وی حفظ کرده است. سپس قرآن را که خدا بر من نازل کرد، از اولش تا آخرش خواند. من دیدم که او آن را مانند من در این ساعت حفظ کرده است، بی‌آن که حتی آیه‌ای از آن را به گوش او رسانده باشم. سپس مرا خطاب کرد و من نیز او را خطاب کردم، مانند خطابی که بین پیامبران و اوصیا رد و بدل می‌شود. سپس به حالت طفولیت برگشت و همین حالت برای یازده امام از نسل وی که سلام و درود خدا بر ایشان باد، صورت گرفت و همه آنان به هنگام ولادت، مانند انبیا رفتار می‌کردند. پس چرا غمگین می‌شوید و گفته‌های اهل شک و شرک به خدای عز و جل، چه ضرری می‌توانند به شما برساند؟ آیا می‌دانید که من بهترین پیامبران هستم و وصی من بهترین اوصیا است و پدرم آدم علیه السلام، زمانی که دید نام من و نام علی و نام دخترم فاطمه و حسن و حسین و نام فرزندانشان که سلام و درود خدا بر ایشان باد، بر روی ساق (پایه) عرش با نور نوشته شده است، گفت: ای پروردگار و سرورم! آیا مخلوقی را آفریده‌ای که نزد تو عزیزتر از من باشد؟ فرمود: ای آدم! اگر این نام­ها نبودند، نه آسمانی برمی­آوردم و نه زمینی می­گستراندم و نه فرشته‌ای مقرب و نه پیامبری مرسل را می­آفریدم و نه تو را خلق می­کردم ای آدم!"
-  },
-  {
-   "source": "burhan",
    "narration_id": 3361,
    "surah": 6,
    "arabic_sha256_16": "4002392ccc55a93a",
@@ -21249,15 +20907,6 @@
    "persian_sha256_16": "67ac8f14088eb5ae",
    "evidence": "printed Burhan translation (Nazemian/Ganjian/Khorsha, ghaemiyeh 502511); review round 2026-12-15 MT→printed conversion. Printed n=7 matches Ibn Babawayh chain to Amir al-Mu'minin: the two fluids contending in the womb and resemblance to maternal/paternal uncles, the forty days for prayer before creation, the angel of wombs ascending and asking male/female, wretched/blessed, provision and term, writing all that will befall him, returning him to the womb, closing with 57:22. Slice ends at the verse, before the book's cross-reference note and next verse heading. Minor slips only (between his eyes omitted; 'stands where God wills' paraphrased).",
    "text": "ابن بابویه از مظفر بن جعفر بن مظفر علوی که خداوند از او خشنود باد، از جعفر بن محمد بن مسعود، از پدرش از علی بن حسین، از محمد بن عبدالله بن زراره، از علی بن عبدالله، از پدرش، از جدش، از امیرالمؤمنین علیه السلام روایت کرد که فرمود: دو نطفه در رحم با یکدیگر درمی‌آمیزند؛ هر یک از آن دو بیشتر باشد، فرزند، شبیه آن می‌شود. اگر نطفه زن بیشتر بود، شبیه دایی و خاله‌اش می‌شود و اگر نطفه مرد بیشتر بود، شبیه عمو و عمه‌هایش می‌شود. و فرمود: نطفه، چهل روز در رحم می‌ماند. پس هر کس بخواهد در مورد فرزندش دعا کند، پس در همان چهل روز قبل از خلقتش دعا کند. سپس خداوند عز و جل فرشته ارحام را به سوی نطفه می‌فرستد، فرشته آن را می‌گیرد، و آن را به سوی خداوند عز و جل بالا می‌برد و هر طور که خداوند بخواهد، به آن شکل می‌دهد. پس می‌گوید: ای خدای من، مذکر یا مؤنث؟ و خداوند تعالی هر آن چه بخواهد را وحی می‌کند و فرشته می‌نویسد. سپس می‌گوید: آیا بدبخت گردد یا سعادتمند؟ پس خداوند عز و جل هر آن چه بخواهد به او وحی می‌کند و فرشته می‌نویسد و می‌گوید: خدایا روزی او چقدر است و مرگش چه زمانی است؟ سپس آن را می‌نویسد و هر چیزی که در دنیا دچار آن می‌شود را می‌نویسد؟ پس او را به رحم باز می‌گرداند. کلام خداوند عز و جل به همین موضوع اشاره دارد: «مَا أَصَابَ مِن مُّصِیبَةٍ فِی الأَرْضِ ولا فِی أَنفُسِکُمْ إِلا فِی کِتَابٍ مِّن قَبْل أَن نَّبْرَأَهَا»"
-  },
-  {
-   "source": "burhan",
-   "narration_id": 10647,
-   "surah": 58,
-   "arabic_sha256_16": "8d4b369bdb1fc3ad",
-   "persian_sha256_16": "73a4e2077715cfc8",
-   "evidence": "printed Burhan translation (Nazemian/Ganjian/Khorsha, ghaemiyeh 502511); review round 2026-12-15 MT→printed conversion. Run 6 item 1 matches Ibn Babawayh's long narration: Abu Bakr seeking out Ali, the 'God does not gather my umma on error' argument and Ali's rebuttal naming Salman, Ammar, Abu Dharr, Miqdad and Ibn Ubada, the list of qualifications, the series of adjurations (first to answer the Prophet, Bara'a, the cave, ring-zakat, Ghadir, Aaron's station, mubahala, purification, the cloak, Dhu'l-Fiqar, the sun's return, Khaybar, Amr b. Abd Wudd, marriage to Fatima, Hasan and Husayn, Ja'far's wings, the bird, Nakkithin/Qasitin/Mariqin, washing and burial, 'Ali is your best judge', the dinar, the idol, the banner, the door, the najwa charity with 58:13, Fatima's marriage), Abu Bakr's request for a day, the dream in which the Prophet turns away and orders the right returned to Ali, the morning pledge, Umar dissuading him as 'magic of Banu Hashim', and Ali finding the mosque empty and returning home. Printed drops two isnad links (Ahmad b. al-Tha'labi, Muhammad b. Abd al-Hamid), renders 'day of the cave' loosely and adds the Yufuna bi'l-nadhr adjuration from the fuller source; narrator, speakers, opening, content and ending are otherwise the same.",
-   "text": "ابن بابویه از احمد بن حسن قطّان، از عبدالرحمن بن محمد حسنی، از ابو جعفر محمد بن حفص خثعمی، از حسن بن عبدالواحد، از حفص بن منصور عطّار، از ابو سعید وراق، از پدرش، از جعفر بن محمد، از پدرش، از جدش علیهم السلام روایت کرد که فرمود: زمانی که مردم با ابوبکر بیعت بستند و با علی بن ابی طالب علیه السلام چنان کردند، ابوبکر پیوسته به علی علیه السلام گرایش نشان می‌داد، ولی از او بی‌توجهی می‌دید و این امر بر او گران آمد. پس دوست داشت علی علیه السلام را ببیند و با او درد و دل کند و به خاطر روی آوردن مردم به او و این که زمام خلافت را به او سپرده‌اند، از آن حضرت عذرخواهی کند و به او اعلام کند که رغبت چندانی به امر خلافت ندارد و به آن بی‌میل است. سر زده نزد او آمد و از آن حضرت خواست تنها با او سخن بگوید و به او گفت: ابا الحسن! به خدا سوگند، این امر از جانب من همراهی نشده است و من علاقه و اشتیاقی به این امر ندارم و در آن چه امت به آن نیازمندند، به خویش اطمینان ندارم و از قدرت مالی نیز برخوردار نیستم و قبیله بزرگی هم ندارم که بتواند در برابر دیگر قبایل سر برفرازد و قد راست کند، پس چرا چنین رفتاری که مستحق آن نیستم را نسبت به من داری و چرا در این مقام، به من کراهت نشان می‌دهی و با چشم بد به من می‌نگری؟ ـ گفت: ـ علی علیه السلام به او فرمود: اگر در امر حکومت مشتاق نیستی و علاقه‌ای به آن نداری و در خود توان این کار را نمی‌بینی، چه چیزی تو را واداشت که این کار را قبول کنی؟ ابوبکر گفت: حدیثی که از رسول خدا صلی الله علیه و آله و سلم شنیده‌ام: «امت من به گمراهی اجماع نمی‌کنند.» هنگامی که اجتماع آنان را دیدم، حدیث پیامبر صلی الله علیه و آله و سلم را دنبال کردم و گفتم: اجتماعشان نمی‌تواند بر خلاف هدایت باید و از این رو اجابتشان کردم. اگر می‌دانستم یکی از آنان نمی‌پذیرد، امتناع می‌کردم. علی علیه السلام فرمود: اما در باره حدیثی که از پیامبر صلی الله علیه و آله و سلم ذکر کردی، باید از تو بپرسم: من از این امت هستم یا نه؟ گفت: بله. فرمود: همچنین گروهی که از بیعت با تو امتناع کردند و سلمان و عمّار و ابوذر و مقداد و ابن عباد و کسانی از انصار که با او بودند، در زمره این امت بودند یا نه؟ گفت: همگی از از همین امت هستند. علی علیه السلام فرمود: پس چگونه به حدیث پیامبر صلی الله علیه و آله و سلم استدلال می کنی، در حالی که اینها از بیعت با تو سر باز زدند؟ و امت هیچ گونه ایرادی نمی‌تواند بر ایشان بگیرد و آنها در همراهی با رسول خدا صلی الله علیه و آله و سلم و نصیحت پذیری ایشان از او هیچ گونه کوتاهی نکردند؟ ابوبکر گفت: زمانی متوجه شدم که آنان با این کار مخالفند و از آن امتناع می‌کنند که کار از کار گذشته بود و ترسیدم که اگر خلافت را رها کنم، کار بالا بگیرد و مردم مرتد شوند و اگر به خلافت من پاسخ مثبت می‌دادید و با من همراه می‌شدید، هزینه کمتری برای دین داشت و به حفظ  دین، کمک بیشتری می‌کرد و بهتر از آن بود که مردم با یکدیگر درگیر شوند و دوباره به کفر گرایش پیدا کنند و دانستم که تو در حفظ دینشان از من کمتر نیستی. امام علیه السلام فرمود: بله، اما به من بگو، کسی که شایستگی این کار را دارد، باید دارای چه صفاتی باشد؟ ابوبکر گفت: با نصیحت و وفاداری و کنار گذاشتن تعارف و مسامحه و نیز با مهربانی و حسن برخورد و برقرار کردن عدالت و دارا بودن علم به کتاب و سنت و داشتن قدرت بیان کلام حق و نیز زاهد بودن در دنیا و نداشتن گرایش زیاد به آن و ستاندن داد مظلومان از ظالمان دور و نزدیک. سپس خاموش شد. علی علیه السلام فرمود: تو را به خدا سوگند ـ ای ابابکر ـ آیا این صفات را در خودت می‌بینی یا در من؟ گفت: بلکه در تو می‌بینم ای اباالحسن! فرمود: به خدا تو را سوگند می‌دهم، قبل از ایمان آوردن مسلمانان، من رسول خدا صلی الله علیه و آله و سلم را اجابت کردم یا تو؟ گفت: البته تو. فرمود: به خدا تو را سوگند می‌دهم، من سوره برائت را برای اهل موسم و تمامی امت خواندم یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند می‌دهم، در جنگ، من از رسول خدا صلی الله علیه و آله و سلم با جان خود حمایت می‌کردم یا تو؟ گفت: البته تو. گفت: تو را به خدا سوگند می‌دهم، آیا ولایت از جانب خدا همراه با ولایت رسول خدا صلی الله علیه و آله و سلم در آیه زکات خاتم، برای من بود یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند می‌دهم، براساس حدیث غدیر، من مولای تو و همه مسلمانان هستم یا تو؟ گفت: البته که تو. فرمود: تو را به خدا سوگند می‌دهم، آیا وزارت رسول خدا صلی الله علیه و آله و سلم و مقام همچون منزلت هارون نسبت به موسی، از آن من است یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند می‌دهم، در مباهله مشرکین با نصاری، رسول خدا صلی الله علیه و آله و سلم با من و اهل بیت و فرزندان من ص:804 حاضر شد یا با تو و اهل بیت و فرزندان تو؟ گفت: البته شما. فرمود: تو را به خدا سوگند می‌دهم، آیا تطهیر از بدی‌ها در باره من و خانواده و فرزندان من نازل شد یا تو و اهل بیت تو؟ گفت: البته تو و اهل بیت تو. گفت: تو را به خدا سوگند می‌دهم، من و اهل بیت و فرزندان من صاحب دعوت رسول خدا صلی الله علیه و آله و سلم در روز کساء هستند که گفت: پروردگارا! اینان خانواده من هستند که به سوی تو بیایند نه به سوی آتش، یا تو؟ گفت: البته تو و خانواده و فرزندان تو بودند. فرمود: تو را به خدا سوگند می‌دهم، این آیه در شأن من است یا تو؟ «یُوفُونَ بِالنَّذْرِ ویَخَافُونَ یَومًا کَانَ شَرُّهُ مُسْتَطِیرًا»[(همان بندگانی که) به نذر خود وفا می‌کردند و از روزی که گزند آن فراگیرنده است می‌ترسیدند] گفت: البته تو. فرمود: تو را به خدا سوگند می‌دهم، تو جوانی هستی که از آسمان مورد ندا قرار گرفت: هیچ شمشیری چون ذوالفقار و هیچ جوانمردی چون علی نیست. یا من؟ گفت: البته تو. فرمود: تو را به خدا سوگند می‌دهم، تو کسی هستی که خورشید برای او در وقت نمازش بازگردانده شد و آن گاه نماز خواند و سپس خورشید پنهان شد یا من؟ گفت: البته تو. فرمود: تو را به خدا سوگند، تو کسی بودی که رسول خدا صلی الله علیه و آله و سلم روز فتح خیبر پرچم را به دست او داد و خداوند پیروزی را به او عطا کرد یا من؟ گفت: البته تو. فرمود: تو را به خدا سوگند، تو همان کسی هستی که غم و اندوه رسول خدا صلی الله علیه و آله و سلم و مسلمانان را با کشتن عمرو بن عبدود از بین بردی یا من؟ گفت: البته تو. فرمود: تو را به خدا سوگند، تو کسی هستی که رسول خدا صلی الله علیه و آله و سلم تو را از حضرت آدم تا پدرت با این جمله از زنا پاک و تطهیر کرد یا من؟ و آن جمله این بود که: من و تو، از آدم تا عبدالمطلب از ازدواج هستیم نه از زنا. گفت: البته تو. فرمود: تو را به خدا سوگند، من همان هستم که رسول خدا صلی الله علیه و آله و سلم مرا به همسری دخترش فاطمه سلام الله علیها برگزید و فرمود: خداوند تو را همسر او قرار داد یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند، من پدر حسن و حسین، دو ریحانه رسول خدا صلی الله علیه و آله و سلم هستم که در باره آنان فرمود: این دو، سرور جوانان اهل بهشت‌اند و پدرشان از آنان برتر است یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند، برادر تو در بهشت مزیّن به دو بال است که با آنها پرواز می‌کند یا برادر من؟ گفت: البته برادر تو. فرمود: تو را به خدا سوگند، من، دین رسول خدا صلی الله علیه و آله و سلم را ضامن شدم و در موسم حج به وفای به وعده خدا، مخاطب قرار گرفتم یا تو؟ گفت: البته تو. فرمود: تو را به خدا سوگند، من کسی هستم که رسول خدا صلی الله علیه و آله و سلم او را صدا زد تا در خوردن مرغ بریان با او شریک شود و فرمود: خدایا! بهترین مخلوقت را بیاور تا با او در خوردن این غذا همراه شوم، یا تو بودی؟ گفت: البته تو بودی. فرمود: تو را به خدا سوگند، من بودم که رسول خدا صلی الله علیه و آله و سلم او را به جنگ با ناکثین و قاسطین و مارقین بر سر تأویل قرآن بشارت داد یا تو؟ گفت: تو بودی. فرمود: تو را به خدا سوگند، من بودم که شاهد آخرین کلام رسول خدا صلی الله علیه و آله و سلم بودم و او را غسل دادم و به خاک سپردم یا تو؟ گفت: تو بودی. فرمود: تو را به خدا سوگند، من کسی هستم که رسول خدا صلی الله علیه و آله و سلم در مورد او فرمود: عالم به علم قضاوت است و فرمود: علی بهترین داور شماست، یا تو؟ گفت: البته که تو. فرمود: تو را به خدا سوگند، من کسی هستم که رسول خدا صلی الله علیه و آله و سلم یارانش را به سلام گفتن به او بر امارت (خلافت) در حیات خویش دستور داد یا تو؟ گفت: تو هستی. فرمود: تو را به خدا سوگند، تو از نظر خویشاوندی با رسول خدا صلی الله علیه و آله و سلم سابقه بیشتری داری یا من؟ گفت: تو. فرمود: تو را به خدا سوگند، تو کسی هستی که خداوند عز و جل در هنگام نیازش، دیناری را به تو عطا کرد و جبرئیل به تو فروخت و سپس  محمد صلی الله علیه و آله و سلم را مهمان کردی و فرزندانش را طعام دادی یا من؟ گفت: ابوبکر گریست و گفت: البته تو بودی. فرمود: تو را به خدا سوگند، تو کسی هستی که بر شانه رسول خدا صلی الله علیه و آله و سلم سوار شد و بت‌های کعبه را انداخت و شکست و حتی اگر بخواهد به افق آسمان دست یابد، می‌یابد یا من؟ گفت: البته که تو. فرمود: تو را به خدا سوگند، تو کسی هستی که رسول خدا صلی الله علیه و آله و سلم به او فرمود: تو صاحب پرچم من در دنیا و آخرت هستی یا من؟ گفت: البته که تو. فرمود: تو را به خدا سوگند، تو همان هستی که رسول خدا صلی الله علیه و آله و سلم دستور داد باب خانه او به مسجد باز شود و تمامی درهای خانه‌های یارانش بسته شود و برای او در مسجد، چیزهایی را حلال کرد که خداوند برای او حلال کرده بود یا من؟ گفت: تو بودی. فرمود: تو را به خدا سوگند، تو بودی که در هنگام نجوای با رسول خدا صلی الله علیه و آله و سلم صدقه داد و با او نجوا کرد؟ یا من؟ آن گاه که خداوند عز و جل قومی را سرزنش کرد و فرمود: «أَأَشْفَقْتُمْ أَن تُقَدِّمُوا بَیْنَ یَدَیْ نَجْواکُمْ صَدَقَاتٍ» گفت: البته تو بودی. فرمود: تو را به خدا سوگند، تو بودی که رسول خدا صلی الله علیه و آله و سلم در مورد او به فاطمه علیها السلام فرمود: تو را همسر کسی قرار دادم که از نظر ایمان اولین است، و از نظر اسلام، برترین آنان است یا من؟ گفت: البته تو بودی. ـ گفت:ـ همچنان امام علیه السلام مناقب خود را که خداوند عز و جل تنها برای او قرار داده بود، برشمرد و ابوبکر به او می‌گفت: البته تو بودی. و فرمود: پس به این دلایل و نیز دلایل مشابه آن، امور امت محمد صلی الله علیه و آله و سلم را باید کسی به دست گیرد و حق کسی است که دارای این صفات باشد. علی علیه السلام به او فرمود: پس چه چیزی تو را در مورد خدا و رسول و دینش فریب داد، حال آن که تو، ویژگی‌ها و شایستگی‌های دین خداوند را نداری؟ گفت: پس ابوبکر گریست و گفت: راست گفتی ـ ای ابا الحسن ـ بگذار امروز در آن چه هستم و آن چه از تو شنیدم، تدبیر کنم. گفت: علی علیه السلام به او فرمود: این وقت را به تو می‌دهم ای ابوبکر! تدبیر کن. ابوبکر از نزد او بازگشت و روز را به تنهایی سپری کرد و تا شب به احدی اجازه بر هم زدن خلوتش را نداد. عمر در میان مردم در گشت و گذار بود که ماجرای خلوت او با علی علیه السلام را شنید. ابوبکر شب هنگام رسول خدا صلی الله علیه و آله و سلم را در خواب دید که در مسند همیشگی خویش نشسته است.ابوبکر به سمت او رفت تا به او سلام کند، پیامبر رویش را برگرداند. ابوبکر به او گفت: ای رسول خدا صلی الله علیه و آله و سلم، آیا دستور به امری فرموده‌ای که من انجام نداده‌ام؟ فرمود: سلامت را پاسخ دهم، حال آن که تو با کسی که خدا و رسولش با او دوست هستند، دشمنی کرده‌ای؟ حق را به صاحبش بازگردان. گفتم: صاحبش کیست؟ فرمود: کسی که تو را در مورد آن سرزنش کرد، او علی است. گفت: ای رسول خدا، مطمئن باش که بر اساس دستور شما، (خلافت) را به او باز می‌گردانم. گفت: پس تا صبح هنگام گریست و به علی علیه السلام گفت: دستت را بده. و با او بیعت کرد و امر (خلافت) را به او سپرد و به او گفت: به مسجد رسول خدا صلی الله علیه و آله و سلم می‌روم تا مردم را از خواب خویش و آن چه بین من و تو گذشت، آگاه سازم و پای خود را از این امر بیرون بکشم و تو را امیر خویش بدانم. علی علیه السلام فرمود: باشد. ابوبکر در حالی که رنگ چهره‌اش دگرگون شده بود، خارج شد و در راه با عمر روبه‌رو شد که به دنبال او می‌گشت. عمر به او گفت: حالت چگونه است ای خلیفه رسول خدا صلی الله علیه و آله و سلم؟ ابوبکر نیز او را از آن چه گذشته بود و آن چه در خواب دیده بود، آگاه کرد. عمر به او گفت: تو را به خدا سوگند ـ ای جانشین رسول خدا ـ مراقب باش فریب سحر و جادوی بنی هاشم را نخوری. این اولین سحر آنان نیست. آن قدر با او بود تا آن که او را از قصدی که داشت، منصرف کرد و تصمیمش را تغییر داد و او را مشتاق امر حکومت کرد و به او دستور داد بر این امر ثابت قدم بماند و به واجبات خویش عمل کند. علی علیه السلام به جایی که با ابوبکر قرار گذاشته بود، یعنی مسجد رفت، ولی هیچ کس را در آن جا ندید، پس احساس کرد که از سوی آنان شرارتی رخ داده است. نزد قبر رسول خدا صلی الله علیه و آله و سلم نشست و عمر از کنار او گذشت و به او گفت: محال است که بگذارم به آن چه می‌خواهی، دست پیدا کنی. علی علیه السلام به موضوع پی برد، پس برخاست و به خانه‌اش بازگشت."
   },
   {
    "source": "burhan",
