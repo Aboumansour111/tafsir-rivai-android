@@ -381,3 +381,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 10:25 Tehran — machine translations, al-Qummi batch 2
 - +160 al-Qummi machine rows (total 300). build_db/test also read tools/data/machine_translations_*.json (one file per worker); al-Burhan goes to a second worker in machine_translations_burhan.json. DB diff +160 narration_translation; ALL CHECKS PASSED.
 - Coverage 11,804 / 14,002 = 84.3%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 10:45 Tehran — machine translations, al-Qummi batch 3
+- +85 al-Qummi machine rows (total 385; 182 al-Qummi narrations left, the longest). DB diff +85 narration_translation; ALL CHECKS PASSED.
+- Coverage 11,889 / 14,002 = 84.9%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
