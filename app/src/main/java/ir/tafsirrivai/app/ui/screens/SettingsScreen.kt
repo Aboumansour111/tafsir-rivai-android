@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.tafsirrivai.app.AppSettings
 import ir.tafsirrivai.app.Reciters
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -54,8 +57,16 @@ fun SettingsScreen(
     onThemeMode: (Int) -> Unit,
     onFontScale: (Float) -> Unit,
     bottomPadding: Dp,
+    faScale: Float = fontScale,
+    onFaScale: (Float) -> Unit = {},
 ) {
     StatusBarIconsForPaperBackground()
+    var showAbout by rememberSaveable { mutableStateOf(false) }
+    if (showAbout) {
+        BackHandler { showAbout = false }
+        AboutScreen(bottomPadding, onBack = { showAbout = false })
+        return
+    }
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
     val insets = WindowInsets.safeDrawing.asPaddingValues()
@@ -77,23 +88,59 @@ fun SettingsScreen(
             }
         }
         item(key = "scale") {
-            val idx = AppSettings.FontScales.indexOfFirst { it == fontScale }.coerceAtLeast(1)
+            val sizes = listOf("کوچک", "معمولی", "بزرگ", "خیلی بزرگ")
+            fun idx(v: Float) = AppSettings.FontScales.indexOfFirst { it == v }.let { if (it < 0) 1 else it }
             SettingCard("اندازه‌ی قلم") {
+                Text("متن عربی (آیه‌ها و روایات)", style = t.sectionLabel, color = c.inkSoft)
                 Segments(
-                    labels = listOf("کوچک", "معمولی", "بزرگ", "خیلی بزرگ"),
-                    selected = idx,
+                    labels = sizes,
+                    selected = idx(fontScale),
                     onSelect = { onFontScale(AppSettings.FontScales[it]) },
                 )
-                Text("پیش‌نمایش", style = t.sectionLabel, color = c.inkFaint, modifier = Modifier.padding(top = 10.dp))
+                Text("متن فارسی (ترجمه‌ها)", style = t.sectionLabel, color = c.inkSoft, modifier = Modifier.padding(top = 4.dp))
+                Segments(
+                    labels = sizes,
+                    selected = idx(faScale),
+                    onSelect = { onFaScale(AppSettings.FontScales[it]) },
+                )
+                Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(Hairline).background(c.rule))
+                Text("پیش‌نمایش", style = t.sectionLabel, color = c.inkFaint)
                 Text("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", style = t.ayah, color = c.ink, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-                // نمونه‌ی خنثی (نه متن حدیث ساختگی): فقط اندازه‌ی قلم روایات را نشان می‌دهد
+                // ترجمه‌ی فولادوند همین آیه، عیناً
+                Text("به نام خداوند رحمتگر مهربان", style = t.ayahTranslation, color = c.inkSoft, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                // نمونه‌ی خنثی (نه متن حدیث ساختگی): فقط اندازه‌ی قلم روایت و ترجمه‌اش را نشان می‌دهد
                 Text("نمونه‌ی اندازه‌ی متن روایت", style = t.matn, color = c.ink)
+                Text("نمونه‌ی اندازه‌ی ترجمه‌ی روایت", style = t.narrationTranslation, color = c.inkSoft)
             }
         }
         item(key = "reciter") { ReciterCard() }
+        item(key = "about") {
+            val shape = RoundedCornerShape(10.dp)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(shape)
+                    .background(c.paperRaised)
+                    .border(Hairline, c.rule, shape)
+                    .clickable(role = Role.Button, onClickLabel = "باز کردن درباره‌ی برنامه") { showAbout = true }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("درباره‌ی برنامه", style = MaterialTheme.typography.titleSmall, color = c.ink)
+                    Text("نسخه، منابع متن و ترجمه، منبع صوت", style = MaterialTheme.typography.bodySmall, color = c.inkSoft)
+                }
+                Canvas(Modifier.size(14.dp)) {
+                    val sw = 1.5.dp.toPx()
+                    val y = size.height / 2
+                    drawLine(c.inkSoft, Offset(size.width * 0.7f, size.height * 0.15f), Offset(size.width * 0.3f, y), sw)
+                    drawLine(c.inkSoft, Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, size.height * 0.85f), sw)
+                }
+            }
+        }
         item(key = "note") {
             Text(
-                "اندازه‌ی قلم روی متن آیات، روایات و ترجمه اثر می‌گذارد. تنظیمات فقط روی همین گوشی ذخیره می‌شود.",
+                "اندازه‌ی متن عربی روی آیه‌ها و روایات، و اندازه‌ی متن فارسی روی ترجمه‌ها و برچسب‌ها اثر می‌گذارد. همه‌ی این انتخاب‌ها فقط روی همین گوشی ذخیره می‌شوند.",
                 style = MaterialTheme.typography.bodySmall, color = c.inkSoft,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )

@@ -11,12 +11,13 @@ object AppSettings {
     private const val KEY_SCALE = "font_scale"
     private const val KEY_AYAH_TRANSLATION = "ayah_translation"
     private const val KEY_RECITER = "reciter"
+    private const val KEY_FA_SCALE = "fa_font_scale"
 
     const val THEME_SYSTEM = 0
     const val THEME_LIGHT = 1
     const val THEME_DARK = 2
 
-    /** گام‌های اندازه‌ی قلم: کوچک، معمولی، بزرگ، خیلی بزرگ. */
+    /** گام‌های اندازه‌ی قلم (متن عربی با کلید قدیمی font_scale؛ فارسی جدا): کوچک، معمولی، بزرگ، خیلی بزرگ. */
     val FontScales = listOf(0.88f, 1f, 1.14f, 1.3f)
 
     fun themeMode(context: Context): Int =
@@ -26,6 +27,14 @@ object AppSettings {
         val v = prefs(context).getFloat(KEY_SCALE, 1f)
         return FontScales.minByOrNull { kotlin.math.abs(it - v) } ?: 1f
     }
+
+    /** اندازه‌ی متن فارسی (ترجمه‌ها و برچسب‌ها)؛ اگر هنوز جدا تنظیم نشده، همان اندازه‌ی قبلی قلم. */
+    fun faFontScale(context: Context): Float {
+        val p = prefs(context)
+        val v = if (p.contains(KEY_FA_SCALE)) p.getFloat(KEY_FA_SCALE, 1f) else fontScale(context)
+        return FontScales.minByOrNull { kotlin.math.abs(it - v) } ?: 1f
+    }
+    fun setFaFontScale(context: Context, scale: Float) = prefs(context).edit().putFloat(KEY_FA_SCALE, scale).apply()
 
     /** ترجمه‌ی فارسی زیر هر آیه (دکمه‌ی «ترجمه» بالای صفحه‌ی خواندن)؛ پیش‌فرض روشن. */
     fun ayahTranslation(context: Context): Boolean = prefs(context).getBoolean(KEY_AYAH_TRANSLATION, true)

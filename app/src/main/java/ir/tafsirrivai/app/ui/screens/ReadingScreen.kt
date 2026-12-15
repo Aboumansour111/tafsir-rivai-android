@@ -62,6 +62,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import ir.tafsirrivai.app.AppSettings
 import ir.tafsirrivai.app.AyahAudio
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import kotlinx.coroutines.launch
 import ir.tafsirrivai.app.Reciters
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
@@ -106,6 +117,8 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
     // شناسه‌ی سراسری آیه‌ای که برگه‌اش باز است (۰ = بسته). با چرخش صفحه حفظ می‌شود.
     var sheetAyahId by rememberSaveable(surah.id) { mutableIntStateOf(0) }
     var showVirtues by rememberSaveable(surah.id) { mutableStateOf(false) }
+    var showJump by rememberSaveable(surah.id) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     // ترجمه‌ی فارسی زیر آیه‌ها (دکمه‌ی «ترجمه» در نوار بالا)؛ در AppSettings ذخیره می‌شود.
     var showTranslation by remember { mutableStateOf(AppSettings.ayahTranslation(context)) }
     val listState = rememberLazyListState()
@@ -247,6 +260,7 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                 showTranslation = !showTranslation
                 AppSettings.setAyahTranslation(context, showTranslation)
             },
+            onJump = { showJump = true },
             audioPlaying = audioActive && keepOn,
             onAudio = {
                 when {
@@ -270,6 +284,20 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
 
     if (showVirtues) {
         VirtuesSheet(surah = surah, onDismiss = { showVirtues = false })
+    }
+    if (showJump) {
+        JumpToAyahDialog(
+            ayahCount = surah.ayahCount,
+            onDismiss = { showJump = false },
+            onGo = { n ->
+                showJump = false
+                val list = ayahs
+                if (list != null) {
+                    val prefixed = surah.bismillahPrefixed && list.isNotEmpty()
+                    scope.launch { listState.scrollToItem(1 + (if (prefixed) 1 else 0) + (n - 1).coerceIn(0, list.lastIndex.coerceAtLeast(0))) }
+                }
+            },
+        )
     }
     if (sheetAyahId != 0) {
         val a = ayahs?.firstOrNull { it.id == sheetAyahId }
@@ -381,6 +409,7 @@ private fun ReadingTopBar(
     onBack: () -> Unit,
     translationOn: Boolean = false,
     onToggleTranslation: () -> Unit = {},
+    onJump: () -> Unit = {},
     audioPlaying: Boolean = false,
     onAudio: () -> Unit = {},
 ) {
@@ -422,7 +451,13 @@ private fun ReadingTopBar(
                     drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
                 }
             }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(role = Role.Button, onClickLabel = "رفتن به آیه", onClick = onJump),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 Text(surah.nameAr, style = t.barTitle, color = c.ink, maxLines = 1)
                 Text(
                     "جزء ${juz.toFaDigits()} · آیه‌ی ${current.toFaDigits()} از ${surah.ayahCount.toFaDigits()}",
@@ -517,4 +552,60 @@ private fun TranslationToggle(on: Boolean, onToggle: () -> Unit) {
             Text("ترجمه", style = TafsirTheme.type.sectionLabel, color = if (on) c.onLapis else c.inkSoft, maxLines = 1)
         }
     }
+}
+
+/** «رفتن به آیه»: شماره‌ی آیه با رقم فارسی، عربی یا لاتین؛ خارج از بازه پیام روشن می‌دهد. */
+@Composable
+private fun JumpToAyahDialog(ayahCount: Int, onDismiss: () -> Unit, onGo: (Int) -> Unit) {
+    val c = TafsirTheme.colors
+    var text by rememberSaveable { mutableStateOf("") }
+    val digits = text.map { ch ->
+        when (ch) {
+            in '۰'..'۹' -> '0' + (ch - '۰')
+            in '٠'..'٩' -> '0' + (ch - '٠')
+            else -> ch
+        }
+    }.filter { it in '0'..'9' }.joinToString("")
+    val n = digits.toIntOrNull()
+    val valid = n != null && n in 1..ayahCount
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = c.paperRaised,
+        shape = RoundedCornerShape(12.dp),
+        title = { Text("رفتن به آیه", style = TafsirTheme.type.barTitle, color = c.ink) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it.take(4) },
+                    singleLine = true,
+                    placeholder = { Text("شماره‌ی آیه (۱ تا ${ayahCount.toFaDigits()})", color = c.inkFaint) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
+                    keyboardActions = KeyboardActions(onGo = { if (valid) onGo(n!!) }),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = c.tileLapis, unfocusedBorderColor = c.rule,
+                        focusedTextColor = c.ink, unfocusedTextColor = c.ink, cursorColor = c.tileLapis,
+                        focusedContainerColor = c.paper, unfocusedContainerColor = c.paper,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (digits.isNotEmpty() && !valid) {
+                    Text(
+                        "این سوره ${ayahCount.toFaDigits()} آیه دارد؛ عددی از ۱ تا ${ayahCount.toFaDigits()} بنویسید.",
+                        style = TafsirTheme.type.sectionLabel,
+                        color = c.vermilion,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { if (valid) onGo(n!!) }, enabled = valid) {
+                Text("برو", color = if (valid) c.lapis.let { if (c.isDark) c.goldText else it } else c.inkFaint)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("انصراف", color = c.inkSoft) }
+        },
+    )
 }

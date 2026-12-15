@@ -58,13 +58,14 @@ private fun TafsirColors.toMaterial(): ColorScheme {
 fun TafsirRivaiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     fontScale: Float = 1f,
+    faScale: Float = fontScale,
     content: @Composable () -> Unit,
 ) {
     val colors = if (darkTheme) DarkTafsirColors else LightTafsirColors
     MaterialTheme(colorScheme = colors.toMaterial(), typography = TafsirMaterialTypography) {
         CompositionLocalProvider(
             LocalTafsirColors provides colors,
-            LocalTafsirType provides DefaultTafsirType.scaled(fontScale),
+            LocalTafsirType provides DefaultTafsirType.scaled(fontScale, faScale),
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalContentColor provides colors.ink,
             content = content,

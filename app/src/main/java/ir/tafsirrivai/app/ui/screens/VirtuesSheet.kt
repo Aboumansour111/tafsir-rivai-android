@@ -13,6 +13,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -83,6 +86,8 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        // برگه‌ی کاملاً بازشده زیر ساعت و نوار وضعیت نرود.
+        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
         shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,

@@ -61,23 +61,25 @@ class MainActivity : ComponentActivity() {
             val ctx = LocalContext.current
             var themeMode by remember { mutableIntStateOf(AppSettings.themeMode(ctx)) }
             var fontScale by remember { mutableStateOf(AppSettings.fontScale(ctx)) }
+            var faScale by remember { mutableStateOf(AppSettings.faFontScale(ctx)) }
             val dark = when (themeMode) {
                 AppSettings.THEME_LIGHT -> false
                 AppSettings.THEME_DARK -> true
                 else -> isSystemInDarkTheme()
             }
-            TafsirRivaiTheme(darkTheme = dark, fontScale = fontScale) {
+            TafsirRivaiTheme(darkTheme = dark, fontScale = fontScale, faScale = faScale) {
                 AppRoot(
-                    settings = Settings(themeMode, fontScale),
+                    settings = Settings(themeMode, fontScale, faScale),
                     onThemeMode = { themeMode = it; AppSettings.setThemeMode(ctx, it) },
                     onFontScale = { fontScale = it; AppSettings.setFontScale(ctx, it) },
+                    onFaScale = { faScale = it; AppSettings.setFaFontScale(ctx, it) },
                 )
             }
         }
     }
 }
 
-private data class Settings(val themeMode: Int, val fontScale: Float)
+private data class Settings(val themeMode: Int, val fontScale: Float, val faScale: Float)
 
 private sealed interface SurahsState {
     data object Loading : SurahsState
@@ -91,7 +93,12 @@ private sealed interface SurahsState {
  * صفحه خواندن به فهرست برمی‌گردد (برگه‌ی روایات بازگشت را خودش می‌بندد).
  */
 @Composable
-private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale: (Float) -> Unit) {
+private fun AppRoot(
+    settings: Settings,
+    onThemeMode: (Int) -> Unit,
+    onFontScale: (Float) -> Unit,
+    onFaScale: (Float) -> Unit,
+) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
     val state by produceState<SurahsState>(SurahsState.Loading) {
@@ -157,7 +164,10 @@ private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale:
                         } else if (tab == 1) {
                             BookmarksScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })
                         } else if (tab == 2) {
-                            SettingsScreen(settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space)
+                            SettingsScreen(
+                                settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space,
+                                faScale = settings.faScale, onFaScale = onFaScale,
+                            )
                         } else if (tab == 4) {
                             SearchScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })
                         } else {

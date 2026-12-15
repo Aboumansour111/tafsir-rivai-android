@@ -166,6 +166,8 @@ fun NarrationCard(
     container: Color? = null,
     translation: String? = null,
     translationLabel: String? = null,
+    onCopy: (() -> Unit)? = null,
+    onShare: (() -> Unit)? = null,
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
@@ -215,7 +217,7 @@ fun NarrationCard(
                 Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(Hairline).background(c.rule))
                 Text(
                     translation,
-                    style = t.surahMeta.copy(fontSize = 14.sp, lineHeight = 26.sp),
+                    style = t.narrationTranslation,
                     color = c.inkSoft,
                     modifier = Modifier.padding(top = 4.dp),
                 )
@@ -225,6 +227,15 @@ fun NarrationCard(
             }
             if (!ref.isNullOrBlank()) {
                 Text("مأخذ: ${ref.toFaDigits()}", style = t.sectionLabel.copy(fontSize = 11.sp), color = c.inkFaint, modifier = Modifier.padding(top = 2.dp))
+            }
+            if (onCopy != null || onShare != null) {
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
+                ) {
+                    if (onCopy != null) CardTextAction("رونوشت", onCopy)
+                    if (onShare != null) CardTextAction("هم‌رسانی", onShare)
+                }
             }
         }
     }
@@ -361,5 +372,21 @@ fun Sarlowh(
             }
         }
         FlatRule(Modifier.padding(top = 14.dp))
+    }
+}
+
+/** کنش متنی کوچک و آرام پایین کارت روایت (ناحیه‌ی لمس دست‌کم ۴۰dp). */
+@Composable
+private fun CardTextAction(label: String, onClick: () -> Unit) {
+    val c = TafsirTheme.colors
+    Box(
+        Modifier
+            .height(40.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = TafsirTheme.type.sectionLabel, color = c.goldText, maxLines = 1)
     }
 }

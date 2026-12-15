@@ -26,6 +26,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -58,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.Bookmarks
+import ir.tafsirrivai.app.ShareText
 import ir.tafsirrivai.app.ui.components.NarrationCard
 import ir.tafsirrivai.app.ui.components.toFaDigits
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
@@ -94,6 +98,8 @@ fun NarrationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        // برگه‌ی کاملاً بازشده زیر ساعت و نوار وضعیت نرود.
+        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
         shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,
@@ -137,6 +143,11 @@ fun NarrationSheet(
                             if (onPlayAyah != null) SheetAction("پخش این آیه", MediaGlyph.Play, onPlayAyah)
                             if (onPlayFrom != null) SheetAction("پخش تا پایان سوره", MediaGlyph.Play, onPlayFrom)
                         }
+                    }
+                    val ayahText = remember(ayah.id) { ShareText.ayah(surah.nameFa, ayah.number, ayah.text, ayah.translation) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SheetAction("رونوشت آیه", null) { ShareText.copy(context, ayahText) }
+                        SheetAction("هم‌رسانی آیه", null) { ShareText.share(context, ayahText) }
                     }
                 }
             }
@@ -188,7 +199,15 @@ fun NarrationSheet(
                             modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
                         )
                     } else {
+                        val shareText = {
+                            ShareText.narration(
+                                current.nameFa, surah.nameFa, ayah.number, n.sourceName, n.isnad, n.matn,
+                                n.translation, n.translationLabel,
+                            )
+                        }
                         NarrationCard(
+                            onCopy = { ShareText.copy(context, shareText()) },
+                            onShare = { ShareText.share(context, shareText()) },
                             source = n.sourceName,
                             marker = n.marker,
                             isnad = n.isnad,

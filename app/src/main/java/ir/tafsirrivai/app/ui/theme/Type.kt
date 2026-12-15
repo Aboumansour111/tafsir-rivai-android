@@ -48,6 +48,13 @@ data class TafsirType(
     val barTitle: TextStyle,     // نام سوره در نوار بالا و ردیف فهرست
     val statNumber: TextStyle,   // عددهای آمار سرصفحه
     val ayahTranslation: TextStyle = DefaultAyahTranslation, // ترجمه‌ی فارسی زیر آیه (Vazirmatn)
+    val narrationTranslation: TextStyle = DefaultNarrationTranslation, // ترجمه‌ی فارسی زیر روایت
+)
+
+/** ترجمه‌ی فارسی روایت (چاپی یا ماشینی) زیر متن عربی. */
+val DefaultNarrationTranslation = TextStyle(
+    fontFamily = Vazirmatn, fontWeight = FontWeight.Normal,
+    fontSize = 14.sp, lineHeight = 26.sp, textDirection = TextDirection.Rtl,
 )
 
 /** ترجمه‌ی فارسی آیه: Vazirmatn، کوچک‌تر از متن عربی و با فاصله‌ی خط فارسی. */
@@ -89,15 +96,18 @@ val DefaultTafsirType = TafsirType(
     statNumber = TextStyle(fontFamily = Vazirmatn, fontWeight = FontWeight.Medium, fontSize = 17.sp, lineHeight = 24.sp),
 )
 
-/** همه‌ی سبک‌ها با ضریب [f] (تنظیم «اندازه‌ی قلم»)؛ ۱ = پیش‌فرض. */
-fun TafsirType.scaled(f: Float): TafsirType {
-    if (f == 1f) return this
-    fun TextStyle.s() = copy(fontSize = (fontSize.value * f).sp, lineHeight = (lineHeight.value * f).sp)
+/**
+ * سبک‌ها با دو ضریب جدا (تنظیمات): [ar] برای متن عربی (آیه، سند و متن روایت، نام سوره در سرلوح) و
+ * [fa] برای متن فارسی (ترجمه‌ها و برچسب‌ها)؛ ۱ = پیش‌فرض.
+ */
+fun TafsirType.scaled(ar: Float, fa: Float = ar): TafsirType {
+    if (ar == 1f && fa == 1f) return this
+    fun TextStyle.s(f: Float) = if (f == 1f) this else copy(fontSize = (fontSize.value * f).sp, lineHeight = (lineHeight.value * f).sp)
     return TafsirType(
-        surahTitle = surahTitle.s(), surahMeta = surahMeta.s(), ayah = ayah.s(), ayahNumber = ayahNumber,
-        isnad = isnad.s(), matn = matn.s(), narrationSource = narrationSource.s(), narrationMarker = narrationMarker.s(),
-        sectionLabel = sectionLabel.s(), display = display, barTitle = barTitle, statNumber = statNumber,
-        ayahTranslation = ayahTranslation.s(),
+        surahTitle = surahTitle.s(ar), surahMeta = surahMeta.s(fa), ayah = ayah.s(ar), ayahNumber = ayahNumber,
+        isnad = isnad.s(ar), matn = matn.s(ar), narrationSource = narrationSource.s(fa), narrationMarker = narrationMarker.s(fa),
+        sectionLabel = sectionLabel.s(fa), display = display, barTitle = barTitle, statNumber = statNumber,
+        ayahTranslation = ayahTranslation.s(fa), narrationTranslation = narrationTranslation.s(fa),
     )
 }
 
