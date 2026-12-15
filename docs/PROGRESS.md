@@ -507,3 +507,10 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - This batch (Burhan machine rows in surahs 2–6): 430 machine→printed conversions (verbatim book slices added to manual_pairs.json as source burhan, each with evidence) and 17 machine texts fixed (wrong Imam names Baqir/Sadiq, leftover untranslated Arabic, corrupted characters, pronoun/speaker and negation errors, garbled phrases). One further reviewed row (2670) needed no change — its text was already clean.
 - DB diff vs Qummi batch C build: narration_translation +430 printed (source 1) / −430 machine (source 3) / 17 machine texts changed (counters fa.mt.burhan 1787→1357); no narration left untranslated; test_build_db: ALL CHECKS PASSED.
 - Not touched: Arabic texts, printed JSONs, pre-existing manual_pairs rows, extract_* files, `_content_tokens`, narration 8459/2362/10099, versionCode/signing. No release. Not tested on a phone.
+
+## 2026-12-15 — Review step 1, Burhan batch B (chunks 13–18 of 18)
+
+- This batch (Burhan machine rows in surahs 27–114): 531 machine→printed conversions (verbatim book slices added to manual_pairs.json as source burhan, each with evidence) and 11 machine texts fixed (wrong Imam names Baqir/Sadiq, corrupted characters, speaker/pronoun errors, one added verse rendering removed, one leftover untranslated Arabic word).
+- Test bound corrected in tools/test_build_db.py: owner-verified manual pairs can attach printed-book slices for narrations that have no burhan_fa.json row, so the attached fa.burhan count (10096) now legitimately exceeds the JSON row count (9650); the check's upper bound is JSON rows + burhan manual pairs. No other test changed.
+- DB diff vs Burhan batch A build: narration_translation +531 printed (source 1) / −531 machine (source 3) / 11 machine texts changed (counters fa.mt.burhan 1357→826); no narration left untranslated; test_build_db: ALL CHECKS PASSED.
+- Not touched: Arabic texts, printed JSONs, pre-existing manual_pairs rows, extract_* files, `_content_tokens`, narration 8459/2362/10099, versionCode/signing. No release. Not tested on a phone.

@@ -170,7 +170,13 @@ def main(argv=None):
           "translation source credits ghaemiyeh.com")
     # build_db keeps a row only when it passes the content check (names/quotes shared with its
     # Arabic narration at least as much as with its neighbours); the rest is left out, never guessed.
-    check(0.7 * len(tj["rows"]) <= nt <= len(tj["rows"]), f"most JSON rows attached after content check ({nt}/{len(tj['rows'])})")
+    # Owner-verified manual pairs may also attach printed-book slices for narrations that have no
+    # burhan_fa.json row at all, so the attached count can exceed the JSON row count by at most
+    # the number of burhan manual pairs.
+    mpj = json.load(open(os.path.join(build_db.ROOT, "tools", "data", "manual_pairs.json"), encoding="utf-8"))
+    n_manual_burhan = sum(1 for r in mpj["rows"] if r["source"] == "burhan")
+    check(0.7 * len(tj["rows"]) <= nt <= len(tj["rows"]) + n_manual_burhan,
+          f"most JSON rows attached after content check ({nt}/{len(tj['rows'])} + {n_manual_burhan} manual)")
     # known misaligned positional rows (found by hand) must be rejected; known-good ones kept
     for bad in (2362, 10099):
         check(one(db, f"SELECT COUNT(*) FROM narration_translation WHERE narration_id={bad}") == 0, f"misaligned row {bad} rejected")
