@@ -21,6 +21,7 @@ fun StatusBarIconsForPaperBackground() {
         val window = (view.context as? Activity)?.window
         val controller = window?.let { WindowCompat.getInsetsController(it, view) }
         controller?.isAppearanceLightStatusBars = lightBackground
-        onDispose { controller?.isAppearanceLightStatusBars = false }
+        // همه‌ی صفحه‌ها حالا زمینه‌ی کاغذی دارند؛ با خروج از صفحه چیزی برنمی‌گردد (ترتیب dispose در انیمیشن‌ها مهم نیست).
+        onDispose { }
     }
 }

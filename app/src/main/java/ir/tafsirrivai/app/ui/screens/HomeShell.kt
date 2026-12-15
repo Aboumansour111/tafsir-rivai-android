@@ -3,6 +3,7 @@ package ir.tafsirrivai.app.ui.screens
 import androidx.compose.ui.draw.drawBehind
 import ir.tafsirrivai.app.ui.components.FlatRule
 import ir.tafsirrivai.app.ui.components.drawGirihTiles
+import ir.tafsirrivai.app.ui.components.drawCalmFrame
 import ir.tafsirrivai.app.ui.components.flatBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -65,56 +66,56 @@ val HomeTabs = listOf(
 
 /** فاصله‌ای که محتوای زیر نوار پایین شناور باید خالی بگذارد. */
 @Composable
-fun bottomBarSpace(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 66.dp + 14.dp
+fun bottomBarSpace(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 62.dp
 
 /**
- * نوار پایین شناور: قرص لاجوردی با گرادیان، قاب طلایی مویی و سایه‌ی نرم؛ زبانه‌ی فعال طلایی
- * با زمینه‌ی کم‌رنگ طلایی. آیکون‌ها برداری (Canvas).
+ * نوار پایین: سطر کاغذی تمام‌عرض با خط مویی بالا (بدون سایه و قرص شناور)؛ زبانه‌ی فعال با رنگ جوهر
+ * لاجوردی و خط کوتاه زیر آیکون. آیکون‌ها برداری (Canvas).
  */
 @Composable
 fun HomeBottomBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(26.dp)
     val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    Row(
-        modifier
-            .padding(start = 16.dp, end = 16.dp, bottom = nav + 12.dp)
-            .fillMaxWidth()
-            .height(66.dp)
-            .shadow(if (c.isDark) 0.dp else 10.dp, shape, ambientColor = c.shadow.copy(alpha = 0.4f), spotColor = c.shadow.copy(alpha = 0.4f))
-            .clip(shape)
-            .background(c.paperRaised)
-            .border(Hairline, c.rule, shape)
-            .selectableGroup()
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        HomeTabs.forEachIndexed { i, (label, icon) ->
-            val sel = i == selected
-            val tint by animateColorAsState(if (sel) (if (c.isDark) c.goldText else c.tileLapis) else c.inkSoft, tween(220), label = "tab")
-            val pill by animateColorAsState(if (sel) (if (c.isDark) c.goldText else c.tileLapis).copy(alpha = 0.16f) else Color.Transparent, tween(220), label = "pill")
-            Column(
-                Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(20.dp))
-                    .selectable(
-                        selected = sel,
-                        role = Role.Tab,
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(color = c.tileLapis),
-                        onClick = { onSelect(i) },
-                    ),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Box(
-                    Modifier.size(width = 48.dp, height = 28.dp).clip(RoundedCornerShape(50)).background(pill),
-                    contentAlignment = Alignment.Center,
+    val active = if (c.isDark) c.goldText else c.lapis
+    Column(modifier.fillMaxWidth().background(c.paperRaised)) {
+        Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(bottom = nav)
+                .height(62.dp)
+                .selectableGroup()
+                .padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HomeTabs.forEachIndexed { i, (label, icon) ->
+                val sel = i == selected
+                val tint by animateColorAsState(if (sel) active else c.inkFaint, tween(200), label = "tab")
+                val mark by animateColorAsState(if (sel) active else Color.Transparent, tween(200), label = "mark")
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .selectable(
+                            selected = sel,
+                            role = Role.Tab,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = ripple(color = c.inkFaint),
+                            onClick = { onSelect(i) },
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Canvas(Modifier.size(20.dp)) { drawBarIcon(icon, tint) }
+                    Text(
+                        label,
+                        style = TafsirTheme.type.sectionLabel.copy(fontSize = 11.sp, lineHeight = 16.sp),
+                        color = tint,
+                        maxLines = 1,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                    Box(Modifier.padding(top = 3.dp).size(width = 18.dp, height = 2.dp).background(mark))
                 }
-                Text(label, style = TafsirTheme.type.sectionLabel.copy(fontSize = 11.sp, lineHeight = 16.sp), color = tint, maxLines = 1)
             }
         }
     }
@@ -154,7 +155,7 @@ fun PlaceholderTab(tab: Int, bottomPadding: Dp) {
     }
 }
 
-/** سرصفحه‌ی زبانه‌ها: بلوک لاجوردی تخت با نوار کاشی گره و عنوان. */
+/** سرصفحه‌ی زبانه‌ها: عنوان با قلم نسخ داخل قاب مویی آرام (همان قاب سرلوح سوره‌ها). */
 @Composable
 fun TabHeader(title: String, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
@@ -162,15 +163,11 @@ fun TabHeader(title: String, modifier: Modifier = Modifier) {
     Box(
         modifier
             .fillMaxWidth()
-            .height(120.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .drawBehind {
-                val b = 44.dp.toPx()
-                drawRect(c.tileLapis)
-                drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
-            },
+            .height(76.dp)
+            .background(c.paperRaised)
+            .drawBehind { drawCalmFrame(c) },
         contentAlignment = Alignment.Center,
     ) {
-        Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = c.onLapis, modifier = Modifier.padding(top = 44.dp))
+        Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = if (c.isDark) c.ink else c.lapis)
     }
 }

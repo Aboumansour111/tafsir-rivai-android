@@ -142,28 +142,19 @@ fun SurahListScreen(
                         surah = resume.first,
                         ayah = resume.second,
                         onClick = { onOpen(resume.first, resume.second.coerceAtLeast(1)) },
-                        // روی لبه‌ی پایین سرلوح می‌نشیند
-                        modifier = Modifier.layout { m, cons ->
-                            val p = m.measure(cons)
-                            val up = 34.dp.roundToPx()
-                            layout(p.width, p.height - up) { p.place(0, -up) }
-                        },
                     )
                 }
             }
             item(key = "search") {
-                SurahSearchField(query, onQuery, Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp))
+                SurahSearchField(query, onQuery, Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp))
             }
             item(key = "section") {
                 Row(
-                    Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 6.dp),
+                    Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 18.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Canvas(Modifier.size(16.dp)) {
-                        drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.76f), c.vermilion)
-                    }
-                    Text("فهرست سوره‌ها", style = TafsirTheme.type.barTitle.copy(fontSize = 18.sp), color = c.ink)
+                    Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel.copy(fontSize = 13.sp), color = c.vermilion)
                     Box(Modifier.weight(1f))
                     Text(
                         if (filtering) "${shown.size.toFaDigits()} سوره" else "نگه دارید: فضیلت سوره",
@@ -197,6 +188,7 @@ fun SurahListScreen(
             items(shown, key = { it.id }) { s ->
                 SurahCard(
                     s,
+                    first = s.id == shown.firstOrNull()?.id,
                     barFraction = sqrt(s.narrationCount.toFloat()) / maxRoot,
                     onClick = { onOpen(s, 1) },
                     onLongClick = { onVirtues(s) },
@@ -204,13 +196,13 @@ fun SurahListScreen(
             }
             item(key = "colophon") { FlatRule(Modifier.padding(top = 20.dp, start = 40.dp, end = 40.dp)) }
         }
-        // محافظ نوار وضعیت (روی سرلوح لاجوردی دیده نمی‌شود؛ پس از اسکرول محتوا زیر ساعت نرود).
+        // محافظ نوار وضعیت: پس از اسکرول محتوا زیر ساعت نرود.
         Box(
             Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .height(insets.calculateTopPadding())
-                .background(c.lapisDeep),
+                .background(c.paper),
         )
         AnimatedVisibility(
             visible = showBar,
@@ -218,166 +210,124 @@ fun SurahListScreen(
             exit = fadeOut(tween(160)),
             modifier = Modifier.align(Alignment.TopCenter),
         ) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .background(c.lapisDeep)
-                    .padding(top = insets.calculateTopPadding())
-                    .height(52.dp)
-                    .padding(horizontal = 22.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Canvas(Modifier.size(16.dp)) {
-                    drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.76f), c.tileTurquoise)
+            Column(Modifier.fillMaxWidth().background(c.paper)) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = insets.calculateTopPadding())
+                        .height(52.dp)
+                        .padding(horizontal = 22.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.ink)
+                    Box(Modifier.weight(1f))
+                    Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel, color = c.inkFaint)
                 }
-                Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.goldBright)
-                Box(Modifier.weight(1f))
-                Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel, color = c.onLapis.copy(alpha = 0.85f))
+                Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
             }
         }
     }
 }
 
 /**
- * سرلوح صفحه‌ی اول (نئوپرشین تخت): نوار کاشی‌های گره‌ی تخت (فیروزه‌ای/لاجوردی/شنگرفی/کرم) که
- * ستاره‌هایش آرام می‌چرخند، و بلوک لاجوردی با عنوان و آمار. حالت انیمیشن فقط در مرحله‌ی رسم خوانده می‌شود.
+ * سرآغاز صفحه‌ی اول، مثل صفحه‌ی عنوان کتاب چاپی: ستاره‌ی خطی کوچک، نام اپ با قلم نسخ، یک سطر توضیح،
+ * آمار در یک سطر آرام و جداکننده‌ی مویی. بدون رنگ پر، بدون انیمیشن.
  */
 @Composable
 private fun Hero(surahCount: Int, ayahCount: Int, narrationCount: Int, topInset: Dp, listState: LazyListState) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
-    val inf = rememberInfiniteTransition(label = "girih")
-    val phase by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(24_000, easing = LinearEasing)), label = "phase")
-    val shape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
-    val band = 128.dp
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(topInset + band + 238.dp)
-            .clip(shape)
-            .drawBehind {
-                val top = topInset.toPx()
-                val b = band.toPx()
-                drawRect(c.tileLapis)
-                drawRect(c.lapisDeep, size = androidx.compose.ui.geometry.Size(size.width, top))
-                drawGirihTiles(c, cell = b / 2f, phase = phase, area = Rect(0f, top, size.width, top + b))
-            },
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(top = topInset + band + 12.dp, start = 18.dp, end = 18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text("تفسیر روایی", style = t.display.copy(fontSize = 38.sp, lineHeight = 56.sp), color = c.onLapis, textAlign = TextAlign.Center)
-            Text(
-                "قرآن کریم با روایات اهل‌بیت علیهم‌السلام · البرهان و قمی",
-                style = t.sectionLabel,
-                color = c.onLapis.copy(alpha = 0.92f),
-                textAlign = TextAlign.Center,
-            )
-            Row(
-                Modifier.fillMaxWidth().padding(top = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-            ) {
-                StatChip(surahCount.toFaGrouped(), "سوره")
-                StatChip(ayahCount.toFaGrouped(), "آیه")
-                StatChip(narrationCount.toFaGrouped(), "روایت")
-            }
-        }
-    }
-}
-
-@Composable
-private fun StatChip(value: String, label: String) {
-    val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(16.dp)
     Column(
-        Modifier
-            .width(92.dp)
-            .clip(shape)
-            .background(c.tileLapisDeep)
-            .padding(vertical = 7.dp),
+        Modifier.fillMaxWidth().padding(top = topInset + 26.dp, start = 24.dp, end = 24.dp, bottom = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(value, style = TafsirTheme.type.statNumber, color = c.onLapis, maxLines = 1)
-        Text(label, style = TafsirTheme.type.sectionLabel, color = c.onLapis, maxLines = 1)
+        Canvas(Modifier.size(18.dp)) {
+            drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.72f), c.gold, style = Stroke(1.dp.toPx()))
+            drawCircle(c.vermilion, radius = size.minDimension * 0.08f)
+        }
+        Text(
+            "تفسیر روایی",
+            style = t.display.copy(fontSize = 34.sp, lineHeight = 52.sp),
+            color = if (c.isDark) c.ink else c.lapis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        Text(
+            "قرآن کریم با روایات اهل‌بیت علیهم‌السلام از البرهان و تفسیر قمی",
+            style = t.surahMeta,
+            color = c.inkSoft,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            "${surahCount.toFaGrouped()} سوره · ${ayahCount.toFaGrouped()} آیه · ${narrationCount.toFaGrouped()} روایت",
+            style = t.sectionLabel,
+            color = c.inkFaint,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        FlatRule(Modifier.padding(top = 14.dp))
     }
 }
 
-/** کارت «ادامهٔ خواندن» با گرادیان شنگرفی→مفرغی، شبکه‌ی گره کم‌رنگ و سایه‌ی نرم. [ayah]=۰ یعنی هنوز چیزی خوانده نشده. */
+/** «ادامهٔ خواندن»: یک سطر کاغذی با خط مویی؛ برچسب شنگرفی کوچک، جای خواندن و نام عربی سوره. [ayah]=۰ یعنی هنوز چیزی خوانده نشده. */
 @Composable
 private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(24.dp)
-    val cream = c.onTile
+    val shape = RoundedCornerShape(10.dp)
     Row(
         modifier
-            .padding(horizontal = 18.dp)
+            .padding(horizontal = 20.dp)
+            .padding(top = 10.dp)
             .fillMaxWidth()
-            .shadow(if (c.isDark) 0.dp else 6.dp, shape, ambientColor = c.shadow.copy(alpha = 0.35f), spotColor = c.shadow.copy(alpha = 0.35f))
             .clip(shape)
-            .background(c.tileVermilionDeep)
-            .drawBehind {
-                // دو ستاره‌ی تخت بزرگ و نیمه‌پیدا در گوشه (نقش کاشی)
-                val r = size.height * 0.62f
-                drawPath(octagramPath(size.width * 0.02f, size.height * 0.1f, r, 0.74f), c.tileVermilion.copy(alpha = 0.45f))
-                drawCircle(c.tileCream.copy(alpha = 0.35f), radius = r * 0.2f, center = Offset(size.width * 0.02f, size.height * 0.1f))
-            }
+            .background(c.paperRaised)
+            .border(Hairline, c.rule, shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = c.onTile),
+                indication = ripple(color = c.inkFaint),
                 role = Role.Button,
                 onClick = onClick,
             )
-            .padding(horizontal = 18.dp, vertical = 14.dp),
+            .padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(Modifier.weight(1f)) {
             Text(
                 if (ayah > 0) "ادامهٔ خواندن" else "آغاز خواندن",
                 style = TafsirTheme.type.sectionLabel,
-                color = cream.copy(alpha = 0.9f),
+                color = c.vermilion,
             )
             Text(
                 if (ayah > 0) "سوره‌ی ${surah.nameFa} · آیه‌ی ${ayah.toFaDigits()}" else "سوره‌ی ${surah.nameFa}",
-                style = TafsirTheme.type.statNumber.copy(fontWeight = FontWeight.Bold, fontSize = 17.sp),
-                color = cream,
+                style = TafsirTheme.type.surahMeta.copy(fontWeight = FontWeight.Medium),
+                color = c.ink,
                 maxLines = 1,
             )
         }
-        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 22.sp), color = cream, maxLines = 1)
-        Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(50)).background(cream.copy(alpha = 0.16f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Canvas(Modifier.size(18.dp)) {
-                // پیکان رو به چپ (جلو در RTL)
-                val s = 2.dp.toPx()
-                val y = size.height / 2
-                val tip = size.width * 0.14f
-                drawLine(cream, Offset(size.width * 0.88f, y), Offset(tip, y), s)
-                drawLine(cream, Offset(tip, y), Offset(tip + size.width * 0.32f, y - size.height * 0.3f), s)
-                drawLine(cream, Offset(tip, y), Offset(tip + size.width * 0.32f, y + size.height * 0.3f), s)
-            }
+        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 21.sp), color = if (c.isDark) c.ink else c.lapis, maxLines = 1)
+        Canvas(Modifier.size(14.dp)) {
+            // پیکان کوچک رو به چپ (جلو در RTL)
+            val s = 1.5.dp.toPx()
+            val y = size.height / 2
+            drawLine(c.inkSoft, Offset(size.width * 0.7f, size.height * 0.15f), Offset(size.width * 0.3f, y), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(c.inkSoft, Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, size.height * 0.85f), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
         }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SurahCard(s: QuranDb.SurahInfo, barFraction: Float, onClick: () -> Unit, onLongClick: () -> Unit) {
+private fun SurahCard(s: QuranDb.SurahInfo, barFraction: Float, onClick: () -> Unit, onLongClick: () -> Unit, first: Boolean = false) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
-    val shape = RoundedCornerShape(18.dp)
     val juz = remember(s.id) { QuranMeta.juzOf(s.id) }
+    // سطر فهرست کتاب: بدون کارت و سایه؛ فقط خط مویی میان سطرها.
+    if (!first) Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(Hairline).background(c.rule))
     Row(
         Modifier
-            .padding(horizontal = 14.dp, vertical = 5.dp)
             .fillMaxWidth()
-            .clip(shape)
-            .background(c.paperRaised)
-            .border(Hairline, c.rule, shape)
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(color = c.vermilion),
@@ -386,19 +336,19 @@ private fun SurahCard(s: QuranDb.SurahInfo, barFraction: Float, onClick: () -> U
                 onLongClick = onLongClick, // combinedClickable خودش لرزش نگه داشتن را دارد
                 onClick = onClick,
             )
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SurahNumberBadge(s.id)
         Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(s.nameAr, style = t.barTitle.copy(fontSize = 21.sp), color = c.ink, maxLines = 1)
+                Text(s.nameAr, style = t.barTitle.copy(fontSize = 20.sp), color = c.ink, maxLines = 1)
                 if (s.virtueCount > 0) VirtueBadge()
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(s.nameFa, style = t.sectionLabel, color = c.inkSoft, maxLines = 1)
                 Text("·", style = t.sectionLabel, color = c.inkFaint)
-                RevelationGlyph(s.meccan, color = c.goldText)
+                RevelationGlyph(s.meccan, color = c.gold)
                 Text(if (s.meccan) "مکی" else "مدنی", style = t.sectionLabel, color = c.inkSoft)
                 Text("·", style = t.sectionLabel, color = c.inkFaint)
                 Text("${s.ayahCount.toFaDigits()} آیه", style = t.sectionLabel, color = c.inkSoft, maxLines = 1)
@@ -425,7 +375,7 @@ private fun NarrationBar(count: Int, fraction: Float) {
             Text(count.toFaDigits(), style = TafsirTheme.type.narrationMarker, color = if (count > 0) c.ink else c.inkFaint)
             Text("روایت", style = TafsirTheme.type.sectionLabel.copy(fontSize = 10.sp), color = c.inkFaint)
         }
-        Canvas(Modifier.fillMaxWidth().height(4.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(3.dp)) {
             val y = size.height / 2
             val rtl = layoutDirection == LayoutDirection.Rtl
             drawLine(c.rule, Offset(0f, y), Offset(size.width, y), strokeWidth = size.height, cap = androidx.compose.ui.graphics.StrokeCap.Round)
@@ -433,7 +383,7 @@ private fun NarrationBar(count: Int, fraction: Float) {
             if (w > 0f) {
                 val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
                 drawLine(
-                    c.tileTone(1 + (fraction * 2.99f).toInt()).bg,
+                    c.gold,
                     Offset(x0, y), Offset(x1, y), strokeWidth = size.height, cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
             }

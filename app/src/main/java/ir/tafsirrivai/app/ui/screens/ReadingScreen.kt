@@ -392,7 +392,8 @@ private fun ReadingTopBar(
         animationSpec = tween(260),
         label = "progress",
     )
-    Column(Modifier.fillMaxWidth().background(c.lapis)) {
+    // نوار بالا روی کاغذ (مثل سرصفحه‌ی کتاب): نام سوره، جای خواندن و خط مویی پیشرفت.
+    Column(Modifier.fillMaxWidth().background(c.paper)) {
         Row(
             Modifier.fillMaxWidth().padding(top = topInset).height(height).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -403,7 +404,7 @@ private fun ReadingTopBar(
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(color = c.goldBright),
+                        indication = ripple(color = c.inkFaint),
                         role = Role.Button,
                         onClickLabel = "بازگشت به فهرست",
                         onClick = onBack,
@@ -416,17 +417,17 @@ private fun ReadingTopBar(
                     val s = 1.6.dp.toPx()
                     val y = size.height / 2
                     val tip = size.width * 0.86f
-                    drawLine(c.onLapis, Offset(size.width * 0.12f, y), Offset(tip, y), s, cap = StrokeCap.Round)
-                    drawLine(c.onLapis, Offset(tip, y), Offset(tip - size.width * 0.32f, y - size.height * 0.32f), s, cap = StrokeCap.Round)
-                    drawLine(c.onLapis, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
+                    drawLine(c.ink, Offset(size.width * 0.12f, y), Offset(tip, y), s, cap = StrokeCap.Round)
+                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y - size.height * 0.32f), s, cap = StrokeCap.Round)
+                    drawLine(c.ink, Offset(tip, y), Offset(tip - size.width * 0.32f, y + size.height * 0.32f), s, cap = StrokeCap.Round)
                 }
             }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(surah.nameAr, style = t.barTitle, color = c.goldBright, maxLines = 1)
+                Text(surah.nameAr, style = t.barTitle, color = c.ink, maxLines = 1)
                 Text(
                     "جزء ${juz.toFaDigits()} · آیه‌ی ${current.toFaDigits()} از ${surah.ayahCount.toFaDigits()}",
                     style = t.sectionLabel,
-                    color = c.onLapis,
+                    color = c.inkSoft,
                     maxLines = 1,
                 )
             }
@@ -437,7 +438,7 @@ private fun ReadingTopBar(
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = ripple(color = c.goldBright),
+                        indication = ripple(color = c.inkFaint),
                         role = Role.Button,
                         onClickLabel = if (audioPlaying) "مکث تلاوت" else "پخش تلاوت",
                         onClick = onAudio,
@@ -446,20 +447,19 @@ private fun ReadingTopBar(
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
-                    Modifier.size(34.dp).clip(CircleShape).border(Hairline * 2, c.onLapis.copy(alpha = 0.8f), CircleShape),
+                    Modifier.size(34.dp).clip(CircleShape).border(Hairline, c.inkFaint, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Canvas(Modifier.size(13.dp)) { drawMediaGlyph(if (audioPlaying) MediaGlyph.Pause else MediaGlyph.Play, c.onLapis) }
+                    Canvas(Modifier.size(12.dp)) { drawMediaGlyph(if (audioPlaying) MediaGlyph.Pause else MediaGlyph.Play, c.ink) }
                 }
             }
         }
-        Canvas(Modifier.fillMaxWidth().height(3.dp)) {
-            val y = size.height - Hairline.toPx() / 2
-            drawLine(c.lapisDeep, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), size.height)
+        Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+            drawLine(c.rule, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), size.height)
             val w = size.width * progress.coerceIn(0f, 1f)
             val rtl = layoutDirection == LayoutDirection.Rtl
             val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
-            drawLine(c.tileTurquoise, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
+            drawLine(c.gold, Offset(x0, size.height / 2), Offset(x1, size.height / 2), size.height)
         }
     }
 }
@@ -490,15 +490,15 @@ private fun PageEndMark(page: Int) {
 @Composable
 private fun TranslationToggle(on: Boolean, onToggle: () -> Unit) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(50)
-    val fill by animateColorAsState(if (on) c.tileTurquoise else Color.Transparent, tween(200), label = "trFill")
+    val shape = RoundedCornerShape(6.dp)
+    val fill by animateColorAsState(if (on) c.tileLapis else Color.Transparent, tween(200), label = "trFill")
     Box(
         Modifier
             .height(48.dp)
             .clip(shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = c.goldBright),
+                indication = ripple(color = c.inkFaint),
                 role = Role.Switch,
                 onClickLabel = if (on) "پنهان کردن ترجمه" else "نمایش ترجمه",
                 onClick = onToggle,
@@ -511,10 +511,10 @@ private fun TranslationToggle(on: Boolean, onToggle: () -> Unit) {
             Modifier
                 .clip(shape)
                 .background(fill, shape)
-                .border(Hairline * 2, if (on) c.tileTurquoise else c.onLapis, shape)
-                .padding(horizontal = 12.dp, vertical = 4.dp),
+                .border(Hairline, if (on) c.tileLapis else c.inkFaint, shape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
         ) {
-            Text("ترجمه", style = TafsirTheme.type.sectionLabel, color = if (on) c.lapisDeep else c.onLapis, maxLines = 1)
+            Text("ترجمه", style = TafsirTheme.type.sectionLabel, color = if (on) c.onLapis else c.inkSoft, maxLines = 1)
         }
     }
 }

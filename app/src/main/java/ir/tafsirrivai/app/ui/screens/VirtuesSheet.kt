@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import ir.tafsirrivai.app.ui.components.drawCalmFrame
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -82,7 +83,7 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,
         tonalElevation = 0.dp,
@@ -99,22 +100,16 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                         Modifier
                             .padding(top = 8.dp)
                             .fillMaxWidth()
-                            .height(104.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .drawBehind {
-                                // سرلوح تخت آرام: نوار باریک کاشی + بلوک لاجوردی
-                                val b = 36.dp.toPx()
-                                drawRect(c.tileLapis)
-                                drawGirihTiles(c, cell = b, area = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, b))
-                            },
+                            .height(80.dp)
+                            .background(c.paper)
+                            .drawBehind { drawCalmFrame(c) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             surah.nameAr,
                             style = t.surahTitle.copy(fontSize = 26.sp, lineHeight = 38.sp),
-                            color = c.onLapis,
+                            color = if (c.isDark) c.ink else c.lapis,
                             maxLines = 1,
-                            modifier = Modifier.padding(top = 36.dp),
                         )
                     }
                     Text(

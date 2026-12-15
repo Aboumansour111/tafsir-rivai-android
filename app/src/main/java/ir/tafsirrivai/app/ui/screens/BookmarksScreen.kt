@@ -74,7 +74,7 @@ fun BookmarksScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -
             }
         }
         if (list != null) items(list, key = { "b-${it.ayahId}" }) { b ->
-            val shape = RoundedCornerShape(18.dp)
+            val shape = RoundedCornerShape(10.dp)
             Row(
                 Modifier.fillMaxWidth().clip(shape).background(c.paperRaised).border(Hairline, c.rule, shape)
                     .clickable { onOpen(b.surahId, b.number) }.padding(14.dp),

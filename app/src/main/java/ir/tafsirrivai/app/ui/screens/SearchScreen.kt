@@ -79,7 +79,7 @@ fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> U
                 singleLine = true,
                 placeholder = { Text("واژه‌ای از آیه، روایت یا ترجمه…", color = c.inkFaint) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(10.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = c.tileLapis, unfocusedBorderColor = c.rule,
                     focusedContainerColor = c.paperRaised, unfocusedContainerColor = c.paperRaised,
@@ -102,7 +102,7 @@ fun SearchScreen(bottomPadding: Dp, onOpen: (surahId: Int, ayahNumber: Int) -> U
                 )
             }
             itemsIndexed(list, key = { i, _ -> "h-$i" }) { _, h ->
-                val shape = RoundedCornerShape(18.dp)
+                val shape = RoundedCornerShape(10.dp)
                 Column(
                     Modifier.fillMaxWidth().clip(shape).background(c.paperRaised).border(Hairline, c.rule, shape)
                         .clickable { onOpen(h.surahId, h.ayahNumber) }.padding(14.dp),

@@ -202,7 +202,7 @@ fun SourcesScreen(bottomPadding: Dp) {
 private fun SourceCard(label: String, title: String, body: String, url: String?) {
     val c = TafsirTheme.colors
     val uri = LocalUriHandler.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(10.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(c.paperRaised).border(Hairline, c.rule, shape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -225,7 +225,7 @@ private fun SourceCard(label: String, title: String, body: String, url: String?)
 private fun LicenseCard(f: FontLicense) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(10.dp)
     var open by rememberSaveable(f.asset) { mutableStateOf(false) }
     val text by produceState<String?>(null, open) {
         if (open) value = withContext(Dispatchers.IO) {

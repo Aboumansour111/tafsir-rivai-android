@@ -133,38 +133,48 @@ fun Modifier.flatBackground(color: Color? = null, vignette: Boolean = false): Mo
     background(color ?: TafsirTheme.colors.paper)
 }
 
-/** جداکننده‌ی تخت: دو خط کوتاه گرد و سه شکل کوچک (لوزی فیروزه‌ای، ستاره‌ی شنگرفی، لوزی لاجوردی). */
+/** جداکننده‌ی آرام (مثل پایان بخش در کتاب چاپی): دو خط مویی کوتاه و یک ستاره‌ی هشت‌پر خطی ریز طلایی. */
 @Composable
 fun FlatRule(modifier: Modifier = Modifier, height: Dp = 14.dp) {
     val c = TafsirTheme.colors
     Canvas(modifier.fillMaxWidth().height(height)) {
         val cy = size.height / 2
         val cx = size.width / 2
-        val r = size.height * 0.45f
-        val s = 2.dp.toPx()
-        val gap = r * 4.2f
-        val len = (size.width * 0.18f).coerceAtMost(64.dp.toPx())
-        drawLine(c.rule, Offset(cx - gap - len, cy), Offset(cx - gap, cy), s, cap = StrokeCap.Round)
-        drawLine(c.rule, Offset(cx + gap, cy), Offset(cx + gap + len, cy), s, cap = StrokeCap.Round)
-        fun diamond(x: Float, col: Color) {
-            val d = Path().apply { moveTo(x, cy - r * 0.7f); lineTo(x + r * 0.7f, cy); lineTo(x, cy + r * 0.7f); lineTo(x - r * 0.7f, cy); close() }
-            drawPath(d, col)
-        }
-        diamond(cx - r * 2.3f, c.tileTurquoise)
-        drawPath(octagramPath(cx, cy, r, 0.74f), c.vermilion)
-        diamond(cx + r * 2.3f, c.tileLapis)
+        val r = 4.5.dp.toPx()
+        val s = 1.dp.toPx()
+        val gap = r + 7.dp.toPx()
+        val len = (size.width * 0.2f).coerceAtMost(72.dp.toPx())
+        drawLine(c.rule, Offset(cx - gap - len, cy), Offset(cx - gap, cy), s)
+        drawLine(c.rule, Offset(cx + gap, cy), Offset(cx + gap + len, cy), s)
+        drawPath(octagramPath(cx, cy, r, 0.72f), c.gold, style = Stroke(s))
+        drawCircle(c.vermilion, radius = 1.1.dp.toPx(), center = Offset(cx, cy))
     }
 }
 
-/** دستگیره‌ی تخت برگه‌ها: قرص لاجوردی و دو نقطه‌ی فیروزه‌ای و شنگرفی. */
+/** دستگیره‌ی برگه‌ها: یک خط کوتاه و آرام. */
 @Composable
 fun FlatHandle(modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    Canvas(modifier.size(width = 64.dp, height = 22.dp)) {
+    Canvas(modifier.size(width = 40.dp, height = 16.dp)) {
         val y = size.height / 2
-        val s = 5.dp.toPx()
-        drawLine(c.tileTurquoise, Offset(size.width * 0.12f, y), Offset(size.width * 0.12f + 0.1f, y), s, cap = StrokeCap.Round)
-        drawLine(c.tileLapis, Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, y), s, cap = StrokeCap.Round)
-        drawLine(c.tileVermilion, Offset(size.width * 0.88f - 0.1f, y), Offset(size.width * 0.88f, y), s, cap = StrokeCap.Round)
+        drawLine(c.inkFaint.copy(alpha = 0.45f), Offset(0f, y), Offset(size.width, y), 3.dp.toPx(), cap = StrokeCap.Round)
+    }
+}
+
+/**
+ * قاب سرلوح آرام، به شیوه‌ی جدول‌کشی مصحف چاپی: دو خط مویی طلایی موازی، و در وسط دو لبه‌ی کناری
+ * یک ستاره‌ی هشت‌پر خطی کوچک. بدون رنگ پر و بدون گرادیان.
+ */
+fun DrawScope.drawCalmFrame(c: TafsirColors) {
+    val s = 1.dp.toPx()
+    val gap = 4.dp.toPx()
+    val w = size.width
+    val h = size.height
+    drawRect(c.gold, topLeft = Offset(s / 2, s / 2), size = Size(w - s, h - s), style = Stroke(s))
+    drawRect(c.gold.copy(alpha = 0.55f), topLeft = Offset(gap, gap), size = Size(w - 2 * gap, h - 2 * gap), style = Stroke(s * 0.8f))
+    val r = (h * 0.13f).coerceIn(5.dp.toPx(), 9.dp.toPx())
+    for (x in listOf(gap + r * 2.4f, w - gap - r * 2.4f)) {
+        drawPath(octagramPath(x, h / 2, r, 0.72f), c.gold, style = Stroke(s))
+        drawCircle(c.vermilion, radius = r * 0.22f, center = Offset(x, h / 2))
     }
 }

@@ -105,7 +105,7 @@ fun SettingsScreen(
 @Composable
 private fun SettingCard(title: String, content: @Composable () -> Unit) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(10.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(c.paperRaised).border(Hairline, c.rule, shape).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -119,7 +119,7 @@ private fun SettingCard(title: String, content: @Composable () -> Unit) {
 @Composable
 private fun Segments(labels: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(8.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(c.paper).border(Hairline, c.rule, shape).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(0.dp),
@@ -131,7 +131,7 @@ private fun Segments(labels: List<String>, selected: Int, onSelect: (Int) -> Uni
                     .weight(1f)
                     .height(44.dp)
                     .padding(3.dp)
-                    .clip(RoundedCornerShape(11.dp))
+                    .clip(RoundedCornerShape(6.dp))
                     .background(if (on) c.tileLapis else androidx.compose.ui.graphics.Color.Transparent)
                     .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(i) }),
                 contentAlignment = Alignment.Center,

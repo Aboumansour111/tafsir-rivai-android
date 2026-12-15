@@ -94,7 +94,7 @@ fun NarrationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = c.paperRaised,
         contentColor = c.ink,
         tonalElevation = 0.dp,
