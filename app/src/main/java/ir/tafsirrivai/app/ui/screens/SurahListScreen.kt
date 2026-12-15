@@ -72,6 +72,13 @@ import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.QuranMeta
 import ir.tafsirrivai.app.ReadingPrefs
+import ir.tafsirrivai.app.SurahSearch
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.foundation.text.KeyboardActions
 import ir.tafsirrivai.app.ui.components.GoldRule
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.RevelationGlyph
@@ -101,8 +108,14 @@ fun SurahListScreen(
     bottomPadding: Dp,
     onOpen: (QuranDb.SurahInfo, Int) -> Unit,
     onVirtues: (QuranDb.SurahInfo) -> Unit,
+    query: String = "",
+    onQuery: (String) -> Unit = {},
 ) {
     val c = TafsirTheme.colors
+    val shown = remember(surahs, query) {
+        SurahSearch.filter(surahs, query) { SurahSearch.Entry(it.id, it.nameFa, it.nameAr) }
+    }
+    val filtering = query.isNotBlank()
     val maxRoot = sqrt((surahs.maxOfOrNull { it.narrationCount } ?: 1).coerceAtLeast(1).toFloat())
     val totalAyahs = remember(surahs) { surahs.sumOf { it.ayahCount } }
     val totalNarrations = remember(surahs) { surahs.sumOf { it.narrationCount } }
@@ -138,6 +151,9 @@ fun SurahListScreen(
                     )
                 }
             }
+            item(key = "search") {
+                SurahSearchField(query, onQuery, Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp))
+            }
             item(key = "section") {
                 Row(
                     Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 6.dp),
@@ -149,10 +165,36 @@ fun SurahListScreen(
                     }
                     Text("فهرست سوره‌ها", style = TafsirTheme.type.barTitle.copy(fontSize = 18.sp), color = c.ink)
                     Box(Modifier.weight(1f))
-                    Text("نگه دارید: فضیلت سوره", style = TafsirTheme.type.sectionLabel.copy(fontSize = 11.sp), color = c.inkFaint)
+                    Text(
+                        if (filtering) "${shown.size.toFaDigits()} سوره" else "نگه دارید: فضیلت سوره",
+                        style = TafsirTheme.type.sectionLabel.copy(fontSize = 11.sp),
+                        color = c.inkFaint,
+                    )
                 }
             }
-            items(surahs, key = { it.id }) { s ->
+            if (filtering && shown.isEmpty()) {
+                item(key = "no-result") {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            "سوره‌ای با «${query.trim()}» پیدا نشد.",
+                            style = TafsirTheme.type.surahMeta,
+                            color = c.ink,
+                            textAlign = TextAlign.Center,
+                        )
+                        Text(
+                            "نام فارسی (مثل بقره)، نام عربی (مثل البقرة) یا شماره‌ی سوره (۱ تا ۱۱۴) را بنویسید.",
+                            style = TafsirTheme.type.sectionLabel,
+                            color = c.inkSoft,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+            items(shown, key = { it.id }) { s ->
                 SurahCard(
                     s,
                     barFraction = sqrt(s.narrationCount.toFloat()) / maxRoot,
@@ -394,6 +436,69 @@ private fun NarrationBar(count: Int, fraction: Float) {
                     c.tileTone(1 + (fraction * 2.99f).toInt()).bg,
                     Offset(x0, y), Offset(x1, y), strokeWidth = size.height, cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
+            }
+        }
+    }
+}
+
+/**
+ * جستجوی سوره (همزمان با تایپ): کادر تخت با خط مویی و گوشه‌ی کم، مثل یک سطر فهرست کتاب.
+ * دکمه‌ی «پاک کردن» فقط وقتی متنی هست دیده می‌شود.
+ */
+@Composable
+private fun SurahSearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier = Modifier) {
+    val c = TafsirTheme.colors
+    val t = TafsirTheme.type
+    val focus = LocalFocusManager.current
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .height(50.dp)
+            .clip(shape)
+            .background(c.paperRaised)
+            .border(Hairline, if (query.isNotEmpty()) c.inkFaint else c.rule, shape)
+            .padding(start = 14.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Canvas(Modifier.size(16.dp)) {
+            // ذره‌بین خطی ساده
+            val s = 1.5.dp.toPx()
+            val r = size.minDimension * 0.32f
+            val cx = size.width * 0.58f
+            val cy = size.height * 0.42f
+            drawCircle(c.inkFaint, radius = r, center = Offset(cx, cy), style = Stroke(s))
+            drawLine(c.inkFaint, Offset(cx - r * 0.72f, cy + r * 0.72f), Offset(size.width * 0.1f, size.height * 0.9f), s)
+        }
+        Box(Modifier.weight(1f).padding(start = 10.dp), contentAlignment = Alignment.CenterStart) {
+            if (query.isEmpty()) {
+                Text("جستجوی سوره: نام یا شماره", style = t.surahMeta, color = c.inkFaint, maxLines = 1)
+            }
+            BasicTextField(
+                value = query,
+                onValueChange = { onQuery(it.take(40)) },
+                singleLine = true,
+                textStyle = t.surahMeta.copy(color = c.ink),
+                cursorBrush = SolidColor(c.tileLapis),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "جستجوی سوره" },
+            )
+        }
+        if (query.isNotEmpty()) {
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(50))
+                    .clickable(role = Role.Button, onClickLabel = "پاک کردن جستجو") { onQuery(""); focus.clearFocus() }
+                    .semantics { contentDescription = "پاک کردن جستجو" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Canvas(Modifier.size(12.dp)) {
+                    val s = 1.5.dp.toPx()
+                    drawLine(c.inkSoft, Offset(0f, 0f), Offset(size.width, size.height), s)
+                    drawLine(c.inkSoft, Offset(size.width, 0f), Offset(0f, size.height), s)
+                }
             }
         }
     }

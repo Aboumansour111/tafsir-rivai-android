@@ -106,6 +106,7 @@ private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale:
     var openAyah by rememberSaveable { mutableIntStateOf(1) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var virtueSurah by rememberSaveable { mutableIntStateOf(0) }
+    var surahQuery by rememberSaveable { mutableStateOf("") }
     var lastRead by remember { mutableStateOf<ReadingPrefs.LastRead?>(null) }
     // وضعیت اسکرول فهرست در سطح ریشه تا بعد از بازگشت از سوره همان‌جا بماند.
     val listState = rememberLazyListState()
@@ -146,6 +147,8 @@ private fun AppRoot(settings: Settings, onThemeMode: (Int) -> Unit, onFontScale:
                                 bottomPadding = space,
                                 onOpen = { su, ayah -> openAyah = ayah; openSurah = su.id },
                                 onVirtues = { virtueSurah = it.id },
+                                query = surahQuery,
+                                onQuery = { surahQuery = it },
                             )
                         } else if (tab == 3) {
                             SourcesScreen(space)
