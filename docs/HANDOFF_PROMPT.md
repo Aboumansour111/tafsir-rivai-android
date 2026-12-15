@@ -291,3 +291,7 @@
 ## Handoff 2026-12-15 01:25 Tehran (after 6e73f0d)
 Done: stray «1)» (0934570), al-Burhan round 5 +19 (6e73f0d), both CI green. Counts: fa.burhan 8,803 / 10,924, fa.qummi 1,941 / 2,565, virtues 371 / 513.
 Next, carefully: (1) the 165 round-5 candidates that fail the strict check (docs/review/burhan_round5/strict.py, rerun to list them): only those whose failures are weak (chain of one name, shared with a neighbour, Arabic body cut at «:») may be read by hand and added through manual_pairs.json with evidence; (2) same gap method for other surahs; (3) ask the owner about narration 8459 and `_content_tokens` (report effect first). Release 0.3.5 / versionCode 8 only on «ریلیز کن»; signing cert e112bfd4…a1d7. Rules: verbatim text only, existing rows change only with permission, never loosen build_db checks, only existing workflows, append-only PROGRESS, never claim phone testing.
+
+---
+## Handoff 2026-12-15 07:20 Tehran (after 8cc6388)
+Round 5 done for surahs 4, 12, 18, 28, 33 (+19 then +89; 73 strong-signal failures left out on purpose). fa.burhan 8,892 / 10,924, fa.qummi 1,941 / 2,565, virtues 371 / 513. Next: same gap method (docs/review/burhan_round5/dump.py, change TARGET) for the other surahs, strict check, hand reading, manual_pairs.json with evidence; then ask the owner about narration 8459 and `_content_tokens`. Release only on «ریلیز کن». All earlier rules hold.
