@@ -29,3 +29,12 @@ A fresh `extract_burhan_fa.py` run gives 9,634 rows, not the committed 9,650: 16
 manual pair, and rounds 5/6 added manual pairs for exactly those 16 (same Persian text; all 16 are in the
 DB). With `manual_pairs.json` of 0934570 the run reproduces `burhan_fa.json` byte for byte (`cmp`).
 So reproduce the extractor against the manual pairs of the commit that last wrote `burhan_fa.json`.
+
+## Part 2 (2026-12-15 08:40, owner: «ادامه بده»)
+The candidates part 1 left out: 9 non-unique pairs and one gap whose unique picks broke the order
+(surah 21, gap of 28 Arabic / 24 Persian). Two (6129, 6683) were decided in earlier reviews and skipped.
+All the rest read by hand, pair by pair, with whole texts: 13 accepted (5183, 7087, 7089, 7091, 7097,
+7098, 7103, 7104, 7105, 7106, 7107, 7109, 7111), each Persian item used once. Rejected: 2670 (the Arabic
+holds two narrations, the Persian has them as two items), 7082 (another narration), and the cross pairs
+listed in `decisions.tsv`.
+Result: fa.burhan 9,122 → 9,135. DB diff: narration_translation +13, 0 changed, 0 removed.

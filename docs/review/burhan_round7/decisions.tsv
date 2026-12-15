@@ -46,3 +46,24 @@ narration_id	surah	num_local	fa_vol	fa_run	fa_item	gap(ar,fa)	strict	decision	re
 9002	37	14	V7	11	14	3,4	pass	accept	read by hand: same narration, start and end agree; translator's parenthetical kept verbatim
 10599	57	1	V8	14	1	3,4	pass	accept	read by hand: same narration, start and end agree; Quran verses missing from the Arabic data mid-text only
 10876	64	9	V9	10	9	1,5	weak	accept	read by hand: same narration, start and end agree
+2670	5	None	V3	0	9	1,2	weak	reject	part 2: Arabic holds two narrations (glued الشيخ… محمد بن مسلم); Persian has them as items 8 and 9
+2670	5	None	V3	1	1	1,2	weak	reject	part 2: same as above
+5177	12	15	V5	1	21	14,30	weak	reject	part 2: item 21 is 5183 (age of Yusuf, wife of the king)
+5183	12	21	V5	1	21	14,30	weak	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end; chain check counts one name (Abu Hamza); same narration by body, start and end
+5188	12	26	V5	1	21	14,30	weak	reject	part 2: item 21 is 5183
+7082	21	4	V6	25	1	28,24	weak	reject	part 2: different chain (ابن سنان… ابی بصیر و محمد بن مسلم) and body (رجعت)
+7087	21	2	V6	23	2	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7087	21	2	V6	27	7	28,24	pass	reject	part 2: item 106 is 7107 (chain حسن بن راشد)
+7089	21	4	V6	23	4	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7091	21	6	V6	23	6	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7097	21	1	V6	25	2	28,24	weak	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end; book's translation of the return rule kept verbatim
+7098	21	2	V6	26	1	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7103	21	3	V6	27	3	28,24	weak	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7104	21	4	V6	27	4	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7105	21	5	V6	27	5	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7106	21	6	V6	27	6	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7107	21	7	V6	23	2	28,24	pass	reject	part 2: item 88 is 7087 (chain عبد الله بن عمر)
+7107	21	7	V6	27	7	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7109	21	9	V6	27	9	28,24	pass	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
+7111	21	11	V6	23	4	28,24	weak	reject	part 2: item 90 is 7089 (وهب بن منبه)
+7111	21	11	V6	27	11	28,24	weak	accept	part 2 (non-unique or order-conflict gap): read by hand, chain and body agree start to end
