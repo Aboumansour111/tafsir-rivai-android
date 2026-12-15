@@ -4,10 +4,13 @@ import androidx.compose.ui.draw.drawBehind
 import ir.tafsirrivai.app.ui.components.FlatRule
 import ir.tafsirrivai.app.ui.components.drawGirihTiles
 import ir.tafsirrivai.app.ui.components.drawCalmFrame
+import ir.tafsirrivai.app.ui.components.drawIlluminatedPanel
+import ir.tafsirrivai.app.ui.components.TileTrim
 import ir.tafsirrivai.app.ui.components.flatBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -66,7 +69,7 @@ val HomeTabs = listOf(
 
 /** فاصله‌ای که محتوای زیر نوار پایین شناور باید خالی بگذارد. */
 @Composable
-fun bottomBarSpace(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 62.dp
+fun bottomBarSpace(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 67.dp
 
 /**
  * نوار پایین: سطر کاغذی تمام‌عرض با خط مویی بالا (بدون سایه و قرص شناور)؛ زبانه‌ی فعال با رنگ جوهر
@@ -78,7 +81,7 @@ fun HomeBottomBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = M
     val nav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val active = if (c.isDark) c.goldText else c.lapis
     Column(modifier.fillMaxWidth().background(c.paperRaised)) {
-        Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
+        TileTrim(height = 5.dp)
         Row(
             Modifier
                 .fillMaxWidth()
@@ -114,7 +117,15 @@ fun HomeBottomBar(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = M
                         maxLines = 1,
                         modifier = Modifier.padding(top = 2.dp),
                     )
-                    Box(Modifier.padding(top = 3.dp).size(width = 18.dp, height = 2.dp).background(mark))
+                    Canvas(Modifier.padding(top = 3.dp).size(width = 22.dp, height = 5.dp)) {
+                        val y = size.height / 2
+                        drawLine(mark, Offset(0f, y), Offset(size.width, y), 1.5.dp.toPx())
+                        val d = size.height / 2
+                        val p = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(size.width / 2, y - d); lineTo(size.width / 2 + d * 1.3f, y); lineTo(size.width / 2, y + d); lineTo(size.width / 2 - d * 1.3f, y); close()
+                        }
+                        drawPath(p, if (mark.alpha > 0f) c.gold.copy(alpha = mark.alpha) else mark)
+                    }
                 }
             }
         }
@@ -163,11 +174,10 @@ fun TabHeader(title: String, modifier: Modifier = Modifier) {
     Box(
         modifier
             .fillMaxWidth()
-            .height(76.dp)
-            .background(c.paperRaised)
-            .drawBehind { drawCalmFrame(c) },
+            .height(96.dp)
+            .drawBehind { drawIlluminatedPanel(c, cartoucheWidth = 0.6f, cartoucheHeight = 0.54f) },
         contentAlignment = Alignment.Center,
     ) {
-        Text(title, style = t.barTitle.copy(fontSize = 24.sp, lineHeight = 36.sp), color = if (c.isDark) c.ink else c.lapis)
+        Text(title, style = t.barTitle.copy(fontSize = 22.sp, lineHeight = 34.sp), color = c.cartoucheInk, maxLines = 1)
     }
 }

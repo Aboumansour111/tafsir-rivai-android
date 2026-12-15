@@ -2,6 +2,10 @@ package ir.tafsirrivai.app.ui.screens
 
 import androidx.compose.ui.draw.drawBehind
 import ir.tafsirrivai.app.ui.components.FlatRule
+import ir.tafsirrivai.app.ui.components.TileTrim
+import ir.tafsirrivai.app.ui.components.drawMosqueBand
+import ir.tafsirrivai.app.ui.components.drawPendantFringe
+import ir.tafsirrivai.app.ui.components.khatamPath
 import ir.tafsirrivai.app.ui.components.drawGirihTiles
 import ir.tafsirrivai.app.ui.components.flatBackground
 import ir.tafsirrivai.app.ui.components.octagramPath
@@ -154,7 +158,13 @@ fun SurahListScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel.copy(fontSize = 13.sp), color = c.vermilion)
+                    Canvas(Modifier.size(16.dp)) {
+                        val k = khatamPath(size.width / 2, size.height / 2, size.minDimension / 2)
+                        drawPath(k, c.tileTurquoise)
+                        drawPath(k, c.gold, style = Stroke(1.dp.toPx()))
+                        drawCircle(c.vermilion, radius = size.minDimension * 0.12f)
+                    }
+                    Text("فهرست سوره‌ها", style = TafsirTheme.type.barTitle.copy(fontSize = 18.sp), color = if (c.isDark) c.ink else c.lapis)
                     Box(Modifier.weight(1f))
                     Text(
                         if (filtering) "${shown.size.toFaDigits()} سوره" else "نگه دارید: فضیلت سوره",
@@ -202,7 +212,7 @@ fun SurahListScreen(
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .height(insets.calculateTopPadding())
-                .background(c.paper),
+                .background(c.lapisDeep),
         )
         AnimatedVisibility(
             visible = showBar,
@@ -210,7 +220,7 @@ fun SurahListScreen(
             exit = fadeOut(tween(160)),
             modifier = Modifier.align(Alignment.TopCenter),
         ) {
-            Column(Modifier.fillMaxWidth().background(c.paper)) {
+            Column(Modifier.fillMaxWidth().background(c.lapis)) {
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -220,76 +230,112 @@ fun SurahListScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.ink)
+                    Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.goldBright)
                     Box(Modifier.weight(1f))
-                    Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel, color = c.inkFaint)
+                    Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel, color = c.onLapis)
                 }
-                Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
+                TileTrim(height = 7.dp)
             }
         }
     }
 }
 
 /**
- * سرآغاز صفحه‌ی اول، مثل صفحه‌ی عنوان کتاب چاپی: ستاره‌ی خطی کوچک، نام اپ با قلم نسخ، یک سطر توضیح،
- * آمار در یک سطر آرام و جداکننده‌ی مویی. بدون رنگ پر، بدون انیمیشن.
+ * سرآغاز صفحه‌ی اول با کاشی مسجد: نوار ستاره و چلیپا (لاجوردی، فیروزه‌ای، شیری و طلایی) میان دو
+ * حاشیه‌ی کاشی، زیرش لوح لاجوردی با نام اپ، یک سطر توضیح و آمار در سه کتیبه‌ی طلایی، و لبه‌ی کنگره‌ای آویز.
  */
 @Composable
 private fun Hero(surahCount: Int, ayahCount: Int, narrationCount: Int, topInset: Dp, listState: LazyListState) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
-    Column(
-        Modifier.fillMaxWidth().padding(top = topInset + 26.dp, start = 24.dp, end = 24.dp, bottom = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Canvas(Modifier.size(18.dp)) {
-            drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.72f), c.gold, style = Stroke(1.dp.toPx()))
-            drawCircle(c.vermilion, radius = size.minDimension * 0.08f)
+    val border = 9.dp
+    val cell = 46.dp
+    val band = border * 2 + cell * 2
+    Column(Modifier.fillMaxWidth()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .drawBehind {
+                    val top = topInset.toPx()
+                    drawRect(c.lapis)
+                    drawRect(c.lapisDeep, size = androidx.compose.ui.geometry.Size(size.width, top))
+                    drawMosqueBand(c, Rect(0f, top, size.width, top + band.toPx()), cell.toPx(), border.toPx())
+                }
+                .padding(top = topInset + band + 14.dp, start = 18.dp, end = 18.dp, bottom = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text("تفسیر روایی", style = t.display.copy(fontSize = 38.sp, lineHeight = 56.sp), color = c.goldBright, textAlign = TextAlign.Center)
+            Text(
+                "قرآن کریم با روایات اهل‌بیت علیهم‌السلام از البرهان و تفسیر قمی",
+                style = t.sectionLabel,
+                color = c.onLapis,
+                textAlign = TextAlign.Center,
+            )
+            Row(
+                Modifier.fillMaxWidth().padding(top = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            ) {
+                StatCartouche(surahCount.toFaGrouped(), "سوره")
+                StatCartouche(ayahCount.toFaGrouped(), "آیه")
+                StatCartouche(narrationCount.toFaGrouped(), "روایت")
+            }
         }
-        Text(
-            "تفسیر روایی",
-            style = t.display.copy(fontSize = 34.sp, lineHeight = 52.sp),
-            color = if (c.isDark) c.ink else c.lapis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp),
-        )
-        Text(
-            "قرآن کریم با روایات اهل‌بیت علیهم‌السلام از البرهان و تفسیر قمی",
-            style = t.surahMeta,
-            color = c.inkSoft,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            "${surahCount.toFaGrouped()} سوره · ${ayahCount.toFaGrouped()} آیه · ${narrationCount.toFaGrouped()} روایت",
-            style = t.sectionLabel,
-            color = c.inkFaint,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 6.dp),
-        )
-        FlatRule(Modifier.padding(top = 14.dp))
+        Canvas(Modifier.fillMaxWidth().height(13.dp)) {
+            drawPendantFringe(c, Rect(0f, 0f, size.width, size.height), c.lapis)
+        }
     }
 }
 
-/** «ادامهٔ خواندن»: یک سطر کاغذی با خط مویی؛ برچسب شنگرفی کوچک، جای خواندن و نام عربی سوره. [ayah]=۰ یعنی هنوز چیزی خوانده نشده. */
+/** آمار داخل کتیبه‌ی ترنجی‌سر با خط طلایی روی لوح لاجوردی. */
+@Composable
+private fun StatCartouche(value: String, label: String) {
+    val c = TafsirTheme.colors
+    Column(
+        Modifier
+            .width(104.dp)
+            .drawBehind {
+                val r = Rect(0f, 0f, size.width, size.height)
+                drawPath(cartouchePath(r), c.lapisDeep)
+                drawPath(cartouchePath(r.deflate(1.dp.toPx())), c.gold, style = Stroke(1.dp.toPx()))
+            }
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(value, style = TafsirTheme.type.statNumber, color = c.onLapis, maxLines = 1)
+        Text(label, style = TafsirTheme.type.sectionLabel, color = c.goldBright, maxLines = 1)
+    }
+}
+
+/** «ادامهٔ خواندن»: کاشی فیروزه‌ای تیره با قاب طلایی و ستاره‌ی خاتم نیمه‌پیدا. [ayah]=۰ یعنی هنوز چیزی خوانده نشده. */
 @Composable
 private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(6.dp)
+    val cream = c.onTile
     Row(
         modifier
-            .padding(horizontal = 20.dp)
-            .padding(top = 10.dp)
+            .padding(horizontal = 18.dp)
+            .padding(top = 12.dp)
             .fillMaxWidth()
             .clip(shape)
-            .background(c.paperRaised)
-            .border(Hairline, c.rule, shape)
+            .background(c.tileTurquoiseDeep)
+            .drawBehind {
+                // ستاره‌ی خاتم بزرگ نیمه‌پیدا در لبه‌ی چپ (جلو در RTL)
+                val r = size.height * 0.78f
+                val k = khatamPath(size.width * 0.03f, size.height / 2, r)
+                drawPath(k, c.tileTurquoise.copy(alpha = 0.22f))
+                drawPath(k, c.gold.copy(alpha = 0.7f), style = Stroke(1.dp.toPx()))
+                drawPath(khatamPath(size.width * 0.03f, size.height / 2, r * 0.5f), c.tileCream.copy(alpha = 0.18f))
+                val g = 3.dp.toPx()
+                drawRect(c.gold, Offset(g, g), androidx.compose.ui.geometry.Size(size.width - 2 * g, size.height - 2 * g), style = Stroke(1.dp.toPx()))
+            }
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = c.inkFaint),
+                indication = ripple(color = c.onTile),
                 role = Role.Button,
                 onClick = onClick,
             )
-            .padding(start = 16.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -297,22 +343,21 @@ private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Uni
             Text(
                 if (ayah > 0) "ادامهٔ خواندن" else "آغاز خواندن",
                 style = TafsirTheme.type.sectionLabel,
-                color = c.vermilion,
+                color = cream,
             )
             Text(
                 if (ayah > 0) "سوره‌ی ${surah.nameFa} · آیه‌ی ${ayah.toFaDigits()}" else "سوره‌ی ${surah.nameFa}",
-                style = TafsirTheme.type.surahMeta.copy(fontWeight = FontWeight.Medium),
-                color = c.ink,
+                style = TafsirTheme.type.statNumber.copy(fontWeight = FontWeight.Bold, fontSize = 17.sp),
+                color = cream,
                 maxLines = 1,
             )
         }
-        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 21.sp), color = if (c.isDark) c.ink else c.lapis, maxLines = 1)
-        Canvas(Modifier.size(14.dp)) {
-            // پیکان کوچک رو به چپ (جلو در RTL)
-            val s = 1.5.dp.toPx()
+        Text(surah.nameAr, style = TafsirTheme.type.barTitle.copy(fontSize = 22.sp), color = cream, maxLines = 1)
+        Canvas(Modifier.size(16.dp)) {
+            val s = 1.8.dp.toPx()
             val y = size.height / 2
-            drawLine(c.inkSoft, Offset(size.width * 0.7f, size.height * 0.15f), Offset(size.width * 0.3f, y), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(c.inkSoft, Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, size.height * 0.85f), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(cream, Offset(size.width * 0.7f, size.height * 0.15f), Offset(size.width * 0.3f, y), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(cream, Offset(size.width * 0.3f, y), Offset(size.width * 0.7f, size.height * 0.85f), s, cap = androidx.compose.ui.graphics.StrokeCap.Round)
         }
     }
 }
@@ -348,7 +393,7 @@ private fun SurahCard(s: QuranDb.SurahInfo, barFraction: Float, onClick: () -> U
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(s.nameFa, style = t.sectionLabel, color = c.inkSoft, maxLines = 1)
                 Text("·", style = t.sectionLabel, color = c.inkFaint)
-                RevelationGlyph(s.meccan, color = c.gold)
+                RevelationGlyph(s.meccan, color = c.turquoise)
                 Text(if (s.meccan) "مکی" else "مدنی", style = t.sectionLabel, color = c.inkSoft)
                 Text("·", style = t.sectionLabel, color = c.inkFaint)
                 Text("${s.ayahCount.toFaDigits()} آیه", style = t.sectionLabel, color = c.inkSoft, maxLines = 1)
@@ -383,7 +428,7 @@ private fun NarrationBar(count: Int, fraction: Float) {
             if (w > 0f) {
                 val (x0, x1) = if (rtl) size.width - w to size.width else 0f to w
                 drawLine(
-                    c.gold,
+                    c.tileTone(1 + (fraction * 2.99f).toInt()).bg,
                     Offset(x0, y), Offset(x1, y), strokeWidth = size.height, cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
             }

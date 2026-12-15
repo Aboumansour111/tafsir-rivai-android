@@ -244,21 +244,25 @@ fun NarrationCard(
 /** ارقام فارسی با جداکننده‌ی هزارگان «٬». */
 fun Int.toFaGrouped(): String = "%,d".format(java.util.Locale.US, this).replace(',', '٬').toFaDigits()
 
-/** شماره‌ی سوره: ستاره‌ی هشت‌پر خطی طلایی روی کاغذ با رقم جوهری (آرام، مثل نشان شماره در فهرست کتاب). */
+/** شماره‌ی سوره: کاشی خاتم هشت‌پر (لاجوردی/شنگرفی/فیروزه‌ای به‌ترتیب) با خط طلایی و رقم سفید. */
 @Composable
 fun SurahNumberBadge(number: Int, modifier: Modifier = Modifier) {
     val c = TafsirTheme.colors
-    Box(modifier.size(40.dp), contentAlignment = Alignment.Center) {
+    val tone = c.tileTone(number)
+    Box(modifier.size(44.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val r = size.minDimension / 2
-            val star = octagramPath(size.width / 2, size.height / 2, r * 0.96f, 0.8f)
-            drawPath(star, c.paperSunken)
-            drawPath(star, c.gold, style = Stroke(1.dp.toPx()))
+            val cx = size.width / 2
+            val cy = size.height / 2
+            val star = khatamPath(cx, cy, r * 0.98f)
+            drawPath(star, tone.deep)
+            drawPath(star, c.gold, style = Stroke(1.2.dp.toPx()))
+            drawPath(khatamPath(cx, cy, r * 0.8f), tone.bg.copy(alpha = 0.75f), style = Stroke(0.8.dp.toPx()))
         }
         Text(
             number.toFaDigits(),
-            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Medium, fontSize = if (number >= 100) 11.sp else 12.5.sp),
-            color = c.ink,
+            style = TafsirTheme.type.narrationMarker.copy(fontWeight = FontWeight.Bold, fontSize = if (number >= 100) 11.sp else 12.5.sp),
+            color = tone.on,
             maxLines = 1,
             softWrap = false,
         )
@@ -272,7 +276,8 @@ fun VirtueBadge(modifier: Modifier = Modifier) {
     Row(
         modifier
             .clip(RoundedCornerShape(4.dp))
-            .border(Hairline, c.gold.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
+            .background(c.gold.copy(alpha = if (c.isDark) 0.14f else 0.12f))
+            .border(Hairline, c.gold.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
             .padding(start = 4.dp, end = 6.dp, top = 0.dp, bottom = 0.dp)
             .semantics { contentDescription = "دارای روایت فضیلت سوره" },
         verticalAlignment = Alignment.CenterVertically,
@@ -282,7 +287,7 @@ fun VirtueBadge(modifier: Modifier = Modifier) {
             val p = androidx.compose.ui.graphics.Path().apply {
                 moveTo(size.width / 2, 0f); lineTo(size.width, size.height / 2); lineTo(size.width / 2, size.height); lineTo(0f, size.height / 2); close()
             }
-            drawPath(p, c.gold)
+            drawPath(p, c.turquoise)
         }
         Text("فضایل", style = TafsirTheme.type.sectionLabel.copy(fontSize = 10.sp, lineHeight = 14.sp), color = c.goldText, maxLines = 1)
     }
@@ -314,9 +319,8 @@ fun Sarlowh(
             Modifier
                 .padding(horizontal = 6.dp)
                 .fillMaxWidth()
-                .height(96.dp)
-                .background(c.paperRaised)
-                .drawBehind { drawCalmFrame(c) }
+                .height(132.dp)
+                .drawBehind { drawIlluminatedPanel(c) }
                 .pointerInput(Unit) {
                     detectTapGestures(onLongPress = {
                         show?.let { f -> haptic.performHapticFeedback(HapticFeedbackType.LongPress); f() }
@@ -329,8 +333,8 @@ fun Sarlowh(
         ) {
             Text(
                 nameAr,
-                style = t.surahTitle.copy(fontSize = 32.sp, lineHeight = 46.sp),
-                color = if (c.isDark) c.ink else c.lapis,
+                style = t.surahTitle.copy(fontSize = 30.sp, lineHeight = 44.sp),
+                color = c.cartoucheInk,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )
@@ -354,15 +358,18 @@ fun Sarlowh(
                 Modifier
                     .padding(top = 10.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .border(Hairline, c.gold.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
+                    .background(c.turquoise.copy(alpha = if (c.isDark) 0.16f else 0.1f))
+                    .border(Hairline, c.gold, RoundedCornerShape(6.dp))
                     .clickable(role = Role.Button, onClickLabel = "فضیلت سوره") { onShowVirtues() }
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Canvas(Modifier.size(12.dp)) {
-                    drawPath(octagramPath(size.width / 2, size.height / 2, size.minDimension / 2, 0.74f), c.gold, style = Stroke(1.dp.toPx()))
-                    drawCircle(c.vermilion, radius = size.minDimension * 0.1f)
+                Canvas(Modifier.size(14.dp)) {
+                    val k = khatamPath(size.width / 2, size.height / 2, size.minDimension / 2)
+                    drawPath(k, c.turquoise)
+                    drawPath(k, c.gold, style = Stroke(0.8.dp.toPx()))
+                    drawCircle(c.vermilion, radius = size.minDimension * 0.12f)
                 }
                 Text(
                     if (virtueCount > 0) "فضیلت سوره · ${virtueCount.toFaDigits()} روایت" else "فضیلت سوره",

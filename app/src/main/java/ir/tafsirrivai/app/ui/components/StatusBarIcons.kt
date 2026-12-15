@@ -25,3 +25,19 @@ fun StatusBarIconsForPaperBackground() {
         onDispose { }
     }
 }
+
+/**
+ * آیکون‌های نوار وضعیت بر اساس زمینه‌ی بالای صفحه: [darkTop] = لوح لاجوردی کاشی (فهرست سوره‌ها و
+ * صفحه‌ی خواندن) ← آیکون روشن؛ وگرنه مثل زمینه‌ی کاغذی.
+ */
+@Composable
+fun StatusBarIconsFor(darkTop: Boolean) {
+    val view = LocalView.current
+    val lightBackground = !darkTop && MaterialTheme.colorScheme.background.luminance() > 0.5f
+    DisposableEffect(view, lightBackground) {
+        val window = (view.context as? Activity)?.window
+        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
+        controller?.isAppearanceLightStatusBars = lightBackground
+        onDispose { }
+    }
+}

@@ -105,15 +105,14 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                         Modifier
                             .padding(top = 8.dp)
                             .fillMaxWidth()
-                            .height(80.dp)
-                            .background(c.paper)
+                            .height(100.dp)
                             .drawBehind { drawCalmFrame(c) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             surah.nameAr,
-                            style = t.surahTitle.copy(fontSize = 26.sp, lineHeight = 38.sp),
-                            color = if (c.isDark) c.ink else c.lapis,
+                            style = t.surahTitle.copy(fontSize = 25.sp, lineHeight = 38.sp),
+                            color = c.cartoucheInk,
                             maxLines = 1,
                         )
                     }

@@ -51,23 +51,32 @@ fun octagramPath(cx: Float, cy: Float, r: Float, inner: Float = 0.78f, path: Pat
  */
 @Suppress("UNUSED_PARAMETER")
 fun DrawScope.drawFlatStar(center: Offset, r: Float, c: TafsirColors, accent: Color?, petals: Int = 8) {
-    val tone = accent ?: c.gold
-    drawPath(octagramPath(center.x, center.y, r * 0.96f, 0.8f), tone.copy(alpha = if (accent != null) 0.9f else 0.85f))
-    drawCircle(c.paperRaised, radius = r * 0.6f, center = center)
+    // کاشی مسجد: ستاره‌ی خاتم فیروزه‌ای با خط طلایی و مرکز کاغذی برای رقم.
+    val tone = accent ?: c.turquoise
+    val star = khatamPath(center.x, center.y, r * 0.98f)
+    drawPath(star, tone)
+    drawPath(star, c.gold, style = Stroke((r * 0.07f).coerceAtLeast(1f)))
+    drawCircle(c.paperRaised, radius = r * 0.62f, center = center)
+    drawCircle(c.gold.copy(alpha = 0.7f), radius = r * 0.62f, center = center, style = Stroke((r * 0.04f).coerceAtLeast(0.8f)))
     if (accent != null) {
         drawCircle(accent, radius = r * 0.1f, center = Offset(center.x, center.y - r * 1.08f))
     }
 }
 
 /**
- * نشانگر شماره‌ی آیه (آرام، برای صفحه‌ی خواندن): ستاره‌ی هشت‌پر خطی نازک روی زمینه‌ی کرم.
- * دارای روایت: خط و زمینه‌ی شنگرفی کم‌رنگ و نقطه‌ی کوچک بالای آن.
+ * نشانگر شماره‌ی آیه (مذهّب): گل شمسه‌ی هشت‌گلبرگ طلایی کم‌رنگ با خط طلایی، حلقه‌ی فیروزه‌ای و مرکز کاغذی.
+ * دارای روایت: گلبرگ و حلقه‌ی شنگرفی و نقطه‌ی کوچک بالای آن.
  */
 fun DrawScope.drawFlatAyahMarker(center: Offset, r: Float, c: TafsirColors, hasNarrations: Boolean) {
-    val line = if (hasNarrations) c.vermilion else c.goldText
-    val star = octagramPath(center.x, center.y, r * 0.94f, 0.8f)
-    drawPath(star, if (hasNarrations) c.vermilionWash else c.paperSunken)
-    drawPath(star, line.copy(alpha = 0.85f), style = Stroke((r * 0.075f).coerceAtLeast(1f)))
+    val line = if (hasNarrations) c.vermilion else c.gold
+    val wash = if (hasNarrations) c.vermilionWash else c.gold.copy(alpha = if (c.isDark) 0.22f else 0.2f)
+    val stroke = (r * 0.07f).coerceAtLeast(1f)
+    val rosette = scallopPath(center.x, center.y, r * 0.8f, 8, 0.12f)
+    drawPath(rosette, c.paper)
+    drawPath(rosette, wash)
+    drawPath(rosette, line, style = Stroke(stroke))
+    drawCircle(c.paperRaised, radius = r * 0.62f, center = center)
+    drawCircle(if (hasNarrations) c.vermilion else c.turquoise, radius = r * 0.62f, center = center, style = Stroke(stroke * 0.9f))
     if (hasNarrations) drawCircle(c.vermilion, radius = r * 0.1f, center = Offset(center.x, center.y - r * 1.1f))
 }
 
@@ -133,21 +142,35 @@ fun Modifier.flatBackground(color: Color? = null, vignette: Boolean = false): Mo
     background(color ?: TafsirTheme.colors.paper)
 }
 
-/** جداکننده‌ی آرام (مثل پایان بخش در کتاب چاپی): دو خط مویی کوتاه و یک ستاره‌ی هشت‌پر خطی ریز طلایی. */
+/**
+ * جداکننده‌ی مذهّب: دو خط طلایی با لوزی سرِ خط، و در وسط ستاره‌ی خاتم فیروزه‌ای با خط طلایی و مرکز
+ * شنگرفی میان دو لوزی لاجوردی.
+ */
 @Composable
-fun FlatRule(modifier: Modifier = Modifier, height: Dp = 14.dp) {
+fun FlatRule(modifier: Modifier = Modifier, height: Dp = 18.dp) {
     val c = TafsirTheme.colors
     Canvas(modifier.fillMaxWidth().height(height)) {
         val cy = size.height / 2
         val cx = size.width / 2
-        val r = 4.5.dp.toPx()
+        val r = 6.5.dp.toPx()
         val s = 1.dp.toPx()
-        val gap = r + 7.dp.toPx()
-        val len = (size.width * 0.2f).coerceAtMost(72.dp.toPx())
-        drawLine(c.rule, Offset(cx - gap - len, cy), Offset(cx - gap, cy), s)
-        drawLine(c.rule, Offset(cx + gap, cy), Offset(cx + gap + len, cy), s)
-        drawPath(octagramPath(cx, cy, r, 0.72f), c.gold, style = Stroke(s))
-        drawCircle(c.vermilion, radius = 1.1.dp.toPx(), center = Offset(cx, cy))
+        val gap = r * 3.4f
+        val len = (size.width * 0.22f).coerceAtMost(84.dp.toPx())
+        fun diamond(x: Float, d: Float, col: Color) {
+            val p = Path().apply { moveTo(x, cy - d); lineTo(x + d * 1.3f, cy); lineTo(x, cy + d); lineTo(x - d * 1.3f, cy); close() }
+            drawPath(p, col)
+        }
+        drawLine(c.gold, Offset(cx - gap - len, cy), Offset(cx - gap, cy), s)
+        drawLine(c.gold, Offset(cx + gap, cy), Offset(cx + gap + len, cy), s)
+        diamond(cx - gap - len, 2.dp.toPx(), c.gold)
+        diamond(cx + gap + len, 2.dp.toPx(), c.gold)
+        diamond(cx - r * 2.1f, 2.6.dp.toPx(), c.tileLapis)
+        diamond(cx + r * 2.1f, 2.6.dp.toPx(), c.tileLapis)
+        val star = khatamPath(cx, cy, r)
+        drawPath(star, c.tileTurquoise)
+        drawPath(star, c.gold, style = Stroke(s))
+        drawCircle(c.tileCream, radius = r * 0.4f, center = Offset(cx, cy))
+        drawCircle(c.vermilion, radius = r * 0.2f, center = Offset(cx, cy))
     }
 }
 
@@ -161,20 +184,5 @@ fun FlatHandle(modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * قاب سرلوح آرام، به شیوه‌ی جدول‌کشی مصحف چاپی: دو خط مویی طلایی موازی، و در وسط دو لبه‌ی کناری
- * یک ستاره‌ی هشت‌پر خطی کوچک. بدون رنگ پر و بدون گرادیان.
- */
-fun DrawScope.drawCalmFrame(c: TafsirColors) {
-    val s = 1.dp.toPx()
-    val gap = 4.dp.toPx()
-    val w = size.width
-    val h = size.height
-    drawRect(c.gold, topLeft = Offset(s / 2, s / 2), size = Size(w - s, h - s), style = Stroke(s))
-    drawRect(c.gold.copy(alpha = 0.55f), topLeft = Offset(gap, gap), size = Size(w - 2 * gap, h - 2 * gap), style = Stroke(s * 0.8f))
-    val r = (h * 0.13f).coerceIn(5.dp.toPx(), 9.dp.toPx())
-    for (x in listOf(gap + r * 2.4f, w - gap - r * 2.4f)) {
-        drawPath(octagramPath(x, h / 2, r, 0.72f), c.gold, style = Stroke(s))
-        drawCircle(c.vermilion, radius = r * 0.22f, center = Offset(x, h / 2))
-    }
-}
+/** قاب سرلوح: حالا سرلوح مذهّب با کاشی (MosqueTile.kt)؛ نام برای سازگاری مانده است. */
+fun DrawScope.drawCalmFrame(c: TafsirColors) = drawIlluminatedPanel(c)

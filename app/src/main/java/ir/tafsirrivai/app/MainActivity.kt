@@ -31,7 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import ir.tafsirrivai.app.ui.components.paperBackground
-import ir.tafsirrivai.app.ui.components.StatusBarIconsForPaperBackground
+import ir.tafsirrivai.app.ui.components.StatusBarIconsFor
 import ir.tafsirrivai.app.ui.screens.HomeBottomBar
 import ir.tafsirrivai.app.ui.screens.PlaceholderTab
 import ir.tafsirrivai.app.ui.screens.SearchScreen
@@ -122,7 +122,7 @@ private fun AppRoot(
     LaunchedEffect(openSurah) {
         if (openSurah == 0) lastRead = withContext(Dispatchers.IO) { ReadingPrefs.lastRead(context) }
     }
-    StatusBarIconsForPaperBackground()
+    StatusBarIconsFor(darkTop = openSurah != 0 || tab == 0)
     BackHandler(enabled = openSurah != 0) { openSurah = 0 }
     BackHandler(enabled = openSurah == 0 && tab != 0) { tab = 0 }
 
