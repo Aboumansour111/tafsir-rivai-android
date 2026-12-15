@@ -385,3 +385,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 10:45 Tehran — machine translations, al-Qummi batch 3
 - +85 al-Qummi machine rows (total 385; 182 al-Qummi narrations left, the longest). DB diff +85 narration_translation; ALL CHECKS PASSED.
 - Coverage 11,889 / 14,002 = 84.9%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 11:05 Tehran — machine translations, al-Qummi batch 4
+- +60 al-Qummi machine rows (total 445; 122 al-Qummi narrations left). DB diff +60 narration_translation; ALL CHECKS PASSED.
+- Coverage 11,949 / 14,002 = 85.3%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
