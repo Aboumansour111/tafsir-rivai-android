@@ -1,0 +1,12 @@
+{
+ "note": "machine translations of surah virtues without a printed translation; see tools/mt/README.md",
+ "rows": [
+  {
+   "source": "virtue",
+   "narration_id": 123,
+   "surah": 23,
+   "arabic_sha256_16": "2533a309d35a2247",
+   "text": "امام صادق علیه السلام فرمود: «هر کس آن را بنویسد و بر کسی که شراب می‌نوشد بیاویزد، او شراب را دشمن می‌دارد و هرگز به آن نزدیک نمی‌شود». و در روایتی دیگر: «و هرگز آن را یاد نمی‌کند»."
+  }
+ ]
+}

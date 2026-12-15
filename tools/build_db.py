@@ -665,9 +665,11 @@ def load_machine_translations(db, path=MACHINE_TR_JSON):
     """Machine (AI) translations, only for narrations without a printed translation.
     Each row: source, narration_id, surah, arabic_sha256_16, text. Any mismatch stops the build."""
     rows = []
-    # machine_translations.json plus any machine_translations_*.json (one file per worker, no merge conflicts)
+    # machine_translations.json plus any machine_translations_*.json (one file per worker, no merge conflicts);
+    # machine_translations_virtues.json is excluded: its ids are surah_virtue ids, loaded separately below
     import glob
-    paths = [path] + sorted(glob.glob(os.path.join(os.path.dirname(path), "machine_translations_*.json"))) if path else []
+    paths = [path] + sorted(p for p in glob.glob(os.path.join(os.path.dirname(path), "machine_translations_*.json"))
+                            if os.path.basename(p) != "machine_translations_virtues.json") if path else []
     for pth in paths:
         if os.path.exists(pth):
             with open(pth, encoding="utf-8") as f:
@@ -696,6 +698,40 @@ def load_machine_translations(db, path=MACHINE_TR_JSON):
         db.execute("UPDATE translation_source SET narration_count=? WHERE id=?", (n, tr_id))
         st[code] = n
     return st
+
+
+MT_VIRTUES_JSON = os.path.join(ROOT, "tools", "data", "machine_translations_virtues.json")
+
+
+def load_machine_virtue_translations(db, path=MT_VIRTUES_JSON):
+    """Machine (AI) translations of surah virtues without a printed translation
+    (owner's rule 2026-12-15), stored as translation_source 5 «fa.mt.virtue» so the
+    app shows the same «ترجمه‌ی ماشینی (هوش مصنوعی)» label under each such virtue
+    (QuranDb.translationLabel keys on via_fa containing «ماشینی»).
+    Each row: source «virtue», narration_id = surah_virtue.id, surah, arabic_sha256_16,
+    text. Any mismatch, or a virtue that already has a printed translation, stops the build."""
+    db.execute("INSERT INTO translation_source VALUES(?,?,?,?,?,?,?,?,0)", (
+        5, "fa.mt.virtue", 1, "ترجمهٔ ماشینی فضایل سوره‌ها", "", "", "ترجمهٔ ماشینی (هوش مصنوعی)", ""))
+    rows = []
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)["rows"]
+    if len({r["narration_id"] for r in rows}) != len(rows):
+        raise SystemExit("machine_translations_virtues: duplicate narration_id")
+    have = {r[0] for r in db.execute("SELECT virtue_id FROM surah_virtue_translation")}
+    n = 0
+    for r in rows:
+        vid, text = r["narration_id"], r["text"]
+        a = db.execute("SELECT surah_id, text FROM surah_virtue WHERE id=?", (vid,)).fetchone()
+        if (r["source"] != "virtue" or a is None or vid in have or a[0] != r["surah"]
+                or _sha16(a[1]) != r["arabic_sha256_16"]
+                or not text.strip() or text != text.strip() or "<" in text or "{" in text or "}" in text):
+            raise SystemExit(f"machine_translations_virtues: row {vid} does not match")
+        db.execute("INSERT INTO surah_virtue_translation VALUES(?,?,?)", (vid, 5, text))
+        have.add(vid)
+        n += 1
+    db.execute("UPDATE translation_source SET narration_count=? WHERE id=5", (n,))
+    return {"fa.mt.virtue": n}
 
 
 def load_manual_pairs(path=MANUAL_PAIRS_JSON):
@@ -1000,6 +1036,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
                                                         tr_id=2, whole_block=True, whitelist=wl,
                                                         manual_pairs=[m for m in manual if m["source"] == "qummi"])
     stats["machine_translations"] = load_machine_translations(db)
+    stats["machine_virtue_translations"] = load_machine_virtue_translations(db)
     stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
     # search index of the Persian translations (search only; texts stay verbatim)
@@ -1042,7 +1079,9 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
                               "fa.qummi: ترجمه تفسیر قمی (جابر رضوانی), via ghaemiyeh.com, "
                               "tools/data/qummi_fa.json - verbatim, split by verse headings; "
                               "fa.mt.burhan / fa.mt.qummi: machine (AI) translations of uncovered narrations, "
-                              "tools/data/machine_translations.json, labelled in the app",
+                              "tools/data/machine_translations.json, labelled in the app; "
+                              "fa.mt.virtue: machine (AI) translations of surah virtues without a printed "
+                              "translation, tools/data/machine_translations_virtues.json, labelled in the app",
         "quran_translation_source": "fa.fooladvand: Mohammad Mahdi Fooladvand, Tanzil.net "
                                     "(tanzil.net/trans; non-commercial use) - verbatim",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),

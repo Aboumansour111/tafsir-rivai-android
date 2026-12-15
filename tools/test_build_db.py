@@ -210,10 +210,26 @@ def main(argv=None):
     # owner's rule 2026-12-15: hand-verified printed virtue rows may also arrive as
     # manual_pairs with source «virtue» (id = surah_virtue.id, same hash checks)
     vman = [m for m in build_db.load_manual_pairs() if m["source"] == "virtue"]
+    # machine virtue translations (fa.mt.virtue, source 5) fill only virtues the book could not
+    mtvj = []
+    if os.path.exists(build_db.MT_VIRTUES_JSON):
+        mtvj = json.load(open(build_db.MT_VIRTUES_JSON, encoding="utf-8"))["rows"]
     nv = one(db, "SELECT COUNT(*) FROM surah_virtue_translation")
-    check(150 <= nv <= len(vfj) + len(vman), f"virtue translations kept after content check ({nv}/{len(vfj)} + {len(vman)} manual)")
-    check(one(db, "SELECT COUNT(*) FROM surah_virtue_translation WHERE source_id!=1 OR TRIM(text)='' OR text LIKE '%<%'") == 0,
-          "virtue translations: fa.burhan, no empty / HTML")
+    check(150 <= nv <= len(vfj) + len(vman) + len(mtvj), f"virtue translations kept after content check ({nv}/{len(vfj)} + {len(vman)} manual + {len(mtvj)} machine)")
+    check(one(db, "SELECT COUNT(*) FROM surah_virtue_translation WHERE source_id NOT IN (1,5) OR TRIM(text)='' OR text LIKE '%<%'") == 0,
+          "virtue translations: fa.burhan / fa.mt.virtue, no empty / HTML")
+    check(one(db, "SELECT code FROM translation_source WHERE id=5") == "fa.mt.virtue", "translation source 5 = fa.mt.virtue")
+    check("ماشینی" in one(db, "SELECT via_fa FROM translation_source WHERE id=5"), "fa.mt.virtue labelled machine (app shows the MT label)")
+    nmv = one(db, "SELECT COUNT(*) FROM surah_virtue_translation WHERE source_id=5")
+    check(nmv == len(mtvj) == one(db, "SELECT narration_count FROM translation_source WHERE id=5"),
+          f"fa.mt.virtue: every JSON row stored ({nmv})")
+    for r in mtvj:
+        row = db.execute("""SELECT v.surah_id, v.text, t.text FROM surah_virtue_translation t
+                            JOIN surah_virtue v ON v.id=t.virtue_id
+                            WHERE t.source_id=5 AND v.id=?""", (r["narration_id"],)).fetchone()
+        check(row is not None and row[2] == r["text"]
+              and (row[0], build_db._sha16(row[1])) == (r["surah"], r["arabic_sha256_16"]),
+              f"fa.mt.virtue row {r['narration_id']} stored with matching hashes")
     for m in vman:
         row = db.execute("""SELECT v.surah_id, v.text, t.text FROM surah_virtue_translation t
                             JOIN surah_virtue v ON v.id=t.virtue_id
@@ -223,7 +239,7 @@ def main(argv=None):
               == (m["surah"], m["arabic_sha256_16"], m["persian_sha256_16"]),
               f"virtue manual pair {m['narration_id']} stored verbatim with matching hashes")
     vt = {r["text"].strip() for r in vfj} | {m["text"] for m in vman}
-    check(sum(1 for (t,) in db.execute("SELECT text FROM surah_virtue_translation") if t not in vt) == 0,
+    check(sum(1 for (t,) in db.execute("SELECT text FROM surah_virtue_translation WHERE source_id=1") if t not in vt) == 0,
           "virtue translation stored verbatim from burhan_virtues_fa.json")
     # the virtue manual-pair path itself: a matching pair is stored, a hash mismatch stops the build
     import sqlite3 as _sq
@@ -245,6 +261,29 @@ def main(argv=None):
     except SystemExit:
         _stopped = True
     check(_stopped, "virtue manual pair: hash mismatch stops the build")
+    # the fa.mt.virtue path: a matching row is stored under source 5; a virtue that
+    # already has a printed translation is refused (machine never replaces printed)
+    _t2 = _sq.connect(":memory:")
+    _t2.executescript("CREATE TABLE surah_virtue(id INTEGER PRIMARY KEY, surah_id INT, seq INT, text TEXT);"
+                      "CREATE TABLE surah_virtue_translation(virtue_id INT, source_id INT, text TEXT);"
+                      "CREATE TABLE translation_source(id INT, code TEXT, tafsir_source_id INT, title_fa TEXT,"
+                      " translators_fa TEXT, publisher_fa TEXT, via_fa TEXT, url TEXT, narration_count INT);"
+                      "INSERT INTO surah_virtue VALUES(7, 36, 0, 'من قرأ يس كتب الله له');")
+    import tempfile as _tf
+    _row = {"source": "virtue", "narration_id": 7, "surah": 36,
+            "arabic_sha256_16": build_db._sha16("من قرأ يس كتب الله له"), "text": "هر که یس بخواند، خدا برایش می‌نویسد"}
+    with _tf.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as _f:
+        json.dump({"rows": [_row]}, _f, ensure_ascii=False)
+        _p = _f.name
+    _st2 = build_db.load_machine_virtue_translations(_t2, _p)
+    check(_st2["fa.mt.virtue"] == 1 and _t2.execute("SELECT source_id FROM surah_virtue_translation WHERE virtue_id=7").fetchone()[0] == 5,
+          "fa.mt.virtue: matching row stored under source 5")
+    try:
+        build_db.load_machine_virtue_translations(_t2, _p)
+        _stopped2 = False
+    except SystemExit:
+        _stopped2 = True
+    check(_stopped2, "fa.mt.virtue: already-translated virtue stops the build")
 
     print("Persian translation (fa.qummi):")
     qj = json.load(open(build_db.QUMMI_FA_JSON, encoding="utf-8"))
@@ -284,7 +323,7 @@ def main(argv=None):
     print("Machine translations (fa.mt.*, owner's decision 2026-12-15):")
     import glob
     mj = []
-    for pth in [build_db.MACHINE_TR_JSON] + sorted(glob.glob(os.path.join(os.path.dirname(build_db.MACHINE_TR_JSON), "machine_translations_*.json"))):
+    for pth in [build_db.MACHINE_TR_JSON] + sorted(p for p in glob.glob(os.path.join(os.path.dirname(build_db.MACHINE_TR_JSON), "machine_translations_*.json")) if os.path.basename(p) != "machine_translations_virtues.json"):
         if os.path.exists(pth):
             mj += json.load(open(pth, encoding="utf-8"))["rows"]
     for tr_id, code, tsrc, src in ((3, "fa.mt.burhan", 1, "burhan"), (4, "fa.mt.qummi", 2, "qummi")):
