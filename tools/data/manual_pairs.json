@@ -4239,6 +4239,807 @@
    "persian_sha256_16": "760f5b66d1610fb5",
    "evidence": "burhan_round5 (docs/review/burhan_round5/): rowless narration between two paired neighbours; the only unused Qaemiyeh V7 item of the same surah in that gap (run 18, item «2»), same count on both sides; strict review.py check passed; Arabic and Persian read by hand (chain, start and end agree, no neighbour text)",
    "text": "محمد بن یعقوب، از جمعی از اصحاب ما، از احمد بن محمد، از محمد بن اسماعیل، از ابراهیم بن ابی بلاد و یحیی بن ابراهیم، از پدرش ابراهیم، از معاویة بن عمّار روایت کرده است که گفت: نزدیک به سی مرد نزد امام صادق علیه السلام نشسته بودیم که پدرم نزد حضرت آمد و امام صادق علیه السلام به او خوش آمد گفته و او را کنار خود نشاند و خیلی او را مورد احترام قرار داد. سپس امام صادق علیه السلام فرمود: ابو معاویه با من کاری دارد، پس اگر می‌شود، زحمت را کم کرده و بروید. راوی می‌گوید: پس همگی برخاستیم. پدرم به من گفت: ای معاویه! بازگرد. پس بازگشتم. امام صادق علیه السلام فرمود: آیا این جوان، پسر تو است؟ پدرم پاسخ داد: آری و او اعتقاد دارد که مردم مدینه عملی انجام می‌دهند که بر آنان حلال نیست. حضرت پرسید: آن مسئله چیست؟ راوی می‌گوید: عرض کردم: زنان قبیله قریش و زنان هاشمی سوار شتر یا اسب می‌شوند و دست خود را بر سر برده سیاه و بازوی خود را به دور گردن او می‌آویزند. امام صادق علیه السلام فرمود: پسر جان! آیا قرآن نمی‌خوانی؟ عرض کردم: آری، می‌خوانم. حضرت فرمود: آیه «لَّا جُنَاحَ عَلَیْهِنَّ فِی آبَائِهِنَّ وَلَا أَبْنَائِهِنَّ وَلَا إِخْوَانِهِنَّ وَلَا أَبْنَاء إِخْوَانِهِنَّ وَلَا أَبْنَاء أَخَوَاتِهِنَّ وَلَا نِسَائِهِنَّ وَلَا مَا مَلَکَتْ أَیْمَانُهُنَّ» را بخوان. سپس فرمود: پسر جان! اشکالی ندارد که بنده و مملوک زنی، به مو و ساق (از پاشنه پا تا زانوی) او نگاه کند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1902,
+   "surah": 4,
+   "arabic_sha256_16": "594c35ca72949235",
+   "persian_sha256_16": "15d75737238f515e",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 0, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از محمد بن عیسی، از عبدالله علوی از پدرش، از جدّش، از امیرالمؤمنین علیه السلام روایت کرده است که فرمود: حواء از قَصیرای آدم علیه السلام آفریده شد و قصیرا همان دنده کوچک است و خداوند جای آن را با گوشت، جایگزین کرد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1906,
+   "surah": 4,
+   "arabic_sha256_16": "a1717aeaca731d2d",
+   "persian_sha256_16": "4426a0ecc4f0b343",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 0, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابوبکر حضرمی از امام باقر علیه السلام روایت کرده است که گفت: امام علیه السلام به من فرمود: مردم در باره ازدواج آدم و فرزندانش چه می‌گویند؟ گفتم: می‌گویند که حواء در هر زایمانی، یک فرزند دختر و یک فرزند پسر به دنیا می‌آورد؛ پس آن پسری که از شکم اول بود، با دختری که از شکم دوم بود، ازدواج می‌کرد و دختری که از شکم دوم بود، با پسری که از شکم دیگر بود، ازدواج می‌کرد و این چنین بود که زاد و ولد کردند. امام باقر علیه السلام فرمود: این چنین نیست؛ مجوس شما را محکوم می کند، بلکه چنین است که وقتی خداوند هبة الله را به آدم بخشید و او بزرگ شد، آدم از خداوند تعالی خواست تا او را تزویج نماید. پس خداوند سبحان یک حوری از بهشت برای او فرو فرستاد و او را به همسری هبة الله درآورد و آن حوری برایش چهار پسر به دنیا آورد. پس از آن آدم، صاحب پسر دیگری شد و وقتی که او بزرگ شد با جن ازدواج نمود و صاحب چهار دختر شد. این چنین بود که پسران هبة الله با آن دختران ازدواج کردند. به این ترتیب، هر آن چه زیبایی بود میراث حوریان و هر آن چه شکیبایی بود، میراث آدم و هر آن چه کینه بود، میراث جن است و زمانی که زاد و ولد کردند، خداوند، حوریان را به آسمان بازگرداند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1918,
+   "surah": 4,
+   "arabic_sha256_16": "f6804e48ff808a7b",
+   "persian_sha256_16": "e95e3d03e3382971",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 1, item «7») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (2 در برابر 2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "جمیل بن درّاج از امام صادق علیه السلام روایت کرده است که گفت: از امام صادق علیه السلام در مورد آیه شریفه «وَاتَّقُواْ اللّهَ الَّذِی تَسَاءلُونَ بِهِ وَالأَرْحَامَ» پرسیدم، امام فرمود: منظور از ارحام، رابطه خویشاوندی مردم است. خداوند، امر به صله رحم کرده و آن را بزرگ دانسته است. مگر نمی‌بینی که آن را با تقوای خویش در یک جا آورده است؟"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1921,
+   "surah": 4,
+   "arabic_sha256_16": "8cb7bc33488adbac",
+   "persian_sha256_16": "8993e5984dbe9d55",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 1, item «10») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم می‌گوید: در روز قیامت در باره تقوا از شما خواهند پرسید که آیا تقوا پیشه کردید و نیز در باره صله رحم می‌پرسند که آیا آن را به جا آوردید؟"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1939,
+   "surah": 4,
+   "arabic_sha256_16": "d2383311fcfd1a1c",
+   "persian_sha256_16": "423d2d2152702e76",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 4, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (2 در برابر 2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از سعید بن یسار نقل شده است که به امام صادق علیه السلام گفتم: جانم فدایتان، زنی مالی را به همسرش داد تا با آن کار کند و موقع پرداخت آن مال به او گفت که از آن مال خرج کن و اگر اتفاقی برای من پیش آمد، هر چه را که خرج کردی بر تو حلال باشد و اگر برای تو نیز اتفاقی افتاد، هر چه را که خرج کردی بر تو حلال باشد. حضرت فرمود: بار دیگر مسأله را برای من تکرار کن و هنگامی که مسأله برایشان مطرح کردم، کسی که آن موضوع برایش پیش آمده بود نیز همراه من بود و او نیز همان موضوع را برایشان تکرار کرد و پس از آن، امام صادق علیه السلام با انگشتانش به آن مرد اشاره کرد و سه مرتبه گفت: اگر اطمینان داری که همسرت آن مال را به دست تو سپرد و میان تو و خودش و خدا، آن را به تو بخشیده است، پس آن مال، حلال و پاک می‌باشد. سپس فرمود: خداوند می‌فرماید «فَإِن طِبْنَ لَکُمْ عن شَیْءٍ مِّنْهُ نَفْسًا فَکُلُوهُ هَنِیئًا مَّرِیئًا»"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1992,
+   "surah": 4,
+   "arabic_sha256_16": "1fb0a536cd8b515c",
+   "persian_sha256_16": "245724654d8841ad",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 9, item «12») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "احمد بن محمد نقل می‌کند، از امام موسی بن جعفر علیه السلام در مورد مردی پرسیدم که مال یتیمانی در دست اوست و بدان محتاج شده و از آن مال برداشته است و خرج خود و همسرش می‌کند و قصد دارد که آن مال را به یتیمان بازگرداند؛ آیا او از کسانی است که خداوند می‌فرماید: «إِنَّ الَّذِینَ یَأْکُلُونَ أَمْوَالَ الْیَتَامَی ظُلْمًا» [در حقیقت کسانی که اموال یتیمان را به ستم می‌خورند] فرمود: خیر، اما شایسته است که تنها با میانه‌روی و بدون اسراف از آن مال بخورد. گفتم: چه مقدار از مال یتیم را اگر بخورد و نیت کند که آن را بر نگرداند، به مانند کسی می‌شود که در شکمش آتش جهنم را فرو می‌برد؟ فرمود: اگر از طرف خود او و با نیت او باشد که آن مال را به یتیمان بازنگرداند، در این صورت، کم و زیاد آن فرقی ندارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1994,
+   "surah": 4,
+   "arabic_sha256_16": "13c502a48570a93a",
+   "persian_sha256_16": "3a1ffe757743bf5a",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 9, item «14») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عجلان نقل می‌کند به امام صادق علیه السلام گفتم: چه کسی مال یتیم را می‌خورد؟ فرمود: کسانی که خداوند در توصیف آنان می‌فرماید: «إِنَّمَا یَأْکُلُونَ فِی بُطُونِهِمْ نَارًا وَسَیَصْلَوْنَ سَعیرًا» [جز این نیست که آتشی در شکم خود فرو می‌برند و به زودی در آتشی فروزان درآیند] و بدون این که از ایشان بپرسم فرمود: هر که تا پایان مدت یتیمی یک یتیم، نگهداری از او را بر عهده بگیرد و یا یتیم، خودش بی‌نیاز شود، خداوند، بهشت را بر او واجب می‌گرداند؛ همان طور که جهنم را بر خورنده مال یتیم واجب کرده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1995,
+   "surah": 4,
+   "arabic_sha256_16": "2ecaf8d27771ad3d",
+   "persian_sha256_16": "79bf3edf9e42b80f",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 9, item «15») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابا ابراهیم نقل می‌کند: از ایشان در مورد مردی پرسیدم که مالی را به صورت معامله یا قرض از کسی نزد خود داشت و هنوز قرض آن فرد را پرداخت نکرده بود که او (طلبکار) از دنیا رفت و یتیمان خردسالی نیز پس از او باقی ماندند که این قرض به آنان می‌رسید و او نتوانست قرض آنان را بدهد. آیا او جزو کسانی است که مال یتیم را به زور می‌خورند؟ فرمود: اگر قصد پرداخت قرضشان را دارد، خیر."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 1996,
+   "surah": 4,
+   "arabic_sha256_16": "6800c2e81edd2842",
+   "persian_sha256_16": "a82c2645ff721245",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 9, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابا ابراهیم از احول نقل می‌کند، از موسی بن جعفر علیه السلام پرسیدم: کسی که مالی را می‌خورد و قصد پرداخت آن را ندارد، جزو کسانی است که اموال یتیمان را می‌خورند؟ فرمود: بله."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2011,
+   "surah": 4,
+   "arabic_sha256_16": "972162b811359ca9",
+   "persian_sha256_16": "bde4303640eb41f3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 11, item «4») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (6 در برابر 7)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب از علی بن ابراهیم، از پدرش و از ابن ابی عمیر و محمد بن عیسی و همه آنها از یونس، از عمر بن اذینه چنین نقل می‌کنند که به زراره گفتم: مردم مسائلی در مورد واجبات را از امام صادق علیه السلام و پدرش صلوات الله علیه نقل می‌کنند که آن را برای تو مطرح می‌کنم و هر کدام از آنها که باطل است، بگو این باطل است و هر کدام که حق است، بگو حق است و آن را جایی نقل نکن و ساکت باش. به او گفتم: مردی از این دو بزرگوار علیه السلام نقل می‌کند که آنها فرمودند: کسی که بمیرد، پدر و مادر و برادران مادری‌اش پس از او ارثی نمی‌برند. زراره گفت: به خدا قسم که این باطل است. من تو را از موضوعی آگاه می‌سازم، چیزی برایت روایت نمی‌کنم. به خدا قسم که عین حقیقت است: مرد اگر بمیرد و پدر و مادرش پس از او باقی بمانند، مادر یک سوم و پدر دو سوم سهم، ارث می‌برند که در قرآن نیز موجود است و اگر برادرانی نیز داشته باشند؛ یعنی متوفی برادرانی از طرف پدر یا مادر داشته باشد، مادر یک ششم و پدر پنج ششم به ارث می‌برند و این سهم ارث بیشتر برای پدر به خاطر تأمین مخارج زندگی است و اما برادران مادری از پدر نیستند و مانع از رسیدن سهم یک سوم مادر به او نمی‌شوند و ارث نمی‌برند و اگر کسی بمیرد و مادر و برادران و خواهران از پدر و مادر و برادران و خواهرانی از پدر و برادران و خواهرانی از مادر، پس از او باقی بمانند و پدر او نیز زنده نباشد، آنها ارثی نمی‌برند و مانع از رسیدن سهم ارث مادر به او نمی‌شوند، چرا که کلاله را به ارث نمی‌برد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2012,
+   "surah": 4,
+   "arabic_sha256_16": "1340e7a506853f3e",
+   "persian_sha256_16": "e20fc1a3a9cb487d",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 11, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "همچنین محمد بن یعقوب از علی بن ابراهیم، و او از پدرش و او از ابن ابی عمیر، و او از سعد بن ابی خلف، و او از ابی عباس، و از امام صادق علیه السلام نقل می‌کند: اگر میت، دو برادر داشته باشد، آنها مانع از سهم ارث یک سوم مادر به او می‌شوند و اگر تنها یک برادر داشته باشد، مانع نمی‌شوند و اگر چهار خواهر داشته باشد، مادر به سهم یک سوم خود نمی‌رسد، چرا که آنها به مانند دو برادرند و اگر سه خواهر باشند، مانع سهم ارث مادر نمی‌شوند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2016,
+   "surah": 4,
+   "arabic_sha256_16": "5eabb5a5fb04caf8",
+   "persian_sha256_16": "1e57c310e0450300",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 11, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ با سندش از علی بن ابراهیم، از پدرش از نوفلی، از سکونی، از ابو عبدالله علیه السلام نقل می‌کند که ایشان فرمود: اولین چیزی که از مال مرده خرج می‌شود برای کفن، سپس بدهی و سپس وصیت و پس از آن برای ارث است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2023,
+   "surah": 4,
+   "arabic_sha256_16": "3943e442fa871e8e",
+   "persian_sha256_16": "18e28e7d923213a0",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 11, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text | عربی سرآیه‌ی چسبیده‌ی بعدی را هم دارد؛ ترجمه فقط خود روایت است",
+   "text": "محمد بن قیس نقل می‌کند که از امام باقر علیه السلام شنیدم که در مورد بدهی و وصیت چنین می‌فرماید: بدهی، قبل از وصیت و وصیت، پس از بدهی و سپس ارث می‌باشد و وصیتی برای وارث نمی باشد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2027,
+   "surah": 4,
+   "arabic_sha256_16": "d7498901875a0cf0",
+   "persian_sha256_16": "a8e94768000bd955",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 13, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ با سند خود از علی بن ابراهیم، از پدرش، از ابن ابی عمیر، از جمیل بن دراج، از اسماعیل بن عبدالرحمن جعفی، از امام باقر علیه السلام در مورد سهم ارث شوهر و پدر و مادر پرسید و ایشان پاسخ داد: به شوهر، نصف ارث و به مادر یک سوم و بقیه آن به پدر می‌رسد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2080,
+   "surah": 4,
+   "arabic_sha256_16": "7a49d8f035b65a86",
+   "persian_sha256_16": "cd1e487b7a8802f6",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 19, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابو عباس در مورد مردی پرسید که کنیزی داشت و پس از این که از او بهره گرفت، او را فروخت، آیا چنین فردی می‌تواند با دختر کنیز ازدواج کند؟ فرمود: خیر، دختر کنیز جزو کسانی است که در آیه: «وَرَبَائِبُکُمُ اللاَّتِی فِی حُجُورِکُم» [و دختران همسرانتان که (آن دختران) در دامان شما پرورش یافته] آمده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2145,
+   "surah": 4,
+   "arabic_sha256_16": "30fbb2138a830e6f",
+   "persian_sha256_16": "cafe59a0b39fc686",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 32, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم روایت کرده است که: کسانی که «حق» امیرالمؤمنین علیه السلام را غصب کرده‌اند، آرزو می‌کنند که ای کاش آن روز که بر غصبش هم رای گشتند، زمین آنها را می‌بلعید و ای کاش هرگز فرموده رسول خدا صلی الله علیه و آله در مورد علی علیه السلام را کتمان نمی‌کردند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2149,
+   "surah": 4,
+   "arabic_sha256_16": "2e995c397e62332e",
+   "persian_sha256_16": "f982e587e9222ca3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 33, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب از علی بن ابراهیم، از پدرش و محمد بن اسماعیل، از فضل بن شاذان و همگی از حمـاد بن عیسی، از حریز، از زراره روایت کرده است که: امام محمد باقر علیه السلام فرمود: خداوند بزرگ مؤمنان را از برخاستن برای نماز در حالی مستی بازداشته است، یعنی مستی ناشی از خواب."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2152,
+   "surah": 4,
+   "arabic_sha256_16": "df8af65a3a0b76e8",
+   "persian_sha256_16": "01fb0038427e33c6",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 33, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "حلبی از آن حضرت علیه السلام روایت کرده است که فرمود: منظور مستی خواب است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2164,
+   "surah": 4,
+   "arabic_sha256_16": "44aae56c41a003c0",
+   "persian_sha256_16": "354b0c5d2a3e983b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 34, item «10») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابو مریم روایت کرده که: از امام محمد باقر علیه السلام در مورد مردی که وضو می‌گیرد و کنیزی را فرا می‌خواند تا دست او را بگیرد و به مسجد ببرد، چه می‌فرمایید؟ بزرگانی از ما ادعا می‌کنند که این عمل، ملامسه است. حضرت فرمود: به خدا سوگند که نه ، این کار هیچ اشکالی ندارد و شاید خودم نیز آن را انجام داده باشم. منظور از «لامستم النساء» نزدیکی بدون ادخال است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2165,
+   "surah": 4,
+   "arabic_sha256_16": "09a92ad237f48d87",
+   "persian_sha256_16": "36857a02e5628ead",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 34, item «11») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "منصور بن حازم از امام جعفر صادق علیه السلام روایت کرده است که فرمود: لمس یعنی جماع."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2166,
+   "surah": 4,
+   "arabic_sha256_16": "1bacafbadff10cc1",
+   "persian_sha256_16": "eef8140f2e902b3d",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 34, item «12») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "حلبی از آن حضرت علیه السلام روایت کرده است که فرمود: همان جماع است، اما خداوند، ستار است و پوشش را دوست دارد، پس مانند شما نام گذاری نکرده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2167,
+   "surah": 4,
+   "arabic_sha256_16": "d666cfbf7da39cb8",
+   "persian_sha256_16": "f9f9eeb985aa747b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 34, item «13») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "حلبی از امام جعفر صادق علیه السلام روایت کرده که: قیس بن رُمّانه از آن حضرت سئوال کرد: وضو می‌گیرم و از کنیز می‌خواهم که دستم را بگیرد، پس از آن به پا خاسته و نماز می‌خوانم، آیا بر من وضوی مجدد واجب است؟ فرمود: نه. گفت: آنها ادعا می‌کنند، این همان لمس است. فرمود: نه، به خدا سوگند، لمس چیزی جز آمیزش یعنی جماع نیست. سپس فرمود: ابو جعفر علیه السلام در دوران پیری، وضو می‌گرفت و از کنیزش می‌خواست تا دست او را بگیرد؛ پس از جا برمی‌خاست و نماز می‌خواند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2213,
+   "surah": 4,
+   "arabic_sha256_16": "8b01c4a18526528a",
+   "persian_sha256_16": "9831bf9500fe891c",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 39, item «21») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "یونس بن ظبیان روایت کرده که امام صادق علیه السلام فرمود: هنگامی که موسی علیه السلام در حال نجوا و صحبت کردن با خدایش بود، در سایه عرش خداوند بزرگ، مردی را دید، از او پرسید: ای خدا! او کیست که عرش بر او سایه انداخته است؟ فرمود: ای موسی! او از کسانی است که به خاطر آن چه خداوند از فضل خود به مردم عطا فرموده، به آنها حسد نمی‌ورزد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2266,
+   "surah": 4,
+   "arabic_sha256_16": "140306ecad57d80c",
+   "persian_sha256_16": "100d1f780bc7d28f",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 41, item «23») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از حکیم چنین نقل کرده که به امام صادق علیه السلام عرض کردم: فدایت شوم. برایم بازگو، اولوالامری که خداوند به اطاعت و پیروی از آنها فرمان داده، چه کسانی هستند؟ فرمود: آنها، علی بن ابی طالب، حسن و حسین و علی بن حسین و محمد بن علی و جعفر، یعنی خودم علیهم السلام هستم. پس خدای را سپاس کنید که امامان و راهبران شما را برایتان معرّفی کرد، در حالی که مردم آنها را نمی‌شناخته و انکار می‌کردند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2409,
+   "surah": 4,
+   "arabic_sha256_16": "c6a7f34b1a553a98",
+   "persian_sha256_16": "02ed0ccc2c873035",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «15») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و عیاشی از حفص بن بحتَریّ، از فردی که وی ذکر کرده، روایت کرده است که امام صادق علیه السلام در باره آیه «وَمَا کَانَ لِمُؤْمِنٍ أَن یَقْتُلَ مُؤْمِنًا إِلاَّ خَطَئًا» تا «فَإِن کَانَ مِن قَوْمٍ عدُوٍّ لَّکُمْ وَهُوَ مْؤْمِنٌ» فرمود: اگر از اهل شرک باشد «فَتَحْرِیرُ رَقَبَةٍ مُّؤْمِنَةٍ» باید یک بَرده مؤمن را آزاد کند که موضوعی مربوط به خود و خدایش می‌باشد و دیه ندارد «وَإِن کَانَ مِن قَوْمٍ بَیْنَکُمْ وَبَیْنَهُمْ مِّیثَاقٌ فَدِیَةٌ مُّسَلَّمَةٌ إِلَی أَهْلِهِ وَتَحْرِیرُ رَقَبَةٍ مُّؤْمِنَةً» فرمود: باید یک برده مؤمن را آزاد کند که موضوعی مربوط به خود و خدایش می‌باشد و به صاحبان مقتول خون بها بپردازد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2412,
+   "surah": 4,
+   "arabic_sha256_16": "995106ca145cd935",
+   "persian_sha256_16": "b61fe3332426d440",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «18») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از سکونی، از جعفر، از پدرش روایت کرده است که علی علیه السلام فرمود: بَرده مؤمن «المؤمنة» که مد نظر خداست، کسی است که به سن بلوغ رسیده باشد (و عاقل باشد) و «النّسمة» بَرده‌ای است که چیزی نمی‌داند، مگر آن چه تو به او یاد دادی و صغیر می‌باشد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2414,
+   "surah": 4,
+   "arabic_sha256_16": "f6bec146eee6aee8",
+   "persian_sha256_16": "42618034e9e0f3cc",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «20») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از ابن ابی عمیر، از یکی از یارانش روایت کرده که امام حسن یا امام حسین علیهما السلام فرمودند: هر چه از رویِ عمد باشد، قصاص دارد و غیر عمد آن است که یک چیز را قصد کنی و به چیز دیگر برخورد کند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2416,
+   "surah": 4,
+   "arabic_sha256_16": "4456bcf4aed6d7b4",
+   "persian_sha256_16": "6390f3ee98a3bd18",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «22») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از عبدالرحمن بن حجاج روایت کرده که: امام صادق علیه السلام از من در باره یحیی بن سعید پرسید آیا با مسائل شما مخالفت می‌کند؟ گفتم: بله؛ دو غلام در مکانی پهناور با یکدیگر پیکار کردند. یکی از آنها دست طرف مقابل را گاز گرفت و او هم در پاسخ دستش را با سنگ شکست و از شدت سرما کزاز گرفت و مُرد. شکایت به نزد یحیی بن سعید برده شد و او از زننده سنگ خواست که دیه بپردازد. ابن شُبرُمه و ابن ابی لیلی به عیسی بن موسی گفتند که ما چنین حکمی نداشتیم؛ اگر سنگ و تازیانه، عامل قتّاله باشد، قصاص نمی‌شود. بحث آنان ادامه پیدا کرد تا آن که عیسی بن موسی دیه پرداخت نمود. وی گفت در نزد ما حتی در صورت زدن با مشت (الوکزه) قصاص انجام می‌گیرد. گفتم: گمان و ادعا می‌کنند که این اشتباه است و قتل عمد فقط با آلت آهنی است. پس فرمود: قتل غیر عمد (اشتباه) آن است که چیزی را نشانه بگیری و به چیزی دیگر برخورد کند؛ امّا هر چه را نشانه بگیری و به آن بزنی، عمد است. مؤلف می‌گوید: در دو نسخه‌ای که از تفسیر عیاشی پیش من است: یُقیدون بالزکوة، می‌باشد. مؤلف می‌گوید: واضح است که زکوة اشتباه است و صحیح آن کلمه «وکزة» می‌باشد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2418,
+   "surah": 4,
+   "arabic_sha256_16": "487d47954cc5c232",
+   "persian_sha256_16": "b82d043aca9da8bb",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «24») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عبدالرحمن روایت کرده که امام صادق علیه السلام فرمود: علی علیه السلام در مورد قتل غیر عمد می‌فرمود: بیست و پنج بچه شتر ماده دو ساله که داخل در سه سالگی شده و بیست و پنج بچه شتر ماده که داخل در سال دوم شده و بیست و پنج شتر چهار ساله و بیست و پنج شتر که داخل در سال پنجم شده است. ایشان در مورد قتل شبیه به عمد فرمود: سی و سه شتر پنج ساله یعنی شتری که دو شکم زائیده باشد تا شتری که در آن سال وارد سال هشتم شده باشد و همگی باردار باشند و سی و چهار شتر که دو شکم زائیده‌اند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2420,
+   "surah": 4,
+   "arabic_sha256_16": "76e4d29510b76ca6",
+   "persian_sha256_16": "0cf07aca6cb1f75b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «26») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و به نقل از فَضل بن عبدالملک می‌گوید: که از امام صادق علیه السلام در باره قتل غیر عمد که دیه و کفاره دارد، پرسیدم آیا همان قتلی است که یک فرد، فرد دیگر را می‌زند و نمی‌خواهد به قتل بیانجامد؟ فرمود: بله. گفتم: اگر چیزی را پرتاب کند و به کسی بخورد، چطور؟ فرمود: این همان قتل غیر عمدی است که هیچ شکی در آن نمی‌باشد و باید کفاره بدهد و دیه بپردازد"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2421,
+   "surah": 4,
+   "arabic_sha256_16": "18d3e918b558553f",
+   "persian_sha256_16": "3959bb5cbdbc8c01",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «27») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن ابی عمیر از یکی از راویان روایت کرده است که امام صادق علیه السلام در مورد فرد مسلمانی که در سرزمین شرک بوده و مسلمانان او را کشتند و بعد از این ماجرا، امام با خبر شد، فرمود: به جای آن باید یک برده مؤمن را آزاد کند و این همان کلام خداوند است که می‌فرماید: «فَإِن کَانَ مِن قَوْمٍ عدُوٍّ لَّکُمْ وَهُوَ مْؤْمِنٌ فَتَحْرِیرُ رَقَبَةٍ مُّؤْمِنَةٍ»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2423,
+   "surah": 4,
+   "arabic_sha256_16": "32e564bb2a28d4f3",
+   "persian_sha256_16": "8f9200dec44c7915",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «29») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "مفضل بن عمر روایت کرده که از امام صادق علیه السلام شنیدم که فرمود: روزه ماه رمضان و دو ماه پیاپی بعد از آن به قصد توبه کردن به نزد خدواند را باید انجام دهد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2424,
+   "surah": 4,
+   "arabic_sha256_16": "d68afcacf3d06f6b",
+   "persian_sha256_16": "1479b6026c94c5d3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 62, item «30») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و در روایت اسماعیل بن عبدالخالق در باره «تَوْبَةً مِّنَ اللّهِ» آمده است که: به خدا سوگند، منظور، توبه از قتل و ظهار و کفّاره است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2437,
+   "surah": 4,
+   "arabic_sha256_16": "bfe769713e9549ee",
+   "persian_sha256_16": "d6ec7b47f278d4f0",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 63, item «6») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و هم او از علی بن ابراهیم، از پدرش، از ابن ابی عمیر، از جمیل، از زراره، از امام باقر علیه السلام روایت کرده که فرمود: مستضعفان: ایشانند که دست به چاره و ترفندی نتوانند برد و راه هدایت را نیز نیابند. فرمود: نه ترفند و راهکاری به سوی ایمان توانند یافت و نه توان کفر ورزیدن دارند. کودکان و زنان و مردان همپایه کودکان در عقل و خرد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2487,
+   "surah": 4,
+   "arabic_sha256_16": "99a4c94bcfed9273",
+   "persian_sha256_16": "5a36f45478c8ad96",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 67, item «14») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "زراره از امام صادق علیه السلام روایت کرده که ایشان در باره آیه «إِنَّ الصَّلاَةَ کَانَتْ علَی الْمُؤْمِنِینَ کِتَابا مَّوْقُوتًا» فرمود: اگر مقصود خدا این بود که نماز در وقتی است که در غیر آن قبول نمی‌گردد، آن گاه نماز، مصیبت بود، ولی هر گاه نماز را به جای آوری، نمازت ادااست."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2489,
+   "surah": 4,
+   "arabic_sha256_16": "3fe8f141d417d345",
+   "persian_sha256_16": "8b52058de804bea9",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 67, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "زراره در روایتی دیگر از امام صادق علیه السلام در باره آیه «إِنَّ الصَّلاَةَ کَانَتْ علَی الْمُؤْمِنِینَ کِتَابا مَّوْقُوتًا» این گونه روایت کرده که حضرت فرمود: منظور از آن وجوب نماز بر مؤمنان است. نماز، وقت پایان پذیر ندارد و کسی که اول وقت نماز را ترک نماید، در حق آن فراموشکاری کرده است، ولی نماز (که وقت پایان پذیر ندارد) تباه شدن و تضییع (ارزش ادای اول وقت) دارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2531,
+   "surah": 4,
+   "arabic_sha256_16": "456acf728e7cbe57",
+   "persian_sha256_16": "34298682aff4fb87",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 77, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text | عربی سرآیه‌ی چسبیده‌ی بعدی را هم دارد؛ ترجمه فقط خود روایت است",
+   "text": "علی بن ابراهیم: و آن حنیفیت دهگانه‌ای است که ابراهیم آورده و هیچ گاه تا روز قیامت، نسخ و دگرگون نخواهد شد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2536,
+   "surah": 4,
+   "arabic_sha256_16": "80b59bde28cbf903",
+   "persian_sha256_16": "b7db96b7cfb61dc0",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 78, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و هم از وی که گفت: ابو حسن محمد بن عمرو بن علی بصری از ابو احمد محمد بن ابراهیم، از خارج اصمّ السُن در مسجد طِیبه از ابو حسن محمد بن عبدالله بن جنید، از ابوبکر عمرو بن سعید، از علی بن زاهر، از جریر، از اعمش، از عطیه عوفی، از جابر بن عبدالله انصاری که گفت: شنیدم از رسول الله صلی الله علیه و آله که می‌گفت: خداوند ابراهیم را خلیل خود نگرفت، مگر به خاطر آن که بسیار اطعام می‌کرد و شب هنگام که مردمان خواب بودند، او نماز می کرد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 2541,
+   "surah": 4,
+   "arabic_sha256_16": "d334fd61f6adca08",
+   "persian_sha256_16": "89b9d2e3eedecc87",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V3 item (run 79, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم گوید: آیه شریفه «وَإِنْ خِفْتُمْ أَلاَّ تُقْسِطُواْ فِی الْیَتَامَی فَانکِحُواْ مَا طَابَ لَکُم مِّنَ النِّسَاء مَثْنَی وَثُلاَثَ وَرُبَاع»[و اگر بیمناک بودید که نتوانید در حق یتیمان به عدالت رفتار کنید، پس از میان زنان آزاده که برایتان نیک و مناسب باشد، هر کس دو یا سه و یا چهار همسر اختیار کنید] به همراه این آیه نازل شده که «وَیَسْتَفْتُونَکَ فِی النِّسَاء قُلِ اللّهُ یُفْتِیکُمْ فِیهِنَّ وَمَا یُتْلَی علَیْکُمْ فِی الْکِتَابِ فِی یَتَامَی النِّسَاء الَّلاتِی لاَ تُؤْتُونَهُنَّ مَا کُتِبَ لَهُنَّ وَتَرْغَبُونَ أَن تَنکِحُوهُنَّ وَالْمُسْتَضْعفِینَ مِنَ الْوِلْدَانِ وَأَن تَقُومُواْ لِلْیَتَامَی بِالْقِسْطِ وَمَا تَفْعلُواْ مِنْ خَیْرٍ فَإِنَّ اللّهَ کَانَ بِهِ علِیمًا»، «فَانکِحُواْ مَا طَابَ لَکُم مِّنَ النِّسَاء مَثْنَی وَثُلاَثَ وَرُبَاع» و نیمی از آیه در اول سوره است و نیم دیگر آن بعد از صد و بیست آیه، و این بدین دلیل است که اعراب حلال نمی‌دانستند با دخترک یتیمی ازدواج کنند که خود، وی را بزرگ کرده‌اند و از رسول الله صلی الله علیه و آله در باره این قضیه پرسیدند و خداوند این آیه را نازل کرد «وَیَسْتَفْتُونَکَ فِی النِّسَاء» تا آن جا که می فرماید «مَثْنَی وَثُلاَثَ وَرُبَاع فَإِنْ خِفْتُمْ أَلاَّ تَعدِلُواْ فَوَاحِدَةً أَوْ مَا مَلَکَتْ أَیْمَانُکُمْ » [دو دو، سه سه، چهار چهار، به زنی گیرید. پس اگر بیم دارید که به عدالت رفتار نکنید به یک (زن آزاد) یا به آن چه (از کنیزان) مالک شده‌اید (اکتفا کنید)]."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5167,
+   "surah": 12,
+   "arabic_sha256_16": "11a42a2542dc9897",
+   "persian_sha256_16": "37c281851c569173",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 1, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "برمی گردیم به حدیث ابو حمزه ثمالی از امام سجاد علیه السلام ابو حمزه می‌گوید: وقتی فردای آن روز، صبحگاهان خدمت ایشان رسیدم به او عرض کردم که: فدای شما گردم! دیروز با من صحبت از یعقوب و فرزندان وی کردید و سپس آن را قطع فرمودید. داستان برادران یوسف و خود یوسف بعد از آن ماجرا چگونه شد؟ امام علیه السلام فرمود: آنان صبح روز بعد با هم گفتند: برویم ببینیم چه بر سر یوسف آمده است، مرده است یا زنده است؟ وقتی سر چاه رسیدند، کنار آن چاه، قافله‌ای را دیدند که خادم خود را فرستاده بودند تا آب از چاه بیرون بکشد. خادم به محض این که سطل را از چاه برمی‌گیرد، ناگهان می‌بیند که پسرکی خود را به سطل آویخته است؛ بنابراین به همراهانش می‌گوید: «یَا بُشْرَی هَذَا غُلاَمٌ» وقتی او را از چاه بیرون آوردند، برادران یوسف نزد آنها آمده و گفتند: این پسر، برده ماست و دیروز در این چاه افتاده است و امروز آمده بودیم که او را از چاه بیرون آوریم. به این ترتیب، آنها یوسف را از کاروانیان گرفتند و او را به گوشه‌ای بردند و به یوسف گفتند: یا پیش این کاروانیان می‌گویی که تو برده مایی و ما تو را به آنها می‌فروشیم و یا آن که تو را می‌کشیم. یوسف به آنان گفت: مرا نکشید و هر چه دوست دارید، انجام دهید. پس او را به نزد کاروانیان آوردند و گفتند: کدام یک از شماها این برده را از ما خریداری می‌کند؟ فردی از کاروان او را از آنان به بیست درهم خریداری کرد. برادران یوسف به مبلغی که آن مرد به آنها داد، قانع شدند. آن مرد، یوسف را از صحرا به مصر برد و به پادشاه مصر فروخت و خداوند فرموده است: «وَقَالَ الَّذِی اشْتَرَاهُ مِن مِّصْرَ لاِمْرَأَتِهِ أَکْرِمِی مَثْوَاهُ عَسَی أَن یَنفَعَنَا أَوْ نَتَّخِذَهُ وَلَدًا». ابو حمزه می‌گوید: به امام سجاد علیه السلام عرض کردم: آن روزی که برادران، یوسف را در چاه انداختند، یوسف پسری چند ساله بود؟ فرمود: نه سال داشت. عرض کردم: آن وقت فاصله میان خانه یعقوب و مصر چقدر بود؟ فرمود: مسیر دوازده روز سفر. سپس فرمود: یوسف زیباترین انسان دوران خود بود و وقتی به سنین جوانی رسید، همسر پادشاه مصر از او خواست که با وی مرتکب فحشا شود. اما یوسف به او گفت: از شر کردار تو به خداوند متعال پناه می‌برم. من از خانواده‌ای هستم که زنا نمی‌کنند. آن زن درها را بر روی خود و یوسف بست و به او گفت: نترس و خود را بر روی یوسف افکند. یوسف خود را از دست او رهانید و به سوی در گریخت، در را باز کرد و آن زن به او رسید و پیراهنش را از پشت گرفت و آن را از تن یوسف بیرون آورد. اما یوسف در همان حال که پیراهنش در دست او بود، گریخت «وَأَلْفَیَا سَیِّدَهَا لَدَی الْبَابِ قَالَتْ مَا جَزَاء مَنْ أَرَادَ بِأَهْلِکَ سُوَءًا إِلاَّ أَن یُسْجَنَ أَوْ عَذَابٌ أَلِیمٌ». امام فرمود: پاد‌شاه مصر می‌خواست یوسف را به شدت شکنجه کند. اما یوسف به او گفت: قسم به خدای یعقوب، من هرگز نسبت به زن تو قصد بدی نداشته‌ام، بلکه این او بود که از من می‌خواست مرتکب فحشا شوم. اگر می‌خواهی از این کودک بپرس که کدام یک از ما دو نفر از دیگری خواسته که فحشا مرتکب شود. امام فرمود: در خانه آن زن، کودکی وجود داشت که متعلق به خویشاوندی بود که برای دیدار آنها آمده بودند. پروردگار، آن نوزاد را به سخن گفتن درآورد تا میان آنها قضاوت کرده و موضوع را فیصله دهد. پس آن نوزاد گفت: پادشاها! به پیراهن یوسف نگاه کن، اگر از جلو پاره شده باشد، این یوسف است که قصد فحشا داشته است، اما اگر پیراهنش از پشت، پاره شده باشد، پس این همسر تو است که مرتکب فحشا شده است. وقتی که پادشاه، سخن آن نوزاد و آن چه را که بیان کرد، شنید، سخت ناراحت و اندوهگین شد. پیراهن یوسف را نزد او آوردند. وقتی دید که از پشت، پاره شده است به همسرش گفت: «إِنَّهُ مِن کَیْدِکُنَّ إِنَّ کَیْدَکُنَّ عَظِیمٌ» و به یوسف گفت: «أَعْرِضْ عَنْ هَذَا» نباید کسی از تو چیزی در این مورد بشنود. اما یوسف آن را کتمان نکرد و در شهر پخش شد و تا آن که زنان شهر گفتند: «امْرَأَةُ الْعَزِیزِ تُرَاوِدُ فَتَاهَا عَن نَّفْسِهِ» این سخنان به گوش همسر پادشاه مصر رسید. پس افرادی را به دنبال آن زنان فرستاد و برای آنان مهمانی تدارک دید و برای هر یک از آنها یک میوه ترنج (بالنگ) و چاقویی آورد و به یوسف گفت که: «اخْرُجْ عَلَیْهِنَّ فَلَمَّا رَأَیْنَهُ أَکْبَرْنَهُ وَقَطَّعْنَ أَیْدِیَهُنَّ وَقُلْنَ» و گفتند آن چه را که گفتند. همسر پادشاه مصر به آنان گفت: «فَذَلِکُنَّ الَّذِی لُمْتُنَّنِی فِیهِ» این همان کسی است که به خاطر عشق به او، مرا ملامت می‌کردید. امام در ادامه فرمود: آن زنان از نزد همسر پادشاه بیرون آمدند و هر کدام مخفیانه و بدون این که دیگری بداند، پیغامی به یوسف فرستادند و خواهان ملاقات با او بودند که یوسف همه آنها را رد کرد و گفت: «وَإِلاَّ تَصْرِفْ عَنِّی کَیْدَهُنَّ أَصْبُ إِلَیْهِنَّ وَأَکُن مِّنَ الْجَاهِلِینَ» و خداوند کید و مکر آنها را از او دور کرد. وقتی موضوع یوسف و همسر پادشاه و زنان مصر در بین مردم شایع شد و بعد از آن که پادشاه مصر، سخنان آن کودک را شنید، تصمیم گرفت یوسف را زندانی کند. بنابراین او را به زندان انداخت. همراه با یوسف، دو جوان، وارد زندان شدند. داستان آنان با داستان یوسف، پیوندی دارد و آن را حکایتی است که خداوند متعال آن را در قرآن بیان فرموده است. سپس سخنان امام سجاد علیه السلام به پایان رسید."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5168,
+   "surah": 12,
+   "arabic_sha256_16": "a3dab75fdcfccd08",
+   "persian_sha256_16": "7866b927cba8cb1f",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 1, item «6») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text | اعداد ترجمه (دوازده سال، صد و بیست) با عربی (ثماني عشرة، مائة و عشر) فرق دارد؛ خطای خود کتاب، متن عیناً نگه داشته شد",
+   "text": "ابن بابویه روایت کرده است که از امام صادق علیه السلام روایت شده که فرمود: یوسف در دوازده سالگی وارد زندان شد و دوازده سال در آن جا ماند و بعد از خروج از زندان، هشتاد سال عمر کرد. بنابراین، او صد و بیست سال عمر کرده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5170,
+   "surah": 12,
+   "arabic_sha256_16": "f33c592b92c062c3",
+   "persian_sha256_16": "0f4c770e3ff835f3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 1, item «8») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "زراره از امام باقر علیه السلام نقل کرده است که فرمود: پیامبران پنج نوعند. برخی از آنها فقط صدایی را چون صدای زنجیر می‌شنوند. پیام خداوند را می‌گیرند؛ برخی از پیامبران هستند که خداوند، پیام خویش را وقتی در خوابند به آنان می‌دهد، مانند یوسف و ابراهیم، و برخی فرشته وحی را می‌بینند و برخی دیگر نیز هستند که پیام خداوند در دل‌شان افتاده و در گوش آنان باقی می‌ماند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5171,
+   "surah": 12,
+   "arabic_sha256_16": "1ba606fc3d460068",
+   "persian_sha256_16": "37a24b8515c30e07",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 1, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابو خدیجه از مردی از امام صادق علیه السلام روایت می‌کند که فرمود: یعقوب تنها به این خاطر به درد دوری از یوسف مبتلا گشت که روزی گوسفند چاقی را قربانی کرده بود و مردی به نام بقوم که از نزدیکان او بود و آهی در بساط نداشت و چیزی را نمی‌یافت تا روزه خود را با آن افطار کند، نزد او آمد، اما یعقوب او را نادیده گرفت و غذایی به او نداد، پس به غم یوسف و فراق او گرفتار شد. بعد از این ماجرا بود که یک منادی از طرف یعقوب، هر روز صبح بانگ برمی‌آورد و می‌گفت: هر کس روزه نیست، ناهار سر سفره یعقوب حضور یابد و به هنگام شب می‌گفت: هر کس که امروز روزه‌دار بوده، شام میهمان یعقوب است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5192,
+   "surah": 12,
+   "arabic_sha256_16": "bb04d255689f72f1",
+   "persian_sha256_16": "796c145f31eb9fc9",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 2, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم گفته است: حسن بن علی از پدرش، از اسماعیل بن عمر، از شُعَیب عَقَرقُوفی، از امام صادق علیه السلام، روایت کرده است که فرمود: جبرئیل نزد یوسف آمد و به او گفت: پروردگار عالمیان به تو درود می‌فرستد و از تو می‌پرسد: چه کسی تو را در قالب زیباترین مخلوقات قرار داد؟ امام علیه السلام فرمود: یوسف فریادی کشید و گونه بر خاک نهاد و گفت: تو، ای پروردگار! سپس جبرئیل گفت: خداوند می‌گوید: چه کسی تو را از میان فرزندان یعقوب، محبوب دل پدر کرد؟ امام فرمود: پس یوسف فریادی کشید و روی بر خاک نهاد و گفت: تو، ای پروردگار! جبرئیل گفت: خداوند می‌گوید: وقتی تو را به اعماق چاه انداختند و اطمینان داشتی که خواهی مرد، چه کسی تو را نجات داد؟ حضرت فرمود: پس یوسف، فریاد زد و گونه بر خاک نهاد و سپس گفت: تو ای پروردگار. فرمود: پس خداوند، تو را مجازات می‌کند؛ چرا که از دیگری کمک خواستی «فَلَبِثَ فِی السِّجْنِ بِضْعَ سِنِینَ». امام علیه السلام می‌فرماید: وقتی مدت زندانی شدن به سر آمد و خداوند به وی اجازه داد تا برای درخواست گشایش دعا کند، یوسف چهره بر خاک نهاد و گفت: پروردگارا! اگر چه گناهانم موجب بی‌آبرویی من نزد تو شده است، اما به آبرویی که پدران صالح من، همانند ابراهیم و اسحاق و یعقوب، نزد تو دارند، از درگاهت درخواست می‌کنم که مرا از این وضع برهانی؛ و خداوند نیز گره از کار او گشود. به امام عرض کردم: فدایتان شوم! ما هم می‌توانیم با همین عبارات دعا کنیم؟ حضرت فرمود: این گونه دعا کنید: «اللهم ان کان ذنوبی قد اخلقت وجهی عندک، فانّی أتوجه الیک بنبیک، نبی‌الرحمة، محمد و علی و فاطمه و الحسن و الحسین و الائمة علیهم السلام». [پروردگارا! اگر چه گناهان من باعث بی‌آبرویی من نزد شما شده است، ولی به آبروی پیامبرت، پیامبر رحمت، حضرت محمد صلی الله علیه و آله و علی و فاطمه و حسن و حسین وامامان علیه السلام، روی به درگاه تو می‌آورم]."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5261,
+   "surah": 12,
+   "arabic_sha256_16": "d2850530a4abcddb",
+   "persian_sha256_16": "74dddeaf1bb704c1",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «7») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "هشام بن سالم از امام صادق علیه السلام نقل می‌کند که کسی از وی پرسید: غم و اندوه یعقوب به خاطر یوسف تا کجا رسیده بود؟ فرمود: به اندازه هفتاد زن فرزند مرده و جگر سوخته."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5262,
+   "surah": 12,
+   "arabic_sha256_16": "79ca6532c233bed0",
+   "persian_sha256_16": "5f2dd58c524100a3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «8») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "با همین سند از وی نقل شده است که گفت: کسی به امام علیه السلام عرض کرد: چگونه یعقوب به خاطر دوری یوسف، غمگین بود، در حالی که جبرئیل به او خبر داده بود که یوسف نمرده و به زودی نزد او باز خواهد گشت؟ فرمود: یعقوب، این موضوع را فراموش کرده بود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5265,
+   "surah": 12,
+   "arabic_sha256_16": "30609ad5b95ba734",
+   "persian_sha256_16": "2ec3d3da6f627dcc",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «11») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "فضیل بن یسار می‌گوید: شنیدم امام صادق علیه السلام می‌فرمود: من، غم و اندوه و شکوه خویش را تنها به درگاه خداوند بازگو می‌کنم و سوی او فراز می‌دارم."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5270,
+   "surah": 12,
+   "arabic_sha256_16": "5b01c55fdfd244e1",
+   "persian_sha256_16": "2a11a162be0cde72",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن ابی عمیر از برخی از شیعیان در حدیثی مرفوع، چنین روایت می‌کند: یعقوب پیامبر به یوسف، چنین نامه نوشت: از یعقوب بن اسحاق ذبیح الله، ابن ابراهیم خلیل الله به عزیز مصر. اما بعد، ما خاندانی بلا دیده‌ایم که همواره، بلا و مصیبت، شتابان بر ما فرود می‌آ‌ید. جدّم ابراهیم به بلا گرفتار آمد و در آتش افکنده شد. آن گاه، پدرم اسحاق به بریدن سر مبتلا شد. من پسری داشتم که نور چشمانم بود و مایه شادمانی‌ام، من به فراق او گرفتار آمدم و گفتند: گرگ او را خورده است. پس به خاطر اندوه و گریه بر او چشمانم را از دست دادم. وی برادری داشت که بعد از یوسف، او مایه دلخوشی و سُرورم بود؛ اما تو او را به جرم دزدی به حبس انداختی و حال آن که ما خاندانی هستیم که هرگز دزدی نکرده‌ایم و حدیث دزدی ما را کسی نشنیده است. رأی تو راست؛ اگر خواستی بر من منت بگذار و او را از بندِ حبس آزاد کن. امام می‌فرماید: وقتی این نامه به دست یوسف رسید، آن را گشود و خواند و فریاد برآورد؛ سپس برخاست و به اندرونی رفت و آن را خواند و گریست. آن گاه، دست و روی را شست و نزد برادرانش بازگشت و به آنان گفت: «هَلْ عَلِمْتُم مَّا فَعَلْتُم بِیُوسُفَ وَأَخِیهِ إِذْ أَنتُمْ جَاهِلُونَ» و پیراهنش را که همان پیراهن ابراهیم بود به آنان داد. یعقوب در منطقه رمله بود، وقتی برادران با پیراهن یوسف از مصر به سوی یعقوب حرکت کردند، یعقوب گفت: «إِنِّی لَأَجِدُ رِیحَ یُوسُفَ لَوْلاَ أَن تُفَنِّدُونِ* قَالُواْ تَاللّهِ إِنَّکَ لَفِی ضَلاَلِکَ الْقَدِیمِ»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5277,
+   "surah": 12,
+   "arabic_sha256_16": "be693f7133410c86",
+   "persian_sha256_16": "e1bd7a64a38dc2c1",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «23») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "برخی از شیعیان از امام صادق علیه السلام روایت می‌کنند که امام فرمود: پسران یعقوب بعد از رفتاری که با یوسف انجام دادند، مرتکب گناه شدند؛ بنابراین آیا می‌توان آنها را پیامبر دانست؟"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5281,
+   "surah": 12,
+   "arabic_sha256_16": "b4c4a7c1cfbe3a21",
+   "persian_sha256_16": "97565f7eb05db41f",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 4, item «27») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ در کتاب امالی به نقل از گروهی، از ابو مفضل، از محمد بن جعفر رباح اشجعی، از عباد بن یعقوب اسدی، از ارطاة بن حبیب، از زیاد بن منذر، از امام محمد باقر علیه السلام روایت می‌کند که فرمود: وقتی همسر عزیز به فقر و نیاز دچار شد، به او گفتند: ای کاش، نزد یوسف می‌رفتی! چرا چنین نمی‌کنی؟ پس برخی از نزدیکان را به مشورت گرفت؛ گفتند: می‌ترسیم او آسیبی به تو برساند. آن زن گفت: هرگز چنین نیست، من از کسی که از خداوند بیم دارد، هراسی ندارم. وقتی زن عزیز بر یوسف وارد شد و او را در آن چنان شکوه و منزلت و حکومت دید، گفت: حمد و سپاس از آن خدایی است که بردگان را با طاعت خویش به پادشاهی رسانید و پادشاهان را در پی نافرمانی خویش به ذلت و بردگی کشانید. پس یوسف با وی ازدواج کرد و دید که باکره است. یوسف به آن زن گفت: آیا این نیکوتر نیست؟ آیا این زیباتر نیست؟ آن زن گفت: من به واسطه تو با چهار خصلت آزموده شدم: من زیباترین زمانه خود بودم و تو نیز زیباترین زمانه خود بودی؛ من باکره بودم و همسرم در امر زناشویی ناتوان بود. زمانی که آن حوادث برای برادران یوسف رخ داد، یعقوب که هنوز نمی‌دانست عزیز مصر، فرزند خودش یوسف است، چنین نامه‌ای به او نوشت: بسم الله الرحمن الرحیم. از یعقوب بن اسحاق بن ابراهیم خلیل الله عز و جل به عزیز آل فرعون: سلام علیک. همانا خداوندی را در پیشگاه تو می‌ستایم که هیچ معبودی جز او نیست. اما بعد، ما خانواده‌ای هستیم که به آتش انواع بلا و مصیبت سوخته‌ایم. جدم ابراهیم چون خداوند یگانه را اطاعت می‌کرد، در آتش افکنده شد؛ اما خداوند تبارک و تعالی آتش را بر او گلستان کرد. خداوند متعال به نیای من دستور داد که پدرم را قربانی کند و چون خواست او را ذبح کند، پروردگار به جای او آن قربانی را فرستاد. من نیز پسری داشتم که عزیزترین کس من در این دنیا بود. پس او را از دست دادم و غم و اندوه فراق او سوی چشمانم و نور دیدگانم را از من گرفت. او از طرف مادرش برادری داشت که هر وقت به یاد پسر گم گشته‌ام می‌افتادم، برادرش را به سینه می‌چسباندم تا بخشی از عشق و اشتیاقم به یوسف از بین برود، وی هم اکنون نزد تو به تهمت دزدی زندانی است. من تو را گواه می‌گیرم که هیچ گاه دستم را به دزدی نیالوده‌ام و هیچ یک از فرزندان من به دزدی آلوده نشده‌اند. چون یوسف نامه یعقوب را خواند، گریست و بانگ برآورد و گفت: «اذْهَبُواْ بِقَمِیصِی هَذَا فَأَلْقُوهُ عَلَی وَجْهِ أَبِی یَأْتِ بَصِیرًا وَأْتُونِی بِأَهْلِکُمْ أَجْمَعِینَ»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 5294,
+   "surah": 12,
+   "arabic_sha256_16": "1781423d7a74d1f5",
+   "persian_sha256_16": "27dd9342e97a7230",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V5 item (run 6, item «8») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابو بصیر از ابو اسحاق روایت می‌کند که مقصود از شرک در این آیه، این است که کسی مثلاً به دیگری بگوید: اگر خداوند و تو نبودید، چنین و چنان برای من پیش نمی‌آمد، یا آن که بگوید: اگر خداوند و تو نبودید، آن مصیبت و گرفتاری از من برطرف نمی‌شد و شبیه به چنین تعابیری."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6530,
+   "surah": 18,
+   "arabic_sha256_16": "f39cab91a1c392e7",
+   "persian_sha256_16": "7e597e9bb436a8a2",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 1, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "نیز از محمد بن یعقوب نقل شده است: از علی بن ابراهیم و او از پدرش از ابن ابی عُمَیْر، از هشام بن سالم از امام جعفر صادق علیه السلام روایت شده است که فرمود: همانا مثل ابی طالب همچون مثل اصحاب کهف است، ایمان را پنهان کرده و شرک را اظهار نموده و به همین جهت خداوند دو بار مزد و پاداش به ایشان داد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6531,
+   "surah": 18,
+   "arabic_sha256_16": "c3d710200ba96965",
+   "persian_sha256_16": "de83600e7161359b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 1, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و از محمد بن یعقوب نقل شده است که از علی بن ابراهیم و او از پدرش، از صالح بن سندی، از جعفر بن بشیر، از خالد بن عُماره از سدیر صیرفی، از امام محمد باقر علیه السلام روایت کرده است که در حدیثی به او فرمودند: آیا می‌دانی اصحاب کهف صرّاف بودند؟!"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6545,
+   "surah": 18,
+   "arabic_sha256_16": "38d348395a067eef",
+   "persian_sha256_16": "bfe5ddc39366c6b0",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 1, item «17») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "آن گاه علی بن ابراهیم گفت: پدرم از ابن ابی عُمَیر، از ابو بصیر از امام جعفر صادق علیه السلام برایم روایت کرد که: شأن نزول سوره کهف این بود که قریشیان سه نفر را به سوی نجران فرستادند: نضر بن حارث بن کَلده و عقبة بن ابو مُعَیط و عاص بن وائل سهمی، تا از یهودیان آن دیار مسائلی را بیاموزند و با آن رسول خدا صلی الله علیه و آله و سلم را بیازمایند. این سه نفر به سوی نجران بیرون شده و از علمای یهود پرسیدند. علمای یهود گفتند: سه مسئله از او بپرسید، اگر طبق آن چیزی که نزد ما است جوابتان داد، پس او راست می‌گوید. سپس از او در باره یک مسئله دیگر بپرسید که اگر ادعا کرد می‌داند، پس او دروغ می‌گوید. گفتند: آن پرسش­ها چیست؟ گفتند: در مورد جوانانی بپرسید که در عهد اوّل بودند و (از قوم خود) بیرون رفتند و سپس به خواب رفتند. از او بپرسید: چه مدت در خواب بودند تا این که بیدار شدند؛ تعدادشان چند نفر بود و غیر از خودشان چه چیزی با آنان بود و عاقبتشان چه شد؟ و در باره موسی بپرسید، هنگامی که خداوند به او دستور داد که از عالم پیروی کند و از او تعلیم گیرد، آن عالم که بود و چگونه دنبال او رفت و سرگذشت موسی با او چه بود؟ و از او سرگذشت کسی را بپرسید که میان مشرق و مغرب عالم را گردید تا این که به سد یأجوج و مأجوج رسید. او کیست و سرانجام وی چه شد؟ سپس پاسخ این سه سئوال را بر آنان املا کردند و گفتند: اگر محمّد جوابتان را به آن چیزی که ما نوشتیم داد، پس او راستگوست و اگر چیزی برخلاف آن پاسخ داد، پس او را تصدیق مکنید. گفتند: سؤال چهارم چیست؟ گفتند: از او بپرسید روز قیامت چه وقت به پا می‌شود؟ اگر ادعا داشت که آن را می‌داند، او دروغگوست؛ چرا که وقت قیامت را کسی جز خدای متعال نمی‌داند. پس به سوی مکه برگشتند و دور ابوطالب جمع شدند و گفتند ای ابو طالب! همانا برادر زاده تو ادعا می‌کند که خبر آسمانی برایش می‌آید و ما از او پرسش‌هایی می‌کنیم، اگر جوابمان را داد، می‌فهمیم او راستگوست و اگر جوابمان را نداد، می‌فهمیم او دروغگوست. ابوطالب گفت: هر چه می‌خواهید از او بپرسید. آنان نیز آن سه پرسش را از او سئوال کردند: رسول خدا صلی الله علیه و آله و سلم فرمود: فردا شما را آگاه می‌کنم ـ در این خصوص هیچ استثنا نکرد (ان شاء الله نگفت) ـ . پس به مدت چهل روز بر پیامبر صلی الله علیه و آله و سلم وحی نازل نشد تا این که پیامبر غمگین شد و آن دسته از یارانش که به او ایمان آورده بودند دچار شک شدند. قریشیان به شادی پرداختند و پیامبر صلی الله علیه و آله و سلم را تمسخر کرده و او را آزار دادند. ابوطالب نیز ناراحت بود. امّا چهل روز بعد، جبرئیل سوره کهف را نازل کرد و پیامبر صلی الله علیه و آله و سلم سبب تأخیر را پرسید؟ جبرئیل گفت: ما فقط به اذن خداوند نازل می‌شویم (و آیات را می آوریم). پس خداوند متعال این آیه را نازل فرمود: «أَمْ حَسِبْتَ»  ای محمد «أَنَّ أَصْحَابَ الْکَهْفِ وَالرَّقِیمِ کَانُوا مِنْ آیَاتِنَا عَجَبًا» سپس ماجرای آنان را تعریف نموده و فرمود: «إِذْ أَوَی الْفِتْیَةُ إِلَی الْکَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِن لَّدُنکَ رَحْمَةً وَهَیِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا» علی بن ابراهیم گفت: امام صادق علیه السلام فرمود: همانا اصحاب کهف و رقیم در زمان پادشاهی ستمگر و جبار زندگی می‌کردند که مردم تحت قلمرو خویش را به عبادت بت­ها فرا می‌خواند؛ پس هر کس که از قبول دعوت او سرباز می‌زد، وی را  به قتل می‌رساند، و اینها (اصحاب کهف) گروهی مؤمن بودند که خدای متعال را عبادت می‌کردند. پادشاه بر دروازه شهر نگهبانانی گمارده بود که نمی‌گذاشتند احدی از آن شهر خارج شود، مگر آن که در برابر بت­ها سجده کند. این گروه به بهانه شکار کردن از شهر خارج شدند. در بین راهشان به شبانی برخوردند و او را به سوی دین خود دعوت کردند، ولی او نپذیرفت. همراه آن شبان، سگی بود که دعوت آنها را قبول کرد و به این ترتیب سگ با آنان از شهر خارج شد ـ امام صادق علیه السلام فرمود: فقط سه حیوان داخل بهشت می‌شوند: الاغ بلعم بن باعوراء، گرگ یوسف و سگ اصحاب کهف.ـ اصحاب کهف به بهانه شکار و فرار از دین آن پادشاه، از شهر بیرون شدند. وقتی شب شد، وارد آن غار شدند در حالی که سگ  نیز همراه آنان بود. پس خداوند آنها را به خواب فرو برد؛ همان طور که خدای متعال در این آیه می فرماید: «فَضَرَبْنَا عَلَی آذَانِهِمْ فِی الْکَهْفِ سِنِینَ عَدَدًا» پس آنان به خواب فرو رفتند تا این که خداوند، آن پادشاه و مردم سرزمینش را به هلاکت رساند و آن دوره و زمانه، سپری شد و روزگار دیگر و مردم دیگری آمدند. سپس بیدار شدند و از یکدیگر پرسیدند: چه مدّت است که این جا خوابیده‌ایم؟ به خورشید که بالا آمده بود نگریستند و گفتند: یک روز یا پاره‌ای از روز است که خوابیده‌ایم. سپس به یک نفر از خودشان گفتند: این پول را بگیر و به طور ناشناس به شهر برو تا تو را نشناسند و غذایی را برای ما تهیه کن، چرا که اگر آنها متوجه ما شوند و ما را بشناسند، یا ما را می‌کشند و یا ما را به کیش خود باز می‌گردانند. آن مرد به شهر آمد و دید این شهر، آن شهری نیست که می‌شناخته و مردمی را دید که با آن مردم، متفاوت بودند و آنها را نمی‌شناخت؛ نه او زبان آنان را می‌فهمید و نه آنان زبان او را متوجه می شدند. به او گفتند: تو کیستی؟ و از کجا آمده‌ای؟ پس قضیه را برای آنان تعریف کرد. فرمانروای آن شهر با یارانش به قصد غار از شهر خارج شدند در حالی که آن مرد نیز همراه آنان بود تا این که به غار رسیدند و به داخل غار سرک کشیدند تا از آن خبر کسب کنند. یکی گفت: اینها سه نفرند و چهارمین آنها سگ آنهاست. یکی گفت: پنج نفرند و ششمین آنها سگ آنهاست. دیگری گفت: هفت نفرند و هشتمین آنها سگ آنهاست. خداوند ترسی بر دل آنان  انداخته بود به طوری که هیچ کس جز یار اصحاب کهف جرأت نکرد بر آنان وارد شود. هنگامی که آن مرد داخل غار شد، دید دوستانش از اصحاب دقیانوس در هراس هستند. دوست‌شان به آنان گفت که آنها در این زمان طولانی در خواب فرو رفته بودند و آنها نشانه و معجزه‌ای برای مردم هستند. پس گریستند و از خدا خواستند که آنان را همچون گذشته به خواب فرو برد. سپس پادشاه گفت: شایسته است که این جا مسجدی بنا کنیم که زیارتگاهی برای ما باشد، چون این گروه، مردمی با ایمان هستند. پس آنان در سال، دو نوبت از این سو به آن سو می شدند. شش ماه بر پهلوی راست و شش ماه دیگر بر پهلوی چپ می خوابیدند و سگ شان، بر آستانه غار دو دست خود را باز کرده بود. «نَحْنُ نَقُصُّ عَلَیْکَ نَبَأَهُم بِالْحَقِّ» یعنی خبر آنان را بازگو می کنیم «إِنَّهُمْ فِتْیَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًی * وَرَبَطْنَا عَلَی قُلُوبِهِمْ إِذْ قَامُوا فَقَالُوا رَبُّنَا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ لَن نَّدْعُوَ مِن دُونِهِ إِلَهًا لَقَدْ قُلْنَا إِذًا شَطَطًا * هَؤُلَاء قَوْمُنَا اتَّخَذُوا مِن دُونِهِ آلِهَةً لَّوْلَا یَأْتُونَ عَلَیْهِم بِسُلْطَانٍ بَیِّنٍ فَمَنْ أَظْلَمُ مِمَّنِ افْتَرَی عَلَی اللَّهِ کَذِبًا * وَإِذِ اعْتَزَلْتُمُوهُمْ وَمَا یَعْبُدُونَ إِلَّا اللَّهَ فَأْوُوا إِلَی الْکَهْفِ یَنشُرْ لَکُمْ رَبُّکُم مِّن رَّحمته ویُهَیِّئْ لَکُم مِّنْ أَمْرِکُم مِّرْفَقًا * وَتَرَی الشَّمْسَ إِذَا طَلَعَت تَّزَاوَرُ عَن کَهْفِهِمْ ذَاتَ الْیَمِینِ وَإِذَا غَرَبَت تَّقْرِضُهُمْ ذَاتَ الشِّمَالِ وَهُمْ فِی فَجْوَةٍ مِّنْهُ ذَلِکَ مِنْ آیَاتِ اللَّهِ مَن یَهْدِ اللَّهُ فَهُوَ الْمُهْتَدِی وَمَن یُضْلِلْ فَلَن تَجِدَ لَهُ وَلِیًّا مُّرْشِدًا * وَتَحْسَبُهُمْ أَیْقَاظًا وَهُمْ رُقُودٌ وَنُقَلِّبُهُمْ ذَاتَ الْیَمِینِ وَذَاتَ الشِّمَالِ وَکَلْبُهُم بَاسِطٌ ذِرَاعَیْهِ بِالْوَصِیدِ» وصید همان آستانه است «لَوِ اطَّلَعْتَ عَلَیْهِمْ لَوَلَّیْتَ مِنْهُمْ فِرَارًا وَلَمُلِئْتَ مِنْهُمْ رُعْبًا * وَکَذَلِکَ بَعَثْنَاهُمْ» منظور از بَعَثْنَاهُمْ این است که: بیدارشان کردیم. «لِیَتَسَاءلُوا بَیْنَهُمْ قَالَ قَائِلٌ مِّنْهُمْ کَمْ لَبِثْتُمْ؟ قَالُوا لَبِثْنَا یَوْمًا أَوْ بَعْضَ یَوْمٍ قَالُوا رَبُّکُمْ أَعْلَمُ بِمَا لَبِثْتُمْ فَابْعَثُوا أَحَدَکُم بِوَرِقِکُمْ هَذِهِ إِلَی الْمَدِینَةِ فَلْیَنظُرْ أَیُّهَا أَزْکَی طَعَامًا فَلْیَأْتِکُم بِرِزْقٍ مِّنْهُ وَلْیَتَلَطَّفْ وَلَا یُشْعِرَنَّ بِکُمْ أَحَدًا * إِنَّهُمْ إِن یَظْهَرُوا عَلَیْکُمْ یَرْجُمُوکُمْ أَوْ یُعِیدُوکُمْ فِی مِلَّتِهِمْ وَلَن تُفْلِحُوا إِذًا أَبَدًا * وَکَذَلِکَ أَعْثَرْنَا عَلَیْهِمْ» یعنی همان کسانی که به دهانه غار رفتند «لِیَعْلَمُوا أَنَّ وَعْدَ اللَّهِ حَقٌّ وَأَنَّ السَّاعَةَ لَا رَیْبَ فِیهَا إِذْ یَتَنَازَعُونَ بَیْنَهُمْ أَمْرَهُمْ فَقَالُوا ابْنُوا عَلَیْهِم بُنْیَانًا رَّبُّهُمْ أَعْلَمُ بِهِمْ قَالَ الَّذِینَ غَلَبُوا عَلَی أَمْرِهِمْ لَنَتَّخِذَنَّ عَلَیْهِم مَّسْجِدًا * سَیَقُولُونَ ثَلَاثَةٌ رَّابِعُهُمْ کَلْبُهُمْ وَیَقُولُونَ خَمْسَةٌ سَادِسُهُمْ کَلْبُهُمْ رَجْمًا بِالْغَیْبِ وَیَقُولُونَ سَبْعَةٌ وَثَامِنُهُمْ کَلْبُهُمْ» آن گاه خدا به پیامبرش صلی الله علیه و آله و سلم فرمود: به آنان بگو: «قُل رَّبِّی أَعْلَمُ بِعِدَّتِهِم مَّا یَعْلَمُهُمْ إِلَّا قَلِیلٌ» در این جا ماجرای اهل کهف به پایان می رسد و خداوند می فرماید: «فَلَا تُمَارِ فِیهِمْ إِلَّا مِرَاء ظَاهِرًا وَلَا تَسْتَفْتِ فِیهِم مِّنْهُمْ أَحَدًا * وَلَا تَقُولَنَّ لِشَیْءٍ إِنِّی فَاعِلٌ ذَلِکَ غَدًا *إِلَّا أَن یَشَاء اللَّهُ» و به این گونه، خدا پیامبرش صلی الله علیه و آله و سلم را آگاه کرد که وحی چهل روز متوقف گردید، زیرا او به قریشیان گفت: فردا جواب سئوال­هایتان را می دهم و اِن شاء الله نگفت: خداوند فرمود: «وَلَا تَقُولَنَّ لِشَیْءٍ إِنِّی فَاعِلٌ ذَلِکَ غَدًا * إِلَّا أَن یَشَاء اللَّهُ وَاذْکُر رَّبَّکَ إِذَا نَسِیتَ وَقُلْ عَسَی أَن یَهْدِیَنِ رَبِّی لِأَقْرَبَ مِنْ هَذَا رَشَدًا». آن گاه خداوند، گفته کسی را که گفت «آنان سه نفرند و چهارمین سگ آنان است» را به خبر اول عطف کرده و می‌فرماید: «وَلَبِثُوا فِی کَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِینَ وَازْدَادُوا تِسْعًا»[و در غارشان سیصد و نه سال ماندند] این آیه، نقل قولی است در باره اصحاب کهف که لفظ آن خبری است و دلیل آن، این آیه است: «قُلِ اللَّهُ أَعْلَمُ بِمَا لَبِثُوا لَهُ غَیْبُ السَّمَاوَاتِ وَالْأَرْضِ»ـ. [بگو خدا بهتر می‌داند چقدر (در غار) ماندند که نهان آسمان و زمین برای اوست]"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6547,
+   "surah": 18,
+   "arabic_sha256_16": "58d5293a7b3d1866",
+   "persian_sha256_16": "e0d1eef56b38685b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 1, item «19») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علیّ بن ابراهیم: در تفسیر آیه: «لَّوْلَا یَأْتُونَ عَلَیْهِم بِسُلْطَانٍ بَیِّنٍ» فرمود: سلطانٍ بیِّنٍ: یعنی دلیلی آشکار که او را شریکی است. و مراد از: «وَتَحْسَبُهُمْ أَیْقَاظًا وَهُمْ رُقُودٌ» این است که می گوید: می­بینی که چشمانشان باز است « وَهُمْ رُقُودٌ» یعنی در حالی که خواب هستند «وَنُقَلِّبُهُمْ ذَاتَ الْیَمِینِ وَذَاتَ الشِّمَالِ» و آنها را دو بار در سال به پهلوی راست و چپ می گردانیم تا زمین آنها را نخورد (دچار زخم بستر نشوند) «فَلْیَنظُرْ أَیُّهَا أَزْکَی طَعَامًا» کدام یک از غذاها بهتر و پاکیزه تر است «فَلْیَأْتِکُم بِرِزْقٍ مِّنْهُ» تا از آن غذایی برایتان بیاورد تا «وَکَذَلِکَ أَعْثَرْنَا عَلَیْهِمْ» یعنی و بدین گونه، مردم آن دیار را بر جوانان اصحاب کهف آگاه ساختیم «لِیَعْلَمُوا أَنَّ وَعْدَ اللَّهِ حَقٌّ» تا بدانند که وعده خدا در باره روز قیامت، حق است «وَأَنَّ السَّاعَةَ لَا رَیْبَ فِیهَا» و هیچ تردیدی در وجود قیامت نیست. و مراد از «رَجْمًا بِالْغَیْبِ» آن چه سئوال می کنند، از روی حدس و گمان است. و «فَلَا تُمَارِ فِیهِمْ إِلَّا مِرَاء ظَاهِرًا» آن چه در باره ماجرای آنان برای تو بیان کردیم برای تو کافی است. «وَلَا تَسْتَفْتِ فِیهِم مِّنْهُمْ أَحَدًا»: در مورد اصحاب کهف از هیچ یک اهل کتاب سئوال مکن."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6555,
+   "surah": 18,
+   "arabic_sha256_16": "0523cfdb26a8510b",
+   "persian_sha256_16": "271794eb34b69a11",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 2, item «6») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از محمّد بن یعقوب؛ از علی بن ابراهیم، و او از پدرش و پدرش از ابن ابو عُمَیر، از مُرازم بن حکیم روایت کرده است که گفت: امام جعفر صادق علیه السلام دستور داد در باره موضوعی نامه‌ای بنویسند که آن را نوشتند. سپس نامه را خدمت ایشان عرضه داشتند و در آن سخنی از مشیت الهی نبود. امام فرمود: چگونه امیدوارید که این کار صورت پذیرد و حال آن مشیت الهی را در آن در نظر نگرفته‌اید؟ بنگرید هر جا که در آن مشیت الهی را در نظر نگرفته‌اید، برای انجام آن ان شاء الله بگویید."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6578,
+   "surah": 18,
+   "arabic_sha256_16": "d72b6bfd076bc0c1",
+   "persian_sha256_16": "703091467f10cdf3",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 5, item «6») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از ابوحمزه از امام محمد باقر علیه السلام روایت شده است که: جبرئیل این آیه را این چنین بر محمّد صلی الله علیه و آله و سلم نازل فرمود: «وَقُلِ الْحَقُّ مِن رَّبِّکُمْ فَمَن شَاء فَلْیُؤْمِن وَمَن شَاء فَلْیَکْفُرْ إِنَّا أَعْتَدْنَا لِلظَّالِمِینَ ـ آل محمّد حقّهم ـ نَارًا»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6664,
+   "surah": 18,
+   "arabic_sha256_16": "e349d427f150d9b0",
+   "persian_sha256_16": "4280898c18c77b8e",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 15, item «17») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "عیاشی از اَصبَغ بن نُباته روایت می کند: ابن کوّاء به نزد امیر مؤمنان علی علیه السلام رفت و به حضرت گفت: ای امیر مؤمنان! از ذوالقرنین بگو، آیا فرشته بود یا پیامبر؟ و از دو شاخش بگو، از جنس طلا بود یا نقره؟ امام علیه السلام پاسخ داد: او نه پیامبر بود و نه فرشته و نه شاخ­هایش از جنس طلا و نقره بود. بلکه او بنده­ای بود که دوستدار خدا بود و خداوند نیز او را دوست داشت. او برای خداوند خیرخواهی نمود و خداوند نیز برایش خیرخواهی کرد. او به این دلیل ذوالقرنین نامیده شد که قوم خود را به سوی خدا دعوت کرد و آنها به گوشه پیشانی  او ضربه زدند و او مدتی در بیهوشی بود و وقتی به هوش آمد با شمشیر به گوشه دیگرش ضربه زدند. در میان شما کسی مانند او وجود دارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6665,
+   "surah": 18,
+   "arabic_sha256_16": "70173157af786810",
+   "persian_sha256_16": "7a5773becfbce87f",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 15, item «18») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از ابوبصیر از امام صادق علیه السلام روایت شده است: ذوالقرنین پیامبر نبود، بلکه او بنده صالحی بود که دوستدار خدا بود و خداوند نیز او را دوست داشت. برای خداوند خیرخواهی کرد و خداوند نیز برایش خیرخواهی کرد. قوم خود را به تقوای الهی دعوت کرد، اما به گوشه پیشانی اش ضربه زدند و او مدتی در بیهوشی بود و وقتی به هوش آمد به گوشه دیگرش ضربه زدند. در میان شما کسی مانند او وجود دارد. او در انتخاب بین دو ابر رام و سخت، مخیر شد و ابر رام را انتخاب کرد و بر آن سوار شد. او هر گاه در نزد قومی فرود می­آمد، فرستاده خویش به سوی آنان بود تا پیامبران تکذیب نشوند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6666,
+   "surah": 18,
+   "arabic_sha256_16": "25eb9efd2e82cc58",
+   "persian_sha256_16": "b4163c7513c65754",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 15, item «19») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از ابوطُفیل روایت شده است: شنیدم که علی علیه السلام می فرمود: ذوالقرنین پیامبر نبود، بلکه بنده­ای بود دوستدار خدا و خداوند نیز او را دوست داشت. برای خداوند خیرخواهی نمود و خداوند هم برایش خیرخواهی نمود. قوم خود را به سوی خدا دعوت کرد، اما آنها به گوشه پیشانی اش  ضربه زدند و او را کشتند. سپس خداوند دوباره او را به سوی قومش مبعوث گردانید و آنها به گوشه دیگرش ضربه زدند  و او را کشتند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 6667,
+   "surah": 18,
+   "arabic_sha256_16": "2f1128ebade51095",
+   "persian_sha256_16": "20ecbcced252a933",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V6 item (run 15, item «20») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از بُرید بن معاویه روایت شده است که از امام باقر و امام صادق علیهما السلام پرسیدم: منزلت شما تا چه حد است و از گذشتگان به چه کسی شباهت بیشتری دارید؟ فرمودند: به خضر علیه السلام و ذو القرنین که عالم بودند، اما پیامبر نبودند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8114,
+   "surah": 28,
+   "arabic_sha256_16": "4ec0a412b91b9456",
+   "persian_sha256_16": "a899d5d8d3e869bb",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 10, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)؛ واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "امام صادق علیه السلام در یکی از نامه‌های خود می‌فرماید: هرگز اتفاق نیفتاده که خداوند متعال پیامبرش را شاهد گرفته و از او طلب شهادت دادن کرده باشد مگر این که برادر، قرین، پسرعمّ و وصیّ او نیز حضور داشته و از هر دوی آنها پیمان گرفته باشد که درود خدا بر هر دوی آنها و بر ذرّیّه پاک آنها باد، درودی پیوسته تا به روز قیامت."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8118,
+   "surah": 28,
+   "arabic_sha256_16": "b82e0ff75b36094b",
+   "persian_sha256_16": "d408ea59f908ebfa",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 11, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ مفید در «الاختصاص» از حسن بن زیاد آدمی، از عروة بن یحیی، از ابو سعید مدائنی روایت کرده که: به امام صادق علیه السلام عرض کردم: معنای «وَمَا کُنتَ بِجَانِبِ الطُّورِ إِذْ نَادَیْنَا» چیست؟ فرمود: ای ابو سعید! نامه‌ای است که خداوند متعال دو هزار سال قبل از خلقت انسان بر روی برگی نوشته و آن را روی عرش خود و در کنار خویش قرار داده است - یا زیر تخت عرش خود- و در آن نوشته است: ای شیعیان آل محمد! پیش از آن که از من بخواهید به شما عطا کردم و پیش از آن که از من آمرزش طلب کنید، از شما درگذشتم؛ هر کدام از شما با ولایت محمد و آل محمد نزد من آید، با رحمت خودم او را در بهشتم ساکن می‌کنم."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8129,
+   "surah": 28,
+   "arabic_sha256_16": "da81999afa0fe24b",
+   "persian_sha256_16": "38a98a267116c953",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 13, item «4») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ مفید در «امالی» با سند خود از امام صادق علیه السلام روایت کرده است که آن حضرت درباره مفهوم آیه «وَلَقَدْ وَصَّلْنَا لَهُمُ الْقَوْلَ» فرموده است: امامی بعد از امام دیگر است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8145,
+   "surah": 28,
+   "arabic_sha256_16": "869254f9870d6a81",
+   "persian_sha256_16": "7d5366351d3e2741",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 15, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "و او از ابن عباس، از پدرش روایت کرده است: ابو طالب به پیامبر صلی الله علیه و آله عرض کرد: برادر زاده! آیا خداوند تو را فرستاده است؟ فرمود: بلی! گفت: آیتی به من بنمایان. فرمود: آن درخت را دعوت کن که به سوی من بیاید.   ابو طالب درخت را فراخواند، پس درخت به جلو آمد و در مقابل رسول خدا صلی الله علیه و آله سجده کرد و سپس رفت. ابو طالب گفت: شهادت می‌دهم که تو راستگویی! ای علی! بازوی پسر عمویت باش."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8149,
+   "surah": 28,
+   "arabic_sha256_16": "4e7335c9ca4359ea",
+   "persian_sha256_16": "672a354b2d7012f5",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 15, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "از او، از محمد بن یحیی، از احمد و عبد الله پسران محمد بن عیسی، از پدرشان، از عبد الله بن مغیره، از اسماعیل بن زیاد، از امام صادق علیه السلام روایت شده است که ابو طالب با حساب ابجد اسلام آورد و با دست خویش، عدد شصت و سه را نشان داد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8156,
+   "surah": 28,
+   "arabic_sha256_16": "91e5fa11e3ad9216",
+   "persian_sha256_16": "ab15743e09655642",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 15, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب از محمد بن یحیی، از سَعد بن عبد الله، از جماعتی از یاران ما، از احمد بن هلال، از امیّة بن علی قیسی، از درست بن ابی منصور روایت کرده که: از امام هفتم علیه السلام پرسیدم: آیا رسول خدا صلی الله علیه و آله از مراوده با  ابو طالب منع شده بود؟ فرمود: نه، بلکه او نگهدارنده وصیت نامه‌ها بود و رسول خدا صلی الله علیه و آله امانات را به دست وی سپرده بود. گفتم: وصیت‌نامه‌ها را به وی می‌داد، علی‌رغم این که از مراوده با وی منع شده بود؟! فرمود: اگر از مراوده با او منع شده بود هرگز وصیت‌نامه‌ها را به وی نمی‌سپرد. گفتم: پس حال ابو طالب چگونه بود؟ فرمود: به نبوت پیامبر صلی الله علیه و آله و رسالتی که آورده بود، ایمان آورد و وصیت‌نامه‌ها را به وی بازگرداند و همان روز در گذشت."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8160,
+   "surah": 28,
+   "arabic_sha256_16": "5a126a6ec85e8d83",
+   "persian_sha256_16": "07a8ace0a2b028b6",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 15, item «20») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن طاووس در «طرائف» خود گوید: از عجایب تعصب نشان دادن دشمنان اهل بیت علیهم السلام نسبت به کفر ابو طالب آن است که به آیه «إِنَّکَ لَا تَهْدِی مَنْ أَحْبَبْتَ» [در حقیقت تو هر که را دوست داری، نمی‌توانی راهنمایی کنی] تمسک می‌جویند. ابو المجد بن رشاده، واعظ واسطی در کتاب «اسباب نزول القرآن» در ردّ این باور، مطلبی را نوشته که لفظ آن چنین است: حسن بن مفضّل در مفهوم آیه «إِنَّکَ لَا تَهْدِی مَنْ أَحْبَبْتَ» گوید: چگونه گفته می‌شود که این آیه در حق ابو طالب نازل گردیده در حالی که این سوره از جمله آخرین سوره‌هایی است که در مدینه نازل گردیده در صورتی که ابو طالب زمانی که اسلام در آغاز راه خود بود و پیامبر صلی الله علیه و آله نیز در مکه بود، از دنیا رفته است؟! این آیه در حق حارث بن نعمان بن عبد مناف نازل گردیده که پیامبر صلی الله علیه و آله وی را دوست داشت و مایل بود که اسلام بیاورد؛ اما او به پیامبر گفت: ما نیک می‌دانیم که تو بر حقّی و آن چه را آورده­ای حق است، اما آن چه ما را از پیروی تو باز می‌دارد آن است که اعراب ما را از سرزمین‌مان بیرون می‌کنند؛ چون تعداد آنها بیشتر از ماست و توان مقابله با آنها را نداریم. سپس این آیه در حق وی نازل گردید و این در حالی بود که رسول خدا صلی الله علیه و آله او را دوست می‌داشت و مایل بود اسلام بیاورد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8168,
+   "surah": 28,
+   "arabic_sha256_16": "92a6f353e28b3dde",
+   "persian_sha256_16": "a69bf7171d3dbfa8",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 17, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم گوید: منظور از آیه «وَیَوْمَ یُنَادِیهِمْ فَیَقُولُ أَیْنَ شُرَکَائِیَ الَّذِینَ کُنتُمْ تَزْعُمُون» یعنی کسانی که گفتید آنها شریک خدایند، است. و منظور از «قال الذین حق علیهم القول رَبَّنَا هَؤُلَاء الَّذِینَ أَغْوَیْنَا أَغْوَیْنَاهُمْ کَمَا غَوَیْنَا تَبَرَّأْنَا إِلَیْکَ مَا کَانُوا إِیَّانَا یَعْبُدُونَ » یعنی این که آنان عبادت نکردند و مقصود از عبادت، طاعت است «وَقِیلَ ادْعُوا شُرَکَاءکُمْ» یعنی کسانی که آنها را شریک خدا می‌خواندید «فَدَعَوْهُمْ فَلَمْ یَسْتَجِیبُوا لَهُمْ وَرَأَوُا الْعَذَابَ لَوْ أَنَّهُمْ کَانُوا یَهْتَدُونَ»."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8171,
+   "surah": 28,
+   "arabic_sha256_16": "a08e1d9016ff16d9",
+   "persian_sha256_16": "a1b00729b56e7c5b",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم: مقصود از «وَرَبُّکَ یَخْلُقُ مَا یَشَاءُ» آن است که امام را خداوند متعال انتخاب می‌کند و انتخاب امام توسط مردم ممکن نیست؛ و مقصود از «وَرَبُّکَ یَعْلَمُ مَا تُکِنُّ صُدُورُهُمْ وَمَا یُعْلِنُونَ» آن است که آنها از پیش تصمیم به انتخاب امام گرفته بودند و خداوند پیامبرش صلی الله علیه و آله را پیشاپیش از این امر آگاه کرده بود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8176,
+   "surah": 28,
+   "arabic_sha256_16": "2409473d0b02a22a",
+   "persian_sha256_16": "4db3fed917cbd893",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 20, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم به روایت ابو جارود از امام باقر علیه السلام روایت کرده که آن حضرت در معنای «وَنَزَعْنَا مِن کُلِّ أُمَّةٍ شَهِیدًا» فرموده است: از هر فرقه از این امت امامش را به عنوان گواه گرفته است. «فَقُلْنَا هَاتُوا بُرْهَانَکُمْ فَعَلِمُوا أَنَّ الْحَقَّ لِلَّهِ وَضَلَّ عَنْهُم مَّا کَانُوا یَفْتَرُونَ»"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8177,
+   "surah": 28,
+   "arabic_sha256_16": "10ddba41ec33e8ed",
+   "persian_sha256_16": "6467836b7c95c0bc",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 20, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (1 در برابر 1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم مراد از «عُصبه» در آیه «إِنَّ قَارُونَ کَانَ مِن قَوْمِ مُوسَی فَبَغَی عَلَیْهِمْ وَآتَیْنَاهُ مِنَ الْکُنُوزِ مَا إِنَّ مَفَاتِحَهُ لَتَنُوءُ بِالْعُصْبَةِ أُولِی الْقُوَّةِ» گروهی از مردان نیرومند بین ده تا نوزده نفر بوده که کلیدهای گنجینه‌های قارون را حمل می‌کردند. قارون آن گونه که قرآن روایت می‌کند، مدعی بوده که خود، این ثروت را گرد آورده است «إِنَّمَا أُوتِیتُهُ عَلَی عِلْمٍ عِندِی» زیرا کیمیاگری می‌دانسته؛ اما خداوند می‌فرماید: «أَوَلَمْ یَعْلَمْ أَنَّ اللَّهَ قَدْ أَهْلَکَ مِن قَبْلِهِ مِنَ القُرُونِ مَنْ هُوَ أَشَدُّ مِنْهُ قُوَّةً وَأَکْثَرُ جَمْعًا وَلَا یُسْأَلُ عَن ذُنُوبِهِمُ الْمُجْرِمُونَ» یعنی این که درباره گناهان اینان از پیشینیانشان بازخواست نمی‌شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8508,
+   "surah": 33,
+   "arabic_sha256_16": "999b53398def32b8",
+   "persian_sha256_16": "9c8d19b9bfa7e567",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 1, item «4») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text | عربی سرآیه‌ی چسبیده‌ی بعدی را هم دارد؛ ترجمه فقط خود روایت است",
+   "text": "طبرسی، از امام صادق علیه السلام روایت می‌کند که فرمود: خداوند در درون هیچ کسی دو قلب را قرار نداده که با یکی، گروهی را و با دیگری، دشمنان آنها را دوست بدارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8530,
+   "surah": 33,
+   "arabic_sha256_16": "54ba05680120ce5d",
+   "persian_sha256_16": "111ed8a9b45f5172",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 2, item «21») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (0 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم می‌گوید: آیه «وَأُوْلُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَی بِبَعْضٍ فِی کِتَابِ اللَّهِ» در شأن امامت نازل شده است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8536,
+   "surah": 33,
+   "arabic_sha256_16": "61b70050eb4778e5",
+   "persian_sha256_16": "0c89ab1c4e5fe38d",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 5, item «3») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "طبرسی در معنای آیه «وَمَا هِیَ بِعَوْرَةٍ» می‌گوید: بلکه آن خانه‌ها، بلندو محکم است. همچنین از امام صادق علیه السلام روایت می‌کند که «إِن یُرِیدُونَ» یعنی نمی‌خواهند «إِلَّا فِرَارًا» (جز راه فرار).»"
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8632,
+   "surah": 33,
+   "arabic_sha256_16": "6eaf0848b88d698f",
+   "persian_sha256_16": "d6fa344d6ba2aa34",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 16, item «9») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از علی بن ابراهیم، از پدرش، از ابن ابی عمید، از حمّاد، از حلبی، از امام صادق علیه السلام نقل می‌کند که فرمود: رسول خدا صلی الله علیه و آله در دوره حیات حضرت خدیجه- که خدا از او خشنود باد- زن دیگری اختیار نکرد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8650,
+   "surah": 33,
+   "arabic_sha256_16": "330616700bfa601d",
+   "persian_sha256_16": "ddff0538b18194e8",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از محمد بن یحیی، از سلمه بن خطاب، از علی بن سیف، از عمرو بن شمر، از جابر، از امام باقر علیه السلام روایت می‌کند که فرمود: چون رسول خدا صلی الله علیه و آله در گذشت، ملائکه، مهاجرین و انصار، دسته دسته بر جنازه او نماز گزاردند. همچنین حضرت فرمود: امیر المؤمنین علیه السلام فرمود: از رسول خدا صلی الله علیه و آله که در کمال صحّت و سلامتی بود، شنیدم که می‌فرمود: آیه «إِنَّ اللَّهَ وَمَلَائِکَتَهُ یُصَلُّونَ عَلَی النَّبِیِّ یَا أَیُّهَا الَّذِینَ آمَنُوا صَلُّوا عَلَیْهِ وَسَلِّمُوا تَسْلِیمًا» تنها در شأن نماز خواندن بر جسم من پس از آن که خداوند، مرا از این دنیا ببرد، نازل شد است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8655,
+   "surah": 33,
+   "arabic_sha256_16": "8af9abb06de80588",
+   "persian_sha256_16": "6ddc4769173d5171",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «7») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "شیخ با سند خود در کتاب مجالس، از عباس، از بِشر بن بَکّار، از عمرو بن شمر، از جابر، از امام باقر علیه السلام روایت می‌کند که فرمود: فرشته‌ای از فرشتگان از خداوند خواست تا به او این قدرت را بدهد که سخن بندگان او را بشنود و خداوند به او این قدرت را ارزانی داشت. پس آن فرشته، تا برپا شدن قیامت موجود است و هر مؤمنی که می‌گوید: صَلَّی اللهُ عَلَی مُحَمَّدٍ وَ آلِهِ وَ سَلَّم، آن فرشته به او می‌گوید: و عَلَیکَ السَّلامُ. سپس آن فرشته عرض می‌کند: ای رسول خدا! فلانی به شما درود می‌فرستد. و رسول خدا صلی الله علیه و آله می‌فرماید: بر او درود باد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8658,
+   "surah": 33,
+   "arabic_sha256_16": "87bea135b624aa4d",
+   "persian_sha256_16": "fac2391d6594d99d",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «10») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (0)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از محمد بن یحیی، از احمد بن محمد، از علی بن حکم و عبد الرحمن بن ابی نجران و همگی از صفوان، از امام صادق علیه السلام روایت می‌کنند که فرمود: هر دعایی که به وسیله آن، خداوند عزّ و جلّ خوانده می‌شود، به آسمان نمی­رسد و میان زمین و آسمان باقی می­ماند تا آن که بر محمد و آل محمد، درود فرستاده شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8659,
+   "surah": 33,
+   "arabic_sha256_16": "79fa426e96ca996d",
+   "persian_sha256_16": "d645e433fdc5dec7",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «11») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (سند با همسایه به همان اندازه جور است (4 در برابر 4)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از محمد بن یحیی، از احمد بن محمد بن عیسی، از صفوان بن یحیی روایت کرده است که گفت: نزد امام رضا علیه السلام نشسته بودم که حضرت عطسه کرد. پس به حضرت عرض کردم: صَلَّی اللهُ عَلَیک (خداوند بر تو درود فرستد). همچنین عرض کردم: جانم فدایتان باد! اگر کسی مانند شما عطسه کند، به او یَرحَمُکَ اللهُ [خداوند، شما را رحمت کند!] را بگوییم که ما به یکدیگر می‌گوییم یا این که صَلَّی اللهُ عَلَیک را بگوییم؟ ( کدام بهتر است؟) حضرت پاسخ داد: آری، مگر نمی‌گویی: صَلَّی اللهُ عَلَی مُحَمَّدٍ و آلِ مُحَمَّد؟ پاسخ دادم: آری. حضرت پرسید: [آیا نمی‌گویی]: اِرحَم مُحَمَّداً وَ آلَ مُحَمَّد [به محمد و آل محمد رحمت بفرست]؟ پاسخ داد: آری، خداوند بر رسول خود صلی الله علیه و آله درود و رحمت فرستاد و درود ما بر او رحمت و تقرّبی در حق خود ما است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8663,
+   "surah": 33,
+   "arabic_sha256_16": "8ef8371e091aaa73",
+   "persian_sha256_16": "fb40268a2c9fdc2e",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «15») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (2)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از جمعی از اصحاب ما، از احمد بن محمد بن خالد، از اسماعیل بن مهران، از حسن بن علی بن ابی حمزه، از پدرش و حسین بن ابی العلاء، از ابو بصیر، از امام صادق علیه السلام روایت می‌کند که فرمود: چون نام رسول خدا صلی الله علیه و آله برده شد، بسیار بر او درود فرستید؛ چرا که هر کس یک بار بر رسول خدا صلی الله علیه و آله درود فرستد، خداوند، هزار مرتبه در هزار صف از فرشتگان بر او درود می‌فرستد و تمام موجودات خداوند به خاطر درود فرستادن خداوند و فرشتگانش بر آن بنده، بر او درود می‌فرستند. پس هر کس رغبتی به درود فرستادن بر رسول خدا صلی الله علیه و آله نداشته باشد، نادان و مغرور است و خداوند، و رسول خدا صلی الله علیه و آله و نیز اهل بیت رسول خدا علیهم السلام از او برائت می‌جویند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8664,
+   "surah": 33,
+   "arabic_sha256_16": "33c48b454379c776",
+   "persian_sha256_16": "edca0dae490b50ac",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «16») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (واژه‌ی مشترک بدنه با عربی کم (1)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "محمد بن یعقوب، از علی بن ابراهیم، از پدرش، از ابن ابی عمیر، از ابو ایوب، از محمد بن مسلم، از امام باقر علیه السلام یا امام صادق علیه السلام روایت می‌کند که فرمود: در ترازوی اعمال انسان، چیزی سنگین‌تر از درود فرستادن بر محمد و آل محمد نیست. اعمال انسان را در میزان عمل او می‌گذارند و کفه میزان به علامت سبکی به بالا می‌رود؛ اما وقتی صلوات بر پیامبر صلی الله علیه و آله را در میزان می‌گذارند، کفه میزان پایین آمده و شرایط او خوب می‌شود."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8665,
+   "surah": 33,
+   "arabic_sha256_16": "20afba1d483612eb",
+   "persian_sha256_16": "5f0f4ec89f97dd06",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «17») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن بابویه، در کتاب خود، با سند خود، از ابان بن تغلب، از امام باقر علیه السلام، از پدر خود امام زین العابدین علیه السلام، از پدر خود امام حسین علیه السلام سید الشهداء، از پدر خود امام علی بن ابی طالب علیه السلام سید الاوصیاء صلوات الله علیهم اجمعین، از رسول خدا صلی الله علیه و آله روایت می‌کند که فرمود: هر کسی که بر من درود فرستد و بر آل من درود نفرستد، بوی بهشت را که از مسافت پانصد سال راه به مشام می‌رسد، نمی‌تواند استشمام کند."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8666,
+   "surah": 33,
+   "arabic_sha256_16": "6e95bf37506108e9",
+   "persian_sha256_16": "abf03f4d6521b5ff",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «18») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن بابویه، با سند خود، از ناجیه، از امام باقر علیه السلام روایت کرده است که فرمود: پس از آن که نماز عصر را در روز جمعه خواندی، بگو: اَللَّهُمَّ صَلِّ عَلَی مُحَمَّدٍ وَ آلِ مُحَمَّدٍ الأوصِیاءِ المَرضِیّینَ بِأفضَلِ صَلَواتِکَ وَ بارِک عَلَیهِم بِأفضَلِ بَرَکاتِکَ وَ السَّلامُ عَلَیهِم وَ عَلَی أرواحِهِم وَ أجسادِهِم وَ رَحمَةُ اللهِ وَ بَرَکاتُهُ [خدایا! بر محمد و آل محمد که جانشینان راضی و خشنود او هستند، برترین درودهای خود را بفرست و برترین برکات خود را بر آنها ارزانی دار و سلام، رحمت و برکات خداوند بر آنان، و بر روح و جسمشان باد] پس هر کس این جملات را پس از خواندن نماز عصر بگوید، خداوند عزّ و جلّ در نامه اعمال او صد هزار عمل نیک را می‌نویسد و صد هزار عمل بد را از آن پاک می‌سازد و به خاطر آن، صد هزار نیاز از او را برطرف می‌کند و او را صد هزار درجه بالاتر می‌برد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8670,
+   "surah": 33,
+   "arabic_sha256_16": "b744b7c20946d3e6",
+   "persian_sha256_16": "08d0e9a7086d59d9",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «22») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "بخاری، با سند خود، از عبدالله بن یوسف، از لیث، از ابن هاد، از عبدالله بن خباب، از ابو سعید خدری که خدا از او خشنود باد، روایت می‌کند که گفت: عرض کردیم: ای رسول خدا! سلام دادن، به این شکل است. پس چگونه بر شما درود بفرستیم؟ حضرت پاسخ داد: بگویید: اَللَّهُمَّ صَلِّ عَلَی مُحَمَّدٍ عَبدِکَ وَ رَسُولِکَ، کَما صَلَّیتَ عَلَی آلِ إبراهِیمَ؛ وَ بارِک عَلَی مُحَمَّدٍ وَ آلِ مُحَمَّدٍ، کَما بارَکتَ عَلَی آلِ إبراهِیمَ."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8672,
+   "surah": 33,
+   "arabic_sha256_16": "97633ddf5c66838d",
+   "persian_sha256_16": "523018af156d2d5a",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 19, item «24») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست؛ نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ثعلبی در تفسیر خود، پیرامون تفسیر آیه «إِنَّ اللَّهَ وَمَلَائِکَتَهُ یُصَلُّونَ عَلَی النَّبِیِّ»، از ابو طالب محمد بن احمد بن عثمان بن فرج بن ازهر بغدادی، از واسط، از ابو الحسن علی بن محمد بن عرفة بن لؤلؤ، از عمر بن محمد قافلائی، از محمد بن خلف حدّادی، از عبد الرحمن بن قیس ابو معاویه، از عمر بن ثابت، از یزید بن ابی زیاد، از عبد الرحمن بن سعاد، از ابو ایوب انصاری، از رسول خدا صلی الله علیه و آله روایت می‌کند که فرمود: فرشتگان، بر من و علی علیه السلام، هفت سال درود فرستادند؛ زیرا که تنها علی به همراه من نماز گزارد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8675,
+   "surah": 33,
+   "arabic_sha256_16": "4dcbea53d44c4148",
+   "persian_sha256_16": "38cf9ec9fee295a8",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 20, item «1») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (نام‌های سند با سند عربی جور نیست (1 مشترک)); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "علی بن ابراهیم: منظور از آیه «وَالَّذِینَ یُؤْذُونَ الْمُؤْمِنِینَ وَالْمُؤْمِنَاتِ» علی علیه السلام و فاطمه سلام الله علیها است و حکم «بِغَیْرِ مَا اکْتَسَبُوا فَقَدِ احْتَمَلُوا بُهْتَانًا وَإِثْمًا مُّبِینًا» در تمام مردم جاری است."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8676,
+   "surah": 33,
+   "arabic_sha256_16": "9d4604045068760f",
+   "persian_sha256_16": "ba380e81613147da",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 20, item «2») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "طبرسی، از سید ابو الحَمد، از حاکم ابو القاسم حسکانی، از حاکم ابو      عبد الله حافظ، از احمد بن محمد بن ابی دارِم حافظ، از علی بن احمد عجلی، از عبّاد بن یعقوب، از ارطاة بن حبیب، از ابو خالد واسطی- در حالی که مویش را گرفته بود- از زید بن علی بن حسین علیه السلام- در حالی که مویش را گرفته بود- از علی بن حسین علیه السلام- در حالی که مویش را گرفته بود- از حسین بن علی بن ابی طالب علیه السلام- در حالی که مویش را گرفته بود- از علی بن ابی طالب علیه السلام- در حالی که مویش را گرفته بود- از رسول خدا صلی الله علیه و آله- در حالی که مویش را گرفته بود- روایت کرده است که فرمود: هر کس به یک مو از سر تو آزار و آسیبی برساند، به من آزار و آسیب رسانده و هر کس به من آزار برساند، خدا را آزار داده و هر کس خدا را آزار دهد، لعنت خداوند بر او باد."
+  },
+  {
+   "source": "burhan",
+   "narration_id": 8679,
+   "surah": 33,
+   "arabic_sha256_16": "f739b1cc143e0685",
+   "persian_sha256_16": "babc3fbb918f0444",
+   "evidence": "burhan_round5 (docs/review/burhan_round5/): only unused Qaemiyeh V7 item (run 20, item «5») in the gap between two paired neighbours, same count on both sides; strict review.py check fails only on weak signals (متن عربی بدنه ندارد (با «:» تمام می‌شود)؛ تطابق بدنه قابل سنجش نیست); Arabic and Persian read by hand: same narration, chain/start and end agree, no neighbour text",
+   "text": "ابن مَردویه، از محمد بن عبد الله انصاری و جابر انصاری و در کتاب فضائل از ابو مظفر با سند خود از جابر انصاری و در کتاب خصائص از نطنزی با سند خود از جابر و همگی از عمر بن خطّاب روایت می‌کنند که گفت: علی را مورد ظلم و ستم قرار می‌دادم که رسول خدا صلی الله علیه و آله به من برخورد و فرمود: ای عمر! تو مرا مورد آزار قرار دادی. عمر می‌گوید: عرض کردم: پناه بر خدا! چه کسی رسول خدا را مورد آزار قرار داده است؟ رسول خدا صلی الله علیه و آله پاسخ داد: تو، علی علیه السلام را آزردی، و هر کس او را بیازارد، مرا آزرده است."
   }
  ]
 }

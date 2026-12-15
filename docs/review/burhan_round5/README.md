@@ -17,3 +17,13 @@ Method (`dump.py`, `classify.py`, `strict.py`, run against the post-0934570 buil
 
 Result: fa.burhan 8,784 → 8,803. DB diff +19 narration_translation, 0 changed, 0 removed.
 test_build_db: ALL CHECKS PASSED.
+
+## Part 2 (2026-12-15 06:57, owner: «اره»)
+Of the 165 strict-check failures, 92 fail only on weak signals (chain names not matched or shared
+with a neighbour, few shared body words after translation, Arabic body cut at «:»). All 92 read by
+hand: 89 accepted, 3 rejected (1990, 5276: Persian has an answer or exchange missing from the Arabic;
+8531: start and end disagree). Notes in `decisions.tsv` (5168 keeps the book's own number error
+verbatim; 2023, 2531, 8508: the Arabic also holds the next glued verse heading). The other 73 fail on
+strong signals (verse quote absent from the Arabic, neighbour words, ratio > 3, glued trailing verse)
+and stay out.
+Result: fa.burhan 8,803 → 8,892. DB diff +89, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
