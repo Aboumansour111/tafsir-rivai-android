@@ -41,7 +41,7 @@ object ShareText {
     fun copy(context: Context, text: String) {
         runCatching {
             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("تفسیر روایی", text))
+            cm.setPrimaryClip(ClipData.newPlainText("نور روایت", text))
             Toast.makeText(context, "رونوشت شد", Toast.LENGTH_SHORT).show()
         }
     }

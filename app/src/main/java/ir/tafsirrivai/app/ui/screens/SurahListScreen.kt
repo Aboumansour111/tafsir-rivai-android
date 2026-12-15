@@ -231,7 +231,7 @@ fun SurahListScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text("تفسیر روایی", style = TafsirTheme.type.barTitle, color = c.goldBright)
+                    Text("نور روایت", style = TafsirTheme.type.barTitle, color = c.goldBright)
                     Box(Modifier.weight(1f))
                     Text("فهرست سوره‌ها", style = TafsirTheme.type.sectionLabel, color = c.onLapis)
                 }
@@ -265,7 +265,7 @@ private fun Hero(surahCount: Int, ayahCount: Int, narrationCount: Int, topInset:
                 .padding(top = topInset + band + 14.dp, start = 18.dp, end = 18.dp, bottom = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("تفسیر روایی", style = t.display.copy(fontSize = 38.sp, lineHeight = 56.sp), color = c.goldBright, textAlign = TextAlign.Center)
+            Text("نور روایت", style = t.display.copy(fontSize = 38.sp, lineHeight = 56.sp), color = c.goldBright, textAlign = TextAlign.Center)
             Text(
                 "قرآن کریم با روایات اهل‌بیت علیهم‌السلام از البرهان و تفسیر قمی",
                 style = t.sectionLabel,
