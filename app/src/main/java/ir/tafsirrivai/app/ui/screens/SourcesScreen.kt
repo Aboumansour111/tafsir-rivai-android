@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
+import ir.tafsirrivai.app.Reciters
 import ir.tafsirrivai.app.ui.components.FlatRule
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.flatBackground
@@ -177,6 +178,16 @@ fun SourcesScreen(bottomPadding: Dp) {
                     "قائمیه این آثار را با اجازه‌ی کتبی ناشرانشان (کتاب صبح، بنی‌الزهراء) رایگان عرضه می‌کند و درباره‌ی استفاده در این اپ نوشته است: " +
                     "«به صورت رایگان و باذکر منبع بلامانع است». شرط قائمیه: بدون تبلیغ؛ این اپ تبلیغ ندارد.",
                 url = "https://www.ghbook.ir",
+            )
+        }
+        item(key = "audio") {
+            SourceCard(
+                label = "تلاوت صوتی",
+                title = "EveryAyah.com — فایل صوتی آیه‌به‌آیه",
+                body = "صوت آیه‌ها هنگام پخش، به‌صورت آنلاین از everyayah.com دریافت می‌شود و روی گوشی ذخیره نمی‌شود. قاریان: " +
+                    Reciters.all.joinToString("، ") { it.nameFa } +
+                    ". اینترنت فقط برای همین صوت به کار می‌رود؛ متن قرآن، روایات و ترجمه‌ها بدون اینترنت در دسترس‌اند.",
+                url = "https://everyayah.com",
             )
         }
         item(key = "fonts-label") {

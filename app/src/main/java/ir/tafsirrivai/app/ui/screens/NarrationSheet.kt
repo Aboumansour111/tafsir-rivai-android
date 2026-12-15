@@ -6,6 +6,7 @@ import ir.tafsirrivai.app.ui.components.drawFlatStar
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
@@ -76,6 +77,8 @@ fun NarrationSheet(
     surah: QuranDb.SurahInfo,
     ayah: QuranDb.AyahItem,
     onDismiss: () -> Unit,
+    onPlayAyah: (() -> Unit)? = null,
+    onPlayFrom: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
@@ -129,6 +132,12 @@ fun NarrationSheet(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (onPlayAyah != null || onPlayFrom != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (onPlayAyah != null) SheetAction("پخش این آیه", MediaGlyph.Play, onPlayAyah)
+                            if (onPlayFrom != null) SheetAction("پخش تا پایان سوره", MediaGlyph.Play, onPlayFrom)
+                        }
+                    }
                 }
             }
             if (sources == null) {
@@ -328,5 +337,30 @@ private fun BookmarkToggle(ayahId: Int) {
             color = if (on) c.onLapis else c.inkSoft,
             maxLines = 1,
         )
+    }
+}
+
+/** دکمه‌ی کوچک تخت در سر برگه (پخش، رونوشت، هم‌رسانی): خط مویی، بدون سایه. */
+@Composable
+internal fun SheetAction(label: String, glyph: MediaGlyph?, onClick: () -> Unit) {
+    val c = TafsirTheme.colors
+    val shape = RoundedCornerShape(10.dp)
+    Row(
+        Modifier
+            .height(40.dp)
+            .clip(shape)
+            .border(Hairline, c.rule, shape)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = ripple(color = c.tileLapis),
+                role = Role.Button,
+                onClick = onClick,
+            )
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        if (glyph != null) Canvas(Modifier.size(10.dp)) { drawMediaGlyph(glyph, c.tileLapis.let { if (c.isDark) c.goldText else it }) }
+        Text(label, style = TafsirTheme.type.sectionLabel, color = c.ink, maxLines = 1)
     }
 }

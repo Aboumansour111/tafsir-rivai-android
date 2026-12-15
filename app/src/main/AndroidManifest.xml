@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- اپ کاملاً آفلاین است: هیچ مجوز اینترنت یا دیگری درخواست نمی‌شود. -->
+    <!-- متن قرآن، روایات و ترجمه‌ها آفلاین‌اند. اینترنت فقط برای پخش صوت آیه‌ها از everyayah.com است. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"

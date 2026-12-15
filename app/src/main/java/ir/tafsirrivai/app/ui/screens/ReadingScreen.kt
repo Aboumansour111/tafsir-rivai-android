@@ -61,6 +61,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import ir.tafsirrivai.app.AppSettings
+import ir.tafsirrivai.app.AyahAudio
+import ir.tafsirrivai.app.Reciters
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalView
 import ir.tafsirrivai.app.QuranDb
 import ir.tafsirrivai.app.QuranMeta
 import ir.tafsirrivai.app.ReadingPrefs
@@ -105,6 +109,19 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
     // ترجمه‌ی فارسی زیر آیه‌ها (دکمه‌ی «ترجمه» در نوار بالا)؛ در AppSettings ذخیره می‌شود.
     var showTranslation by remember { mutableStateOf(AppSettings.ayahTranslation(context)) }
     val listState = rememberLazyListState()
+    // پخش آنلاین آیه‌ها (everyayah.com)؛ با ترک صفحه یا بسته شدن اپ آزاد می‌شود.
+    val audio = remember { AyahAudio(context) }
+    DisposableEffect(audio) { onDispose { audio.release() } }
+    val audioState = audio.state
+    val audioActive = audioState.status != AyahAudio.Status.Idle && audioState.surah == surah.id
+    val playingAyah = if (audioActive && audioState.status != AyahAudio.Status.Error) audioState.ayah else -1
+    val view = LocalView.current
+    val keepOn = audioState.status == AyahAudio.Status.Playing || audioState.status == AyahAudio.Status.Loading
+    DisposableEffect(keepOn) {
+        view.keepScreenOn = keepOn
+        onDispose { view.keepScreenOn = false }
+    }
+    fun playFrom(n: Int) = audio.playFrom(AppSettings.reciter(context), surah.id, n, surah.ayahCount)
     // بازگشت به آخرین آیه (کارت «ادامهٔ خواندن»): پس از بارگذاری آیات یک‌بار اسکرول می‌شود.
     var restored by remember(surah.id) { mutableStateOf(initialAyah <= 1) }
     val insets = WindowInsets.safeDrawing.asPaddingValues()
@@ -133,6 +150,18 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
             restored = true
         }
     }
+    // آیه‌ی در حال پخش اگر کامل دیده نمی‌شود، آرام به بالای صفحه می‌آید.
+    LaunchedEffect(playingAyah, ayahs) {
+        val list = ayahs ?: return@LaunchedEffect
+        if (playingAyah < 0) return@LaunchedEffect
+        val prefixed = surah.bismillahPrefixed && list.isNotEmpty()
+        val index = if (playingAyah == 0) (if (prefixed) 1 else return@LaunchedEffect)
+        else 1 + (if (prefixed) 1 else 0) + (playingAyah - 1).coerceIn(0, list.lastIndex.coerceAtLeast(0))
+        val info = listState.layoutInfo
+        val item = info.visibleItemsInfo.firstOrNull { it.index == index }
+        val fully = item != null && item.offset >= info.viewportStartOffset && item.offset + item.size <= info.viewportEndOffset
+        if (!fully) listState.animateScrollToItem(index)
+    }
     // ذخیره‌ی آخرین جای خواندن (با کمی تأخیر تا هنگام اسکرول سریع پشت سر هم نوشته نشود).
     LaunchedEffect(surah.id) {
         snapshotFlow { if (restored && ayahs != null) currentNumber else -1 }.collectLatest { n ->
@@ -153,10 +182,13 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                     start = insets.calculateStartPadding(ld) + 18.dp,
                     end = insets.calculateEndPadding(ld) + 18.dp,
                     top = insets.calculateTopPadding() + barHeight + 20.dp,
-                    bottom = insets.calculateBottomPadding() + 20.dp,
+                    bottom = if (audioActive) 0.dp else insets.calculateBottomPadding() + 20.dp,
                 )
                 .clipToBounds(),
-            contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 36.dp),
+            contentPadding = PaddingValues(
+                start = 8.dp, end = 8.dp, top = 6.dp,
+                bottom = if (audioActive) AudioBarHeight + insets.calculateBottomPadding() + 36.dp else 36.dp,
+            ),
         ) {
             item(key = "header") {
                 Sarlowh(
@@ -180,7 +212,11 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                             style = TafsirTheme.type.ayah,
                             color = c.ink,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 14.dp),
+                            modifier = Modifier
+                                .padding(top = 4.dp, bottom = 8.dp)
+                                .fillMaxWidth()
+                                .background(if (playingAyah == 0) c.playingWash else Color.Transparent, RoundedCornerShape(6.dp))
+                                .padding(top = 6.dp, bottom = 6.dp),
                         )
                     }
                 }
@@ -190,6 +226,7 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                         ayah = a,
                         text = shown,
                         selected = a.id == sheetAyahId,
+                        playing = a.number == playingAyah,
                         onLongPress = { sheetAyahId = a.id },
                         translation = if (showTranslation) a.translation else null,
                     )
@@ -210,7 +247,25 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                 showTranslation = !showTranslation
                 AppSettings.setAyahTranslation(context, showTranslation)
             },
+            audioPlaying = audioActive && keepOn,
+            onAudio = {
+                when {
+                    audioActive && keepOn -> audio.pause()
+                    audioActive && audioState.status == AyahAudio.Status.Paused -> audio.resume()
+                    else -> playFrom(currentNumber)
+                }
+            },
         )
+        if (audioActive) {
+            AudioBar(
+                state = audioState,
+                reciterName = Reciters.byFolder(AppSettings.reciter(context)).nameFa,
+                onPause = { audio.pause() },
+                onResume = { audio.resume() },
+                onStop = { audio.stop() },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
     }
 
     if (showVirtues) {
@@ -223,6 +278,14 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                 surah = surah,
                 ayah = a,
                 onDismiss = { sheetAyahId = 0 },
+                onPlayAyah = {
+                    audio.playSingle(AppSettings.reciter(context), surah.id, a.number)
+                    sheetAyahId = 0
+                },
+                onPlayFrom = {
+                    playFrom(a.number)
+                    sheetAyahId = 0
+                },
             )
         }
     }
@@ -251,6 +314,7 @@ private fun AyahItemRow(
     selected: Boolean,
     onLongPress: () -> Unit,
     translation: String? = null,
+    playing: Boolean = false,
 ) {
     val c = TafsirTheme.colors
     val haptic = LocalHapticFeedback.current
@@ -261,7 +325,11 @@ private fun AyahItemRow(
         ayahParagraph(listOf(AyahLine(ayah.number, text, ayah.narrationCount > 0)), scale)
     }
     val bg by animateColorAsState(
-        if (selected) c.vermilionWash else Color.Transparent,
+        when {
+            selected -> c.vermilionWash
+            playing -> c.playingWash
+            else -> Color.Transparent
+        },
         animationSpec = tween(220),
         label = "ayahSelection",
     )
@@ -313,6 +381,8 @@ private fun ReadingTopBar(
     onBack: () -> Unit,
     translationOn: Boolean = false,
     onToggleTranslation: () -> Unit = {},
+    audioPlaying: Boolean = false,
+    onAudio: () -> Unit = {},
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
@@ -361,8 +431,26 @@ private fun ReadingTopBar(
                 )
             }
             TranslationToggle(on = translationOn, onToggle = onToggleTranslation)
-            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                SurahNumberBadge(surah.id, Modifier.size(34.dp))
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = ripple(color = c.goldBright),
+                        role = Role.Button,
+                        onClickLabel = if (audioPlaying) "مکث تلاوت" else "پخش تلاوت",
+                        onClick = onAudio,
+                    )
+                    .semantics { contentDescription = if (audioPlaying) "مکث تلاوت" else "پخش تلاوت از آیه‌ی بالای صفحه" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.size(34.dp).clip(CircleShape).border(Hairline * 2, c.onLapis.copy(alpha = 0.8f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Canvas(Modifier.size(13.dp)) { drawMediaGlyph(if (audioPlaying) MediaGlyph.Pause else MediaGlyph.Play, c.onLapis) }
+                }
             }
         }
         Canvas(Modifier.fillMaxWidth().height(3.dp)) {

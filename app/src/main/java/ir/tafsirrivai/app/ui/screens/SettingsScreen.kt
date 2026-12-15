@@ -30,6 +30,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.tafsirrivai.app.AppSettings
+import ir.tafsirrivai.app.Reciters
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import ir.tafsirrivai.app.ui.components.FlatRule
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.flatBackground
@@ -79,6 +90,7 @@ fun SettingsScreen(
                 Text("نمونه‌ی اندازه‌ی متن روایت", style = t.matn, color = c.ink)
             }
         }
+        item(key = "reciter") { ReciterCard() }
         item(key = "note") {
             Text(
                 "اندازه‌ی قلم روی متن آیات، روایات و ترجمه اثر می‌گذارد. تنظیمات فقط روی همین گوشی ذخیره می‌شود.",
@@ -127,5 +139,43 @@ private fun Segments(labels: List<String>, selected: Int, onSelect: (Int) -> Uni
                 Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) c.onLapis else c.inkSoft, maxLines = 1)
             }
         }
+    }
+}
+
+/** انتخاب قاری برای پخش آنلاین آیه‌ها (everyayah.com)؛ در AppSettings ذخیره می‌شود. */
+@Composable
+private fun ReciterCard() {
+    val context = LocalContext.current
+    val c = TafsirTheme.colors
+    var current by remember { mutableStateOf(AppSettings.reciter(context)) }
+    SettingCard("قاری تلاوت") {
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
+            Reciters.all.forEachIndexed { i, r ->
+                val on = r.folder == current
+                if (i > 0) Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .selectable(selected = on, role = Role.RadioButton, onClick = {
+                            current = r.folder
+                            AppSettings.setReciter(context, r.folder)
+                        }),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Canvas(Modifier.size(18.dp)) {
+                        val sw = 1.5.dp.toPx()
+                        drawCircle(if (on) c.tileLapis else c.inkFaint, radius = size.minDimension / 2 - sw / 2, style = Stroke(sw))
+                        if (on) drawCircle(c.tileLapis, radius = size.minDimension * 0.24f, center = Offset(size.width / 2, size.height / 2))
+                    }
+                    Text(r.nameFa, style = MaterialTheme.typography.bodyMedium, color = if (on) c.ink else c.inkSoft, maxLines = 1)
+                }
+            }
+        }
+        Text(
+            "پخش صوت به اینترنت نیاز دارد و فایل‌ها از everyayah.com دریافت می‌شوند. برای پخش، روی آیه نگه دارید یا دکمه‌ی پخش بالای صفحه‌ی خواندن را بزنید.",
+            style = MaterialTheme.typography.bodySmall, color = c.inkSoft,
+        )
     }
 }

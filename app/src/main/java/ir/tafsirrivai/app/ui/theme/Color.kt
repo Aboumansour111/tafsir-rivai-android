@@ -47,6 +47,8 @@ data class TafsirColors(
     val tileTurquoiseDeep: Color = Color(0xFF0B7373),
     val tileCream: Color = Color(0xFFFFF1D6),
     val onTile: Color = Color(0xFFFFFFFF),
+    /** زمینه‌ی بسیار کم‌رنگ آیه‌ی در حال پخش (متن روی آن همان کنتراست کاغذ را دارد). */
+    val playingWash: Color = Color(0x1A0B6E6E),
 )
 
 val LightTafsirColors = TafsirColors(
@@ -104,4 +106,5 @@ val DarkTafsirColors = TafsirColors(
     tileTurquoiseDeep = Color(0xFF1C6463),
     tileCream = Color(0xFFD9CCAE),
     onTile = Color(0xFFF3E9D6),
+    playingWash = Color(0x2A5FC9C2),
 )
