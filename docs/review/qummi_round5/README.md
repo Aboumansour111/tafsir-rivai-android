@@ -10,3 +10,9 @@ From gap5.py / chk5.py (contiguous spans of unused paragraphs): 6 more read by h
 Most accepted rows are a verse quote plus a short gloss: review.py's body-overlap test cannot score them
 (shared body words 0), so the decision rests on the hand reading. The 37 with ratio outside 0.7–2.3 were not read.
 51 rows added to tools/data/manual_pairs.json; no paragraph is split or edited; one paragraph per narration.
+
+Part 2 (owner: «اره، درست کن کار تموم شه»): the 37 ratio outliers and the 12 earlier rejects re-read by hand.
+6 accepted (12199, 12757, 13692, 13973, 14366, 14486: verse + its own translation/gloss, nothing from another
+verse); the rest rejected: the paragraph also carries the next verse(s) or misses part of the Arabic
+(a second narration, an isnad, «قال علي بن إبراهيم …» with a different gloss). Blocks with several candidate
+spans in gap5.py stay open: no single one-to-one span can be chosen without splitting a paragraph.

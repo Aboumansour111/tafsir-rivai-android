@@ -368,3 +368,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 09:10 Tehran — al-Qummi round 5 (owner: «آره» to the al-Qummi gaps)
 - manual_pairs: +51 fa.qummi pairs: whole unused paragraph(s) of the Ghaemiyeh section, unique to one rowless block, each read by hand (docs/review/qummi_round5/). Most are a verse quote plus a short gloss that review.py's body-overlap test cannot score; the decision rests on the hand reading. DB diff +51 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
 - Coverage: fa.qummi 1,941 → **1,992** of 2,565 (11,498 / 14,002 = 82.1%). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 09:55 Tehran — al-Qummi round 5 part 2 (owner: «اره، درست کن کار تموم شه»)
+- manual_pairs: +6 fa.qummi pairs from the remaining 49 single-paragraph candidates, each read by hand; 43 rejected (extra verse in the paragraph or part of the Arabic missing). DB diff +6 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
+- Coverage: fa.qummi 1,992 → **1,998** of 2,565 (11,504 / 14,002 = 82.2%). Remaining al-Qummi gaps need a paragraph split (not done). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.

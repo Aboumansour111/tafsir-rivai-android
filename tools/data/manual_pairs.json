@@ -7686,6 +7686,60 @@
    "persian_sha256_16": "c54bbb6019e474bc",
    "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
    "text": "وَ يَمْنَعُونَ الْمَاعُونَ مانند چراغ و آتش و خمیر و شبیه آن که مردم بدان احتیاج دارند. و در روایتی دیگر آمده است یعنی خمس و زکات."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12199,
+   "surah": 3,
+   "arabic_sha256_16": "13ab7f93c4ab2df4",
+   "persian_sha256_16": "726da88add034f94",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس به پیامبرش فرمود: لَا يَغُرَّنَّكَ تَقَلُّبُ الَّذِينَ كَفَرُوا فِي الْبِلَادِ مَتَاعٌ قَلِيلٌ ثُمَّ مَأْوَاهُمْ جَهَنَّمُ وَ بِئْسَ الْمِهَادُ رفت و آمد (آزادانه) کافران در شهرها تو را فریب ندهد این متاع کمی است و سپس جایگاه آن ها آتش جهنم است و چه بد جایگاهی است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12757,
+   "surah": 11,
+   "arabic_sha256_16": "2aaf2c15a0151dd4",
+   "persian_sha256_16": "16d1df1d287024d3",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "خداوند فرمود: يَا نُوحُ إِنَّهُ لَيْسَ مِنْ أَهْلِكَ إِنَّهُ عَمَلٌ غَيْرُ صَالِحٍ فَلَا تَسْئَلْنِ مَالَيْسَ لَكَ بِهِ عِلْمٌ إِنِّى أَعِظُكَ أَنْ تَكُونَ مِنَ الْجَاهِلِينَ اى نوح فرزندت از اهل تو نیست چه اهل تو آن بود که بر دین تو باشد او کارهای ناشایست مرتکب می شود از من مخواه چیزی که تو را به آن دانش و خبری نیست من تو را پند می دهم نصیحت بپذیر و از نادانان مباش."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13692,
+   "surah": 38,
+   "arabic_sha256_16": "5d024bc3f9c4b540",
+   "persian_sha256_16": "c1c75d8ec98ea099",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "پس خداوند فرمود: فَالْحَقُّ وَالْحَقَّ أَقُولُ * لَأَمْلَأَنَّ جَهَنَّمَ مِنْكَ وَ مِمَّنْ تَبِعَكَ مْنهن أَجْمَعِينَ به حق ،سوگند که حق می گویم که جهنم را از تو و از همه کسانی که از تو پیروی کرده اند پُر خواهم کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13973,
+   "surah": 49,
+   "arabic_sha256_16": "f85c19a086e52887",
+   "persian_sha256_16": "75dd88c7a17b81a3",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس فرمود: وَلَوْ أَنَّهُمْ صَبَرُوا حَتَّى تَخْرُجَ إِلَيْهِمْ لَكَانَ خَيْراً لَهُمْ وَاللهُ غَفُورٌ رَحِیمٌ و اگر آن ها صبر می کردند تا خود تو به سراغ آن ها بروی برایشان بهتر بود و خداوند آمرزنده و مهربان است"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14366,
+   "surah": 78,
+   "arabic_sha256_16": "a2baffb24750773c",
+   "persian_sha256_16": "7e2a4658133bfdc8",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ كَأْسًا دِهَاقًا یعنی کاسه هائی پر."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14486,
+   "surah": 90,
+   "arabic_sha256_16": "0b61ebd551f5f521",
+   "persian_sha256_16": "33030b14efcc2f8c",
+   "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ یعنی خداوند انسان را راست قامت آفرید و موجودات دیگر را چنین استوار نیافریده است. (پس معنای کبد یعنی راست قامت."
   }
  ]
 }
