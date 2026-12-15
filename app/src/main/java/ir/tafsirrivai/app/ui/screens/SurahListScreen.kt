@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -321,12 +322,13 @@ private fun ContinueCard(surah: QuranDb.SurahInfo, ayah: Int, onClick: () -> Uni
             .background(c.tileTurquoiseDeep)
             .drawBehind {
                 // ستاره‌ی خاتم بزرگ نیمه‌پیدا در لبه‌ی چپ (جلو در RTL)
-                val r = size.height * 0.78f
-                val k = khatamPath(size.width * 0.03f, size.height / 2, r)
-                drawPath(k, c.tileTurquoise.copy(alpha = 0.22f))
-                drawPath(k, c.gold.copy(alpha = 0.7f), style = Stroke(1.dp.toPx()))
-                drawPath(khatamPath(size.width * 0.03f, size.height / 2, r * 0.5f), c.tileCream.copy(alpha = 0.18f))
                 val g = 3.dp.toPx()
+                val r = size.height * 0.78f
+                clipRect(g, g, size.width - g, size.height - g) {
+                    val k = khatamPath(size.width * 0.03f, size.height / 2, r)
+                    drawPath(k, c.tileTurquoise.copy(alpha = 0.2f))
+                    drawPath(khatamPath(size.width * 0.03f, size.height / 2, r * 0.5f), c.tileCream.copy(alpha = 0.14f))
+                }
                 drawRect(c.gold, Offset(g, g), androidx.compose.ui.geometry.Size(size.width - 2 * g, size.height - 2 * g), style = Stroke(1.dp.toPx()))
             }
             .clickable(
