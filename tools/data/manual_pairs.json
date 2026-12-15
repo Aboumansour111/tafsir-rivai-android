@@ -7740,6 +7740,645 @@
    "persian_sha256_16": "33030b14efcc2f8c",
    "evidence": "qummi_round5 part 2 (docs/review/qummi_round5/): verbatim paragraph of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
    "text": "لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ یعنی خداوند انسان را راست قامت آفرید و موجودات دیگر را چنین استوار نیافریده است. (پس معنای کبد یعنی راست قامت."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 4,
+   "surah": 1,
+   "arabic_sha256_16": "70978aaece6f53b1",
+   "persian_sha256_16": "4dfb6335a370a74c",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 3 (num 225); verified same narration: ابن‌بابویه مرسلاً از امیرالمؤمنین؛ پرسش از بسم‌الله و فاتحه؛ پایان: فاتحة الکتاب همان سبع مثانی است.",
+   "text": "4. ابن بابویه نیز در حدیثی مرسلگفت: به امیر مؤمنان علی علیه السلام عرض شد: آیا «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» آیه‌ای از سوره فاتحة الکتاب است؟ ایشان فرمود: بله، رسول خدا صلی الله علیه و آله آن را می‌خواند و آیه‌ای از سوره حمد بر می‌شمرد و می‌فرمود: فاتحة الکتاب همان سبع المثانی است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 13,
+   "surah": 1,
+   "arabic_sha256_16": "72c15d5f5a353d8d",
+   "persian_sha256_16": "e323ec7d8bb1c83c",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 12 (num 234); verified same narration: محمد بن سنان از امام کاظم از پدرش؛ معمای ابوحنیفه: آغاز تحمید، میان اخلاص، پایان دعا؛ پاسخ: سوره حمد.",
+   "text": "13. از محمّد بن سنان، از حضرت امام کاظم علیه السلام، از پدر ایشان علیه السلام روایت شده است که حضرت به ابو حنیفه فرمود: کدام سوره آغازش حمد و میانش اخلاص و پایانش دعاست؟ ابو حنیفه حیران شد و عرض کرد: نمی دانم. حضرت فرمود: سوره‌ای که آغازش حمد و میانش اخلاص و پایانش دعاست، سوره حمد می‌باشد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 17,
+   "surah": 1,
+   "arabic_sha256_16": "1699c7f7428f627c",
+   "persian_sha256_16": "38c86d24de61fed1",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 16 (num 238); verified same narration: ابوحمزه از امام باقر؛ جهر رسول خدا به بسم‌الله و روی‌گردانی مشرکان (چاپی: قریش)؛ آیه اسراء ۴۶ در پایان.",
+   "text": "17. از ابو حمزه، از حضرت امام محمّد باقر علیه السلام روایت شده است که ایشان فرمود: رسول خدا صلی الله علیه و آله «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را آشکارا و با صدای بلند می‌خواند و قریش با شنیدن آن، روی می‌گرداندند و دور می‌شدند. پس خداوند این آیه را نازل فرمود: «وَإِذَا ذَکَرْتَ رَبَّکَ فِی الْقُرْآنِ وَحْدَهُ وَلَّوْاْ عَلَی أَدْبَارِهِمْ نُفُورًا» [و چون در قرآن پروردگار خود را به یگانگی یاد کنی با نفرت پشت می‌کنند]."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 18,
+   "surah": 1,
+   "arabic_sha256_16": "cbc0532d9b3c969a",
+   "persian_sha256_16": "8a524e1e50470ef2",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 17 (num 239); verified same narration: حسن بن خرزاد از امام صادق؛ شیطان و امام جماعت و پرسش از ذکر بسم‌الله؛ سوار شدن بر گردن امام تا پایان نماز.",
+   "text": "18. حسن بن خُرَّزاذ، از حضرت امام جعفر صادق علیه السلام روایت کرده است که ایشان فرمود: هر گاه کسی به امامت گروهی ایستد، شیطان به نزد شیطانی دیگر که نزدیک امام ایستاده می‌آید و می‌پرسد: آیا نام خدا را به زبان آورد؟ یعنی آیا «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را خواند؟ اگر بگوید آری، او از امام دور می‌شود و اگر بگوید نه، او بر گردن امام سوار می‌شود و پاهایش را بر سینه اش می‌آویزد و این گونه شیطان پیشاپیش آن گروه به امامت می‌ایستد تا نمازشان را به پایان رسانند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 19,
+   "surah": 1,
+   "arabic_sha256_16": "7a37f5cbb553e1e7",
+   "persian_sha256_16": "6f1a8c7d60da03f3",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 18 (num 240); verified same narration: عبدالملک بن عمر از امام صادق؛ چهار ناله ابلیس و دو خرناس؛ نزول ام‌الکتاب و خوردن آدم از درخت.",
+   "text": "19. از عبدالملک بن عمر، از حضرت امام جعفر صادق علیه السلام روایت شده است که ایشان فرمود: همانا شیطان چهار بار ناله سر داد: نخستین بار روزی که لعنت شد، دیگر زمانی که به زمین فرود آمد، دیگر وقتی که حضرت محمّد  صلی الله علیه و آله پس از مدتی که پیغمبری نیامده بود، به پیامبری برانگیخته شد و آن گاه که سوره حمد نازل شد و او دو بار خرناس کشید: زمانی که آدم از آن درخت خورد، و وقتی که آدم از بهشت فرود آمد. حضرت فرمود: و برای این کار لعنت شد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 20,
+   "surah": 1,
+   "arabic_sha256_16": "be118eaf20cea004",
+   "persian_sha256_16": "fd14c52d5d518260",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 19 (num 241); verified same narration: اسماعیل بن ابان مرفوعاً؛ گفت‌وگوی پیامبر با جابر؛ بهترین سوره و پایان: شفای هر درد جز مرگ.",
+   "text": "20. از اسماعیل بن ابان در حدیثی مرفوع به پیامبر اکرم صلی الله علیه و آله روایت شده است که رسول خدا صلی الله علیه و آله به جابر عبد الله فرمود: ای جابر! آیا می‌خواهی بهترین سوره‌ای را که خداوند در کتابش نازل فرمود، به تو بیاموزم؟ جابر عرض کرد: بله، پدر و مادرم به فدایت، بیاموز. راوی می‌گوید: حضرت، «الْحَمْدُ للّهِ» یعنی امّ الکتاب را به او آموخت، سپس فرمود: ای جابر، آیا می‌خواهی تو را از این سوره آگاه سازم؟ عرض کرد: بله، پدر و مادرم به فدایت، آگاه ساز. حضرت فرمود: آن شفای هر دردی است به جز مرگ."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 22,
+   "surah": 1,
+   "arabic_sha256_16": "ae6e5be042c32cc0",
+   "persian_sha256_16": "2eeb0a9db975a544",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 21 (num 243); verified same narration: ابوبکر حضرمی از امام صادق؛ هنگام حاجت مثانی و سوره‌ای دیگر و دو رکعت؛ مثانی همان فاتحة الکتاب.",
+   "text": "22. از ابوبکر حضرمی روایت شده که: حضرت امام جعفر صادق علیه السلام فرمود: هر گاه حاجتی داشتی مثانی و سوره‌ای دیگر را بخوان و دو رکعت نماز بگزار و به سوی خدا دعا کن. عرض کردم: خدایت شایسته داشت، مثانی چیست؟ فرمود: فاتحة الکتاب است: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ، الْحَمْدُ للّهِ رَبِّ الْعَالَمِینَ»"
+  },
+  {
+   "source": "virtue",
+   "narration_id": 23,
+   "surah": 1,
+   "arabic_sha256_16": "bec5e143ef07d752",
+   "persian_sha256_16": "51b73e5c85b8a1f3",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 22 (num 244); verified same narration: عیسی بن عبدالله از پدرش از جدش از علی؛ مردم بسم‌الله را می‌اندازند؛ آیه‌ای از کتاب خدا که شیطان از یادشان برده.",
+   "text": "23. از عیسی بن عبد الله، از پدرش، از جدش، از حضرت علی علیه السلام روایت شده است که چون به حضرت گفتند برخی از مردم، «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را جا می‌اندازند، ایشان فرمود: آن آیه ای است از کتاب خدا که شیطان آن را از یادشان برده است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 25,
+   "surah": 1,
+   "arabic_sha256_16": "345c251be14b07dc",
+   "persian_sha256_16": "33c7d52b146dd422",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 24 (num 246); verified same narration: سلیمان جعفری از ابوالحسن (چاپی: امام رضا)؛ ملاطفت پیش از نزدیکی، سه بار بسم‌الله، کفایت تسمیه.",
+   "text": "25. از سلیمان جعفری روایت شده است که گفت: از حضرت امام رضا علیه السلام شنیدم که فرمود: هر گاه یکی از شما خواست با همسرش نزدیکی کند، بایست پیش از آن وی را ناز و نوازش کند، چه این کار دل همسرش را نرمتر می‌کند و اگر کدورتی در دل داشته باشد، آن را از بین می‌برد و پس از آن که به خواسته اش دست یافت، سه مرتبه «بِسْمِ اللَّهِ» بگوید و اگر توانست هر آیه‌ای از قرآن را که به خاطرش آمد، بخواند وگرنه همان «بِسْمِ اللَّه»، وی را کفایت کند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 26,
+   "surah": 1,
+   "arabic_sha256_16": "4d991ea34a20f2a3",
+   "persian_sha256_16": "9befa9d2347eb1dd",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 25 (num 247); verified same narration: خالد بن مختار از امام صادق؛ «قاتلهم الله» و بزرگ‌ترین آیه کتاب خدا که بدعتش پنداشتند: بسم‌الله.",
+   "text": "26. از خالد بن مختار، از حضرت امام جعفر صادق علیه السلام روایت شده است که ایشان فرمود: آنان را چه شده - خداوند آنان را بکشد -  والاترین آیه کتاب خدا را به عمد نمی خوانند و گمان کرده اند اگر آن را آشکار کنند، بدعت می‌شود. آن آیه «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 28,
+   "surah": 1,
+   "arabic_sha256_16": "51aae65c71e72cc0",
+   "persian_sha256_16": "1a517eceb1835ded",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 27 (num 249); verified same narration: جامع‌الاخبار از ابن‌مسعود از پیامبر؛ نوزده حرف بسم‌الله در برابر نوزده زبانیه (چاپی آزادانه: شعله‌های جهنم).",
+   "text": "28. جامع الاخبار، از ابن مسعود، از پیامبر اکرم صلی الله علیه و آله روایت کرده است که ایشان فرمود: هر کس که می‌خواهد خداوند او را از شعله‌های نوزده گانه‌ی جهنم رهایی بخشد، «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را بخواند؛ زیرا آن نوزده حرف است و خداوند هر حرف را سپر شعله‌ای قرار می‌دهد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 29,
+   "surah": 1,
+   "arabic_sha256_16": "a068174dfd7d58bc",
+   "persian_sha256_16": "beb5d5002ad5ccbe",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 28 (num 250); verified same narration: ابن‌مسعود از پیامبر؛ برای هر حرف بسم‌الله چهار هزار حسنه، محو چهار هزار سیئه، چهار هزار درجه.",
+   "text": "29. از ابن مسعود، از پیامبر اکرم صلی الله علیه و آله روایت شده است که ایشان فرمود: هر که «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را بخواند، خداوند متعال برای هر حرف از آن چهار هزار پاداش برایش بنویسد و چهار هزار بدی را از او بزداید و چهار هزار مقام، برایش بالا ببرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 30,
+   "surah": 1,
+   "arabic_sha256_16": "93d933b52cd34a33",
+   "persian_sha256_16": "9fbb8de6cdeb3361",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 29 (num 251); verified same narration: پیامبر؛ هفتاد هزار قصر یاقوت سرخ و زنجیره هفتاد هزارها؛ نوشته‌های بر گونه و پیشانی حور؛ کرامت برای گوینده با تعظیم.",
+   "text": "30. از پیامبر اکرم صلی الله علیه و آله روایت شده است که فرمود: هر که «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» را بخواند، خداوند متعال در بهشت هفتاد هزار قصر از یاقوت سرخ برایش بنا کند و در هر قصر هفتاد هزار اتاق از درّ سفید بسازد و در هر اتاق هفتاد هزار تخت از یاقوت سبز گذارد و بر هر تخت، هفتاد هزار بستر از ابریشم ظریف و زربافت بگستراند و پری سیه چشمی با هفتاد هزار طرّه موی آراسته به تاج مروارید و یاقوت به همسریش درآورد که بر گونه راستش «محمد رسول الله» نوشته شده و بر گونه چپش «علی ولی الله» و بر پیشانی‌اش «حسن» و بر زنخدانش «حسین» و بر لبش «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ». عرض شد:ای رسول خدا! چنین کرامتی از برای کیست؟ فرمود: هر که با احترام و بزرگداشت بگوید: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ»"
+  },
+  {
+   "source": "virtue",
+   "narration_id": 31,
+   "surah": 1,
+   "arabic_sha256_16": "d5fdefeb37b60d6b",
+   "persian_sha256_16": "12cb1e6d6d32eb06",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 30 (num 252); verified same narration: پیامبر؛ مؤمن بر صراط بسم‌الله می‌گوید؛ آتش: بگذر ای مؤمن که نورت شعله‌ام را خاموش کرد.",
+   "text": "31. پیامبر اکرم صلی الله علیه و آله فرمود: اگر مؤمن به هنگام عبور از صراط بگوید «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ»، شعله آتش فرو نشیند و گوید: ای مؤمن! بگذر؛ چرا که نور تو شعله‌ام را خاموش کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 32,
+   "surah": 1,
+   "arabic_sha256_16": "42ed892c5d8f6755",
+   "persian_sha256_16": "fa98e443f157f868",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 31 (num 253); verified same narration: پیامبر؛ معلم و کودک و بسم‌الله؛ برائت برای کودک و پدر و مادر و معلم.",
+   "text": "32. پیامبر اکرم صلی الله علیه و آله فرمود: هر گاه معلم به کودک بگوید: بگو: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» و کودک بگوید: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ»، خداوند برائت نامه‌ای برای کودک، برائت نامه‌ای برای پدر و مادرش و برائت نامه‌ای برای معلمش بنویسید."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 33,
+   "surah": 1,
+   "arabic_sha256_16": "fff4f31e29ff5585",
+   "persian_sha256_16": "85d7a0cacbf87f6e",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 32 (num 254); verified same narration: عبدالرحمن معلم مدینه و جعفر فرزند امام حسین؛ هزار دینار و هزار حله و دهان پر از در؛ پایان درباره برابری عطا با تعلیم الحمدلله.",
+   "text": "33. روایت شده که شخصی به نام عبد الرحمن در مدینه، معلم کودکان بود و یکی از فرزندان حضرت امام حسین علیه السلام به نام جعفر نزد او می‌آموخت. معلم آیه‌ی «الْحَمْدُ للّهِ رَبِّ الْعَالَمِینَ» را به او آموخت. هنگامی که جعفر، این آیه را برای پدر علیه السلام قرائت کرد، حضرت، معلم را فرا خواند و هزار دینار و هزار دیبا، به وی عطا فرمود و دهانش را از مروارید پر کرد. وقتی از حضرت دلیل این کار را پرسیدند در جواب فرمود: هدیه من برابر با آموزه «الْحَمْدُ للّهِ رَبِّ الْعَالَمِینَ» است که او به فرزندم داد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 34,
+   "surah": 1,
+   "arabic_sha256_16": "caeb82c93e6d6d8a",
+   "persian_sha256_16": "5974638b84a5f19e",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 1 virtue seq 33 (num 255); verified same narration: زمخشری در ربیع‌الابرار از پیامبر؛ دعای آغازشده با بسم‌الله رد نمی‌شود؛ سه اسم خدا در کفه میزان.",
+   "text": "34. زمخشری در ربیع الابرار از پیامبر اکرم  صلی الله علیه و آله روایت کرده است: دعایی که با «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» آغاز شود، رد نخواهد شد. همانا امت من در حالی که «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ» بر لب دارند، روز قیامت وارد شوند و نیکی‌های آنها در میزان، سنگینی کند. در این هنگام، دیگر امت ها گویند: چه چیز کفه ترازوهای امت محمّد صلی الله علیه و آله را سنگینی بخشید؟ پیامبران به آنان پاسخ دهند: سرآغاز سخن ایشان سه اسم از اسم‌های خداوند بود که اگر در یک کفه ترازو قرار گیرد و گناهان مخلوقات در کفه دیگر، نیکی‌های ایشان سنگینی خواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 42,
+   "surah": 5,
+   "arabic_sha256_16": "c2693a301c7154d6",
+   "persian_sha256_16": "b140611b8bc684ae",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 5 virtue seq 0 (num 2864); verified same narration: ابن‌بابویه از ابوالجارود از امام باقر؛ خواندن مائده در هر پنجشنبه؛ ایمان آمیخته به ظلم نشود و شرک نیاورد.",
+   "text": "1. ابن بابویه با سند خود از ابی جارود از امام باقر علیه السلام روایت کرده که فرمود: هر که سوره مائده را در هر پنجشنبه بخواند، ایمانش به ستم آلوده و آمیخته نگردد و برای خدا شریکی نگیرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 47,
+   "surah": 5,
+   "arabic_sha256_16": "04187d5c94669e8c",
+   "persian_sha256_16": "39e9ddeb832f4ae7",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 5 virtue seq 5 (num 2869); verified same narration: رسول خدا؛ ده حسنه و محو ده سیئه و ده درجه به شمار هر یهودی و نصرانی نفس‌کش.",
+   "text": "6. از رسول الله صلی الله علیه و آله حدیث است که فرمود: هر که مائده را بخواند، به اجر، ده حسنه به وی عطا گردد و ده سیئه از وی پاک گردد و ده درجه وی را بالاتر ببرند به تعداد تمام یهودیان و نصرانیانی که زنده‌اند و نفس می‌کشند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 51,
+   "surah": 6,
+   "arabic_sha256_16": "7aabf42fd15d1818",
+   "persian_sha256_16": "6ddb14ecde5238bf",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 6 virtue seq 3 (num 3395); verified same narration: ابوصالح از ابن‌عباس؛ انعام هر شب؛ از آمنین روز قیامت و هرگز آتش را نبیند.",
+   "text": "4. از ابو صالح از ابن عباس روایت شده است که فرمود: هر که سوره انعام را هر شب بخواند، از جمله آسودگان و ایمن شدگان در روز رستاخیز در خواهد آمد و هیچ گاه آتش را با چشمان خود نخواهد دید."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 52,
+   "surah": 6,
+   "arabic_sha256_16": "9f4c6fd6225b2a7c",
+   "persian_sha256_16": "491bfbe7d9a683ce",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 6 virtue seq 4 (num 3396); verified same narration: امام صادق؛ نزول یکجای انعام با هفتاد هزار فرشته و تعظیم آن؛ نکته: چاپی عبارت «نام خدا در هفتاد موضع» را نیاورده است.",
+   "text": "5. از امام صادق علیه السلام روایت شده است که فرمود: سوره انعام به یک باره نازل شد و هفتاد هزار فرشته آن را همراهی کردند تا این که بر حضرت محمد صلی الله علیه و آله نازل شد. پس آن را گرامی و بزرگ دارید و اگر مردم فضل و فضیلت تلاوتش را بدانند، هیچ گاه آن را رها نخواهند کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 53,
+   "surah": 6,
+   "arabic_sha256_16": "3e5ed09766ff20c0",
+   "persian_sha256_16": "7536b3fabe7279a7",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 6 virtue seq 5 (num 3397); verified same narration: جوامع‌الجامع طبرسی از ابی بن کعب؛ هفتاد هزار فرشته با زجل تسبیح و صلوات به شمار هر آیه؛ روایت حسین بن خالد از امام رضا تا روز قیامت (چاپی: صاحب مفتاح به جای مصباح).",
+   "text": "6. «جوامع الجامع» طبرسی از ابی بن کعب، از حضرت پیامبر که سلام و درود خدا بر او و اهل بیت او باد، روایت کرده است که فرمود: سوره انعام به یک باره بر من نازل شد، در حالی که هفتاد هزار فرشته آن را همراهی می‌کردند و با صدایی دلنواز، خداوند را تسبیح و ستایش می‌کردند. پس هر کسی که آن را بخواند، آن هفتاد هزار فرشته بر او به تعداد هر آیه از سوره انعام و به مدت یک شبانه روز درود خواهند فرستاد. سپس از حسین بن خالد، از امام رضا علیه السلام شبیه این روایت را آورد، ولی چنین روایت کرد: تا روز قیامت برای او تسبیح خواهند کرد و صاحب «مفتاح» نیز شبیه آن را روایت کرده است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 55,
+   "surah": 6,
+   "arabic_sha256_16": "23897f247bd9ff5b",
+   "persian_sha256_16": "964a552e54426fe6",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 6 virtue seq 7 (num 3399); verified same narration: امام صادق؛ نوشتن سوره با مشک و زعفران و نوشیدن شش روز پیاپی؛ روزی بسیار، نبود سودا، شفا از دردها.",
+   "text": "8. و از امام صادق علیه السلام روایت شد که فرمود: هر که این سوره را با آب مشک و زعفران بنویسد و آن را به مدت شش روز پیاپی بنوشد، رزق و روزی بسیار نصیب وی خواهد شد و به کم فهمی و افسردگی و خمودگی دچار نخواهد شد و به خواست خداوند از همه رنج­ها و دردها شفا خواهد یافت."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 64,
+   "surah": 9,
+   "arabic_sha256_16": "0be542dd218f6367",
+   "persian_sha256_16": "e78be9b3e86e6e87",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 9 virtue seq 0 (num 4393); verified same narration: خواص‌القرآن از پیامبر؛ خواندن سوره برائت و برانگیخته‌شدن بی‌نفاق؛ نوشتن در عمامه یا قلنسوه و امان از دزدان و آتش.",
+   "text": "1. در کتاب خواص قرآن: از پیامبر صلی الله علیه و آله و سلم روایت شد که فرمودند: هر که این سوره را بخواند، خدا در روز قیامت او را بدون نفاق و دو رویی برخواهد انگیخت. هر که آن را بنویسد و در عمامه یا عرقچینش قرار دهد، از گزند دزدان در هر جا در امان خواهد بود و اگر او را ببینند، به جایی دیگر می‌روند و اگر سر تا سر محله‌اش در آتش بسوزد، آتش به خانه‌اش نمی‌رسد و تا به صورت مکتوب نزد او باشد، آتش به او نزدیک نمی‌شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 74,
+   "surah": 11,
+   "arabic_sha256_16": "fc3e4aba9fa9c0d2",
+   "persian_sha256_16": "4f347b5126fb4234",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 11 virtue seq 2 (num 4998); verified same narration: Khawas al-Qur'an/Prophet; reward by number who believed/disbelieved Hud and prophets; rank of martyrs and easy reckoning.",
+   "text": "3. در کتاب خواص القرآن به نقل از پیامبر صلی الله علیه و آله آمده است: هر کس این سوره را بخواند، به تعداد افرادی که به هود و پیامبران ایمان آورده و یا آنان را تکذیب کرده‌اند، اجر و پاداش داده خواهد شد و در روز قیامت، در رتبه شهیدان بوده و محاسبه‌ای آسان خواهد داشت."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 82,
+   "surah": 13,
+   "arabic_sha256_16": "3ed24f863a6ddd98",
+   "persian_sha256_16": "483739ed75c558c0",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 13 virtue seq 0 (num 5430); verified same narration: Ibn Babawayh from Imam Sadiq; frequent Ra'd reading prevents lightning even for a nasibi; believer enters Paradise without reckoning and intercedes for kin/acquaintances.",
+   "text": "1. ابن بابویه با سند خود از امام صادق علیه السلام روایت کرده است که فرمود: هر کس سوره رعد را زیاد بخواند، هرگز دچار صاعقه‌زدگی نخواهد شد، هر چند که ناصبی باشد و اگر مؤمن باشد خداوند، بدون آن که وی را محاسبه کند، او را وارد بهشت می‌کند و شفاعت او در حق تمامی خویشاوندان و دوستان و کسانی که او را می‌شناسند، پذیرفته می‌شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 85,
+   "surah": 13,
+   "arabic_sha256_16": "d8e1c547e22160d5",
+   "persian_sha256_16": "b26abfc7797cb839",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 13 virtue seq 3 (num 5433); verified same narration: Imam Sadiq; writing on a dark night after Isha and placing on a tyrant sultan's door makes army/people rise, shortens life, tightens chest; destroys tyrant/infidel/zindiq by God's leave.",
+   "text": "4. از امام صادق علیه السلام روایت شده است که فرمود: هر کس این سوره را در شبی ظلمانی بعد از نماز عشاء بنگارد و بلافاصله آن را بر در سلطان ستمگر و جائری آویزان کند، سربازان و مردم او علیه او شورش و قیام کنند و کسی سخن او را نمی‌شنود و عمرش کوتاه گردد و سینه‌اش تنگ شود. اگر بر در خانه ستمگر یا کافری یا زندیقی گذاشته شود، این سوره، با فرمان و اذن الهی، موجب هلاک و مرگش می‌شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 88,
+   "surah": 14,
+   "arabic_sha256_16": "c5e23ea47866b044",
+   "persian_sha256_16": "e54020dc625a0efd",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 14 virtue seq 2 (num 5667); verified same narration: Khawas/Prophet; hasanat by number of idol-worshippers and non-worshippers; writing on white cloth hung on a child protects from crying, fright and childhood afflictions.",
+   "text": "3. از کتاب خواصّ القرآن از پیامبر صلی الله علیه و آله روایت شده است که فرمود: هر کس این سوره را بخواند به تعداد مردمی که بت‌ها را می‌پرستند و یا نمی‌پرستند، به او حسنه داده می‌شود. هر کس که این سوره را در پارچه‌ای سفید بنویسد و بر گردن کودکی بیاویزد، از گریستن و بی‌تابی و آن چه که کودکان به آن مبتلا می‌شوند، در امان خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 94,
+   "surah": 16,
+   "arabic_sha256_16": "60ee54082e9103dd",
+   "persian_sha256_16": "f303b453a5ad663a",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 16 virtue seq 2 (num 5960); verified same narration: Khawas/Prophet; no reckoning for blessings, reward of one who made a good will if dies that day/night; buried in a garden burns it, left in a house its people perish before year's end.",
+   "text": "3. در کتاب خواصّ القرآن از پیامبر صلی الله علیه و آله روایت شده است که فرمود: هر کس این سوره را بخواند، خداوند نعمت‌هایی را که به او عطا کرده، محاسبه نمی‌کند و اگر در روز یا شبی که سوره را خوانده است از دنیا برود، پاداش کسی را دارد که به نیکی وصیت کرده و سپس از دنیا رفته است. اگر آن را نوشته و در باغی دفن کنند، همه درخت‌ها می‌سوزد و اگر در خانه‌ای گذاشته شود، پیش از پایان سال همه اهل خانه هلاک می‌شوند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 95,
+   "surah": 16,
+   "arabic_sha256_16": "4110857ad9d3a231",
+   "persian_sha256_16": "7ba2e81127e25d78",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 16 virtue seq 3 (num 5961); verified same narration: Imam Sadiq; placing in garden wall makes fruiting trees drop fruit; in a house its people perish that year; ending: fear God, do it only to a tyrant.",
+   "text": "4. و امام صادق علیه السلام فرموده است: اگر این سوره را نوشته و در دیوار باغی بگذارند، همه درختانی که ثمر داده‌اند، میوه‌های خود را می‌ریزند و اگر در منزلی گذاشته شود تمام افراد آن تا پایان سال هلاک می‌شوند. پس باید که از خدا پروا نمود و این کار را جز در حق ظالم روا نداشت."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 107,
+   "surah": 18,
+   "arabic_sha256_16": "f378dc4d948e69e6",
+   "persian_sha256_16": "7729a1716dd44d3b",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 18 virtue seq 7 (num 6606); verified same narration: Khawas/Prophet; Friday Kahf reading forgives Friday-to-Friday plus three days and gives light to the sky; written in narrow glass vessel at home protects from poverty, debt and people's harm.",
+   "text": "8. از «خواص القرآن»: از پیامبر اکرم صلی الله علیه و آله و سلم روایت شده است که فرمود: هر کس در روز جمعه این سوره را بخواند، خداوند، گناهان این جمعه تا جمعه دیگر و نیز سه روز دیگر او را می­آمرزد و به او نوری عطا فرماید که به آسمان می‌رسد. هر کس این سوره را بنویسد و در ظرف شیشه‌ای سر باریکی گذاشته و آن را در خانه خویش قرار دهد، او و خانواده‌اش از تنگدستی و بدهی و آزار مردم در امان می‌مانند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 108,
+   "surah": 18,
+   "arabic_sha256_16": "68c1b3a7d52c27b5",
+   "persian_sha256_16": "6f1ab895f6e7366f",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 18 virtue seq 8 (num 6607); verified same narration: Imam Sadiq; narrow glass vessel at home protects self/family from poverty, debt and harm, never needs anyone; placed in grain stores (wheat, barley, rice, chickpeas) repels pests.",
+   "text": "9. از امام صادق علیه السلام نقل شده است: هر کس سوره کهف را نوشته و در ظرف شیشه‌ای سر باریکی گذاشته و آن را در خانه خود قرار دهد، خود و خانواده‌اش از تهیدستی و بدهکاری و آزار مردم در امان خواهد ماند و هیچ گاه به کسی نیازمند نخواهد شد. اگر این سوره را نوشته و در انبار غلات اعم از گندم، جو، برنج و نخود و غیره قرار دهند، خداوند به اذن خود، هر جانور موذی را از آن دفع می‌کند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 119,
+   "surah": 22,
+   "arabic_sha256_16": "8846ab7436266bde",
+   "persian_sha256_16": "895d3e23efc04a34",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 22 virtue seq 1 (num 7226); verified same narration: Khawas/Prophet; hasanat by past/future pilgrims; written on gazelle skin in a ship brings wind from every side and destruction with no survivor; restriction to tyrants, robbers and combatants.",
+   "text": "2)  از ویژگی های این سوره این است که از پیامبر صلی الله علیه و آله و سلم روایت شده است که ایشان فرمودند: هر کس این سوره را بخواند، به تعداد کسانی که در گذشته و آینده حج می کنند، برای او نیکی نوشته می شود و هر کس که آن را در پوست آهویی بنویسد و در یک کشتی قرار دهد، باد از هر سمت و سویی به کشتی می وزد و از هر طرف آن را مورد هدف قرار می دهد و کشتی و سرنشینان آن را در بر می گیرد و موجب هلاکت و نابودیشان می شود و هیچ کس از آن نجات پیدا نمی کند و جایز نیست که جز در مورد ظالمان و راهزنان و دشمنان نوشته شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 120,
+   "surah": 22,
+   "arabic_sha256_16": "ac96ffdc43703dd9",
+   "persian_sha256_16": "09d5479597403b84",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 22 virtue seq 2 (num 7227); verified same narration: Imam Sadiq; gazelle skin in a ship's hull brings wind and uproots it with no survivor; written, erased and sprinkled at a tyrant ruler's place removes his rule by God's leave.",
+   "text": "3)  از امام صادق علیه السلام روایت شده است که ایشان فرموده اند: هر کس که این سوره را بر روی پوست آهویی بنویسد و آن را در سطح یک کشتی قرار دهد، باد از هر طرف به سمت آن می وزد و کشتی را از جایش حرکت می دهد و هیچ کس در آن سالم نمی ماند و اگر بر روی کاغذی نوشته و بعد پاک شود و سپس در جایگاه یک حاکم ظالم قرار داده شود، به اذن خداوند، حکومتش از بین می رود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 121,
+   "surah": 23,
+   "arabic_sha256_16": "7b46c880ef59926e",
+   "persian_sha256_16": "6e68a1947a4da1df",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 23 virtue seq 0 (num 7434); verified same narration: Ibn Babawayh from Imam Sadiq; reading al-Mu'minun ends in felicity; persevering every Friday places one in the highest Firdaws with prophets and messengers.",
+   "text": "1. ابن بابویه به سند خود حدیثی را از امام صادق علیه السلام نقل می کند که فرمود:  هرکس سوره مؤمنون را قرائت کند، خداوند او را عاقبت به خیر می گرداند. اگر در هر جمعه بر خواندن این سوره، مداومت کند، جایگاه او در بهشت برین و در جوار پیامبران و فرستادگان الهی است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 122,
+   "surah": 23,
+   "arabic_sha256_16": "a28bed347eea4761",
+   "persian_sha256_16": "130684e4eefe2350",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 23 virtue seq 1 (num 7435); verified same narration: Khawas/Prophet; angels give glad tidings of spirit and rayhan and what delights the eye at death.",
+   "text": "2. در کتاب خواص القرآن روایتی از پیامبر  صلی الله علیه و آله و سلم نقل شده که آن حضرت فرمود: هرکس این سوره را بخواند، فرشتگان، بشارت روح و ریحان     (آسایش و امنیت) و بشارت  چیزی را می دهند که در هنگام مرگ، مایه روشنی چشم او می گردد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 127,
+   "surah": 24,
+   "arabic_sha256_16": "71a9036cdb4cff2d",
+   "persian_sha256_16": "e431d9a21f39b8e3",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 24 virtue seq 2 (num 7546); verified same narration: Prophet; writing al-Nur and placing in one's bed prevents wet dreams; writing/drinking with Zamzam water removes potency and sexual movement.",
+   "text": "3. پیامبر صلی الله علیه و آله فرمود: هر کس سوره نور را بنویسد و در بستری که در آن می خوابد، قرار دهد هرگز محتلم نخواهد شد و اگر آن را [بر ظرفی] با آب زمزم بنویسد و بنوشد، از آمیزش جنسی ناتوان خواهد شد و شهوتش حرکت نخواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 133,
+   "surah": 26,
+   "arabic_sha256_16": "c2966ab623d159d3",
+   "persian_sha256_16": "d30e778c05240a5d",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 26 virtue seq 2 (num 7867); verified same narration: Prophet; habitual reading keeps thief, fire and drowning from the house; writing/drinking heals every disease; hung on a white crested rooster it stops only at treasure or magic and digs with its beak.",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم  ‌فرمودند: هر کس به تلاوت آن عادت کند، هیچ دزدی به خانه اش نمی آید و خانه اش دچار آتش سوزی نمی گردد و کسی از اهالی آن غرق نمی شود و هر کس که آن را بنویسد و با آب بنوشد، خداوند او را از هر بیماری شفا دهد. هر کس که آن را بنویسد و آن را بر خروسی سفید که تاجی مفرق دارد، آویزان کند، خروس راه می افتد و تنها در جایگاه گنج و یا جادو می ایستد و آن مکان را با منقارش می کَند تا این که آن را نمایان سازد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 137,
+   "surah": 28,
+   "arabic_sha256_16": "626d24cb88d70522",
+   "persian_sha256_16": "bf163a3f73b20f3a",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 28 virtue seq 0 (num 8081); verified same narration: Khawas/Prophet; ten hasanat by every believer/disbeliever in Musa; all angels of heavens and earth witness his truthfulness; writing/drinking removes all pain by God's leave.",
+   "text": "1. از خواص القرآن: از رسول خدا صلی الله علیه و آله روایت گردید که فرمود: هر کس این سوره را تلاوت کند، ده حسنه پاداش دارد به عدد هر کس که موسی علیه السلام را تصدیق نمود و نیز به عدد کسانی که وی را تکذیب کردند؛ و این که تمام فرشتگان زمین و آسمان در روز قیامت بر راستگویی وی شهادت خواهند داد؛ و هر کس آن را بنویسد [و در آب حل کند] و آن آب را بنوشد، هر دردی که دارد، به اذن خداوند متعال از او زایل می‌شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 138,
+   "surah": 28,
+   "arabic_sha256_16": "e3029f2aab096c92",
+   "persian_sha256_16": "3d1182f38a184ebc",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 28 virtue seq 1 (num 8082); verified same narration: Prophet; writing it, dissolving/erasing in water and drinking removes all pains and aches.",
+   "text": "2. از رسول خدا صلی الله علیه و آله روایت است: هر کس آن را بنویسد و آن را در آب حل کند و بنوشد، همه دردها از وی زایل می‌شوند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 142,
+   "surah": 29,
+   "arabic_sha256_16": "e636cc7221804437",
+   "persian_sha256_16": "cf79749884ca7711",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 29 virtue seq 2 (num 8225); verified same narration: Prophet; writing it and drinking its water removes every pain and illness by God's power.",
+   "text": "3. و رسول خدا صلی الله علیه و آله می‌فرماید: هر که آن را بنویسد و آب آن را بنوشد، به قدرت خداوند متعال همه دردها و بیماری‌ها از وی زایل می‌شوند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 145,
+   "surah": 30,
+   "arabic_sha256_16": "7e3291a80668ce3f",
+   "persian_sha256_16": "a2e3bbee6ee7cb58",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 30 virtue seq 1 (num 8313); verified same narration: Prophet; placing it in someone's house sickens all in it; writing on paper, washing with rainwater into a clay vessel: drinker falls ill, face-washer gets eye inflammation near blindness.",
+   "text": "2. و رسول خدا صلی الله علیه و آله فرمود: هر که این سوره را بنویسد و در خانه کسی بگذارد، هر که در آن خانه باشد بیمار می‌شود و هر که آن را در قرطاسی (کاغذی) بنویسد و با آب باران بشوید و آب را در ظرفی سفالی قرار دهد، هر که از آن آب بخورد، بیمار می‌شود و هر که صورتش را با آن آب بشوید، مبتلا به چشم درد می‌شود به گونه‌ای که گویی نزدیک است کور گردد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 152,
+   "surah": 32,
+   "arabic_sha256_16": "2a734e3fddf935e1",
+   "persian_sha256_16": "4929cafcc47a8a7e",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 32 virtue seq 2 (num 8456); verified same narration: 'In another narration' from the Prophet; writing and hanging it on oneself protects from headache, fever and joint pain.",
+   "text": "3. و در روایتی دیگر، رسول خدا صلی الله علیه و آله فرموده است: هر که آن را بنویسد و به خود بیاویزد، از سردرد، تب و درد مفاصل در امان خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 156,
+   "surah": 33,
+   "arabic_sha256_16": "cdefbafc3c1e143c",
+   "persian_sha256_16": "e3f48e481633cb20",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 33 virtue seq 2 (num 8514); verified same narration: Prophet; writing al-Ahzab on gazelle skin, keeping in a huqqa and hanging at home multiplies suitors for his women, all desiring them even if poor.",
+   "text": "3. رسول خدا صلی الله علیه و آله فرمود: هر کس، سوره احزاب را بر روی پوست آهو نوشته و آن را درون حُقّه­ای قرار داده و در منزل خود آویزان کند، تعداد خواستگاران برای خواستگاری از دختران خانواده وی افزایش می‌یابد و همه کس به آنها میل پیدا می‌کنند، اگر چه درویش و بی‌نوا باشند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 157,
+   "surah": 33,
+   "arabic_sha256_16": "3f1b1468f4343c31",
+   "persian_sha256_16": "06368952067c5f60",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 33 virtue seq 3 (num 8515); verified same narration: Imam Sadiq; gazelle skin placed at home brings suitors seeking marriage to daughters, sisters and all family/relatives by God's leave.",
+   "text": "4. امام صادق علیه السلام فرمود: هر کس سوره احزاب را بر روی پوست آهو نوشته و آن را در منزل خود قرار دهد، به اذن خداوند تعداد خواستگارانی که به منزل آن مرد می‌آیند، افزایش می‌یابد و از او برای ازدواج با دختران، خواهران و سایر قبیله و نزدیکان وی، خواستگاری می‌کنند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 159,
+   "surah": 34,
+   "arabic_sha256_16": "a96837ffb0387e3d",
+   "persian_sha256_16": "70be54a32997701a",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 34 virtue seq 1 (num 8743); verified same narration: Khawas/Prophet; everything becomes a righteous companion on Resurrection Day; hanging it keeps beasts/vermin away; drinking/sprinkling its water calms fear, washing face removes fright.",
+   "text": "2. در کتاب خواص القرآن، از رسول خدا صلی الله علیه و آله روایت شده که فرمود: هر کس این سوره را بخواند، تمام چیزها در روز قیامت رفیق صالح او خواهند بود و هر کس این سوره را نوشته و بر گردن خود آویزان نماید، هیچ چهارپا و حشره موذی به او نزدیک نخواهد شد و اگر آب آن را بنوشد و بر خود بپاشد، در این صورت اگر تا به حال به خاطر ترس، از همه چیز دوری می‌گزیده، اطمینان خاطر پیدا می‌کند و هراسش از بین می‌رود و اگر با آب آن، چهره خود را بشوید، دیگر به وحشت نمی‌افتد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 160,
+   "surah": 34,
+   "arabic_sha256_16": "723d5f85ca5fe9d4",
+   "persian_sha256_16": "9cdc8cb60ad49c7e",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 34 virtue seq 2 (num 8744); verified same narration: Prophet; hanging it keeps beasts/vermin away; writing, drinking its water and sprinkling the face gives safety from what one fears and calms terror.",
+   "text": "3. رسول خدا صلی الله علیه و آله فرمود: هر کس این سوره را نوشته و بر گردن خود آویزان نماید، هیچ چهارپا و حشره موذی به او نزدیک نخواهد شد و هر کس که آن را بنویسد و از آب آن بنوشد و مقداری از آب آن را بر چهره خود بپاشد، در این صورت اگر تا به حال ترس در دل او بوده، از آن چه که می‌ترسیده، اطمینان خاطر پیدا می‌کند و ترسش از بین می‌رود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 162,
+   "surah": 35,
+   "arabic_sha256_16": "ca1dd93b743fe073",
+   "persian_sha256_16": "05b248abdc6a86ed",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 35 virtue seq 1 (num 8809); verified same narration: Prophet; write surah, put in bottle, leave in lap of whomever he wishes unknown to him, he cannot rise until it is removed — printed matches clause by clause (distinct from prev Khawas version with eight gates and next Sadiq version).",
+   "text": "2. رسول خدا صلی الله علیه و آله فرمود: هر کس که این سوره را نوشته و آن را در درون بطری قرار دهد و آن را در دامان هر کس از مردم که بخواهد- بدون آن که آن فرد بفهمد- بگذارد، آن مرد نمی‌تواند از جای خود برخیزد تا آن که او آن بطری را بردارد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 169,
+   "surah": 36,
+   "arabic_sha256_16": "547deb1361bbbb83",
+   "persian_sha256_16": "3bbee563de7feb3c",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 36 virtue seq 2 (num 8885); verified same narration: Shaykh in Majalis with isnad from Abu Abdillah (Sadiq): 'teach your children YaSin, for it is the rayhana of the Quran' — printed matches narrator, source and wording.",
+   "text": "3. شیخ در کتاب مجالس با سند خود از امام صادق علیه السلام روایت کرده است که آن حضرت فرمود: به فرزندانتان سوره یاسین را بیاموزید؛ همانا که این سوره، ر وح و ریحان قرآن است."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 171,
+   "surah": 36,
+   "arabic_sha256_16": "6bf6df616efa5ec4",
+   "persian_sha256_16": "8b00ea726a6f7e07",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 36 virtue seq 4 (num 8887); verified same narration: Prophet; read to dying patient, one angel per verse (with 'it is said' angels) standing in rows seeking forgiveness, escorting funeral, witnessing washing/burial; Angel of Death delays until paradisal drink; write with rose water and hang = protection from every affliction. Printed has the singular-angel form and rose-water ending, unlike prev Khawas version (ten angels, rises happy, enters Paradise).",
+   "text": "5. و پیامبر صلی الله علیه و آله فرمود: هر کس این سوره را برای مریضی که در حال مرگ است بخواند، به تعداد هر آیه، یک فرشته بر او نازل می‌شود. گفته شده است که فرشتگان در حضور او به صف می‌ایستند و برای او آمرزش می‌طلبند و او را تشییع جنازه می‌کنند و به استقبال او می‌روند و شاهد غسل و دفن او هستند. اگر این سوره برای مریض در حال مرگ خوانده شود، ملک الموت جان او را نمی‌گیرد تا این که از بهشت شرابی برایش آورده شود و در حالی که او در بستر است، آن را می‌خورد و ملک الموت روح او را می‌گیرد، در حالی که او خوشحال است و خوشحال وارد قبر می‌شود. هر کس آن را با گلاب نوشته و بر خود بیاویزد، از تمام بلاها و آسیب‌ها در امان خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 176,
+   "surah": 37,
+   "arabic_sha256_16": "16be7cae6c676ff5",
+   "persian_sha256_16": "95d52be17d2a6d1d",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 37 virtue seq 3 (num 8956); verified same narration: Prophet; write Saffat, put in narrow-headed glass vessel, hang it in a box, sees jinn hastening to him in groups and not harming him — printed matches exactly (box + 'to him', unlike prev Khawas and next Sadiq home version).",
+   "text": "4) رسول خدا صلی الله علیه و آله فرمود: هر کس سوره صافّات را بنویسد و در ظرفی شیشه­ای و سرتنگ بگذارد و آن ظرف را در صندوقی بیاویزد، جنّیان را ببیند که به سوی او می­شتابند و دسته دسته می­آیند و هیچ زیانی به او نمی­رسانند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 177,
+   "surah": 37,
+   "arabic_sha256_16": "04581cdeb8c9574b",
+   "persian_sha256_16": "bd416859400188e1",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 37 virtue seq 4 (num 8957); verified same narration: Sadiq; write in narrow-headed glass vessel, place in his home, jinn come and go in groups harming no one; the distraught bathes with its water to calm — printed matches narrator and all details.",
+   "text": "5) حضرت امام جعفر صادق علیه السلام فرمود: هر کس سوره صافّات را در ظرفی شیشه­ای و سرتنگ بنویسد و در خانه­اش بگذارد، جنّیان را ببیند که دسته دسته به خانه­اش رفت و آمد می­کنند و هیچ آسیبی به کسی نمی­رسانند؛ و هر کس آشفته و سرگشته شد، با آب این سوره حمام کند تا بی قراری او إن شاء الله آرام گیرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 184,
+   "surah": 39,
+   "arabic_sha256_16": "20251573fa3d233a",
+   "persian_sha256_16": "233cd5b1336a3b64",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 39 virtue seq 2 (num 9153); verified same narration: Prophet; write and hang on himself, everyone who comes and goes praises him with good and thanks him always and everywhere — printed matches; prev Khawas version adds prophets' blessings and bed variant, next is Sadiq's longer version.",
+   "text": "3) و نیز رسول خدا صلی الله علیه و آله فرمود: هر که آن را بنویسد و به خود بیاویزد، کسانی که نزدش آمد و شد می­کنند، به نیکی او را می­ستایند و همیشه و در همه جا او را سپاس می­گزارند."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 188,
+   "surah": 40,
+   "arabic_sha256_16": "acbe7407aaf2481f",
+   "persian_sha256_16": "6e9c8967217640d0",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 40 virtue seq 2 (num 9305); verified same narration: Prophet; write and hang in a garden, it becomes green and grows; leave in a shop, buying and selling increase — printed matches both clauses.",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم می‌فرماید: هر کس آن را بنویسد و در باغی آویزان کند، آن باغ سرسبز خواهد شد و رشد خواهد کرد و اگر آن را در مغازه‌ای قرار دهد، خرید و فروش در آن زیاد خواهد شد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 192,
+   "surah": 41,
+   "arabic_sha256_16": "d10b82e66e5966e5",
+   "persian_sha256_16": "824d70cf23f13994",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 41 virtue seq 2 (num 9398); verified same narration: Prophet; write in a vessel, wash with water, knead dough with it, dry, crush, give to heart-pain sufferer who recovers — printed matches the distinctive dough sequence and heart ailment (translator renders feeding as eating it).",
+   "text": "3. پیامبر صلی الله علیه و آله و سلم فرمود: هر کس این سوره را در ظرفی بنویسد و آن را با آب بشوید و در داخل آن خمیری درست کرده و سپس آن را خشک و آن گاه پودر کند و آن را تناول نماید، چنان چه بیماری قلبی داشته باشد بیماری‌اش برطرف خواهد شد و شفا خواهد یافت."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 193,
+   "surah": 41,
+   "arabic_sha256_16": "5c501ce475dc172c",
+   "persian_sha256_16": "bca671b9cb8343ec",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 41 virtue seq 3 (num 9399); verified same narration: Sadiq; write in vessel, erase with water, crush kohl with it, one with eye-whiteness or ophthalmia applies it and is cured forever; if no kohl, wash eyes with the water — printed matches all distinctive details (only 'rain water' rendered as scented water).",
+   "text": "4. امام صادق علیه السلام می‌فرماید: هر کس این سوره را در داخل ظرفی بنویسد و با آب معطر آن را پاک نماید و سپس با آن آب، سرمه را پودر کند، اگر فردی که مبتلا به سپیدی در چشم یا چشم درد باشد و چشمانش را به وسیله آن سرمه بکشد، بیماری‌اش برطرف خواهد شد و هرگز دچار چشم درد نخواهد شد و اگر سرمه در دسترس نبود با همان آب، چشمش را بشوید. چرا که به اراده خداوند چشم درد او برطرف خواهد شد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 198,
+   "surah": 43,
+   "arabic_sha256_16": "f9d79100b76fa9de",
+   "persian_sha256_16": "bbc7f761d8ab2ad6",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 43 virtue seq 0 (num 9562); verified same narration: Ibn Babawayh via Abu Basir from Abu Ja'far (Baqir): persist in reading Ha Mim al-Zukhruf, secured in grave from earth vermin and grave pressure until standing before God, then admitted to Paradise — printed matches isnad and content.",
+   "text": "1. ابن بابویه با سند از ابو بصیر روایت می‌کند که امام محمد باقر علیه السلام فرمود: هر کس به طور مداوم سوره زخرف را بخواند، خداوند تا روز قیامت و ایستادن در برابر پروردگار متعال، او را در قبرش از حشرات زمین و فشار قبر در امان خواهد داشت تا این که به فرمان الهی او را وارد بهشت خواهد نمود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 202,
+   "surah": 44,
+   "arabic_sha256_16": "6a491bf436309253",
+   "persian_sha256_16": "ad543575c6138b85",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 44 virtue seq 2 (num 9689); verified same narration: Prophet; read Friday night = past sins forgiven; write+hang safe from devils' plots; under head sees all good in dream, safe from anxiety; migraine sufferer drinks water, recovers at once; placed where trade occurs, owner profits and wealth grows quickly — printed matches all five clauses.",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم همچنین فرموده است: هر کس در شب جمعه این سوره را بخواند، خداوند همه گناهان پیشین او را خواهد آمرزید. هر کس آن را بنویسد و به خودش آویزان کند، از نیرنگ شیاطین در امان خواهد بود. اگر شخصی آن را زیر سرش بگذارد، خواب همه خوبی‌ها را خواهد دید و از نگرانی و استرس در امان خواهد بود. چنان چه فرد مبتلا به سر درد، آب متبرک شده به وسیله این سوره را بنوشد، بی‌درنگ شفا خواهد یافت. اگر این سوره در جایی که در آن داد و ستد می‌شود آویزان گردد، صاحب آن مکان سود فراوانی به دست خواهد آورد و به سرعت اموالش فراوان خواهد شد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 203,
+   "surah": 44,
+   "arabic_sha256_16": "ff46595003b04a46",
+   "persian_sha256_16": "770470bed0d07070",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 44 virtue seq 3 (num 9690); verified same narration: Sadiq; write+hang safe from every king's evil, feared by all who meet him, loved by people; drinking its water relieves constipation and eases exit — printed matches.",
+   "text": "4. امام صادق علیه السلام فرمود: هر کس این سوره را بنویسد و به خودش آویزان کند، از شر همه پادشاهان در امان خواهد بود و ترس از او در دل همه کسانی که با او رویارو می‌شوند، خواهد افتاد و در میان مردم محبوب خواهد شد. هر گاه شخصی آب متبرک شده به وسیله این سوره را بنوشد از بیماری یبوست رهایی یافته و دفع او آسان خواهد شد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 207,
+   "surah": 45,
+   "arabic_sha256_16": "210913c09dd67005",
+   "persian_sha256_16": "3e73e3c39cf1ba0d",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 45 virtue seq 3 (num 9728); verified same narration: Sadiq; write+hang safe from every talebearer's evil and never backbitten; hung on newborn, protected and guarded by God — printed matches both clauses.",
+   "text": "4. امام صادق علیه السلام می‌فرماید: هر کس این سوره را بنویسد و بر خودش آویزان کند، از شر همه سخن‌چینان در امان خواهد بود و هرگز در میان مردم در باره او غیبت نخواهد شد. چنان چه این نوشته بر گردن نوزاد آویزان شود، خداوند به اراده خودش او را حفظ و حراست خواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 210,
+   "surah": 46,
+   "arabic_sha256_16": "e035f44f0e59dd71",
+   "persian_sha256_16": "6e7f09e7b34c64c0",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 46 virtue seq 2 (num 9756); verified same narration: Prophet; write and hang on a child or give him its water to drink: strong body, safe and sound from all childhood afflictions, content in his cradle — printed matches.",
+   "text": "3. رسول اکرم صلی الله علیه و آله و سلم فرموده است: هر کس این سوره را بنویسد و آن را بر کودکی آویزان کند یا آب متبرک شده به وسیله این سوره را به او بنوشاند، از نظر جسمی قوی و سالم خواهد بود و از آن چه سایر کودکان بدان مبتلا می‌شوند، در امان خواهد بود و در آرامش کامل در گهواره اش رشد خواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 213,
+   "surah": 47,
+   "arabic_sha256_16": "1a4f6a94655a228c",
+   "persian_sha256_16": "3fa35d6b0f57708c",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 47 virtue seq 1 (num 9806); verified same narration: Khawas al-Quran from Prophet: reader turns nowhere on rising from grave except sees Prophet's face; God gives drink from Paradise rivers; write+hang safe in sleep and waking from every feared thing — printed matches source, opening and ending.",
+   "text": "2. در کتاب خواص القرآن از رسول اکرم صلی الله علیه و آله و سلم روایت شده است که فرمود: هر کس این سوره را بخواند، هر گاه در قیامت از قبر برخاست، به هر طرف رو کند، چهره مبارک رسول خدا صلی الله علیه و آله و سلم را خواهد دید و خداوند، دادن نوشیدنی از جویبارهای بهشت به چنین بنده‌ای را بر خودش واجب گردانده است. هر کس آن را بنویسد و بر خودش آویزان کند، به برکت این سوره در خواب و بیداری از هر گزندی در امان خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 214,
+   "surah": 47,
+   "arabic_sha256_16": "57dc1e790f3ad593",
+   "persian_sha256_16": "7551e7a6f0a4383b",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 47 virtue seq 2 (num 9807); verified same narration: Prophet; write+hang safe in sleep and waking from every feared thing, guarded from every affliction and disease — printed matches exactly (short form, without the grave-face clause of seq 1).",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم فرموده است: هر کس این سوره را بنویسد و بر خودش آویزان کند در خواب و بیداری از هر گزندی در امان خواهد بود و خداوند او را از همه بلایا و بیماری‌ها حفظ خواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 215,
+   "surah": 47,
+   "arabic_sha256_16": "970fb61d48f4466c",
+   "persian_sha256_16": "26d4c72690194620",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 47 virtue seq 3 (num 9808); verified same narration: Sadiq; write+hang repels jinn, safe in sleep and waking; placed on head, suffices against every night-visitor's evil — printed matches narrator and jinn detail (head/night-visitor rendered as under head/unexpected afflictions).",
+   "text": "4. امام صادق علیه السلام فرمود: هر کس این سوره را بنویسد و بر خود آویزان کند، جنیان از او دور خواهند شد و در خواب و بیداری در امان خواهد بود. اگر فردی آن را زیر سرش بگذارد، به اراده خداوند از همه بلایای غیرمترقبه محفوظ خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 216,
+   "surah": 48,
+   "arabic_sha256_16": "baeec68e22eeb859",
+   "persian_sha256_16": "d40a88fa21b7c872",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 48 virtue seq 0 (num 9886); verified same narration: Ibn Babawayh via Abd Allah b. Bukayr from his father from Abu Abdillah: protect wealth, women and slaves from loss by reading Inna Fatahna; habitual reader called on Resurrection Day 'you are among God's sincere servants', joined to the righteous, settled in Gardens of Bliss, given sealed wine mixed with camphor — printed matches isnad and all details.",
+   "text": "1. ابن بابویه با سند از عبدالله بن بکیر از پدرش روایت کرده است که امام صادق علیه السلام فرمود: اموال، زنان و کنیزان خود را با قرائت سوره فتح از نابودی در امان نگه دارید. هر کس خواندن این سوره را به عادت خود تبدیل کند، یک منادی در روز قیامت، این ندا را سر خواهد داد به طوری  که همه موجودات آن را خواهند شنید: تو از بندگان مخلص خداوند هستی. او را به سایر بندگان نیکوکار ملحق کنید و او را در نعمت‌های بهشت ساکن گردانید و از شراب ناب همراه با کافور به او بنوشانید."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 218,
+   "surah": 48,
+   "arabic_sha256_16": "914be1c698a13638",
+   "persian_sha256_16": "071e2ab4f7d657cc",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 48 virtue seq 2 (num 9888); verified same narration: Prophet; write and put in bed (printed: under head), safe from thieves; write and drink with Zamzam water, his word heard among people and memorizes all he hears — printed matches both clauses.",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم فرمود: هر کس این سوره را بنویسد و آن را زیر سرش بگذارد، از شر دزدان در امان خواهد بود و هر کس آن را بنویسد و با آب زمزم بشوید، در نظر مردم دارای محبوبیت و نفوذ خواهد بود و هر گاه چیزی را بشنود، آن را در حافظه‌اش ثبت خواهد کرد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 222,
+   "surah": 49,
+   "arabic_sha256_16": "a9c57920f3af2d1c",
+   "persian_sha256_16": "ef5eb8aa4d716f25",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 49 virtue seq 2 (num 9939); verified same narration: Prophet; write and hang on himself in fighting or dispute, God grants him victory and opens the door of every good — printed matches.",
+   "text": "3. رسول خدا صلی الله علیه و آله و سلم فرموده است: هر کس این سوره را رونویسی کند و در جنگ یا هر خصومت و درگیری، آن را بر خودش آویزان کند، خداوند او را بر دشمنان پیروز خواهد کرد و در همه خوبی‌ها را به رویش خواهد گشود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 223,
+   "surah": 49,
+   "arabic_sha256_16": "61c346aefe5b0d04",
+   "persian_sha256_16": "f879b9263e8fbd02",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 49 virtue seq 3 (num 9940); verified same narration: Sadiq; write+hang safe from his devil which never returns, safe from all fears; woman drinking its water: milk flows after withholding, fetus preserved, herself safe from every fear — printed matches all distinctive details.",
+   "text": "4. امام صادق علیه السلام فرمود: هر کس این سوره را رونویسی و بر خودش آویزان کند، از شر شیطانش در امان خواهد بود و آن شیطان دیگر به سویش باز نخواهد گشت و از همه بیم‌ها و نگرانی‌ها رهایی خواهد یافت. هر گاه زن شیردهی که شیرش خشک شده است، آب متبرک شده به وسیله این سوره را بنوشد، دو باره شیرش زیاد خواهد شد و اگر باردار باشد، جنین او سالم خواهد بود و به اراده خداوند از همه بیم‌ها و نگرانی‌ها در امان خواهد بود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 225,
+   "surah": 50,
+   "arabic_sha256_16": "1d27ab3cb13faec1",
+   "persian_sha256_16": "15a1779b92410bb9",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 50 virtue seq 1 (num 10020); verified same narration: Khawas al-Quran from Prophet: reading eases death throes; write+hang on epileptic, he recovers and is safe from his devil; woman with little milk drinks it, milk increases — printed matches source and all three clauses.",
+   "text": "2. در کتاب خواص القرآن آمده است: از پیامبر صلی الله علیه و آله و سلم روایت شده که فرمود: هر کس این سوره را بخواند، خداوند سکرات مرگ را برایش آسان می‌کند، و هر کس، سوره را بنویسد و بر فرد مبتلا به صرع بیاویزد، بیماری‌اش برطرف خواهد شد و شیطانش از او دور می‌شود و اگر این سوره مکتوب شود و در آب انداخته شود و زنی که شیر کمی دارد آن را بنوشد، شیر او زیاد می‌شود."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 229,
+   "surah": 51,
+   "arabic_sha256_16": "da040a67b2acec98",
+   "persian_sha256_16": "4f4e5f4f77f7c03d",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 51 virtue seq 2 (num 10104); verified same narration: From Prophet: write in vessel and drink, interior pain departs; hung on pregnant woman, she delivers her child — printed matches (plain pregnancy/delivery wording, without the difficult-labor and speed details of seq 3).",
+   "text": "3. و از پیامبر صلی الله علیه و آله و سلم نقل شده است: هر کس آن را در ظرفی بنویسد و آب آن را بنوشد، درد شکم او از بین می‌رود و اگر بر گردن زن بارداری آویخته شود، فرزندش را آسان به دنیا می‌آورد."
+  },
+  {
+   "source": "virtue",
+   "narration_id": 230,
+   "surah": 51,
+   "arabic_sha256_16": "3e7e603fdf69548c",
+   "persian_sha256_16": "c2275a91dd255ae9",
+   "evidence": "printed Burhan translation (ghaemiyeh 502511), surah 51 virtue seq 3 (num 10105); verified same narration: Prophet; write in vessel and drink, belly pain departs; hung on woman with difficult labor, she delivers quickly — printed matches exactly, including 'difficult labor' and 'quickly'.",
+   "text": "4. رسول خدا صلی الله علیه و آله و سلم فرمود: هر کس آن را در ظرفی بنویسد و آب آن را بنوشد، درد شکم او خوب می‌شود و اگر بر گردن زنی که دچار سختی زایمان است آویخته شود، به سرعت فارغ می‌شود."
   }
  ]
 }
