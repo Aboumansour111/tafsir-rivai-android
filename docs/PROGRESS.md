@@ -372,3 +372,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 09:55 Tehran — al-Qummi round 5 part 2 (owner: «اره، درست کن کار تموم شه»)
 - manual_pairs: +6 fa.qummi pairs from the remaining 49 single-paragraph candidates, each read by hand; 43 rejected (extra verse in the paragraph or part of the Arabic missing). DB diff +6 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
 - Coverage: fa.qummi 1,992 → **1,998** of 2,565 (11,504 / 14,002 = 82.2%). Remaining al-Qummi gaps need a paragraph split (not done). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 10:10 Tehran — machine translations (owner 09:47: split/translate by judgment, meaning kept; label each row and say so in the Sources screen)
+- New: tools/data/machine_translations.json → translation_source 3 fa.mt.burhan / 4 fa.mt.qummi (only narrations with no printed translation; hashes checked by build_db). App: label «ترجمه‌ی ماشینی (هوش مصنوعی) — ممکن است دقیق نباشد» under each such narration; Sources screen card explains it. Quran quotes are inserted from the Arabic by tools/mt/add.py, never retyped. Workflow: tools/mt/README.md.
+- First batch: 140 al-Qummi narrations (shortest first). DB diff +140 narration_translation, +2 translation_source, 0 changed. test_build_db (+ machine checks): ALL CHECKS PASSED.
+- Coverage 11,644 / 14,002 = 83.2% (printed 11,504 + machine 140). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.

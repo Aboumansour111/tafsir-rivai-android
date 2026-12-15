@@ -54,6 +54,9 @@ BLACKLIST_TSV = os.path.join(ROOT, "tools", "data", "review_blacklist.tsv")
 # Manual pairings (owner, 2026-12-14): verbatim Persian text for a narration whose
 # translation was attached to a neighbour; admitted only if id, surah and both hashes match.
 MANUAL_PAIRS_JSON = os.path.join(ROOT, "tools", "data", "manual_pairs.json")
+# Machine (AI) translations for narrations the printed translations do not cover
+# (owner's decision 2026-12-15 09:47): own translation_source rows, labelled in the app.
+MACHINE_TR_JSON = os.path.join(ROOT, "tools", "data", "machine_translations.json")
 
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
                    "?quranType=uthmani&outType=txt-2&agree=true")
@@ -408,8 +411,9 @@ CREATE TABLE surah_virtue(
   text TEXT NOT NULL
 );
 CREATE INDEX surah_virtue_surah ON surah_virtue(surah_id, source_id, seq);
--- Published Persian translations (copied verbatim from the source; never
--- machine-translated). One row per translated work.
+-- Persian translations of narrations. Printed works are copied verbatim; the
+-- «fa.mt.*» rows (ids 3, 4) are machine (AI) translations filling the gaps,
+-- labelled as such in the app. One row per translated work.
 CREATE TABLE translation_source(
   id INTEGER PRIMARY KEY,
   code TEXT NOT NULL UNIQUE,        -- 'fa.burhan'
@@ -636,6 +640,43 @@ def load_blacklist(path=BLACKLIST_TSV):
             raise SystemExit("blacklist: bad or duplicate row " + ln)
         bl[int(i)] = (int(surah), ash, psh)
     return bl
+
+
+MT_SOURCES = (("burhan", 3, "fa.mt.burhan", "ar.burhan", "ترجمهٔ ماشینی تفسیر البرهان"),
+              ("qummi", 4, "fa.mt.qummi", "ar.qummi", "ترجمهٔ ماشینی تفسیر قمی"))
+
+
+def load_machine_translations(db, path=MACHINE_TR_JSON):
+    """Machine (AI) translations, only for narrations without a printed translation.
+    Each row: source, narration_id, surah, arabic_sha256_16, text. Any mismatch stops the build."""
+    rows = []
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)["rows"]
+    if len({r["narration_id"] for r in rows}) != len(rows):
+        raise SystemExit("machine_translations: duplicate narration_id")
+    have = {r[0] for r in db.execute("SELECT narration_id FROM narration_translation")}
+    st = {}
+    for src, tr_id, code, tafsir_code, title in MT_SOURCES:
+        tsid = db.execute("SELECT id FROM tafsir_source WHERE code=?", (tafsir_code,)).fetchone()[0]
+        db.execute("INSERT INTO translation_source VALUES(?,?,?,?,?,?,?,?,0)", (
+            tr_id, code, tsid, title, "", "", "ترجمهٔ ماشینی (هوش مصنوعی)", ""))
+        n = 0
+        for r in rows:
+            if r["source"] != src:
+                continue
+            nid, text = r["narration_id"], r["text"]
+            a = db.execute("""SELECT b.surah_id, n.text FROM narration n JOIN tafsir_block b ON b.id=n.block_id
+                              WHERE n.id=? AND b.source_id=? AND n.kind='narration'""", (nid, tsid)).fetchone()
+            if (a is None or nid in have or a[0] != r["surah"] or _sha16(a[1]) != r["arabic_sha256_16"]
+                    or not text.strip() or text != text.strip() or "<" in text):
+                raise SystemExit(f"machine_translations: row {nid} does not match")
+            db.execute("INSERT INTO narration_translation VALUES(?,?,?)", (nid, tr_id, text))
+            have.add(nid)
+            n += 1
+        db.execute("UPDATE translation_source SET narration_count=? WHERE id=?", (n, tr_id))
+        st[code] = n
+    return st
 
 
 def load_manual_pairs(path=MANUAL_PAIRS_JSON):
@@ -935,6 +976,7 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
         stats["translations_qummi"] = load_translations(db, qummi_json, "fa.qummi", "ar.qummi",
                                                         tr_id=2, whole_block=True, whitelist=wl,
                                                         manual_pairs=[m for m in manual if m["source"] == "qummi"])
+    stats["machine_translations"] = load_machine_translations(db)
     stats["quran_translations"] = load_quran_translations(db, cache, ayah_id)
 
     # search index of the Persian translations (search only; texts stay verbatim)
@@ -975,7 +1017,9 @@ def build(out, cache, fts, virtues_json=VIRTUES_JSON, translations_json=BURHAN_F
         "translation_source": "fa.burhan: ترجمه تفسیر روایی البرهان (ناظمیان، گنجیان، خورشا), "
                               "via ghaemiyeh.com, tools/data/burhan_fa.json - verbatim; "
                               "fa.qummi: ترجمه تفسیر قمی (جابر رضوانی), via ghaemiyeh.com, "
-                              "tools/data/qummi_fa.json - verbatim, split by verse headings",
+                              "tools/data/qummi_fa.json - verbatim, split by verse headings; "
+                              "fa.mt.burhan / fa.mt.qummi: machine (AI) translations of uncovered narrations, "
+                              "tools/data/machine_translations.json, labelled in the app",
         "quran_translation_source": "fa.fooladvand: Mohammad Mahdi Fooladvand, Tanzil.net "
                                     "(tanzil.net/trans; non-commercial use) - verbatim",
         "empty_blocks_skipped": json.dumps({c: stats[c]["empty_blocks"] for c, *_ in SOURCES}),

@@ -278,6 +278,7 @@ object QuranDb {
 
     /** «رضا ناظمیان، علی گنجیان، صادق خورشا» + «کتابخانه دیجیتال قائمیه (…)» → «ترجمه: ناظمیان، گنجیان، خورشا — قائمیه». */
     private fun translationLabel(translators: String?, via: String?): String {
+        if (via.orEmpty().contains("ماشینی")) return "ترجمه‌ی ماشینی (هوش مصنوعی) — ممکن است دقیق نباشد"
         val names = translators.orEmpty().split('،', ',').map { it.trim() }.filter { it.isNotEmpty() }
             .joinToString("، ") { it.substringAfterLast(' ') }
         val site = if (via.orEmpty().contains("قائمیه")) "قائمیه" else via.orEmpty().substringBefore('(').trim()
@@ -341,7 +342,7 @@ object QuranDb {
 
     // ───────────── مرحله ۵: صفحه‌ی منابع ─────────────
 
-    /** یک ترجمه‌ی چاپ‌شده (جدول translation_source) با تعداد روایت‌های ترجمه‌دار. */
+    /** یک ترجمه (چاپی یا ماشینی؛ جدول translation_source) با تعداد روایت‌های ترجمه‌دار. */
     data class TranslationSourceInfo(
         val titleFa: String,
         val translatorsFa: String,

@@ -250,6 +250,21 @@ def main(argv=None):
     check(one(db, "SELECT COUNT(*) FROM narration_translation WHERE source_id=2 AND (text LIKE '%ghaemiyeh%' OR text GLOB '*([0-9])*')") == 0,
           "fa.qummi: no site line / footnote marks")
 
+    print("Machine translations (fa.mt.*, owner's decision 2026-12-15):")
+    mj = json.load(open(build_db.MACHINE_TR_JSON, encoding="utf-8"))["rows"]
+    for tr_id, code, tsrc, src in ((3, "fa.mt.burhan", 1, "burhan"), (4, "fa.mt.qummi", 2, "qummi")):
+        check(one(db, f"SELECT code FROM translation_source WHERE id={tr_id}") == code, f"translation source {tr_id} = {code}")
+        check("ماشینی" in one(db, f"SELECT via_fa FROM translation_source WHERE id={tr_id}"), f"{code} labelled machine")
+        n = one(db, f"SELECT COUNT(*) FROM narration_translation WHERE source_id={tr_id}")
+        check(n == sum(1 for r in mj if r["source"] == src) == one(db, f"SELECT narration_count FROM translation_source WHERE id={tr_id}"),
+              f"{code}: every JSON row stored ({n})")
+        check(one(db, f"""SELECT COUNT(*) FROM narration_translation t JOIN narration n ON n.id=t.narration_id
+                         JOIN tafsir_block b ON b.id=n.block_id WHERE t.source_id={tr_id} AND b.source_id!={tsrc}""") == 0,
+              f"{code} attaches only to its own tafsir")
+    mt = {r["narration_id"]: r["text"] for r in mj}
+    check(all(one(db, f"SELECT text FROM narration_translation WHERE narration_id={k}") == v for k, v in mt.items()),
+          "machine translations stored as in machine_translations.json")
+
     print("Quran translation (fa.fooladvand, Tanzil):")
     check(one(db, "SELECT COUNT(*) FROM quran_translation_source") == len(build_db.QURAN_TRANSLATIONS),
           "quran_translation_source rows = QURAN_TRANSLATIONS")

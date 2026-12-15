@@ -137,6 +137,18 @@ fun SourcesScreen(bottomPadding: Dp) {
             )
         }
         data?.translations.orEmpty().forEachIndexed { i, tr ->
+            if (tr.viaFa.contains("ماشینی")) {
+                item(key = "tr-$i") {
+                    SourceCard(
+                        label = "ترجمه‌ی ماشینی · ${tr.tafsirNameFa}",
+                        title = tr.titleFa,
+                        body = "${tr.narrationCount.toFaGrouped()} روایت که ترجمه‌ی چاپی‌شان پیدا نشد یا با متن عربی جور نبود، با هوش مصنوعی (ماشین) از متن عربی ترجمه شده‌اند. " +
+                            "این ترجمه‌ها مفهومی‌اند و ممکن است خطا داشته باشند؛ زیر هر کدام برچسب «ترجمه‌ی ماشینی» آمده است. آیه‌های قرآن داخل روایت عیناً عربی مانده‌اند.",
+                        url = null,
+                    )
+                }
+                return@forEachIndexed
+            }
             item(key = "tr-$i") {
                 SourceCard(
                     label = "ترجمه‌ی فارسی · ${tr.tafsirNameFa}",
