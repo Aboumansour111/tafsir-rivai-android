@@ -396,3 +396,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 11:30 Tehran — machine translations, al-Qummi batch 5
 - +32 al-Qummi machine rows (total 477; 90 al-Qummi narrations left, the longest). DB diff +32 narration_translation; ALL CHECKS PASSED.
 - Coverage (with al-Burhan batch 1): 12,031 / 14,002 = 85.9%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 10:06 Tehran — machine translations, al-Burhan batch 2
+- Batch 1 CI on cf2a2e2: android 49480364385 ✅, build-db 49480364456 ✅.
+- +50 al-Burhan machine rows (total 100; 1,689 al-Burhan narrations still pending). Quran quotes use {n} placeholders; matching printed short glosses were used only where they are the same narration, and isnad-only fragments were translated only as far as the Arabic goes. DB diff: +50 narration_translation rows (source 3), 0 changed, 0 removed; test_build_db: ALL CHECKS PASSED. Not touched: al-Qummi, narration 8459, `_content_tokens`, extract_* files, printed translation files, versionCode/signing. No release. Not tested on a phone.
