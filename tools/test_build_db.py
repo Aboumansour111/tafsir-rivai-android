@@ -173,8 +173,7 @@ def main(argv=None):
     # Owner-verified manual pairs may also attach printed-book slices for narrations that have no
     # burhan_fa.json row at all, so the attached count can exceed the JSON row count by at most
     # the number of burhan manual pairs.
-    mpj = json.load(open(os.path.join(build_db.ROOT, "tools", "data", "manual_pairs.json"), encoding="utf-8"))
-    n_manual_burhan = sum(1 for r in mpj["rows"] if r["source"] == "burhan")
+    n_manual_burhan = sum(1 for r in build_db.load_manual_pairs() if r["source"] == "burhan")
     check(0.7 * len(tj["rows"]) <= nt <= len(tj["rows"]) + n_manual_burhan,
           f"most JSON rows attached after content check ({nt}/{len(tj['rows'])} + {n_manual_burhan} manual)")
     # known misaligned positional rows (found by hand) must be rejected; known-good ones kept
@@ -203,11 +202,8 @@ def main(argv=None):
     j114 = sum(1 for r in tj["rows"] if r["surah"] == 114)
     check(j114 <= 14, f"surah 114 does not swallow the closing chapters «فصل‌های پایانی کتاب» ({j114} JSON rows)")
     jt = {r["text"].strip() for r in tj["rows"]}
-    # owner-approved manual pairings (tools/data/manual_pairs.json) are verbatim too
-    mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "manual_pairs.json")
-    if os.path.exists(mp):
-        with open(mp, encoding="utf-8") as f:
-            jt |= {m["text"] for m in json.load(f)["rows"] if m["source"] == "burhan"}
+    # owner-approved manual pairings (tools/data/manual_pairs*.json) are verbatim too
+    jt |= {m["text"] for m in build_db.load_manual_pairs() if m["source"] == "burhan"}
     bad = sum(1 for (t,) in db.execute("SELECT text FROM narration_translation WHERE source_id=1") if t not in jt)
     check(bad == 0, "translation text stored verbatim from burhan_fa.json")
 

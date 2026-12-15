@@ -734,11 +734,19 @@ def load_machine_virtue_translations(db, path=MT_VIRTUES_JSON):
     return {"fa.mt.virtue": n}
 
 
+MANUAL_PAIRS_REVIEW_JSON = os.path.join(ROOT, "tools", "data", "manual_pairs_burhan_review.json")
+
+
 def load_manual_pairs(path=MANUAL_PAIRS_JSON):
     if not path or not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
+    # The 2026-12-15 review round's Burhan pairings live in a second file (the
+    # combined file exceeded the push size limit); same format and checks.
+    if path == MANUAL_PAIRS_JSON and os.path.exists(MANUAL_PAIRS_REVIEW_JSON):
+        with open(MANUAL_PAIRS_REVIEW_JSON, encoding="utf-8") as f:
+            rows = rows + json.load(f)["rows"]
     if len({(r["source"], r["narration_id"]) for r in rows}) != len(rows):
         raise SystemExit("manual_pairs: duplicate (source, narration_id)")
     unknown = sorted({r["source"] for r in rows} - {"burhan", "qummi", "virtue"})
