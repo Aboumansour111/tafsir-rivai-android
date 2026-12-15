@@ -420,3 +420,8 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 10:24 Tehran — machine translations, al-Burhan batch 7
 - Batch 6 CI on 4822783: android 49482872307 ✅, build-db 49482872216 ✅.
 - +100 al-Burhan machine rows (total 499; 1,290 al-Burhan narrations still pending, including 2362, 8459 and 10099 which stay untranslated). Quran quotes use {n} placeholders; matching printed short glosses were used only where they are the same narration, and isnad-only fragments were translated only as far as the Arabic goes. DB diff: +100 narration_translation rows (source 3), 0 changed, 0 removed; test_build_db: ALL CHECKS PASSED. Not touched: al-Qummi, `_content_tokens`, extract_* files, printed translation files, versionCode/signing. No release. Not tested on a phone.
+
+## 2026-12-15 10:31 Tehran — machine translations, al-Burhan batches 8-10
+- Batch 7 CI on f13edc6: android 49483237206 ✅, build-db 49483237204 ✅.
+- Cadence changed by the owner: internal 100-row chunks, one commit and one report per 300 rows.
+- +300 al-Burhan machine rows (total 799; 990 al-Burhan narrations still pending, including 2362, 8459 and 10099 which stay untranslated). Quran quotes use {n} placeholders; matching printed short glosses were used only where they are the same narration, and isnad-only fragments were translated only as far as the Arabic goes. DB diff: +300 narration_translation rows (source 3), 0 changed, 0 removed; test_build_db: ALL CHECKS PASSED. Not touched: al-Qummi, `_content_tokens`, extract_* files, printed translation files, versionCode/signing. No release. Not tested on a phone.
