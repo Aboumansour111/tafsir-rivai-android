@@ -7227,6 +7227,465 @@
    "persian_sha256_16": "9a94f7aa18ae766b",
    "evidence": "burhan_round7 part 2 (docs/review/burhan_round7/): unequal-count gap (28 Arabic, 24 unused Persian items) where the automatic pick was not unique or the gap order conflicted; strict review.py check weak; Arabic and Persian read by hand: same chain and narration, start and end agree, one Persian item for one narration",
    "text": "ابن بابویه: پدرم که رحمت خدا بر او باد، برای من نقل کرد که: سعد بن عبد الله در حدیثی مرفوع از ابی بصیر، از ابی عبدالله، از پدرانش از امیرالمؤمنین علیهم السلام حدیثی طولانی روایت کرده است که مشابه آن چه حسن بن راشد از امام صادق علیه السلام نقل کرد، می باشد و اختلاف اندکی با آن دارد. در این حدیث آمده است: ای علی! تو و شیعیانت برپاکنندگان عدالت و برگزیدگان خداوند از میان بندگانش هستید. ای علی! من اولین کسی هستم که خاک از سرم زدوده می شود (و از قبر برمی خیزم) و تو نیز به همراه من خواهی بود. بعد از من و تو بقیه بندگان خدا از قبر برمی خیزند. ای علی! تو و شیعیانت بر روی حوض قرار می گیرید و هر که را که بخواهید می نوشانید و هر که را ناپسند بدارید، محروم می کنید و شما در روز ترس و اضطراب بزرگ، در زیر سایه عرش، ایمن خواهید بود و مردم مضطرب و اندوهگین می شوند و شما دچار هیچ اضطراب و اندوهی نمی شوید. این آیه در مورد شما نازل شده است : «إِنَّ الَّذِینَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَی أُوْلَئِکَ عَنْهَا مُبْعَدُونَ *لَا یَسْمَعُونَ حَسِیسَهَا وَهُمْ فِی مَا اشْتَهَتْ أَنفُسُهُمْ خَالِدُونَ *لَا یَحْزُنُهُمُ الْفَزَعُ الْأَکْبَرُ وَتَتَلَقَّاهُمُ الْمَلَائِکَةُ هَذَا یَوْمُکُمُ الَّذِی کُنتُمْ تُوعَدُونَ». ای علی! تو و شیعیانت در موقف مورد درخواست قرار می گیرید (همه برای شفاعت به دنبال شما هستند) و در بهشت از نعمت برخوردار می گردید... و حدیث را تا آخر آن روایت می کند. و ابن بابویه می گوید که حدیث ذکر شده از حسن بن راشد از امام جعفر صادق علیه السلام در کتاب امالی ذکر شده استو حدیث ابی بصیر از امام جعفر صادق علیه السلام در کتاب فضائل الشیعه آمده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12277,
+   "surah": 4,
+   "arabic_sha256_16": "6ec5c93dfd745365",
+   "persian_sha256_16": "541fc0aad44b222b",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "مَنْ يُشَاقِقِ الرَّسُولَ مِنْ بَعْدِ مَا تَبَيَّنَ لَهُ الْهُدَى يعنى مخالفت می کند نُوَلِّهِ مَا تَوَلَّى وَ نُصْلِهِ جَهَنَّمَ وَ سَاءَتْ مَصِيرًا"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12339,
+   "surah": 5,
+   "arabic_sha256_16": "c099cdf480bbca3a",
+   "persian_sha256_16": "d196c3d1ccb047c1",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "كَانُوا لَا يَتَنَاهَوْنَ عَنْ مُنكَرٍ فَعَلُوهُ لَبِئْسَ مَا كَانُوا يَفْعَلُونَ می فرماید: گوشت خوک می خوردند و خمر می نوشیدند و در ایام حیض با زنانشان نزدیکی می کردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12513,
+   "surah": 7,
+   "arabic_sha256_16": "a6398ba2a8199c5d",
+   "persian_sha256_16": "24fc0f034fff0801",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس خداوند عزوجل فرمود: الَّذِينَ اتَّخَذُوا دِينَهُمْ لَهْواً وَ لَعِباً وَ غَرَّتْهُم الْحَيَاةُ الدُّنْيَا فَالْيَوْمَ نَنْسَاهُمْ یعنی ترکشان می کنیم و نسیان از سوی خداوند عز وجل همان ترک کردن و رها نمودن است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12746,
+   "surah": 11,
+   "arabic_sha256_16": "b710ec26f3389352",
+   "persian_sha256_16": "1e27943008491472",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "إِلَّا الَّذِينَ هُمْ أَرَ اذِلْنَا بَادِيَ الرَّأْيِ وَمَا نَرَىٰ لَكُمْ عَلَيْنَا مِنْ فَضْلٍ يعنى فقراء و مساكين مقام تو را بزرگ دانسته و از تو پیروی می کنند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 12747,
+   "surah": 11,
+   "arabic_sha256_16": "4525ce64765411ff",
+   "persian_sha256_16": "e16a8367c997023b",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَعُمِّيَتْ عَلَيْكُمْ یعنی امر بر شما مشتبه شده بطوری که نه او را می شناسید و نه چیزی را می فهمید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13026,
+   "surah": 17,
+   "arabic_sha256_16": "277a494d451c6f15",
+   "persian_sha256_16": "13c2613b4ee0547f",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ لَقَدْ آتَيْنَا مُوسَى تِسْعَ آيَاتٍ بَيِّنَاتٍ می فرماید: نُه معجزۀ موسی علیه السلام طوفان، ملخ، شپش، قورباغه، خون، سنگ، عصا، ید بیضا (دست نورانی) و دریا بود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13350,
+   "surah": 27,
+   "arabic_sha256_16": "451d21ec669a0f72",
+   "persian_sha256_16": "d3322c1ab61ea3c4",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "أَلاّ يَسْجُدُوا لِلَّهِ الَّذِي يُخْرِجُ الْخَبْءَ فِي السَّمَاوَاتِ یعنی از آسمان باران را می فرستد و از زمین گیاهان و نباتات را می رویاند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13419,
+   "surah": 28,
+   "arabic_sha256_16": "d241974817846c88",
+   "persian_sha256_16": "6088d09ffbcbd0f2",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَلا تَكُونَنَّ - يا محمد - ظَهِيراً لِلْكَافِرِینَ می فرماید: خطاب رسول خداست ولی منظور مردم می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13610,
+   "surah": 36,
+   "arabic_sha256_16": "9d8ea6e035ea1b8a",
+   "persian_sha256_16": "cab7a806f7e6e5fc",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "أَوَلَمْ يَرَوْا أَنا خَلَقْنَا لَهُمْ مِمَّا عَمِلَتْ أَيْدِينَا أَنْعَاماً یعنی آن چهارپایان را به قدرت خود آفریدیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13658,
+   "surah": 37,
+   "arabic_sha256_16": "fdd9ea262b3bf3c8",
+   "persian_sha256_16": "b92d286d07ebcdb2",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "جبرئیل گفت: ای محمد إِنَّا لَنَحْنُ الصَّافُّونَ وَ إِنَّا لَنَحْنُ الْمُسَبِّحُونَ و ما همه به صف ایستاده ایم و ما همگی تسبیح گوی هستیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13691,
+   "surah": 38,
+   "arabic_sha256_16": "b1f9907f5628ee1d",
+   "persian_sha256_16": "e506d0b95b8900b2",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس ابلیس گفت: فَبِعِزَّتِكَ لَأُغْويَنَّهُمْ أَجْمَعِينَ * إِلا عِبَادَكَ مِنْهُمُ الْمُخْلَصِينَ به عزّت و جلال تو سوگند که همۀ آن ها (انسان ها) را گمراه خواهم ،کرد مگر بندگان خالص تو از آن ها"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13706,
+   "surah": 39,
+   "arabic_sha256_16": "f739c59ce43a6671",
+   "persian_sha256_16": "704bbc95c4df60b8",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "أَفَمَنْ شَرَحَ اللهُ صَدْرَهُ لِلْإِسْلامِ فَهُوَ عَلَى نُورٍ مِنْ رَبِّهِ درباره امير المؤمنین علیه السلام نازل شده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13886,
+   "surah": 44,
+   "arabic_sha256_16": "ee65fd465d8461b1",
+   "persian_sha256_16": "8fc23b7d3727bd86",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "إِنَّ شَجَرَةَ الزَّقُومِ * طَعَامُ الْأَثِيمِ این آیه درباره ابوجهل نازل شده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 13983,
+   "surah": 50,
+   "arabic_sha256_16": "b5068c603f782844",
+   "persian_sha256_16": "d2fa6f522485c6b0",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "ق * وَالْقُرْآنِ الْمَجِيدِ که ق کوهی محیط به دنیا است که در پشت أن يأجوج و مأجوج قرار دارند؛ بنابراین معنی چنین است که قسم به آن کوه عظيم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14010,
+   "surah": 51,
+   "arabic_sha256_16": "850d0578f726eed4",
+   "persian_sha256_16": "690755b9f116ad88",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "إِنَّكُمْ لَفِي قَوْلٍ مُخْتَلِفِ یعنی این است درباره ولایت على علیه السلام مختلف شدند و هر کس در ولایت علی علیه السلام ثابت قدم شد وارد بهشت می شود و هر کس با ولایت على علیه السلام مخالفت ورزد داخل آتش جهنم می گردد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14011,
+   "surah": 51,
+   "arabic_sha256_16": "fa453a473f4a1ea4",
+   "persian_sha256_16": "a4e1859c4a0f51ca",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "يُؤْفَكُ عَنْهُ مَنْ أُفِکَ یعنی هر کس از ولایت علی علیه السلام منحرف شود از بهشت منحرف می.شود"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14012,
+   "surah": 51,
+   "arabic_sha256_16": "c77bf293e7b7b8ad",
+   "persian_sha256_16": "5d00a46057061b5a",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "قُتِلَ الْخَرَّاصُونَ آن هایی که بدون علم و یقین آراء دروغشان را بر دین نسبت می دهند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14013,
+   "surah": 51,
+   "arabic_sha256_16": "24b3f7800176fb77",
+   "persian_sha256_16": "9999adfe9b855f9e",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "الَّذِينَ هُمْ فِي غَمْرَةٍ سَاهُونَ یعنی در ضلالت و گمراهی ، و «ساهی» کسی است که متذکر خدا نمی گردد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14024,
+   "surah": 51,
+   "arabic_sha256_16": "32fe8e8dc2752e8a",
+   "persian_sha256_16": "bc582a6d1a08b204",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "كَذَلِكَ مَا أَتَى الَّذِينَ مِنْ قَبْلِهِمْ مِنْ رَسُولٍ إِلا قَالُوا سَاحِرٌ أَوْ مَجْنُونٌ * أَتَوَاصَوْا بِهِ یعنی قریش با نام هایشان تا این که به رسول خدا ساحر و مجنون .گفتند"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14074,
+   "surah": 53,
+   "arabic_sha256_16": "c179b7522ea99d7b",
+   "persian_sha256_16": "48bb6885ab0eaac7",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "لَيْسَ لَهَا مِنْ دُونِ اللَّهِ كَاشِفَةٌ يعنى جز خداوند آن را آشکار و نمایان نمی کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14075,
+   "surah": 53,
+   "arabic_sha256_16": "7fec511a8927f386",
+   "persian_sha256_16": "5fa671d0f10a44a5",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "أَفَمِنْ هَذَا الْحَدِيثِ تَعْجَبُونَ یعنی از این اخبار گذشته تعجب می کنید."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14078,
+   "surah": 54,
+   "arabic_sha256_16": "9fe4517836333f53",
+   "persian_sha256_16": "9aed2d315093d4c6",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ لَقَدْ جَاءَهُمْ مِنَ الْأَنْبَاءِ مَا فِيهِ مُزْدَجَرٌ به معنای متعظ ، پند و اندز دهنده است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14095,
+   "surah": 55,
+   "arabic_sha256_16": "a077cce49a5f2d5f",
+   "persian_sha256_16": "28e66d9c976ab09b",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ فرمود : محمد صلی اللّه علیه و آله و سلم و علی علیه السلام می باشند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14127,
+   "surah": 56,
+   "arabic_sha256_16": "8d01cc739c4c7626",
+   "persian_sha256_16": "6b97f604cff92d17",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "ثُلَّةٌ مِنَ الْأَوَّلِينَ فرمود : طبقۀ اولی که با پیامبر صلی اللّه علیه و آله و سلم بودند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14142,
+   "surah": 56,
+   "arabic_sha256_16": "342c5632788a750d",
+   "persian_sha256_16": "f4e1ed966da47699",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَسَلَامٌ لَكَ اى محمد مِنْ أَصْحَابِ الْيَمِينِ که عذاب نمی شوند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14158,
+   "surah": 58,
+   "arabic_sha256_16": "4db8385aca953eac",
+   "persian_sha256_16": "46165889c93bc649",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "مَا يَكُونُ مِنْ نَجْوَىٰ ثَلَاثَةٍ إِلَّا هُوَ رَابِعُهُمْ فلانی و فلانی و فرزند فلانی که امین مردم بودند جمع شده و وارد کعبه شدند و بین خودشان کاغذی نوشتند که اگر محمد مُرد هرگز نگذارند که خلافت به بنی هاشم برگردد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14299,
+   "surah": 72,
+   "arabic_sha256_16": "af7bf87b580a6d58",
+   "persian_sha256_16": "15d3ce1f37beffd0",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "قُلْ إِنِّي لَنْ يُجِيرَنِي مِنَ اللَّهِ أَحَدٌ اگر به آن چه که خداوند امر نموده آن را کتمان کنم.\nوَ لَنْ أَجِدَ مِنْ دُونِهِ مُلْتَحَدًا یعنی هرگز جایگاهی غیر از او ندارم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14315,
+   "surah": 74,
+   "arabic_sha256_16": "a45965d401554b1f",
+   "persian_sha256_16": "69befc1ed669019f",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَقُتِلَ كَيْفَ قَدَّرَ * ثُمَّ قُتِلَ كَيْفَ قَدَّرَ عذاب بر روی عذاب ، حضرت قائم علیه السلام او را عذاب می کند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14326,
+   "surah": 74,
+   "arabic_sha256_16": "7bd2e4424246cdd0",
+   "persian_sha256_16": "efdc90c7a7fc014d",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "كَأَنَّهُمْ حُمُرٌ مُسْتَنْفِرَةٌ * فَرَّتْ مِنْ قَسْوَرَةٍ كه « قسوره » یعنی شیر."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14357,
+   "surah": 77,
+   "arabic_sha256_16": "a70c9a1da7ba9e4e",
+   "persian_sha256_16": "72c6d43c55a8b887",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ إِذَا قِيلَ لَهُمُ ارْكَعُوا لَا يَرْكَعُونَ یعنی وقتی به ایشان گفته می شود : امام را دوست بدارید و ولایتش را بپذیرید ، نمی پذیرند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14371,
+   "surah": 79,
+   "arabic_sha256_16": "b17214bfb8ae9d4a",
+   "persian_sha256_16": "6347070109c7a783",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "يَوْمَ تَرْجُفُ الرَّاجِفَةُ * تَتْبَعُهَا الرَّادِفَةُ یعنی زمین زیر پای اهلش شکافته می شود ، و « رادفه » به معنای صیحه است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14385,
+   "surah": 80,
+   "arabic_sha256_16": "e0e5a064b7c69133",
+   "persian_sha256_16": "bee5bc6982145b6e",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ هُوَ يَخْشَىٰ فَأَنْتَ عَنْهُ تَلَهَّىٰ یعنی پس تو از او رو می گردانی و ملتفت به او نمی شوی."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14451,
+   "surah": 87,
+   "arabic_sha256_16": "6d020e1c6d2c5fe4",
+   "persian_sha256_16": "83406ea6e9729d2f",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ نُيَسِّرُكَ لِلْيُسْرَىٰ * فَذَكِّرْ یعنی ای محمد إِنْ نَفَعَتِ الذِّكْرَىٰ سَيَذَّكَّرُ مَنْ يَخْشَىٰ يعنى آن را به تو متذکر شدیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14454,
+   "surah": 87,
+   "arabic_sha256_16": "61621a65c32ec616",
+   "persian_sha256_16": "a7eee6e7c2ca6d61",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ يعنى زكات فطره که قبل از نماز عید فطر می پردازند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14460,
+   "surah": 88,
+   "arabic_sha256_16": "f75f8e32a06d04e3",
+   "persian_sha256_16": "6cd81478be9c63c4",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فِي جَنَّةٍ عَالِيَةٍ * لَا تَسْمَعُ فِيهَا لَاغِيَةً یعنی در آن جا شوخی و دروغ نمی شنوند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14463,
+   "surah": 88,
+   "arabic_sha256_16": "460b2746321e74e9",
+   "persian_sha256_16": "37203f1f5a1f2606",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ زَرَابِيُّ مَبْثُوثَةٌ هر چیزی که خداوند در بهشت آفریده نمونه ای در دنیا دارد مگر زرابی درک نمی شود که آن چیست."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14464,
+   "surah": 88,
+   "arabic_sha256_16": "f68283c5eed37919",
+   "persian_sha256_16": "0cbf6cb8404139bb",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "ابن عباس در معنای آيۀ أَفَلَا يَنْظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ گويد : منظور چهارپایان است."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14473,
+   "surah": 89,
+   "arabic_sha256_16": "14c15f1ff490e251",
+   "persian_sha256_16": "9de7d93e0c27e5f9",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ ثَمُودَ الَّذِينَ جَابُوا الصَّحْرَ بِالْوَادِ یعنی دل کوه ها را کنده بودند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14484,
+   "surah": 90,
+   "arabic_sha256_16": "af45ff468d6daba9",
+   "persian_sha256_16": "d1ce2174c343c73b",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ أَنْتَ حِلٌّ بِهَٰذَا الْبَلَدِ قریش حلال نمی دانستند که در مکه به کسی ظلم و ستم کنند ولی ظلم و ستم به تو را حلال کردند."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14489,
+   "surah": 90,
+   "arabic_sha256_16": "84afaecebf44d9ad",
+   "persian_sha256_16": "b65df93481a06f67",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ یعنی رسول خدا صلى اللّه عليه وآله و سلم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14494,
+   "surah": 90,
+   "arabic_sha256_16": "ff3473cd97092a71",
+   "persian_sha256_16": "cf902e52eeb91a1b",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "و يَتِيماً ذَا مَقْرَبَةٍ يعنى رسول خدا صلی اللّه علیه و آله و سلم و مراد از مقربه یعنی خویشان."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14511,
+   "surah": 93,
+   "arabic_sha256_16": "580282f63bd0787b",
+   "persian_sha256_16": "e22bf924bbd8bede",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ یعنی ظلم مكن كه خطاب به پیامبر صلی اللّه علیه و آله و سلم است ولی معنایش برای مردم می باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14514,
+   "surah": 94,
+   "arabic_sha256_16": "7a0c77150e2cf0e9",
+   "persian_sha256_16": "e35a46b2fab580fa",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ رَفَعْنَا لَكَ ذِكْرَكَ و نامت را در عالم بلند نمودیم ، هنگامی که مردم می گویند : أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اَللَّهُ وَ أَشْهَدُ أَنَّ مُحَمَّداً رَسُولُ اَللَّهِ صَلَّى اَللَّهُ عَلَيْهِ وَ آلِهِ وَ سَلَّمَ"
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14515,
+   "surah": 94,
+   "arabic_sha256_16": "fdd175f0267c246f",
+   "persian_sha256_16": "a7f7f3b0be74eb1c",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس خداوند فرمود : فَإِنَّ مَعَ الْعُسْرِ يُسْرًا یعنی بعد از هر سختی که در آن بودی آسایش به تو می رسد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14516,
+   "surah": 94,
+   "arabic_sha256_16": "a8157457c186640c",
+   "persian_sha256_16": "1454fec3e108a83d",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَإِذَا فَرَغْتَ فَانْصَبْ یعنی هنگامی که از حجة الوداع فارغ شدی امير المؤمنین علی بن ابی طالب علیه السلام را به ولایت منصوب کن."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14526,
+   "surah": 96,
+   "arabic_sha256_16": "83c5d431afcd3742",
+   "persian_sha256_16": "a335cb93e3a6e2fa",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "سپس فرمود : كَلَّا لَئِنْ لَمْ يَنْتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ یعنی از موی پیشانی او می گیریم و او را در آتش جهنم می اندازیم."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14529,
+   "surah": 97,
+   "arabic_sha256_16": "f6f773dfdbbbcb4a",
+   "persian_sha256_16": "c25a8b6a2954af4d",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ منظور قرآن است که خداوند آن را در شب قدر به یک باره به بیت المعمور نازل فرمود و از آن جا در طول بیست و سه سال بر رسول خدا صلی اللّه علیه و آله و سلم نازل کرد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14550,
+   "surah": 101,
+   "arabic_sha256_16": "b2b292707734b5bc",
+   "persian_sha256_16": "dc131a3f58678385",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ * وَ أَمَّا مَنْ خَفَّتْ مَوَازِينُهُ از حسنات سبک باشد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14551,
+   "surah": 101,
+   "arabic_sha256_16": "a77e22a6710263bc",
+   "persian_sha256_16": "866f670ec3dc3686",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "فَأُمُّهُ هَاوِيَةٌ فرمود : از فرق سرش به سوی آتش پرتاب می شود."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14565,
+   "surah": 107,
+   "arabic_sha256_16": "ce1b882187beda62",
+   "persian_sha256_16": "4a25dab7c638652d",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ لَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ يعنى هیچ رغبتی به اطعام مسكين ندارد."
+  },
+  {
+   "source": "qummi",
+   "narration_id": 14567,
+   "surah": 107,
+   "arabic_sha256_16": "a6e020cec40d0a00",
+   "persian_sha256_16": "c54bbb6019e474bc",
+   "evidence": "qummi_round5 (docs/review/qummi_round5/): verbatim paragraph(s) of the Ghaemiyeh translation section of the same surah, unused by any row; the only unused paragraph whose leading verse quote matches this block, and claimed by no other rowless block; whole Arabic and Persian read by hand (start, end, nothing missing or extra)",
+   "text": "وَ يَمْنَعُونَ الْمَاعُونَ مانند چراغ و آتش و خمیر و شبیه آن که مردم بدان احتیاج دارند. و در روایتی دیگر آمده است یعنی خمس و زکات."
   }
  ]
 }

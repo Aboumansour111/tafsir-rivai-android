@@ -364,3 +364,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 08:40 Tehran — al-Burhan round 7 part 2 (owner: «ادامه بده»)
 - manual_pairs: +13 fa.burhan pairs from the non-unique / order-conflict candidates of round 7, each read by hand, one Persian item per narration (docs/review/burhan_round7/ part 2). DB diff +13 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
 - Coverage: fa.burhan 9,122 → **9,135** of 10,924 (11,447 / 14,002 = 81.8%). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 09:10 Tehran — al-Qummi round 5 (owner: «آره» to the al-Qummi gaps)
+- manual_pairs: +51 fa.qummi pairs: whole unused paragraph(s) of the Ghaemiyeh section, unique to one rowless block, each read by hand (docs/review/qummi_round5/). Most are a verse quote plus a short gloss that review.py's body-overlap test cannot score; the decision rests on the hand reading. DB diff +51 narration_translation, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED.
+- Coverage: fa.qummi 1,941 → **1,992** of 2,565 (11,498 / 14,002 = 82.1%). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
