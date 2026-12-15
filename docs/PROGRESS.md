@@ -351,3 +351,6 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 
 ## 2026-12-15 07:21–07:40 Tehran — al-Qummi gap check (owner: «اره»)
 - Read-only: docs/review/qummi_round4/. 12 single-gap sections, all read by hand, 0 usable (verse translations glued in the same paragraphs). Fadail rejects already all decided. No data change. Coverage unchanged: 11,395 / 14,002.
+
+## 2026-12-15 08:15 Tehran — `_content_tokens` effect measured (no change made)
+- Trial (outside the repo): strip punctuation before tokenizing in `_content_tokens`. Against main (11,024 narration rows + 371 virtues): narration_translation +407 / −551 / 1 changed (burhan +394 −537, qummi +13 −14), 11 manual pairs collide with new automatic rows (9722, 11648, 11651, 1902, 1918, 2080, 2145, 2152, 2165, 2489, 3303); virtues 371 → 412. Net −103. Not applied; would need ~950 rows read by hand. Awaiting owner.
