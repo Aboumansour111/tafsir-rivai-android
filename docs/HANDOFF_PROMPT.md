@@ -299,3 +299,9 @@ Round 5 done for surahs 4, 12, 18, 28, 33 (+19 then +89; 73 strong-signal failur
 ---
 ## Handoff 2026-12-15 07:45 Tehran (after fdc6657)
 Gap method now run on every surah (rounds 5 and 6). fa.burhan 9,083 / 10,924, fa.qummi 1,941 / 2,565, virtues 371 / 513. What is left for al-Burhan is mostly gaps with unequal counts (merges/splits in the book) and strong-signal failures; these need different handling (e.g. one Persian item covering two Arabic narrations is NOT allowed; only exact one-to-one). Next candidates: fadail (142) and al-Qummi (624) with their own tools; ask the owner about narration 8459 and `_content_tokens`. Release only on «ریلیز کن». All earlier rules hold.
+
+---
+## Handoff 2026-12-15 08:20 Tehran (HEAD 7e2c385)
+State: fa.burhan 9,083 / 10,924; fa.qummi 1,941 / 2,565; virtues 371 / 513 (11,395 / 14,002 = 81.4%).
+Done since last handoff: al-Qummi gap check (docs/review/qummi_round4, 0 usable); `_content_tokens` punctuation change measured and NOT applied (PROGRESS 08:15: +407 / −551 rows, virtues +41, net −103).
+Open: narration 8459 (Arabic in data is only the chain opener; Persian is the full hadith; currently kept); remaining Burhan gaps with unequal counts (merges/splits in the book; exact one-to-one only); release 0.3.5 / versionCode 8 only on the owner's «ریلیز کن», signing cert e112bfd4…a1d7.
