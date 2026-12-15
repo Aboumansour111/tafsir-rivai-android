@@ -344,3 +344,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 ## 2026-12-15 06:57–07:20 Tehran — al-Burhan round 5, part 2 (owner: «اره»)
 - 8cc6388 — manual_pairs: +89 fa.burhan pairs in surahs 4, 12, 18, 28, 33. The 92 round-5 candidates that failed the strict check only on weak signals were all read by hand: 89 accepted, 3 rejected (1990, 5276, 8531). 73 strong-signal failures stay out. docs/review/burhan_round5/ (README part 2, decisions.tsv). DB diff +89, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED. CI: build-db 49455609959 ✅, android 49455610030 ✅.
 - Coverage: fa.burhan 8,803 → **8,892** of 10,924; fa.qummi 1,941; virtues 371. Still open for the owner: narration 8459, `_content_tokens`. No release built. Not tested on a phone.
+
+## 2026-12-15 07:04–07:45 Tehran — al-Burhan round 6, remaining surahs (owner: «اره»)
+- fdc6657 — manual_pairs: +191 fa.burhan pairs across all surahs except 4, 12, 18, 28, 33. 1,374 gap candidates; 976 already-reviewed JSON rows skipped; 398 new; 40 strict pass + 168 weak-signal failures read by hand: 191 accepted, 17 rejected; 190 strong-signal failures stay out. docs/review/burhan_round6/. DB diff +191, 0 changed, 0 removed. test_build_db: ALL CHECKS PASSED. CI: build-db 49456410848 ✅, android 49456410922 ✅.
+- Coverage: fa.burhan 8,892 → **9,083** of 10,924; fa.qummi 1,941; virtues 371 (total 11,395 / 14,002 = 81.4%). Still open for the owner: narration 8459, `_content_tokens`. No release built. Not tested on a phone.

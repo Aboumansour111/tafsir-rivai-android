@@ -295,3 +295,7 @@ Next, carefully: (1) the 165 round-5 candidates that fail the strict check (docs
 ---
 ## Handoff 2026-12-15 07:20 Tehran (after 8cc6388)
 Round 5 done for surahs 4, 12, 18, 28, 33 (+19 then +89; 73 strong-signal failures left out on purpose). fa.burhan 8,892 / 10,924, fa.qummi 1,941 / 2,565, virtues 371 / 513. Next: same gap method (docs/review/burhan_round5/dump.py, change TARGET) for the other surahs, strict check, hand reading, manual_pairs.json with evidence; then ask the owner about narration 8459 and `_content_tokens`. Release only on «ریلیز کن». All earlier rules hold.
+
+---
+## Handoff 2026-12-15 07:45 Tehran (after fdc6657)
+Gap method now run on every surah (rounds 5 and 6). fa.burhan 9,083 / 10,924, fa.qummi 1,941 / 2,565, virtues 371 / 513. What is left for al-Burhan is mostly gaps with unequal counts (merges/splits in the book) and strong-signal failures; these need different handling (e.g. one Persian item covering two Arabic narrations is NOT allowed; only exact one-to-one). Next candidates: fadail (142) and al-Qummi (624) with their own tools; ask the owner about narration 8459 and `_content_tokens`. Release only on «ریلیز کن». All earlier rules hold.
