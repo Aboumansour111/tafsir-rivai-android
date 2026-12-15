@@ -251,7 +251,11 @@ def main(argv=None):
           "fa.qummi: no site line / footnote marks")
 
     print("Machine translations (fa.mt.*, owner's decision 2026-12-15):")
-    mj = json.load(open(build_db.MACHINE_TR_JSON, encoding="utf-8"))["rows"]
+    import glob
+    mj = []
+    for pth in [build_db.MACHINE_TR_JSON] + sorted(glob.glob(os.path.join(os.path.dirname(build_db.MACHINE_TR_JSON), "machine_translations_*.json"))):
+        if os.path.exists(pth):
+            mj += json.load(open(pth, encoding="utf-8"))["rows"]
     for tr_id, code, tsrc, src in ((3, "fa.mt.burhan", 1, "burhan"), (4, "fa.mt.qummi", 2, "qummi")):
         check(one(db, f"SELECT code FROM translation_source WHERE id={tr_id}") == code, f"translation source {tr_id} = {code}")
         check("ماشینی" in one(db, f"SELECT via_fa FROM translation_source WHERE id={tr_id}"), f"{code} labelled machine")

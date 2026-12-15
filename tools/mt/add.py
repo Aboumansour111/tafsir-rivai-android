@@ -11,10 +11,15 @@ import json, os, re, sqlite3, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools")); import build_db
 dbp, src, inp = sys.argv[1:4]
+out = sys.argv[4] if len(sys.argv) > 4 else None   # e.g. tools/data/machine_translations_burhan.json
 db = sqlite3.connect(dbp)
-path = build_db.MACHINE_TR_JSON
-data = json.load(open(path, encoding="utf-8"))
-have = {r["narration_id"] for r in data["rows"]} | {r[0] for r in db.execute("SELECT narration_id FROM narration_translation")}
+import glob
+path = out or build_db.MACHINE_TR_JSON
+data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"note": "machine translations, see tools/mt/README.md", "rows": []}
+have = {r["narration_id"] for r in data["rows"]}
+for pth in [build_db.MACHINE_TR_JSON] + glob.glob(os.path.join(os.path.dirname(build_db.MACHINE_TR_JSON), "machine_translations_*.json")):
+    if os.path.exists(pth):
+        have |= {r["narration_id"] for r in json.load(open(pth, encoding="utf-8"))["rows"]} | {r[0] for r in db.execute("SELECT narration_id FROM narration_translation")}
 n = 0
 for k, text in json.load(open(inp, encoding="utf-8")).items():
     nid = int(k); text = text.strip()

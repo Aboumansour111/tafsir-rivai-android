@@ -650,9 +650,13 @@ def load_machine_translations(db, path=MACHINE_TR_JSON):
     """Machine (AI) translations, only for narrations without a printed translation.
     Each row: source, narration_id, surah, arabic_sha256_16, text. Any mismatch stops the build."""
     rows = []
-    if path and os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            rows = json.load(f)["rows"]
+    # machine_translations.json plus any machine_translations_*.json (one file per worker, no merge conflicts)
+    import glob
+    paths = [path] + sorted(glob.glob(os.path.join(os.path.dirname(path), "machine_translations_*.json"))) if path else []
+    for pth in paths:
+        if os.path.exists(pth):
+            with open(pth, encoding="utf-8") as f:
+                rows += json.load(f)["rows"]
     if len({r["narration_id"] for r in rows}) != len(rows):
         raise SystemExit("machine_translations: duplicate narration_id")
     have = {r[0] for r in db.execute("SELECT narration_id FROM narration_translation")}

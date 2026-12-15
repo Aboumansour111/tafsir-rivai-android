@@ -377,3 +377,7 @@ python3 tools/build_db.py --offline       # فقط از کش tools/.cache
 - New: tools/data/machine_translations.json → translation_source 3 fa.mt.burhan / 4 fa.mt.qummi (only narrations with no printed translation; hashes checked by build_db). App: label «ترجمه‌ی ماشینی (هوش مصنوعی) — ممکن است دقیق نباشد» under each such narration; Sources screen card explains it. Quran quotes are inserted from the Arabic by tools/mt/add.py, never retyped. Workflow: tools/mt/README.md.
 - First batch: 140 al-Qummi narrations (shortest first). DB diff +140 narration_translation, +2 translation_source, 0 changed. test_build_db (+ machine checks): ALL CHECKS PASSED.
 - Coverage 11,644 / 14,002 = 83.2% (printed 11,504 + machine 140). Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.
+
+## 2026-12-15 10:25 Tehran — machine translations, al-Qummi batch 2
+- +160 al-Qummi machine rows (total 300). build_db/test also read tools/data/machine_translations_*.json (one file per worker); al-Burhan goes to a second worker in machine_translations_burhan.json. DB diff +160 narration_translation; ALL CHECKS PASSED.
+- Coverage 11,804 / 14,002 = 84.3%. Reminder: 0934570 changed one existing row (surah 18, 6691). Not touched: 8459, `_content_tokens`. No release. Not tested on a phone.

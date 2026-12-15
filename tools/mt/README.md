@@ -19,3 +19,8 @@ Workflow
 5. Rebuild, `python3 tools/test_build_db.py /tmp/q.db --cache <cache>` → ALL CHECKS PASSED; DB diff must be only
    added narration_translation rows (+ the counters in translation_source / meta); delete app/src/main/assets/quran.db;
    commit, push, check CI (android, build-db).
+
+Parallel work (no merge conflicts): each worker writes its own file `tools/data/machine_translations_<name>.json`
+(`python3 tools/mt/add.py /tmp/q.db burhan t.json tools/data/machine_translations_burhan.json`). build_db.py and
+test_build_db.py read machine_translations.json plus every machine_translations_*.json. al-Qummi: Hark (main file);
+al-Burhan: second worker (machine_translations_burhan.json).
