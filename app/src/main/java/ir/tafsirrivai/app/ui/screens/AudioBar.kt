@@ -87,6 +87,8 @@ fun AudioBar(
     onResume: () -> Unit,
     onStop: () -> Unit,
     modifier: Modifier = Modifier,
+    speed: Float = 1f,
+    onSpeed: ((Float) -> Unit)? = null,
 ) {
     val c = TafsirTheme.colors
     val t = TafsirTheme.type
@@ -146,6 +148,7 @@ fun AudioBar(
                     }
                 },
             )
+            if (onSpeed != null) SpeedChip(speed, onSpeed)
             MediaButton(glyph = MediaGlyph.Stop, label = "توقف پخش", filled = false, onClick = onStop)
         }
     }
@@ -179,4 +182,45 @@ fun MediaButton(glyph: MediaGlyph, label: String, filled: Boolean, onClick: () -
             Canvas(Modifier.size(14.dp)) { drawMediaGlyph(glyph, tint ?: if (filled) c.onLapis else c.ink) }
         }
     }
+}
+
+/** نشان «۱٫۲×» سرعت پخش؛ هر لمس به سرعت بعدی می‌رود (۱ تا ۱٫۶ و دوباره ۱). */
+@Composable
+fun SpeedChip(speed: Float, onSpeed: (Float) -> Unit) {
+    val c = TafsirTheme.colors
+    val speeds = ir.tafsirrivai.app.AppSettings.AudioSpeeds
+    val idx = speeds.indexOfFirst { kotlin.math.abs(it - speed) < 0.01f }.coerceAtLeast(0)
+    val label = formatSpeed(speeds[idx])
+    Box(
+        Modifier
+            .height(48.dp)
+            .clip(CircleShape)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = ripple(color = c.tileLapis),
+                role = Role.Button,
+                onClickLabel = "تغییر سرعت پخش",
+                onClick = { onSpeed(speeds[(idx + 1) % speeds.size]) },
+            )
+            .semantics { contentDescription = "سرعت پخش $label" }
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .height(30.dp)
+                .clip(CircleShape)
+                .border(Hairline, if (idx == 0) c.rule else c.gold, CircleShape)
+                .padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(label, style = TafsirTheme.type.narrationMarker, color = if (idx == 0) c.inkSoft else c.ink, maxLines = 1)
+        }
+    }
+}
+
+private fun formatSpeed(v: Float): String {
+    val tenths = Math.round(v * 10)
+    val s = if (tenths % 10 == 0) (tenths / 10).toFaDigits() else "${(tenths / 10).toFaDigits()}٫${(tenths % 10).toFaDigits()}"
+    return "$s×"
 }

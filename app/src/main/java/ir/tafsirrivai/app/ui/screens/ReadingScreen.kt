@@ -278,6 +278,8 @@ fun ReadingScreen(surah: QuranDb.SurahInfo, onBack: () -> Unit, initialAyah: Int
                 onPause = { audio.pause() },
                 onResume = { audio.resume() },
                 onStop = { audio.stop() },
+                speed = audio.speed,
+                onSpeed = { audio.updateSpeed(it) },
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }

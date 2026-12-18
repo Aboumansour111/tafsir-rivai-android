@@ -61,6 +61,21 @@ class AyahAudio(context: Context) {
     private var queueIndex = 0
     private var folder = Reciters.default.folder
 
+    /** سرعت پخش (۱ = عادی). */
+    var speed by mutableStateOf(AppSettings.audioSpeed(app))
+        private set
+
+    fun updateSpeed(value: Float) {
+        speed = value
+        AppSettings.setAudioSpeed(app, value)
+        // روی پخش در جریان فوراً اعمال شود؛ در حالت مکث هنگام ادامه اعمال می‌شود (تا پخش خودبه‌خود شروع نشود).
+        if (state.status == Status.Playing) player?.let { applySpeed(it) }
+    }
+
+    private fun applySpeed(mp: MediaPlayer) {
+        runCatching { mp.playbackParams = mp.playbackParams.setSpeed(speed) }
+    }
+
     /** فقط همین یک آیه. */
     fun playSingle(reciterFolder: String, surah: Int, ayah: Int) =
         start(reciterFolder, surah, listOf(ayah), continuous = false)
@@ -86,7 +101,7 @@ class AyahAudio(context: Context) {
     fun resume() {
         val p = player
         if (state.status == Status.Paused && p != null) {
-            runCatching { p.start() }.onSuccess { state = state.copy(status = Status.Playing) }
+            runCatching { p.start(); applySpeed(p) }.onSuccess { state = state.copy(status = Status.Playing) }
                 .onFailure { fail() }
         } else if (state.status == Status.Error && queue.isNotEmpty()) {
             if (!online()) { offline(); return }
@@ -134,7 +149,7 @@ class AyahAudio(context: Context) {
             )
             mp.setOnPreparedListener {
                 if (gen != generation) return@setOnPreparedListener
-                runCatching { it.start() }.onSuccess { state = state.copy(status = Status.Playing) }.onFailure { fail() }
+                runCatching { it.start(); applySpeed(it) }.onSuccess { state = state.copy(status = Status.Playing) }.onFailure { fail() }
             }
             mp.setOnCompletionListener {
                 if (gen != generation) return@setOnCompletionListener

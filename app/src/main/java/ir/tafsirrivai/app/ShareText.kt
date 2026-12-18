@@ -38,6 +38,27 @@ object ShareText {
             .append("، آیه‌ی ").append(ayahNumber.toFaDigits())
     }
 
+    /** روایت فضیلت سوره (برگه‌ی «فضیلت سوره»). */
+    fun virtue(
+        tafsirNameFa: String,
+        surahNameFa: String,
+        sourceName: String?,
+        isnad: String,
+        matn: String,
+        ref: String?,
+        translation: String?,
+        translationLabel: String?,
+    ): String = buildString {
+        if (!sourceName.isNullOrBlank()) append(sourceName.trim()).append('\n')
+        append(listOf(isnad, matn).filter { it.isNotBlank() }.joinToString(" ") { it.trim() })
+        if (!translation.isNullOrBlank()) {
+            append("\n\n").append(translation.trim())
+            if (!translationLabel.isNullOrBlank()) append("\n(").append(translationLabel.trim()).append(')')
+        }
+        append("\n\n— ").append(tafsirNameFa).append("، فضیلت سوره‌ی ").append(surahNameFa)
+        if (!ref.isNullOrBlank()) append(" (").append(ref.trim()).append(')')
+    }
+
     fun copy(context: Context, text: String) {
         runCatching {
             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager

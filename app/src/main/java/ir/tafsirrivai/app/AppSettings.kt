@@ -12,6 +12,16 @@ object AppSettings {
     private const val KEY_AYAH_TRANSLATION = "ayah_translation"
     private const val KEY_RECITER = "reciter"
     private const val KEY_FA_SCALE = "fa_font_scale"
+    private const val KEY_AUDIO_SPEED = "audio_speed"
+
+    /** سرعت‌های پخش تلاوت: ۱ تا ۱٫۶ با گام ۰٫۱. */
+    val AudioSpeeds = listOf(1f, 1.1f, 1.2f, 1.3f, 1.4f, 1.5f, 1.6f)
+
+    fun audioSpeed(context: Context): Float {
+        val v = prefs(context).getFloat(KEY_AUDIO_SPEED, 1f)
+        return AudioSpeeds.minByOrNull { kotlin.math.abs(it - v) } ?: 1f
+    }
+    fun setAudioSpeed(context: Context, speed: Float) = prefs(context).edit().putFloat(KEY_AUDIO_SPEED, speed).apply()
 
     const val THEME_SYSTEM = 0
     const val THEME_LIGHT = 1

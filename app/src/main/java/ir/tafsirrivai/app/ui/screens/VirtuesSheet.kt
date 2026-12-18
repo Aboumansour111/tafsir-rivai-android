@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.tafsirrivai.app.QuranDb
+import ir.tafsirrivai.app.ShareText
 import ir.tafsirrivai.app.ui.components.GoldRule
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.NarrationCard
@@ -156,7 +157,15 @@ fun VirtuesSheet(surah: QuranDb.SurahInfo, onDismiss: () -> Unit) {
                 }
             }
             itemsIndexed(current.items, key = { _, v -> "v-${v.id}" }) { i, v ->
+                val shareText = {
+                    ShareText.virtue(
+                        current.nameFa, surah.nameFa, v.sourceName, v.isnad, v.matn, v.ref,
+                        v.translation, v.translationLabel,
+                    )
+                }
                 NarrationCard(
+                    onCopy = { ShareText.copy(context, shareText()) },
+                    onShare = { ShareText.share(context, shareText()) },
                     source = v.sourceName,
                     marker = v.marker,
                     isnad = v.isnad,
