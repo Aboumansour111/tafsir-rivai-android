@@ -58,8 +58,11 @@ MANUAL_PAIRS_JSON = os.path.join(ROOT, "tools", "data", "manual_pairs.json")
 # (owner's decision 2026-12-15 09:47): own translation_source rows, labelled in the app.
 MACHINE_TR_JSON = os.path.join(ROOT, "tools", "data", "machine_translations.json")
 
+# با علائم وقف (ۖ ۗ ۚ ۛ ۘ ۙ ۜ)، نشان حزب (۞) و سجده (۩) مانند مصحف مدینه (عثمان طه).
+# متن حروف و حرکات همان رسم عثمانی Tanzil است؛ فقط این علائم افزوده شده‌اند.
 TANZIL_TEXT_URL = ("https://tanzil.net/pub/download/index.php"
-                   "?quranType=uthmani&outType=txt-2&agree=true")
+                   "?marks=true&sajdah=true&rub=true&quranType=uthmani&outType=txt-2&agree=true")
+TANZIL_TEXT_FILE = "quran-uthmani-marks.txt"  # نام جدا تا کش قدیمیِ بدون علائم استفاده نشود
 TANZIL_CLEAN_URL = ("https://tanzil.net/pub/download/index.php"
                     "?quranType=simple-clean&outType=txt-2&agree=true")
 TANZIL_META_URL = "https://tanzil.net/res/text/metadata/quran-data.xml"
@@ -128,7 +131,7 @@ def fetch(url, path, offline=False, tries=3):
 
 
 def download_all(cache, offline):
-    fetch(TANZIL_TEXT_URL, os.path.join(cache, "quran-uthmani.txt"), offline)
+    fetch(TANZIL_TEXT_URL, os.path.join(cache, TANZIL_TEXT_FILE), offline)
     fetch(TANZIL_CLEAN_URL, os.path.join(cache, "quran-simple-clean.txt"), offline)
     fetch(TANZIL_META_URL, os.path.join(cache, "quran-data.xml"), offline)
     for _code, fname, url, *_ in QURAN_TRANSLATIONS:
@@ -484,7 +487,7 @@ def load_quran(cache):
     suras = []
     for s in root.find("suras").findall("sura"):
         suras.append({k: s.get(k) for k in ("index", "ayas", "start", "name", "tname", "type", "order")})
-    return suras, read_tanzil_txt(cache, "quran-uthmani.txt"), read_tanzil_txt(cache, "quran-simple-clean.txt")
+    return suras, read_tanzil_txt(cache, TANZIL_TEXT_FILE), read_tanzil_txt(cache, "quran-simple-clean.txt")
 
 
 def load_pages(cache):
