@@ -12,8 +12,8 @@ android {
         applicationId = "ir.tafsirrivai.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.3.6"
+        versionCode = 10
+        versionName = "0.3.7"
         // فقط منابع فارسی (و پیش‌فرض) داخل APK بماند تا حجم کم شود.
         resourceConfigurations += listOf("fa")
     }

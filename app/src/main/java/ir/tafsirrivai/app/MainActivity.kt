@@ -62,14 +62,22 @@ class MainActivity : ComponentActivity() {
             var themeMode by remember { mutableIntStateOf(AppSettings.themeMode(ctx)) }
             var fontScale by remember { mutableStateOf(AppSettings.fontScale(ctx)) }
             var faScale by remember { mutableStateOf(AppSettings.faFontScale(ctx)) }
+            var quranFont by remember { mutableStateOf(AppSettings.quranFont(ctx)) }
+            var faFont by remember { mutableStateOf(AppSettings.faFont(ctx)) }
             val dark = when (themeMode) {
                 AppSettings.THEME_LIGHT -> false
                 AppSettings.THEME_DARK -> true
                 else -> isSystemInDarkTheme()
             }
-            TafsirRivaiTheme(darkTheme = dark, fontScale = fontScale, faScale = faScale) {
+            TafsirRivaiTheme(
+                darkTheme = dark, fontScale = fontScale, faScale = faScale,
+                quranFont = ir.tafsirrivai.app.ui.theme.FontChoices.quranById(quranFont),
+                faFont = ir.tafsirrivai.app.ui.theme.FontChoices.persianById(faFont),
+            ) {
                 AppRoot(
-                    settings = Settings(themeMode, fontScale, faScale),
+                    settings = Settings(themeMode, fontScale, faScale, quranFont, faFont),
+                    onQuranFont = { quranFont = it; AppSettings.setQuranFont(ctx, it) },
+                    onFaFont = { faFont = it; AppSettings.setFaFont(ctx, it) },
                     onThemeMode = { themeMode = it; AppSettings.setThemeMode(ctx, it) },
                     onFontScale = { fontScale = it; AppSettings.setFontScale(ctx, it) },
                     onFaScale = { faScale = it; AppSettings.setFaFontScale(ctx, it) },
@@ -79,7 +87,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Settings(val themeMode: Int, val fontScale: Float, val faScale: Float)
+private data class Settings(
+    val themeMode: Int, val fontScale: Float, val faScale: Float,
+    val quranFont: String? = null, val faFont: String? = null,
+)
 
 private sealed interface SurahsState {
     data object Loading : SurahsState
@@ -98,6 +109,8 @@ private fun AppRoot(
     onThemeMode: (Int) -> Unit,
     onFontScale: (Float) -> Unit,
     onFaScale: (Float) -> Unit,
+    onQuranFont: (String) -> Unit = {},
+    onFaFont: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
     val c = TafsirTheme.colors
@@ -167,6 +180,8 @@ private fun AppRoot(
                             SettingsScreen(
                                 settings.themeMode, settings.fontScale, onThemeMode, onFontScale, space,
                                 faScale = settings.faScale, onFaScale = onFaScale,
+                                quranFont = settings.quranFont, onQuranFont = onQuranFont,
+                                faFont = settings.faFont, onFaFont = onFaFont,
                             )
                         } else if (tab == 4) {
                             SearchScreen(space, onOpen = { su, ayah -> openAyah = ayah; openSurah = su })

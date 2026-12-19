@@ -13,6 +13,14 @@ object AppSettings {
     private const val KEY_RECITER = "reciter"
     private const val KEY_FA_SCALE = "fa_font_scale"
     private const val KEY_AUDIO_SPEED = "audio_speed"
+    private const val KEY_QURAN_FONT = "quran_font"
+    private const val KEY_FA_FONT = "fa_font"
+
+    /** شناسه‌ی قلم متن قرآن و قلم فارسی (فهرست در FontChoices). */
+    fun quranFont(context: Context): String? = prefs(context).getString(KEY_QURAN_FONT, null)
+    fun setQuranFont(context: Context, id: String) = prefs(context).edit().putString(KEY_QURAN_FONT, id).apply()
+    fun faFont(context: Context): String? = prefs(context).getString(KEY_FA_FONT, null)
+    fun setFaFont(context: Context, id: String) = prefs(context).edit().putString(KEY_FA_FONT, id).apply()
 
     /** سرعت‌های پخش تلاوت: ۱ تا ۱٫۶ با گام ۰٫۱. */
     val AudioSpeeds = listOf(1f, 1.1f, 1.2f, 1.3f, 1.4f, 1.5f, 1.6f)

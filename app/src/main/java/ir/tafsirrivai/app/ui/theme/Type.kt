@@ -27,6 +27,58 @@ val NotoNaskhArabic = FontFamily(
     Font(R.font.noto_naskh_arabic_semibold, FontWeight.SemiBold),
 )
 
+val ScheherazadeNew = FontFamily(Font(R.font.scheherazade_new, FontWeight.Normal))
+
+val Sahel = FontFamily(
+    Font(R.font.sahel_regular, FontWeight.Normal),
+    Font(R.font.sahel_medium, FontWeight.Medium),
+    Font(R.font.sahel_bold, FontWeight.Bold),
+)
+val Shabnam = FontFamily(
+    Font(R.font.shabnam_regular, FontWeight.Normal),
+    Font(R.font.shabnam_medium, FontWeight.Medium),
+    Font(R.font.shabnam_bold, FontWeight.Bold),
+)
+val Samim = FontFamily(
+    Font(R.font.samim_regular, FontWeight.Normal),
+    Font(R.font.samim_medium, FontWeight.Medium),
+    Font(R.font.samim_bold, FontWeight.Bold),
+)
+
+/** قلم‌های قابل انتخاب در تنظیمات. [sizeFactor] اندازه‌ی ظاهری قلم‌ها را هم‌تراز می‌کند. */
+data class FontChoice(val id: String, val nameFa: String, val family: FontFamily, val sizeFactor: Float = 1f)
+
+object FontChoices {
+    val quran = listOf(
+        FontChoice("amiri_quran", "امیری قرآن", AmiriQuran),
+        FontChoice("scheherazade", "شهرزاد", ScheherazadeNew, 1.12f),
+        FontChoice("naskh", "نسخ (نوتو)", NotoNaskhArabic, 0.92f),
+    )
+    val persian = listOf(
+        FontChoice("vazirmatn", "وزیرمتن", Vazirmatn),
+        FontChoice("sahel", "ساحل", Sahel),
+        FontChoice("shabnam", "شبنم", Shabnam),
+        FontChoice("samim", "صمیم", Samim),
+    )
+    fun quranById(id: String?) = quran.firstOrNull { it.id == id } ?: quran.first()
+    fun persianById(id: String?) = persian.firstOrNull { it.id == id } ?: persian.first()
+}
+
+/** قلم متن قرآن و قلم فارسی انتخاب‌شده را روی سبک‌ها می‌گذارد (پیش‌فرض‌ها بدون تغییر). */
+fun TafsirType.withFonts(quran: FontChoice, fa: FontChoice): TafsirType {
+    if (quran.family == AmiriQuran && fa.family == Vazirmatn) return this
+    fun TextStyle.f(): TextStyle = if (fontFamily == Vazirmatn) copy(fontFamily = fa.family) else this
+    val q = if (quran.family == AmiriQuran) ayah else ayah.copy(
+        fontFamily = quran.family,
+        fontSize = (ayah.fontSize.value * quran.sizeFactor).sp,
+    )
+    return copy(
+        surahMeta = surahMeta.f(), ayah = q, ayahNumber = ayahNumber.f(), narrationSource = narrationSource.f(),
+        narrationMarker = narrationMarker.f(), sectionLabel = sectionLabel.f(), statNumber = statNumber.f(),
+        ayahTranslation = ayahTranslation.f(), narrationTranslation = narrationTranslation.f(),
+    )
+}
+
 private val Centered = LineHeightStyle(
     alignment = LineHeightStyle.Alignment.Center,
     trim = LineHeightStyle.Trim.None,
@@ -112,8 +164,10 @@ fun TafsirType.scaled(ar: Float, fa: Float = ar): TafsirType {
 }
 
 /** Typography متریال: همه با Vazirmatn و فاصله‌ی خط بیشتر برای فارسی. */
-val TafsirMaterialTypography: Typography = Typography().run {
-    fun TextStyle.v(lh: Float = 1.55f) = copy(fontFamily = Vazirmatn, letterSpacing = 0.sp, lineHeight = (fontSize.value * lh).sp)
+val TafsirMaterialTypography: Typography = materialTypography(Vazirmatn)
+
+fun materialTypography(fa: FontFamily): Typography = Typography().run {
+    fun TextStyle.v(lh: Float = 1.55f) = copy(fontFamily = fa, letterSpacing = 0.sp, lineHeight = (fontSize.value * lh).sp)
     Typography(
         displayLarge = displayLarge.v(1.3f), displayMedium = displayMedium.v(1.3f), displaySmall = displaySmall.v(1.3f),
         headlineLarge = headlineLarge.v(1.4f), headlineMedium = headlineMedium.v(1.4f), headlineSmall = headlineSmall.v(1.4f),

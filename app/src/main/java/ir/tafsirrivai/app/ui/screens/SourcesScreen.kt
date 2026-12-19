@@ -50,6 +50,10 @@ private val FontLicenses = listOf(
     FontLicense("Vazirmatn (رابط)", "SIL Open Font License 1.1", "licenses/OFL-Vazirmatn.txt"),
     FontLicense("Amiri Quran (متن قرآن)", "SIL Open Font License 1.1", "licenses/OFL-AmiriQuran.txt"),
     FontLicense("Noto Naskh Arabic (روایات و نام سوره)", "SIL Open Font License 1.1", "licenses/OFL-NotoNaskhArabic.txt"),
+    FontLicense("Scheherazade New (متن قرآن، اختیاری)", "SIL Open Font License 1.1", "licenses/OFL-ScheherazadeNew.txt"),
+    FontLicense("ساحل (فارسی، اختیاری)", "SIL Open Font License 1.1", "licenses/OFL-Sahel.txt"),
+    FontLicense("شبنم (فارسی، اختیاری)", "SIL Open Font License 1.1", "licenses/OFL-Shabnam.txt"),
+    FontLicense("صمیم (فارسی، اختیاری)", "SIL Open Font License 1.1", "licenses/OFL-Samim.txt"),
 )
 
 private data class SourcesData(

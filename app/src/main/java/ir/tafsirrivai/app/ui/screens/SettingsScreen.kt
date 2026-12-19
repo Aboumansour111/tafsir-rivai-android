@@ -48,6 +48,10 @@ import ir.tafsirrivai.app.ui.components.FlatRule
 import ir.tafsirrivai.app.ui.components.Hairline
 import ir.tafsirrivai.app.ui.components.flatBackground
 import ir.tafsirrivai.app.ui.theme.TafsirTheme
+import ir.tafsirrivai.app.ui.theme.FontChoice
+import ir.tafsirrivai.app.ui.theme.FontChoices
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 
 /** زبانه‌ی «تنظیمات»: حالت نمایش (سیستم/روز/شب) و اندازه‌ی قلم، با پیش‌نمایش زنده. */
 @Composable
@@ -59,6 +63,10 @@ fun SettingsScreen(
     bottomPadding: Dp,
     faScale: Float = fontScale,
     onFaScale: (Float) -> Unit = {},
+    quranFont: String? = null,
+    onQuranFont: (String) -> Unit = {},
+    faFont: String? = null,
+    onFaFont: (String) -> Unit = {},
 ) {
     StatusBarIconsForPaperBackground()
     var showAbout by rememberSaveable { mutableStateOf(false) }
@@ -111,6 +119,24 @@ fun SettingsScreen(
                 // نمونه‌ی خنثی (نه متن حدیث ساختگی): فقط اندازه‌ی قلم روایت و ترجمه‌اش را نشان می‌دهد
                 Text("نمونه‌ی اندازه‌ی متن روایت", style = t.matn, color = c.ink)
                 Text("نمونه‌ی اندازه‌ی ترجمه‌ی روایت", style = t.narrationTranslation, color = c.inkSoft)
+            }
+        }
+        item(key = "fonts") {
+            SettingCard("قلم") {
+                Text("متن قرآن", style = t.sectionLabel, color = c.inkSoft)
+                FontList(
+                    choices = FontChoices.quran,
+                    selected = FontChoices.quranById(quranFont).id,
+                    sample = "بِسْمِ ٱللَّهِ",
+                    onSelect = onQuranFont,
+                )
+                Text("متن فارسی (ترجمه‌ها و برچسب‌ها)", style = t.sectionLabel, color = c.inkSoft, modifier = Modifier.padding(top = 4.dp))
+                FontList(
+                    choices = FontChoices.persian,
+                    selected = FontChoices.persianById(faFont).id,
+                    sample = null,
+                    onSelect = onFaFont,
+                )
             }
         }
         item(key = "reciter") { ReciterCard() }
@@ -224,5 +250,40 @@ private fun ReciterCard() {
             "پخش صوت به اینترنت نیاز دارد و فایل‌ها از everyayah.com دریافت می‌شوند. برای پخش، روی آیه نگه دارید یا دکمه‌ی پخش بالای صفحه‌ی خواندن را بزنید.",
             style = MaterialTheme.typography.bodySmall, color = c.inkSoft,
         )
+    }
+}
+
+/** فهرست قلم‌ها؛ نام هر قلم با خود همان قلم نوشته می‌شود تا ظاهرش پیدا باشد. */
+@Composable
+private fun FontList(choices: List<FontChoice>, selected: String, sample: String?, onSelect: (String) -> Unit) {
+    val c = TafsirTheme.colors
+    Column(Modifier.fillMaxWidth().selectableGroup()) {
+        choices.forEachIndexed { i, f ->
+            val on = f.id == selected
+            if (i > 0) Box(Modifier.fillMaxWidth().height(Hairline).background(c.rule))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(if (sample != null) 60.dp else 50.dp)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(f.id) }),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Canvas(Modifier.size(18.dp)) {
+                    val sw = 1.5.dp.toPx()
+                    drawCircle(if (on) c.tileLapis else c.inkFaint, radius = size.minDimension / 2 - sw / 2, style = Stroke(sw))
+                    if (on) drawCircle(c.tileLapis, radius = size.minDimension * 0.24f, center = Offset(size.width / 2, size.height / 2))
+                }
+                Text(
+                    f.nameFa,
+                    style = TextStyle(fontFamily = if (sample != null) FontChoices.persian.first().family else f.family, fontSize = 15.sp),
+                    color = if (on) c.ink else c.inkSoft, maxLines = 1,
+                    modifier = Modifier.weight(1f),
+                )
+                if (sample != null) {
+                    Text(sample, style = TextStyle(fontFamily = f.family, fontSize = (22 * f.sizeFactor).sp, lineHeight = 40.sp), color = c.ink, maxLines = 1)
+                }
+            }
+        }
     }
 }

@@ -59,13 +59,18 @@ fun TafsirRivaiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     fontScale: Float = 1f,
     faScale: Float = fontScale,
+    quranFont: FontChoice = FontChoices.quran.first(),
+    faFont: FontChoice = FontChoices.persian.first(),
     content: @Composable () -> Unit,
 ) {
     val colors = if (darkTheme) DarkTafsirColors else LightTafsirColors
-    MaterialTheme(colorScheme = colors.toMaterial(), typography = TafsirMaterialTypography) {
+    val typography = androidx.compose.runtime.remember(faFont.id) {
+        if (faFont.family == Vazirmatn) TafsirMaterialTypography else materialTypography(faFont.family)
+    }
+    MaterialTheme(colorScheme = colors.toMaterial(), typography = typography) {
         CompositionLocalProvider(
             LocalTafsirColors provides colors,
-            LocalTafsirType provides DefaultTafsirType.scaled(fontScale, faScale),
+            LocalTafsirType provides DefaultTafsirType.withFonts(quranFont, faFont).scaled(fontScale, faScale),
             LocalLayoutDirection provides LayoutDirection.Rtl,
             LocalContentColor provides colors.ink,
             content = content,
